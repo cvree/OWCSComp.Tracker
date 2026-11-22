@@ -2,10 +2,10 @@
 
 - Source: https://docs.google.com/spreadsheets/d/1OaU5O7lVDZbked5FZAvgfR9MnJIdGhTdnIdu4DsL9PQ/edit?usp=sharing
 - Spreadsheet id: `1OaU5O7lVDZbked5FZAvgfR9MnJIdGhTdnIdu4DsL9PQ`
-- Snapshot: `0c5b108d14dab7993cc8237add6aaf1ee7a6708b960f6a79a7a2c1fe7e11647a` imported 2026-11-22T17:13:46+00:00
+- Snapshot: `afe1fefb56ca1d880e1272d77ea013d545a708e22c0741ce7a957715910258af` imported 2026-11-22T19:57:20+00:00
 - Parser gsheet-parser-2 · layout v2 · aliases v3
 - Tabs: 41 (23 recognised as data) · source rows: 10042
-- Workbook package: 54.3 MB zipped, 140.2 MB unzipped, 406 parts; embedded media: 235 files, 46.8 MB
+- Workbook package: 54.2 MB zipped, 140.2 MB unzipped, 406 parts; embedded media: 235 files, 46.8 MB
 - Largest parts: `xl/worksheets/sheet8.xml` 3.9 MB, `xl/worksheets/sheet7.xml` 3.9 MB, `xl/worksheets/sheet6.xml` 3.8 MB, `xl/drawings/drawing8.xml` 3.3 MB, `xl/drawings/drawing7.xml` 3.2 MB, `xl/drawings/drawing6.xml` 3.1 MB
 
 **Imported:** 630 matches · 2306 maps · 4539 hero bans · 37880 player-hero appearances · 8789 composition observations · 0 ignored rows · 441 unmapped values · 0 identical duplicates · 0 conflicting duplicates
@@ -234,7 +234,3 @@ Twitter | Discord
 - [warning] CARD_LABEL_REPEATED: tab 'Korea - Stage 3' has more than one card labelled ['Week 6 | Day 1 | Game 1']
 - [warning] CARD_LABEL_REPEATED: tab 'China - Stage 3' has more than one card labelled ['Week 4 | Day 2 | Game 1', 'Week 4 | Day 2 | Game 2', 'Week 5 | Day 1 | Game 1', 'Week 5 | Day 1 | Game 2', 'Week 5 | Day 1 | Game 3']
 - [warning] SELF_CHECK_MISMATCH: Self-Check Stage 1 CC: the sheet counts 13 matches / 48 maps, the importer parsed 14 / 48 from 'Champions Clash Tokyo'
-
-## Errors
-
-- TAB_REMOVED (accepted): tab 'Copy of Pacific - Stage 3' held match_cards in the last good snapshot and is gone now
