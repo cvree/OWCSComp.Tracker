@@ -1,6 +1,6 @@
 {
  "_readme": "Written by pipeline/liquipedia_schedule.py from Liquipedia (CC BY-SA 3.0). Do not hand-edit; put corrections in config/schedule.json `matches`.",
- "fetchedAt": "2026-11-22T21:03:51+00:00",
+ "fetchedAt": "2026-11-23T12:36:34+00:00",
  "matches": [
   {
    "bestOf": 3,
@@ -15570,7 +15570,7 @@
   {
    "event": "korea/stage-1",
    "matches": 15,
-   "revid": 1156284,
+   "revid": 1156515,
    "title": "Overwatch Champions Series/2026/Asia/Stage 1/Korea"
   },
   {
@@ -15798,7 +15798,7 @@
   {
    "event": "international/world-finals",
    "matches": 22,
-   "revid": 1156463,
+   "revid": 1156490,
    "title": "Overwatch Champions Series/2026/World Finals"
   }
  ],
