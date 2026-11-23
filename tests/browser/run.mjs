@@ -390,6 +390,41 @@ scenario("teams: no org appears twice and HUD misreads are kept apart, with the 
   check(/not confirmed|machine reading/i.test(await t.page.locator("main").innerText()), "its page says the name is unconfirmed");
 });
 
+scenario("teams: the map reel shows the latest maps map by map, winner marked, and filters by team and hero", async (t) => {
+  await t.go("teams.html");
+  await t.page.waitForSelector(".mr-card:not(.mr-card--skel)", { timeout: 20000 });
+  const reel = t.page.locator("#latest-maps");
+  await reel.scrollIntoViewIfNeeded();
+  const cards = t.page.locator(".mr-card");
+  check(await cards.count() > 8, "the reel draws map cards (" + await cards.count() + ")");
+  const first = cards.first();
+  check(/\S/.test(await first.locator(".mr-map").innerText()), "each card names its map");
+  eq(await first.locator(".mr-side").count(), 2, "each card has both teams");
+  check(await first.locator(".mr-comp").first().locator(".mr-hero").count() === 5, "a team's comp is five heroes");
+  const wins = await t.page.$$eval(".mr-card", (cs) => cs.map((c) => c.querySelectorAll(".mr-side.is-win").length));
+  check(wins.every((n) => n <= 1) && wins.filter((n) => n === 1).length > wins.length / 2, "a card marks at most one winner");
+  const dates = await t.page.$$eval(".mr-series", (ss) => ss.map((s) => s.getAttribute("aria-label")));
+  check(dates.length > 3, "series are grouped (" + dates.length + ")");
+  await t.shot("map-reel");
+
+  const before = await t.page.locator(".mr-count").innerText();
+  const hero = await first.locator(".mr-hero").first().getAttribute("data-mr-hero");
+  await first.locator(".mr-hero").first().click();
+  await t.page.waitForTimeout(300);
+  eq(new URL(t.page.url()).searchParams.get("mh"), hero, "the hero filter is in the address");
+  const heroOk = await t.page.$$eval(".mr-card", (cs, h) => cs.every((c) => !!c.querySelector('.mr-hero[data-mr-hero="' + h + '"]')), hero);
+  check(heroOk, "every card left has " + hero + " on one side");
+  await t.page.locator('[data-mr-clear="hero"]').click();
+  await t.page.waitForTimeout(200);
+  eq(await t.page.locator(".mr-count").innerText(), before, "clearing the hero brings every map back");
+
+  const team = await t.page.locator(".mr-team").first().getAttribute("data-mr-team");
+  await t.page.locator(".mr-team").first().click();
+  await t.page.waitForTimeout(300);
+  const teamOk = await t.page.$$eval(".mr-card", (cs, id) => cs.every((c) => !!c.querySelector('.mr-team[data-mr-team="' + id + '"]')), team);
+  check(teamOk, "every card left has " + team + " playing");
+});
+
 scenario("teams: the table finds, filters, sorts, and remembers it in the address", async (t) => {
   await t.go("teams.html");
   const rows = () => t.page.locator("#tt-body tr").count();

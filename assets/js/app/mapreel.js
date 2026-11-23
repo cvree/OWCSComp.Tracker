@@ -1,0 +1,442 @@
+/* =====================================================================
+   OWCS Comp Tracker — app/mapreel.js
+   The latest maps, map by map: a sideways reel, newest series first.
+
+   Every card is one map: the map and its mode, both teams with the five
+   heroes the community spreadsheet lists for them, the bans, and which
+   team won. The winner is bright; the loser steps back. A series is a
+   group of cards under one header carrying the date, the event and the
+   final score, so the reel reads as a timeline you scroll through.
+
+   It is built to be played with:
+     * tap a team or a hero on any card to filter the reel to it, and the
+       filters stack (a team AND a hero) and show as chips you can clear;
+     * a region row and a search box narrow it further;
+     * drag it with a mouse, flick it on a phone, arrow keys on the reel,
+       or the ‹ › buttons; a bar under it says how far through you are;
+     * every filter is kept in the address, so a view can be shared.
+
+   Source: assets/data/sheet_tiers.v1.js (pipeline/sheet_sync.py), loaded
+   only when the reel mounts, so the Teams page paints without waiting on
+   it. Spreadsheet observations, untimed: the dates are the schedule's,
+   and a date the schedule only estimates is marked with "≈".
+
+   Mount:  P.mapReel.html()  then  P.mapReel.mount(hostElement)
+   ===================================================================== */
+(function () {
+  "use strict";
+  const P = window.OWCS;
+  if (!P) return;
+  const esc = P.esc;
+  const SRC = "assets/data/sheet_tiers.v1.js";
+  const BATCH = 14;          /* series drawn per batch as you scroll */
+  const ROLE_ORDER = { Tank: 0, Damage: 1, Support: 2 };
+
+  /* Each mode has its own hue and glyph, so a reel of cards is not a
+     wall of the same grey box. Hues stay off the lime accent. */
+  const MODE = {
+    Control:    { h: 196, g: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>' },
+    Escort:     { h: 28,  g: '<path d="M4 15h11l3-4h2v6H4z" fill="currentColor"/><circle cx="8" cy="18" r="1.8" fill="currentColor"/><circle cx="16" cy="18" r="1.8" fill="currentColor"/><path d="M6 11V7h6v4" fill="none" stroke="currentColor" stroke-width="2"/>' },
+    Hybrid:     { h: 268, g: '<circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 9h6l2 3-2 3h-6z" fill="currentColor"/>' },
+    Push:       { h: 340, g: '<path d="M3 12h10" stroke="currentColor" stroke-width="2.4"/><path d="M12 6l7 6-7 6z" fill="currentColor"/>' },
+    Flashpoint: { h: 52,  g: '<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/>' },
+    Clash:      { h: 0,   g: '<path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' },
+  };
+  const modeOf = (m) => MODE[m] || { h: 220, g: '<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/>' };
+  const glyph = (m) => '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">' + modeOf(m).g + "</svg>";
+
+  /* ------------------------------------------------------------ data */
+  let model = null;
+  function build() {
+    const T = window.OWCS_SHEET_TIERS;
+    if (!T || !T.matches || !T.maps) return null;
+    const teams = T.teams || {};
+    const name = (id) => (P.team && P.team(id) ? P.team(id).name : teams[id] ? teams[id][0] : (P.anyTeamName ? P.anyTeamName(id) : id));
+    const byMatch = new Map();
+    T.maps.forEach((m) => {
+      const arr = byMatch.get(m.m) || [];
+      arr.push(m);
+      byMatch.set(m.m, arr);
+    });
+    const series = [];
+    T.matches.forEach((x, i) => {
+      const maps = (byMatch.get(i) || []).slice().sort((a, b) => (a.o || 0) - (b.o || 0));
+      if (!maps.length) return;
+      let wa = 0, wb = 0;
+      const cards = maps.map((m) => {
+        if (m.w === "a") wa++;
+        else if (m.w === "b") wb++;
+        return { m: m, after: [wa, wb] };
+      });
+      series.push({
+        x: x, idx: i, cards: cards, score: [wa, wb],
+        names: [name(x.a), name(x.b)],
+        when: x.t || (x.d ? x.d + "T12:00:00Z" : ""),
+      });
+    });
+    /* Newest series first; inside a series, maps in the order played. */
+    series.sort((p, q) => (q.when || "").localeCompare(p.when || "") || q.idx - p.idx);
+    const regions = Array.from(new Set(series.map((s) => s.x.r || "none")));
+    model = { series: series, regions: regions, name: name, teams: teams };
+    return model;
+  }
+
+  const sortComp = (ids) => (ids || []).slice().sort((a, b) => {
+    const ra = ROLE_ORDER[P.hero(a).role], rb = ROLE_ORDER[P.hero(b).role];
+    return (ra == null ? 3 : ra) - (rb == null ? 3 : rb);
+  });
+
+  /* --------------------------------------------------------- filters */
+  const state = { region: "", team: "", hero: "", q: "" };
+  function matches(s) {
+    const x = s.x;
+    if (state.region && (x.r || "none") !== state.region) return false;
+    if (state.team && x.a !== state.team && x.b !== state.team) return false;
+    if (state.q) {
+      const n = state.q.toLowerCase();
+      if (s.names.join(" ").toLowerCase().indexOf(n) < 0 &&
+          !s.cards.some((c) => P.mapInfo(c.m.map).name.toLowerCase().indexOf(n) >= 0)) return false;
+    }
+    return true;
+  }
+  /* The hero filter works per map, not per series: a series in which a
+     team ran Juno on one map shows that map, not the other four. */
+  const cardOk = (c) => !state.hero ||
+    (c.m.a.c || []).indexOf(state.hero) >= 0 || (c.m.b.c || []).indexOf(state.hero) >= 0;
+  /* With a search that names a map, only that map's cards are shown. */
+  const cardSearchOk = (s, c) => {
+    if (!state.q) return true;
+    const n = state.q.toLowerCase();
+    if (s.names.join(" ").toLowerCase().indexOf(n) >= 0) return true;
+    return P.mapInfo(c.m.map).name.toLowerCase().indexOf(n) >= 0;
+  };
+  function visible() {
+    if (!model) return [];
+    const out = [];
+    model.series.forEach((s) => {
+      if (!matches(s)) return;
+      const cards = s.cards.filter((c) => cardOk(c) && cardSearchOk(s, c));
+      if (cards.length) out.push({ s: s, cards: cards });
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------ html */
+  const teamObj = (id, nm) => {
+    const t = P.team && P.team(id);
+    return t || { id: id, name: nm };
+  };
+  const heroBtn = (id, side, won) => {
+    const h = P.hero(id);
+    const on = state.hero === id ? ' aria-pressed="true"' : ' aria-pressed="false"';
+    return '<button type="button" class="mr-hero" data-role="' + esc(h.role || "") + '" data-hero="' + esc(h.id) +
+      '" data-mr-hero="' + esc(h.id) + '"' + on + ' title="' + esc(h.name) + (h.role ? " — " + esc(h.role) : "") +
+      " · tap to see every map with " + esc(h.name) + '">' +
+      '<span class="mr-hero__face">' + P.heroFace(h, 52) + "</span>" +
+      '<span class="mr-hero__name">' + esc(h.name) + "</span></button>";
+  };
+  const banHtml = (ids) => (ids && ids.length
+    ? '<span class="mr-bans" title="Banned">' + '<span class="mr-bans__lbl">Ban</span>' + ids.map((id) => {
+      const h = P.hero(id);
+      return '<span class="mr-ban" data-hero="' + esc(h.id) + '" title="' + esc(h.name) + ' — banned">' + P.heroFace(h, 22) + "</span>";
+    }).join("") + "</span>"
+    : "");
+
+  function sideHtml(s, c, key, i) {
+    const m = c.m, side = m[key] || {};
+    const id = s.x[key], nm = s.names[i];
+    const won = m.w === key, lost = m.w && m.w !== "draw" && !won;
+    const res = won ? '<span class="mr-res mr-res--win">Win</span>'
+      : lost ? '<span class="mr-res mr-res--loss">Loss</span>'
+      : m.w === "draw" ? '<span class="mr-res">Draw</span>' : '<span class="mr-res">No result</span>';
+    const comp = sortComp(side.c);
+    return '<div class="mr-side' + (won ? " is-win" : lost ? " is-loss" : "") + '" style="--th:' + P.teamHue(id) + '">' +
+      '<div class="mr-side__top">' +
+        '<button type="button" class="mr-team" data-mr-team="' + esc(id) + '" aria-pressed="' + (state.team === id) +
+        '" title="Tap to see only ' + esc(nm) + '’s maps">' +
+          '<span class="mr-team__logo">' + P.teamMark(teamObj(id, nm), 26) + "</span>" +
+          '<span class="mr-team__name">' + esc(nm) + "</span></button>" + res +
+      "</div>" +
+      (comp.length
+        ? '<div class="mr-comp">' + comp.map((h) => heroBtn(h, key, won)).join("") + "</div>"
+        : '<p class="mr-nocomp">Heroes not listed for this map</p>') +
+      banHtml(side.bn) +
+    "</div>";
+  }
+
+  function cardHtml(s, c) {
+    const m = c.m, info = P.mapInfo(m.map), mode = m.mode || info.mode || "";
+    const md = modeOf(mode);
+    const wKey = m.w === "a" || m.w === "b" ? m.w : null;
+    /* The backdrop is the winner's damage hero — the face of the map. */
+    let art = null;
+    if (wKey) {
+      const comp = sortComp((m[wKey] || {}).c);
+      const dps = comp.filter((h) => P.hero(h).role === "Damage")[0] || comp[0];
+      art = dps && P.heroCard ? P.heroCard(dps) : null;
+    }
+    const wName = wKey ? s.names[wKey === "a" ? 0 : 1] : "";
+    const run = c.after;
+    const runTxt = run[0] === run[1] ? "Series level " + run[0] + "–" + run[1]
+      : (run[0] > run[1] ? s.names[0] : s.names[1]) + " lead" + "s " + Math.max(run[0], run[1]) + "–" + Math.min(run[0], run[1]);
+    const label = info.name + ", map " + (m.o || "?") + ": " + s.names[0] + " vs " + s.names[1] +
+      (wName ? ", " + wName + " won" : ", no winner recorded");
+    return '<article class="mr-card" role="listitem" aria-label="' + esc(label) + '" style="--mh:' + md.h +
+      (wKey ? ";--wh:" + P.teamHue(s.x[wKey]) : "") + '">' +
+      (art ? '<img class="mr-card__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">' : "") +
+      '<header class="mr-card__head">' +
+        '<div class="mr-card__meta"><span class="mr-mode">' + glyph(mode) + esc(mode || "Mode not recorded") + "</span>" +
+        '<span class="mr-num">Map ' + esc(m.o || "?") + "</span></div>" +
+        '<h3 class="mr-map">' + esc(info.name) + "</h3>" +
+        '<p class="mr-run">' + esc(runTxt) + "</p>" +
+      "</header>" +
+      sideHtml(s, c, "a", 0) +
+      '<div class="mr-vs" aria-hidden="true"><span>vs</span></div>' +
+      sideHtml(s, c, "b", 1) +
+      '<footer class="mr-card__foot"><a href="map.html?ext=' + encodeURIComponent(m.id) + '">Map details <span aria-hidden="true">→</span></a></footer>' +
+    "</article>";
+  }
+
+  function seriesHtml(v) {
+    const s = v.s, x = s.x;
+    const est = x.dc && x.dc !== "liquipedia";
+    const when = x.d ? (est ? "≈ " : "") + P.fmtDate(x.d + "T12:00:00") : "Date not recorded";
+    const ev = [x.r ? P.extRegionName(x.r) : "", P.extStageName ? P.extStageName(x.s) : x.s, x.f || ""].filter(Boolean).join(" · ");
+    const [a, b] = s.score;
+    const wa = a > b, wb = b > a;
+    const crest = (id, nm) => '<span class="mr-sh__logo">' + P.teamMark(teamObj(id, nm), 22) + "</span>";
+    return '<section class="mr-series" aria-label="' + esc(s.names[0] + " vs " + s.names[1] + ", " + when) + '">' +
+      '<a class="mr-sh" href="series.html?id=' + encodeURIComponent(x.id) + '" title="Open the series">' +
+        '<span class="mr-sh__score">' +
+          '<span class="mr-sh__t' + (wa ? " is-win" : "") + '">' + crest(x.a, s.names[0]) + "<b>" + esc(s.names[0]) + "</b></span>" +
+          '<span class="mr-sh__n"><b' + (wa ? ' class="is-win"' : "") + ">" + a + "</b>–<b" + (wb ? ' class="is-win"' : "") + ">" + b + "</b></span>" +
+          '<span class="mr-sh__t' + (wb ? " is-win" : "") + '"><b>' + esc(s.names[1]) + "</b>" + crest(x.b, s.names[1]) + "</span>" +
+        "</span>" +
+        '<span class="mr-sh__info"><span class="mr-sh__when"' + (est ? ' title="Estimated from the event schedule"' : "") + ">" + esc(when) + "</span>" +
+        '<span class="mr-sh__ev">' + esc(ev) + "</span></span>" +
+        (v.cards.length < s.cards.length ? '<span class="mr-sh__part">' + v.cards.length + " of " + s.cards.length + " maps match</span>" : "") +
+      "</a>" +
+      '<div class="mr-series__cards" role="list">' + v.cards.map((c) => cardHtml(s, c)).join("") + "</div>" +
+    "</section>";
+  }
+
+  /* ------------------------------------------------------------ shell */
+  const chev = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  P.mapReel = {};
+  P.mapReel.html = () =>
+    '<div class="mr" id="mr" aria-label="Latest maps, map by map">' +
+      '<div class="mr-bar">' +
+        '<div class="seg mr-regions" id="mr-regions" role="group" aria-label="Region"></div>' +
+        '<label class="mr-find"><span class="visually-hidden">Find a team or map</span>' +
+          '<input class="input" type="search" id="mr-q" placeholder="Team or map…" autocomplete="off" spellcheck="false"></label>' +
+        '<div class="mr-nav">' +
+          '<button type="button" class="mr-arrow" id="mr-prev" aria-label="Scroll to newer maps">' + chev("M15 5l-7 7 7 7") + "</button>" +
+          '<button type="button" class="mr-arrow" id="mr-next" aria-label="Scroll to older maps">' + chev("M9 5l7 7-7 7") + "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="mr-active" id="mr-active" aria-live="polite"></div>' +
+      '<div class="mr-stage">' +
+        '<div class="mr-track" id="mr-track" tabindex="0" data-lenis-prevent aria-roledescription="carousel"' +
+          ' aria-label="Maps, newest first. Use the arrow keys to scroll.">' +
+          '<div class="mr-skel">' + Array(4).fill('<div class="mr-card mr-card--skel skeleton"></div>').join("") + "</div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="mr-progress"><span class="mr-progress__lbl" id="mr-from"></span>' +
+        '<span class="mr-progress__rail"><span class="mr-progress__fill" id="mr-fill"></span></span>' +
+        '<span class="mr-progress__lbl" id="mr-to"></span></div>' +
+    "</div>";
+
+  P.mapReel.mount = (host) => {
+    const root = host && P.$("#mr", host);
+    if (!root) return;
+    if (window.OWCS_SHEET_TIERS) return start(root);
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    s.onload = () => start(root);
+    s.onerror = () => {
+      P.$("#mr-track", root).innerHTML = P.empty("◇", "The maps could not be loaded", "Reload the page to try again.");
+    };
+    document.head.appendChild(s);
+  };
+
+  function start(root) {
+    if (!build()) {
+      P.$("#mr-track", root).innerHTML = P.empty("◇", "No maps yet", "Maps appear here as the spreadsheet records them.");
+      return;
+    }
+    const track = P.$("#mr-track", root);
+    const regionsEl = P.$("#mr-regions", root);
+    const q = P.$("#mr-q", root);
+    const active = P.$("#mr-active", root);
+    const fill = P.$("#mr-fill", root);
+    const from = P.$("#mr-from", root), to = P.$("#mr-to", root);
+
+    state.region = P.qs("mr") || "";
+    state.team = P.qs("mt") || "";
+    state.hero = P.qs("mh") || "";
+    state.q = P.qs("mq") || "";
+    if (state.region && model.regions.indexOf(state.region) < 0) state.region = "";
+    q.value = state.q;
+
+    /* Regions, most recently active first, so the region that just
+       played is the first one you can reach. */
+    const regionBtn = (v, label) => '<button type="button" data-mr-region="' + esc(v) + '" aria-pressed="' +
+      (state.region === v) + '">' + esc(label) + "</button>";
+    const paintRegions = () => {
+      regionsEl.innerHTML = regionBtn("", "All regions") +
+        model.regions.map((r) => regionBtn(r, r === "none" ? "Pre-Season" : P.extRegionName(r))).join("");
+    };
+
+    let list = [], drawn = 0;
+    const drawMore = () => {
+      if (drawn >= list.length) return;
+      const next = list.slice(drawn, drawn + BATCH);
+      track.insertAdjacentHTML("beforeend", next.map(seriesHtml).join(""));
+      drawn += next.length;
+      reveal();
+    };
+    const paint = (keepScroll) => {
+      list = visible();
+      drawn = 0;
+      track.innerHTML = "";
+      if (!keepScroll) track.scrollLeft = 0;
+      if (!list.length) {
+        track.innerHTML = '<div class="mr-none">' + P.empty("◇", "No map matches",
+          "Nothing in the spreadsheet fits every filter. " +
+          '<button type="button" class="btn btn--sm btn--ghost u-mt-3" data-mr-clear="all">Clear the filters</button>') + "</div>";
+      } else {
+        drawMore();
+        /* Enough to fill a wide screen and then some. */
+        while (drawn < list.length && track.scrollWidth < track.clientWidth * 2.5) drawMore();
+      }
+      paintActive();
+      progress();
+      P.setQs({ mr: state.region || null, mt: state.team || null, mh: state.hero || null, mq: state.q.trim() || null });
+    };
+
+    const paintActive = () => {
+      const maps = list.reduce((n, v) => n + v.cards.length, 0);
+      const chips = [];
+      if (state.team) {
+        chips.push('<span class="mr-chip">' + '<span class="mr-chip__logo">' + P.teamMark(teamObj(state.team, model.name(state.team)), 18) + "</span>" +
+          esc(model.name(state.team)) +
+          ' <a class="mr-chip__go" href="team.html?id=' + encodeURIComponent(state.team) + '">Team page</a>' +
+          '<button type="button" class="mr-chip__x" data-mr-clear="team" aria-label="Stop filtering by ' + esc(model.name(state.team)) + '">×</button></span>');
+      }
+      if (state.hero) {
+        const h = P.hero(state.hero);
+        chips.push('<span class="mr-chip">' + '<span class="mr-chip__logo">' + P.heroFace(h, 18) + "</span>" + esc(h.name) +
+          ' <a class="mr-chip__go" href="hero.html?id=' + encodeURIComponent(h.id) + '">Hero page</a>' +
+          '<button type="button" class="mr-chip__x" data-mr-clear="hero" aria-label="Stop filtering by ' + esc(h.name) + '">×</button></span>');
+      }
+      const newest = list[0] && list[0].s.x.d, oldest = list.length && list[list.length - 1].s.x.d;
+      active.innerHTML = '<span class="mr-count"><b>' + maps.toLocaleString("en-US") + "</b> map" + (maps === 1 ? "" : "s") +
+        " · <b>" + list.length.toLocaleString("en-US") + "</b> series" +
+        (newest ? " · newest " + esc(P.fmtDate(newest + "T12:00:00")) : "") + "</span>" + chips.join("") +
+        (!chips.length ? '<span class="mr-hint">Tap a team or a hero on any map to follow it.</span>' : "");
+      from.textContent = newest ? "Newest · " + P.fmtDate(newest + "T12:00:00") : "";
+      to.textContent = oldest ? P.fmtDate(oldest + "T12:00:00") + " · Oldest" : "";
+    };
+
+    const progress = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const r = max > 0 ? track.scrollLeft / max : 0;
+      /* The bar measures the whole filtered list, not just the batches
+         drawn so far, so "half way" means half way. */
+      const share = list.length ? drawn / list.length : 1;
+      fill.style.width = Math.max(4, Math.min(100, r * share * 100)) + "%";
+      /* Scroll snapping can rest a few pixels in; that is still the start. */
+      const atStart = track.scrollLeft <= 8, atEnd = track.scrollLeft >= max - 8;
+      root.dataset.clip = max <= 8 ? "" : atStart ? "end" : atEnd ? "start" : "both";
+      P.$("#mr-prev", root).disabled = atStart;
+      P.$("#mr-next", root).disabled = max <= 8 || (atEnd && drawn >= list.length);
+    };
+
+    /* Cards fade up as they arrive, once each; reduced motion skips it. */
+    let io = null;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveal = () => {
+      const cards = P.$$(".mr-card:not(.mr-in)", track);
+      if (reduced || !("IntersectionObserver" in window)) { cards.forEach((c) => c.classList.add("mr-in")); return; }
+      if (!io) {
+        io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("mr-in"); io.unobserve(e.target); }
+        }), { root: track, rootMargin: "0px 120px 0px 120px" });
+      }
+      cards.forEach((c) => io.observe(c));
+    };
+
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (track.scrollLeft + track.clientWidth > track.scrollWidth - track.clientWidth * 1.2) drawMore();
+        progress();
+      });
+    }, { passive: true });
+
+    const step = () => Math.max(320, Math.round(track.clientWidth * 0.8));
+    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduced ? "auto" : "smooth" });
+    P.$("#mr-prev", root).addEventListener("click", () => go(-1));
+    const nearEnd = () => track.scrollLeft + track.clientWidth > track.scrollWidth - step() * 1.5;
+    P.$("#mr-next", root).addEventListener("click", () => { if (nearEnd()) drawMore(); go(1); });
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); if (nearEnd()) drawMore(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      else if (e.key === "Home") { e.preventDefault(); track.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" }); }
+    });
+
+    /* Drag to scroll with a mouse. Touch and pens scroll natively; a drag
+       longer than a few pixels swallows the click it ends on, so letting
+       go over a hero does not also filter by it. */
+    let drag = null, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.target.closest("input, select, textarea")) return;
+      drag = { x: e.clientX, left: track.scrollLeft };
+      moved = false;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; root.classList.add("is-dragging"); }
+      if (moved) { track.scrollLeft = drag.left - dx; e.preventDefault(); }
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      drag = null;
+      root.classList.remove("is-dragging");
+    });
+    track.addEventListener("click", (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    track.addEventListener("dragstart", (e) => e.preventDefault());
+
+    /* Taps: team, hero, region, clear. */
+    root.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-mr-team]");
+      const h = e.target.closest("[data-mr-hero]");
+      const r = e.target.closest("[data-mr-region]");
+      const c = e.target.closest("[data-mr-clear]");
+      if (t) { state.team = state.team === t.dataset.mrTeam ? "" : t.dataset.mrTeam; paint(); }
+      else if (h) { state.hero = state.hero === h.dataset.mrHero ? "" : h.dataset.mrHero; paint(); }
+      else if (r) { state.region = r.dataset.mrRegion; paintRegions(); paint(); }
+      else if (c) {
+        const k = c.dataset.mrClear;
+        if (k === "all") { state.team = state.hero = state.region = state.q = ""; q.value = ""; paintRegions(); }
+        else state[k] = "";
+        paint();
+      }
+    });
+    let qt = null;
+    q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { state.q = q.value.trim(); paint(); }, 140); });
+    addEventListener("resize", () => progress(), { passive: true });
+
+    paintRegions();
+    paint();
+  }
+})();

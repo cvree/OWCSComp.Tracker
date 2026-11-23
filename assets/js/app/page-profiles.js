@@ -34,7 +34,9 @@
     set("head",
       '<div class="page-head page-head--tight"><p class="eyebrow">Directory</p>' +
       "<h1>Teams</h1><p class=\"lede\">Every org seen on an OWCS broadcast, with its mark, " +
-      "how many maps of it there are to watch, and the heroes it has been seen playing.</p></div>");
+      "how many maps of it there are to watch, and the heroes it has been seen playing.</p>" +
+      (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps, map by map</a></p>' : "") +
+      "</div>");
 
     const teams = P.teams().slice().sort((a, b) => a.name.localeCompare(b.name));
     /* Every team the community spreadsheet names, as its own lane: its
@@ -42,11 +44,23 @@
        sheet's spelling, marked unmapped. */
     const sheetLane = P.extTeamsTable && P.extSummary && P.extSummary.snapshot
       ? '<section class="band" id="sheet-teams"><div class="sec-head"><h2>In the community spreadsheet</h2>' +
-        P.srcBadge("sheet") + '<a class="sec-link" href="series.html">Every series →</a></div>' + P.extTeamsTable() + "</section>"
+        P.srcBadge("sheet") + '<a class="sec-link" href="series.html">Every series →</a></div>' +
+        (P.mapReel
+          ? '<div class="mr-wrap" id="latest-maps"><h3 class="mr-title">Latest maps, map by map</h3>' +
+            '<p class="dim small">Every map the spreadsheet records, newest series first: the map, the five heroes each team ran, ' +
+            "the bans, and who won. Scroll sideways, drag, or use the arrows; tap a team or a hero to follow it.</p>" +
+            P.mapReel.html() + "</div>" +
+            '<h3 class="mr-title u-mt-7">Every team</h3>'
+          : "") +
+        P.extTeamsTable() + "</section>"
       : "";
+    const mountSheet = (host) => {
+      if (P.extTeamsMount) P.extTeamsMount(host);
+      if (P.mapReel) P.mapReel.mount(host);
+    };
     if (!teams.length && sheetLane) {
       set("body", sheetLane);
-      if (P.extTeamsMount) P.extTeamsMount(document.getElementById("body"));
+      mountSheet(document.getElementById("body"));
       return;
     }
     if (!teams.length) {
@@ -105,7 +119,7 @@
             '<span class="mono small dim">' + r.maps.length + " map" + (r.maps.length === 1 ? "" : "s") + "</span>" +
             '<span class="small tt-doubt__why">' + esc(r.t.reviewReason || "Not confirmed.") + "</span></li>").join("") + "</ul></section>"
         : "") + sheetLane);
-    if (P.extTeamsMount) P.extTeamsMount(document.getElementById("body"));
+    mountSheet(document.getElementById("body"));
   }
 
   /* ------------------------------------------------------------- team */
