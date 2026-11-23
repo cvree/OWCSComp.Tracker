@@ -83,8 +83,12 @@
     });
     /* Newest series first; inside a series, maps in the order played. */
     series.sort((p, q) => (q.when || "").localeCompare(p.when || "") || q.idx - p.idx);
-    const regions = Array.from(new Set(series.map((s) => s.x.r || "none")));
-    model = { series: series, regions: regions, name: name, teams: teams };
+    model = { series: series, regions: [], name: name, teams: teams };
+    /* Most recently active first, counting the cross-region games a
+       region's teams played (so Korea sits up top during Asia Stage 3). */
+    const newest = (r) => { const i = series.findIndex((s) => inRegion(s.x, r)); return i < 0 ? Infinity : i; };
+    model.regions = Array.from(new Set(series.map((s) => s.x.r || "none")))
+      .map((r) => [r, newest(r)]).sort((a, b) => a[1] - b[1]).map((p) => p[0]);
     return model;
   }
 
@@ -94,11 +98,24 @@
   });
 
   /* --------------------------------------------------------- filters */
+  /* A home region's games include the Asia championship / LAN games its
+     teams played — the rule in app/tierstats.js (inRegion), repeated here
+     for the pages that do not load it. */
+  const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
+  function inRegion(x, region) {
+    const teams = (model && model.teams) || {};
+    if (P.tierStats && P.tierStats.inRegion) return P.tierStats.inRegion(x, region, teams);
+    if (!region) return true;
+    if (region === "none") return !x.r;
+    if (x.r === region) return true;
+    if (HOME.indexOf(region) < 0 || !x.r || HOME.indexOf(x.r) >= 0) return false;
+    return (teams[x.a] || [])[1] === region || (teams[x.b] || [])[1] === region;
+  }
   const state = { region: "", team: "", hero: "", q: "", map: "" };
   let current = "";   /* on a map's own page: that map, marked on its card */
   function matches(s) {
     const x = s.x;
-    if (state.region && (x.r || "none") !== state.region) return false;
+    if (state.region && !inRegion(x, state.region)) return false;
     if (state.team && x.a !== state.team && x.b !== state.team) return false;
     if (state.q) {
       const n = state.q.toLowerCase();

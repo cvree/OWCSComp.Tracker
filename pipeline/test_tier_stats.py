@@ -193,6 +193,11 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
   out.recent = { days: rc.days, maps: rc.result.bucket("*").maps, prev: rc.prev.bucket("*").maps };
   const ri = S.recent(T, roles, { windows: [10], minMaps: 1, region: "international" });
   out.recentIntl = { days: ri.days, asOf: ri.result.asOf, maps: ri.result.bucket("*").maps };
+  const ids = (r) => { const seen = []; T.maps.forEach((mp) => { if (S.inScope(T.matches[mp.m], { asOf: r.asOf, region: r.region, teams: T.teams })) seen.push(mp.id); }); return seen; };
+  out.regionMaps = { korea: ids({ asOf: "2026-06-10", region: "korea" }), na: ids({ asOf: "2026-06-10", region: "na" }),
+    intl: ids({ asOf: "2026-06-10", region: "international" }), emea: ids({ asOf: "2026-06-10", region: "emea" }) };
+  out.koreaMaps = S.compute(T, roles, { asOf: "2026-06-10", region: "korea" }).bucket("*").maps;
+  out.recentNa = S.recent(T, roles, { windows: [10], minMaps: 1, region: "na" }).result.asOf;
   console.log(JSON.stringify(out));
 });
 """
@@ -243,6 +248,18 @@ class Maths(unittest.TestCase):
         self.assertEqual(self.out["mapsCC"], 6)
         self.assertNotIn("x6", self.out["per"])
         self.assertEqual(self.out["win60"], 1)
+
+    def test_a_region_includes_the_cross_region_games_its_teams_played(self):
+        r = self.out["regionMaps"]
+        # Korea: its league maps plus the Champions Clash final its team played.
+        self.assertEqual(r["korea"], ["x0", "x1", "x2", "x3", "x4", "x5", "x6"])
+        # NA has no league maps here, only weak's Champions Clash final.
+        self.assertEqual(r["na"], ["x5"])
+        self.assertEqual(r["intl"], ["x5"])
+        self.assertEqual(r["emea"], [])
+        self.assertEqual(self.out["koreaMaps"], 7)
+        # A region's "recent" counts back from its newest game, cross-region ones included.
+        self.assertEqual(self.out["recentNa"], "2026-05-24")
 
     def test_ratings_ignore_region_filter(self):
         self.assertEqual(self.out["powerCC"], self.out["powerKoreaFilter"])

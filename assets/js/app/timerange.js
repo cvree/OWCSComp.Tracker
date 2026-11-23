@@ -72,14 +72,26 @@
   const maxDate = () => ((T && T.dates) || {}).max || null;
   const minDate = () => ((T && T.dates) || {}).min || null;
 
+  /* Is match m one of the region's games? The rule lives in
+     app/tierstats.js (a region's own league plus the Asia championship /
+     LAN games its teams played); this copy is for a page without it. */
+  const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
+  function inRegion(m, region) {
+    const teams = (T && T.teams) || {};
+    if (P.tierStats && P.tierStats.inRegion) return P.tierStats.inRegion(m, region, teams);
+    if (!region) return true;
+    if (region === "none") return !m.r;
+    if (m.r === region) return true;
+    if (HOME.indexOf(region) < 0 || !m.r || HOME.indexOf(m.r) >= 0) return false;
+    return (teams[m.a] || [])[1] === region || (teams[m.b] || [])[1] === region;
+  }
+
   /* The newest map in a region (or overall). */
   function latest(region) {
     if (!T || !region) return maxDate();
     let d = null;
     (T.matches || []).forEach((m) => {
-      if (!m.d) return;
-      const inR = region === "international" ? m.r === "international" : m.r === region;
-      if (inR && (!d || m.d > d)) d = m.d;
+      if (m.d && inRegion(m, region) && (!d || m.d > d)) d = m.d;
     });
     return d || maxDate();
   }
@@ -246,7 +258,13 @@
       const patchNote = r.patch ? ' <span class="dim">(' + (r.patch.url ? '<a href="' + esc(r.patch.url) +
         '" target="_blank" rel="noopener">' + esc(r.patch.name || "patch") + "</a>" : esc(r.patch.name || "patch")) +
         (r.prev && r.prev.patch ? ", vs " + esc(r.prev.patch.name || "the patch before") : "") + ")</span>" : "";
-      res.innerHTML = (r.from && r.from !== r.to ? esc(fmt(r.from)) + " – " : "") + esc(fmt(r.to)) + latestNote + patchNote +
+      /* A region that has not played since: say so, so a window weeks
+         behind the season's newest map does not read as stale data. */
+      const reg = host.dataset.region || "";
+      const last = reg && r.key !== "custom" ? latest(reg) : null;
+      const quietNote = last && maxDate() && last < addDays(maxDate(), -2) ? ' <span class="trange__quiet" title="Relative windows count back from this region\'s newest map. The newest map overall is ' +
+        esc(fmt(maxDate())) + '.">· no games in this region since ' + esc(fmt(last)) + "</span>" : "";
+      res.innerHTML = (r.from && r.from !== r.to ? esc(fmt(r.from)) + " – " : "") + esc(fmt(r.to)) + latestNote + patchNote + quietNote +
         (host._note ? ' · <span class="trange__note">' + host._note + "</span>" : "") +
         ' <span class="dim" title="The spreadsheet records no dates; each match is dated from the official schedule by its stage, week and day.">· est. dates</span>';
     }

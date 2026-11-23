@@ -69,7 +69,11 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     def: TR.DEFAULT }));
   run("region", "", null, (TR, ctx) => {
     const T = ctx.OWCS_SHEET_TIERS;
-    const latest = (r) => T.matches.filter((m) => m.d && m.r === r).reduce((d, m) => (!d || m.d > d ? m.d : d), null);
+    /* A home region's games include the Asia championship / LAN games its teams played. */
+    const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
+    const home = (t) => ((T.teams || {})[t] || [])[1];
+    const inR = (m, r) => m.r === r || (HOME.includes(r) && m.r && !HOME.includes(m.r) && (home(m.a) === r || home(m.b) === r));
+    const latest = (r) => T.matches.filter((m) => m.d && inR(m, r)).reduce((d, m) => (!d || m.d > d ? m.d : d), null);
     const regions = [...new Set(T.matches.map((m) => m.r).filter(Boolean))];
     return regions.map((r) => ({ r, to: TR.resolve({ region: r }).to, latest: latest(r) }));
   });

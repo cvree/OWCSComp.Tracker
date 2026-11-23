@@ -28,6 +28,24 @@
   "use strict";
 
   const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
+
+  /* ---------------------------------------------------------- regions
+     A home region's games are its own league PLUS the cross-region
+     events its teams played in (the Asia championship, the international
+     LANs): picking "Korea" in the weeks of Asia Stage 3 shows Korean
+     teams' Asia Stage 3 maps, not the league stage that ended weeks ago.
+     A team's home region comes from T.teams ({id: [name, region]}).
+     "asia" and "international" stay the event alone; "none" is the
+     region-less pre-season. app/timerange.js and app/mapreel.js keep the
+     same rule for pages that do not load this file. */
+  function inRegion(m, region, teams) {
+    if (!region) return true;
+    if (region === "none") return !m.r;
+    if (m.r === region) return true;
+    if (HOME.indexOf(region) < 0 || !m.r || HOME.indexOf(m.r) >= 0) return false;
+    teams = teams || {};
+    return (teams[m.a] || [])[1] === region || (teams[m.b] || [])[1] === region;
+  }
   const DAY = 86400000;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -150,10 +168,7 @@
   function inScope(m, f) {
     if (!m.d || m.d > f.asOf) return false;
     if (f.from && m.d < f.from) return false;
-    if (f.region) {
-      if (f.region === "international") return m.r === "international";
-      if (m.r !== f.region) return false;
-    }
+    if (f.region && !inRegion(m, f.region, f.teams)) return false;
     if (f.team && m.a !== f.team && m.b !== f.team) return false;
     return true;
   }
@@ -379,7 +394,7 @@
     let asOf = opts.asOf || null;
     if (!asOf && opts.region) {
       (T.matches || []).forEach((m) => {
-        if (m.d && (opts.region === "international" ? m.r === "international" : m.r === opts.region) &&
+        if (m.d && inRegion(m, opts.region, T.teams) &&
           (!asOf || m.d > asOf)) asOf = m.d;
       });
     }
@@ -403,7 +418,7 @@
     const asOf = opts.asOf && opts.asOf < maxDate ? opts.asOf : maxDate;
     const from = opts.from || (opts.days ? addDays(asOf, -(Number(opts.days) - 1)) : null);
     const R = sweep(T, asOf, from);
-    const f = { asOf: asOf, from: from, region: opts.region || null, team: opts.team || null };
+    const f = { asOf: asOf, from: from, region: opts.region || null, team: opts.team || null, teams: T.teams || {} };
     const buckets = aggregate(T, f, R.per);
     return {
       asOf: asOf, from: from, region: f.region,
@@ -421,7 +436,7 @@
 
   const api = {
     HOME: HOME, bracketWeight: bracketWeight, eventWeight: eventWeight, importance: importance,
-    addDays: addDays, ordered: ordered, sweep: sweep, inScope: inScope, aggregate: aggregate,
+    addDays: addDays, ordered: ordered, sweep: sweep, inRegion: inRegion, inScope: inScope, aggregate: aggregate,
     heroTiers: heroTiers, compTiers: compTiers, grade: grade, compute: compute,
     banRows: banRows, banProfile: banProfile, highlights: highlights, recent: recent,
   };

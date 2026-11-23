@@ -26,7 +26,7 @@
 
   const TR = P.timeRange;
   const REGIONS = [["", "All regions"], ["na", "NA"], ["emea", "EMEA"], ["korea", "Korea"], ["china", "China"],
-    ["japan", "Japan"], ["pacific", "Pacific"], ["international", "LANs"]];
+    ["japan", "Japan"], ["pacific", "Pacific"], ["asia", "Asia champ."], ["international", "LANs"]];
   const ROLE_ICON = { Tank: "⛨", Damage: "✦", Support: "✚" };
 
   const state = { region: P.qs("region") || "", mapQ: "", mode: "", allMaps: false, allBans: false };

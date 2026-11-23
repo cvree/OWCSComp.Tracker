@@ -80,7 +80,7 @@
     const recentFrom = S.addDays(asOf, -29);
     const per = expectations(T, asOf, from);
     const heroes = [].concat(opts.hero || []).filter(Boolean);
-    const scope = { asOf: asOf, from: from, region: opts.region || null, team: null };
+    const scope = { asOf: asOf, from: from, region: opts.region || null, team: null, teams: T.teams || {} };
 
     const comps = new Map();
     const out = { asOf: asOf, from: from, maps: 0, teamMaps: 0, listedSides: 0, first: null, last: null };

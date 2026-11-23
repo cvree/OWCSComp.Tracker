@@ -168,7 +168,8 @@ class Synthetic(unittest.TestCase):
     def test_filters_narrow(self):
         self.assertEqual(self.out["team"], [B])
         self.assertEqual(self.out["hero"], [C])
-        self.assertEqual(self.out["korea"], 6)
+        # Korea = its league maps (6) plus the Champions Clash final its team "strong" played (x5).
+        self.assertEqual(self.out["korea"], 7)
         self.assertEqual(self.out["before"][A]["n"], 5)
         self.assertNotIn(C, self.out["before"])
         self.assertNotIn(C, self.out["min2"])

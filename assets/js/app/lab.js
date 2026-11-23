@@ -50,7 +50,7 @@
     opts = opts || {};
     const maxDate = (T.dates || {}).max || "9999-12-31";
     const asOf = opts.asOf && opts.asOf < maxDate ? opts.asOf : maxDate;
-    const scope = { asOf: asOf, from: opts.from || null, region: opts.region || null, team: null };
+    const scope = { asOf: asOf, from: opts.from || null, region: opts.region || null, team: null, teams: T.teams || {} };
     const sw = expectations(T, asOf, scope.from);
     const out = [];
     for (const mp of T.maps || []) {

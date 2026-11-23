@@ -22,7 +22,18 @@ Desktop first. Top to bottom:
 
 Window: the site-wide **time range** (see below), the last 14 days unless the
 visitor picks another. The ▲▼ arrows compare with the window of the same length
-just before. Region: All, NA, EMEA, Korea, China, Japan, Pacific, LANs (`?region=`).
+just before. Region: All, NA, EMEA, Korea, China, Japan, Pacific, Asia championship,
+LANs (`?region=`).
+
+**What a region counts.** A home region (NA, EMEA, Korea, China, Japan, Pacific)
+is its own league **plus the cross-region games its teams played** — the Asia
+championship and the international LANs (a team's region is `teams[id][1]`).
+So during Asia Stage 3, "Korea" shows Korean teams' Asia Stage 3 maps rather
+than a league stage that ended weeks ago. "Asia championship" and "LANs" are
+the event alone. One rule, `tierStats.inRegion`, used by the home page, tier
+list, comps, draft lab, time range and the map reel (timerange.js and
+mapreel.js keep a copy for pages without tierstats.js). The series results
+list and the schedule stay per event.
 Sources and methods sit behind one small "ⓘ Pro data" badge.
 
 
@@ -153,7 +164,8 @@ changes. On a phone the bar is one row: a single menu holding every option.
 
 * **Relative windows count back from the newest map in view.** With a region
   chosen, that is the region's own newest map, so a region that has not played
-  this week still shows its last 14 days of play rather than nothing.
+  this week still shows its last 14 days of play rather than nothing — and the
+  bar says "no games in this region since …" so it does not read as stale.
 * **The URL wins**, so a shared link shows what its sender saw. Otherwise the
   last range this browser chose is remembered (localStorage); a blocked store
   only means the default.
