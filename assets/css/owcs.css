@@ -3924,25 +3924,30 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 .mr-stage { position: relative; margin-top: var(--s-3); }
 .mr-track {
   display: flex; gap: var(--s-5); overflow-x: auto; overflow-y: hidden;
-  padding: var(--s-2) 2px var(--s-4); scroll-snap-type: x proximity;
+  padding: var(--s-2) 2px var(--s-4);
   scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
   cursor: grab; overscroll-behavior-x: contain;
 }
 .mr-track:focus-visible { outline: 2px solid var(--outline); outline-offset: 4px; border-radius: var(--r-3); }
-.mr.is-dragging .mr-track { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.mr.is-dragging .mr-track { cursor: grabbing; user-select: none; }
 .mr.is-dragging .mr-card { pointer-events: none; }
-.mr[data-clip="end"] .mr-track   { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
-                                   mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
-.mr[data-clip="start"] .mr-track { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px);
-                                   mask-image: linear-gradient(90deg, transparent, #000 56px); }
-.mr[data-clip="both"] .mr-track  { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-                                   mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+/* Edge fades are two overlays on the stage, not a mask on the track: a
+   mask over a 20,000px-wide scroller made every frame of PAGE scrolling
+   repaint the whole reel. */
+.mr-stage::before, .mr-stage::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 3; pointer-events: none;
+  opacity: 0; transition: opacity var(--t-2) var(--ease);
+}
+.mr-stage::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.mr-stage::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.mr[data-clip="start"] .mr-stage::before, .mr[data-clip="both"] .mr-stage::before,
+.mr[data-clip="end"] .mr-stage::after, .mr[data-clip="both"] .mr-stage::after { opacity: 1; }
 .mr-skel { display: flex; gap: var(--s-4); }
 .mr-card--skel { height: 470px; }
 .mr-none { flex: 1 0 100%; }
 
 /* A series: its header spans its cards. */
-.mr-series { flex: 0 0 auto; width: min-content; display: flex; flex-direction: column; gap: var(--s-3); scroll-snap-align: start; }
+.mr-series { flex: 0 0 auto; width: min-content; display: flex; flex-direction: column; gap: var(--s-3); }
 .mr-series + .mr-series { position: relative; }
 .mr-series + .mr-series::before {
   content: ""; position: absolute; left: calc(var(--s-5) / -2); top: 8px; bottom: 8px; width: 1px;
@@ -3980,7 +3985,6 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
   background:
     radial-gradient(120% 60% at 100% 0%, hsl(var(--mh) 60% 40% / .22), transparent 60%),
     linear-gradient(180deg, var(--s2), var(--s1) 46%);
-  scroll-snap-align: start;
   transition: transform var(--t-2) var(--ease), border-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease);
 }
 .mr-card:hover, .mr-card:focus-within {
@@ -4103,7 +4107,8 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   .mr-card:hover .mr-card__art { transform: none; }
 }
 @media print {
-  .mr-track { overflow: visible; flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+  .mr-track { overflow: visible; flex-wrap: wrap; }
+  .mr-stage::before, .mr-stage::after { display: none; }
   html.motion-on .mr-card:not(.mr-in) { opacity: 1; transform: none; }
 }
 .mr-wrap { margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 16px); }

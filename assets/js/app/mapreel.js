@@ -264,7 +264,7 @@
       "</div>" +
       '<div class="mr-active" id="mr-active" aria-live="polite"></div>' +
       '<div class="mr-stage">' +
-        '<div class="mr-track" id="mr-track" tabindex="0" data-lenis-prevent aria-roledescription="carousel"' +
+        '<div class="mr-track" id="mr-track" tabindex="0" aria-roledescription="carousel"' +
           ' aria-label="Maps, newest first. Use the arrow keys to scroll.">' +
           '<div class="mr-skel">' + Array(4).fill('<div class="mr-card mr-card--skel skeleton"></div>').join("") + "</div>" +
         "</div>" +
@@ -389,7 +389,7 @@
          drawn so far, so "half way" means half way. */
       const share = list.length ? drawn / list.length : 1;
       fill.style.width = Math.max(4, Math.min(100, r * share * 100)) + "%";
-      /* Scroll snapping can rest a few pixels in; that is still the start. */
+      /* A few pixels in is still the start. */
       const atStart = track.scrollLeft <= 8, atEnd = track.scrollLeft >= max - 8;
       root.dataset.clip = max <= 8 ? "" : atStart ? "end" : atEnd ? "start" : "both";
       P.$("#mr-prev", root).disabled = atStart;
@@ -419,6 +419,23 @@
         progress();
       });
     }, { passive: true });
+
+    /* Wheel: up and down always scroll the PAGE, through the site's
+       smooth scroller like everywhere else; only a sideways gesture (a
+       trackpad swipe, or Shift + wheel) scrolls the reel. The reel was
+       once marked data-lenis-prevent, which handed vertical wheel over it
+       to the browser while Lenis was still easing the page: the two
+       fought, and scrolling stalled, then lurched, every time the reel
+       passed under the pointer. */
+    track.addEventListener("wheel", (e) => {
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY) || (e.shiftKey && e.deltaY !== 0);
+      if (!sideways) return;                       /* let it reach Lenis */
+      e.stopPropagation();                         /* Lenis never sees it */
+      if (e.shiftKey && !e.deltaX) {               /* Shift + wheel: one card per notch */
+        e.preventDefault();
+        track.scrollBy({ left: Math.sign(e.deltaY) * 360, behavior: reduced ? "auto" : "smooth" });
+      }                                            /* otherwise the browser scrolls it natively */
+    }, { passive: false });
 
     const step = () => Math.max(320, Math.round(track.clientWidth * 0.8));
     const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduced ? "auto" : "smooth" });

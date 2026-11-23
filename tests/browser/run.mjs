@@ -456,6 +456,51 @@ scenario("teams: the map reel shows the latest maps map by map, winner marked, a
   eq(await t.page.locator("#on-this-map .mr-card.is-current").count(), 1, "and marks the one you are on");
 });
 
+scenario("teams: the page scrolls smoothly across the map reel, and a sideways swipe moves only the reel",
+  /* Real motion and a running clock: the smooth scroller is what the bug
+     was about, and it cannot ease while the page clock is frozen. */
+  { reducedMotion: false, clock: false }, async (t) => {
+  await t.go("teams.html");
+  await t.page.waitForSelector(".mr-card:not(.mr-card--skel)", { timeout: 20000 });
+  const top = await t.page.evaluate(() => document.getElementById("latest-maps").getBoundingClientRect().top + scrollY);
+  await t.page.evaluate((y) => (window.OWCSMotion && window.OWCSMotion.lenis
+    ? window.OWCSMotion.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y)), top - 600);
+  await t.page.waitForTimeout(300);
+  const vw = t.page.viewportSize();
+  await t.page.mouse.move(vw.width / 2, vw.height / 2);
+  const ys = [];
+  for (let i = 0; i < 30; i++) {
+    await t.page.mouse.wheel(0, 100);
+    await t.page.waitForTimeout(16);
+    ys.push(await t.page.evaluate(() => scrollY));
+  }
+  await t.page.waitForTimeout(800);
+  const end = await t.page.evaluate(() => scrollY);
+  /* The reel once stalled the page for ten ticks, then lurched. */
+  let stall = 0, run = 0;
+  ys.forEach((y, i) => { run = i && Math.abs(y - ys[i - 1]) < 1 ? run + 1 : 0; stall = Math.max(stall, run); });
+  check(stall < 4, "wheeling down never stalls over the reel (longest stall " + stall + " ticks)");
+  check(end - (top - 600) > 2600, "thirty notches move the page about 3000px (" + Math.round(end - (top - 600)) + ")");
+
+  /* Park the reel mid-screen through the page's own scroller, then wait
+     for it to settle, so the pointer lands on the reel. */
+  await t.page.evaluate(() => {
+    const el = document.getElementById("mr-track");
+    const y = el.getBoundingClientRect().top + scrollY - 200;
+    if (window.OWCSMotion && window.OWCSMotion.lenis) window.OWCSMotion.lenis.scrollTo(y, { immediate: true });
+    else scrollTo(0, y);
+  });
+  await t.page.waitForTimeout(600);
+  const box = await t.page.locator("#mr-track").boundingBox();
+  await t.page.mouse.move(box.x + box.width / 2, box.y + 150);
+  const y0 = await t.page.evaluate(() => scrollY);
+  const x0 = await t.page.evaluate(() => document.getElementById("mr-track").scrollLeft);
+  for (let i = 0; i < 6; i++) { await t.page.mouse.wheel(120, 0); await t.page.waitForTimeout(30); }
+  await t.page.waitForTimeout(400);
+  check(await t.page.evaluate(() => document.getElementById("mr-track").scrollLeft) > x0 + 200, "a sideways swipe scrolls the reel");
+  check(Math.abs(await t.page.evaluate(() => scrollY) - y0) < 2, "and leaves the page where it was");
+});
+
 scenario("teams: the table finds, filters, sorts, and remembers it in the address", async (t) => {
   await t.go("teams.html");
   const rows = () => t.page.locator("#tt-body tr").count();
