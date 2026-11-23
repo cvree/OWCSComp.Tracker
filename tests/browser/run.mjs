@@ -426,6 +426,20 @@ scenario("teams: the map reel shows the latest maps map by map, winner marked, a
   await t.page.locator('[data-mr-clear="team"]').click();
   await t.page.waitForTimeout(200);
 
+  check(await t.page.locator(".mr-card").first().locator(".mr-bans").count() === 2, "each team's bans sit on the card");
+  const target = await t.page.locator(".mr-card").nth(1).getAttribute("data-mr-id");
+  await t.page.locator('.mr-open[data-mr-open="' + target + '"]').click();
+  await t.page.waitForSelector(".mrv .mr-card");
+  eq(await t.page.getAttribute(".mrv .mr-card.is-focus", "data-mr-id"), target, "opening a card shows the vertical view at that map");
+  const n = await t.page.locator(".mrv .mr-card").count();
+  await t.page.locator(".mrv__scroll").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await t.page.waitForTimeout(400);
+  check(await t.page.locator(".mrv .mr-card").count() > n, "scrolling down the vertical view loads older maps");
+  await t.shot("map-reel-vertical");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(200);
+  eq(await t.page.locator(".mrv").count(), 0, "Escape closes the vertical view");
+
   const mapBtn = t.page.locator(".mr-map__btn").first();
   const map = await mapBtn.getAttribute("data-mr-map");
   await mapBtn.click();

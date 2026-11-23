@@ -143,12 +143,22 @@
       '<span class="mr-hero__face">' + P.heroFace(h, 52) + "</span>" +
       '<span class="mr-hero__name">' + esc(h.name) + "</span></button>";
   };
-  const banHtml = (ids) => (ids && ids.length
-    ? '<span class="mr-bans" title="Banned">' + '<span class="mr-bans__lbl">Ban</span>' + ids.map((id) => {
-      const h = P.hero(id);
-      return '<span class="mr-ban" data-hero="' + esc(h.id) + '" title="' + esc(h.name) + ' — banned">' + P.heroFace(h, 22) + "</span>";
-    }).join("") + "</span>"
-    : "");
+  /* Bans sit above the heroes, in full colour with a red ring and the
+     hero's name, so a viewer reads "they banned Kiriko" at a glance. */
+  const BAN_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/>' +
+    '<path d="M5.6 18.4L18.4 5.6" stroke="currentColor" stroke-width="2.6"/></svg>';
+  const banHtml = (ids) => '<div class="mr-bans' + (ids && ids.length ? "" : " mr-bans--none") + '">' +
+    '<span class="mr-bans__lbl">' + BAN_ICON + "Ban</span>" +
+    (ids && ids.length
+      ? ids.map((id) => {
+        const h = P.hero(id);
+        return '<span class="mr-ban" data-hero="' + esc(h.id) + '" data-role="' + esc(h.role || "") + '" title="' + esc(h.name) + ' — banned">' +
+          '<span class="mr-ban__face">' + P.heroFace(h, 28) + "</span>" +
+          '<span class="mr-ban__name">' + esc(h.name) + "</span></span>";
+      }).join("")
+      : '<span class="mr-ban__none">None recorded</span>') +
+    "</div>";
 
   function sideHtml(s, c, key, i) {
     const m = c.m, side = m[key] || {};
@@ -165,14 +175,14 @@
           '<span class="mr-team__logo">' + P.teamMark(teamObj(id, nm), 26) + "</span>" +
           '<span class="mr-team__name">' + esc(nm) + "</span></button>" + res +
       "</div>" +
+      banHtml(side.bn) +
       (comp.length
         ? '<div class="mr-comp">' + comp.map((h) => heroBtn(h, key, won)).join("") + "</div>"
         : '<p class="mr-nocomp">Heroes not listed for this map</p>') +
-      banHtml(side.bn) +
     "</div>";
   }
 
-  function cardHtml(s, c) {
+  function cardHtml(s, c, wide) {
     const m = c.m, info = P.mapInfo(m.map), mode = m.mode || info.mode || "";
     const md = modeOf(mode);
     const wKey = m.w === "a" || m.w === "b" ? m.w : null;
@@ -190,14 +200,16 @@
     const label = info.name + ", map " + (m.o || "?") + ": " + s.names[0] + " vs " + s.names[1] +
       (wName ? ", " + wName + " won" : ", no winner recorded");
     const here = current && m.id === current;
-    return '<article class="mr-card' + (here ? " is-current" : "") + '" role="listitem" data-mr-id="' + esc(m.id) +
+    return '<article class="mr-card' + (wide ? " mr-card--wide" : "") + (here ? " is-current" : "") + '" role="listitem" data-mr-id="' + esc(m.id) +
       '" aria-label="' + esc(label + (here ? ", the map you are on" : "")) + '" style="--mh:' + md.h +
       (wKey ? ";--wh:" + P.teamHue(s.x[wKey]) : "") + '">' +
       (art ? '<img class="mr-card__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">' : "") +
       '<header class="mr-card__head">' +
         '<div class="mr-card__meta"><span class="mr-mode">' + glyph(mode) + esc(mode || "Mode not recorded") + "</span>" +
         (here ? '<span class="mr-here">You are here</span>' : "") +
-        '<span class="mr-num">Map ' + esc(m.o || "?") + "</span></div>" +
+        '<span class="mr-num">Map ' + esc(m.o || "?") + "</span>" +
+        (wide ? "" : '<button type="button" class="mr-open" data-mr-open="' + esc(m.id) + '" aria-label="Open ' + esc(info.name) +
+          ' in the vertical view" title="Open in the vertical view">' + EXPAND + "</button>") + "</div>" +
         '<h3 class="mr-map"><button type="button" class="mr-map__btn" data-mr-map="' + esc(m.map) + '" aria-pressed="' +
           (state.map === m.map) + '" title="Tap to see every recent game on ' + esc(info.name) + '">' + esc(info.name) + "</button></h3>" +
         '<p class="mr-run">' + esc(runTxt) + "</p>" +
@@ -209,7 +221,10 @@
     "</article>";
   }
 
-  function seriesHtml(v) {
+  const EXPAND = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">' +
+    '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function seriesHtml(v, wide) {
     const s = v.s, x = s.x;
     const est = x.dc && x.dc !== "liquipedia";
     const when = x.d ? (est ? "≈ " : "") + P.fmtDate(x.d + "T12:00:00") : "Date not recorded";
@@ -228,7 +243,7 @@
         '<span class="mr-sh__ev">' + esc(ev) + "</span></span>" +
         (v.cards.length < s.cards.length ? '<span class="mr-sh__part">' + v.cards.length + " of " + s.cards.length + " maps match</span>" : "") +
       "</a>" +
-      '<div class="mr-series__cards" role="list">' + v.cards.map((c) => cardHtml(s, c)).join("") + "</div>" +
+      '<div class="mr-series__cards" role="list">' + v.cards.map((c) => cardHtml(s, c, wide)).join("") + "</div>" +
     "</section>";
   }
 
@@ -443,28 +458,141 @@
     }, true);
     track.addEventListener("dragstart", (e) => e.preventDefault());
 
-    /* Taps: team, hero, region, clear. */
-    root.addEventListener("click", (e) => {
+    /* Taps: team, hero, map, region, clear — the same in the reel and in
+       the vertical view, so a filter set in either applies to both. */
+    const act = (e) => {
       const t = e.target.closest("[data-mr-team]");
       const h = e.target.closest("[data-mr-hero]");
       const r = e.target.closest("[data-mr-region]");
       const c = e.target.closest("[data-mr-clear]");
       const mp = e.target.closest("[data-mr-map]");
-      if (t) { state.team = state.team === t.dataset.mrTeam ? "" : t.dataset.mrTeam; paint(); }
-      else if (h) { state.hero = state.hero === h.dataset.mrHero ? "" : h.dataset.mrHero; paint(); }
-      else if (mp) {
-        state.map = state.map === mp.dataset.mrMap ? "" : mp.dataset.mrMap;
-        paint();
-        root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      }
-      else if (r) { state.region = r.dataset.mrRegion; paintRegions(); paint(); }
+      if (t) state.team = state.team === t.dataset.mrTeam ? "" : t.dataset.mrTeam;
+      else if (h) state.hero = state.hero === h.dataset.mrHero ? "" : h.dataset.mrHero;
+      else if (mp) state.map = state.map === mp.dataset.mrMap ? "" : mp.dataset.mrMap;
+      else if (r) { state.region = r.dataset.mrRegion; paintRegions(); }
       else if (c) {
         const k = c.dataset.mrClear;
         if (k === "all") { state.team = state.hero = state.region = state.q = state.map = ""; q.value = ""; paintRegions(); }
         else state[k] = "";
-        paint();
+      } else return false;
+      paint();
+      return true;
+    };
+    root.addEventListener("click", (e) => {
+      if (act(e)) {
+        if (e.target.closest("[data-mr-map]")) root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        return;
       }
+      /* A tap on a card that is not on a team, hero or link opens the
+         vertical view at that map. */
+      const open = e.target.closest("[data-mr-open]");
+      const card = e.target.closest(".mr-card[data-mr-id]");
+      if (open || (card && !e.target.closest("a, button, input"))) openView((open || card).dataset.mrOpen || card.dataset.mrId);
     });
+
+    /* ------------------------------------------------ the vertical view
+       Every map in the current list, one under the other, wide enough to
+       read both comps side by side; it opens at the map you tapped and
+       scrolls down through the older ones (and up to the newer). Back,
+       Escape or × closes it and returns you to where you were. */
+    let view = null, vDrawn = 0, vIo = null, opener = null, pushed = false;
+    const lenis = () => (window.OWCSMotion && window.OWCSMotion.lenis) || null;
+    const vDrawMore = () => {
+      if (!view || vDrawn >= list.length) return;
+      const next = list.slice(vDrawn, vDrawn + BATCH);
+      P.$(".mrv__sentinel", view).insertAdjacentHTML("beforebegin", next.map((v) => seriesHtml(v, true)).join(""));
+      vDrawn += next.length;
+      P.$$(".mr-card:not(.mr-in)", view).forEach((c) => c.classList.add("mr-in"));
+    };
+    const vHead = () => {
+      const maps = list.reduce((n, v) => n + v.cards.length, 0);
+      P.$(".mrv__count", view).innerHTML = "<b>" + maps.toLocaleString("en-US") + "</b> map" + (maps === 1 ? "" : "s") +
+        " · <b>" + list.length.toLocaleString("en-US") + "</b> series";
+      P.$(".mrv__chips", view).innerHTML = P.$$(".mr-chip", active).map((c) => c.outerHTML).join("");
+    };
+    const vPaint = (targetId) => {
+      const box = P.$(".mrv__scroll", view);
+      P.$$(".mr-series, .mr-none", box).forEach((n) => n.remove());
+      vDrawn = 0;
+      vHead();
+      if (!list.length) {
+        P.$(".mrv__sentinel", view).insertAdjacentHTML("beforebegin", '<div class="mr-none">' + P.empty("◇", "No map matches",
+          '<button type="button" class="btn btn--sm btn--ghost u-mt-3" data-mr-clear="all">Clear the filters</button>') + "</div>");
+        return;
+      }
+      let at = 0;
+      if (targetId) list.some((v, i) => (v.cards.some((c) => c.m.id === targetId) ? ((at = i), true) : false));
+      while (vDrawn <= at + 2 && vDrawn < list.length) vDrawMore();
+      const card = targetId && P.$('.mr-card[data-mr-id="' + targetId + '"]', view);
+      if (card) {
+        card.classList.add("is-focus");
+        /* Below the sticky series header, which is ~70px tall. */
+        const top = box.scrollTop + card.getBoundingClientRect().top - box.getBoundingClientRect().top - 84;
+        box.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      } else box.scrollTo({ top: 0, behavior: "auto" });
+    };
+    const closeView = (fromPop) => {
+      if (!view) return;
+      view.remove();
+      view = null;
+      document.removeEventListener("keydown", onKey);
+      if (vIo) { vIo.disconnect(); vIo = null; }
+      document.documentElement.classList.remove("mrv-open");
+      if (lenis()) lenis().start();
+      if (pushed && !fromPop) { pushed = false; history.back(); }
+      pushed = false;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    };
+    function openView(id) {
+      if (view) closeView(true);
+      opener = P.$('[data-mr-open="' + id + '"]', track) || null;
+      view = document.createElement("div");
+      view.className = "mrv";
+      view.setAttribute("role", "dialog");
+      view.setAttribute("aria-modal", "true");
+      view.setAttribute("aria-label", "Maps, one under the other");
+      view.innerHTML =
+        '<div class="mrv__bar">' +
+          '<div class="mrv__title"><b>Latest maps</b><span class="mrv__count"></span></div>' +
+          '<div class="mrv__chips"></div>' +
+          '<button type="button" class="mrv__close" aria-label="Close the vertical view">×</button>' +
+        "</div>" +
+        '<div class="mrv__scroll" data-lenis-prevent tabindex="-1"><div class="mrv__sentinel" aria-hidden="true"></div></div>';
+      document.body.appendChild(view);
+      document.documentElement.classList.add("mrv-open");
+      if (lenis()) lenis().stop();
+      try { history.pushState({ mrv: id }, ""); pushed = true; } catch (err) { pushed = false; }
+      vPaint(id);
+      const box = P.$(".mrv__scroll", view);
+      if ("IntersectionObserver" in window) {
+        vIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) vDrawMore(); },
+          { root: box, rootMargin: "0px 0px 900px 0px" });
+        vIo.observe(P.$(".mrv__sentinel", view));
+      } else box.addEventListener("scroll", () => {
+        if (box.scrollTop + box.clientHeight > box.scrollHeight - 900) vDrawMore();
+      }, { passive: true });
+      view.addEventListener("click", (e) => {
+        if (e.target.closest(".mrv__close")) return closeView();
+        if (act(e)) vPaint(null);
+      });
+      document.addEventListener("keydown", onKey);
+      P.$(".mrv__close", view).focus({ preventScroll: true });
+    }
+    /* On the document, not the view: a filter tap redraws the list and
+       the focused button goes with it, so focus can land on <body>. */
+    function onKey(e) {
+      if (!view) return;
+      if (e.key === "Escape") { e.preventDefault(); closeView(); }
+        else if (e.key === "Tab") {      /* keep focus inside the view */
+          const f = P.$$("a[href], button:not([disabled]), input", view).filter((n) => n.offsetParent !== null);
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+          else if (!view.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+      }
+    }
+    addEventListener("popstate", () => { if (view) closeView(true); });
     let qt = null;
     q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { state.q = q.value.trim(); paint(); }, 140); });
     addEventListener("resize", () => progress(), { passive: true });
