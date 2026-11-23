@@ -443,10 +443,23 @@ scenario("teams: the map reel shows the latest maps map by map, winner marked, a
   const mapBtn = t.page.locator(".mr-map__btn").first();
   const map = await mapBtn.getAttribute("data-mr-map");
   await mapBtn.click();
-  await t.page.waitForTimeout(300);
+  await t.page.waitForSelector(".mrv .mrv-sum");
   eq(new URL(t.page.url()).searchParams.get("mm"), map, "tapping a map puts it in the address");
-  const onlyMap = await t.page.$$eval(".mr-map__btn", (bs, m) => bs.length > 1 && bs.every((b) => b.dataset.mrMap === m), map);
-  check(onlyMap, "tapping a map lists every recent game on " + map + " and nothing else");
+  const onlyMap = await t.page.$$eval(".mrv .mr-map__btn", (bs, m) => bs.length > 1 && bs.every((b) => b.dataset.mrMap === m), map);
+  check(onlyMap, "tapping a map opens every recent game on " + map + " and nothing else");
+  check(await t.page.locator(".mrv-comp").count() >= 1, "with the comps played most on it, above the games");
+  await t.shot("map-view");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(200);
+  eq(new URL(t.page.url()).searchParams.get("mm"), null, "closing the map view puts the reel back as it was");
+  const head = t.page.locator("#mr-track .mr-card").nth(1);
+  const headMap = await head.locator(".mr-map__btn").getAttribute("data-mr-map");
+  await head.locator(".mr-run").click();
+  await t.page.waitForSelector(".mrv .mrv-sum");
+  check(await t.page.$$eval(".mrv .mr-map__btn", (bs, m) => bs.every((b) => b.dataset.mrMap === m), headMap),
+    "tapping a card's header opens its map too");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(200);
 
   const href = await t.page.locator(".mr-card .mr-card__foot a").first().getAttribute("href");
   await t.go(href);

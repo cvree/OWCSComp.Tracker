@@ -4256,6 +4256,63 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
   .mr-card--wide .mr-hero__face { height: 46px; }
 }
 @media (pointer: coarse) { .mr-open { min-width: 44px; min-height: 44px; } }
+
+/* A map tap: the card's header and the footer button both lead to every
+   recent game on that map. */
+.mr-card__head { cursor: pointer; }
+.mr-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s-4); }
+.mr-card__all {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 24px;
+  font: 600 12.5px/1.2 var(--f-body); color: hsl(var(--mh) 85% 80%);
+  text-decoration: underline; text-decoration-color: hsl(var(--mh) 70% 65% / .45); text-underline-offset: 3px;
+}
+.mr-card__all:hover, .mr-card__all:focus-visible { color: var(--tx); text-decoration-color: currentColor; }
+@media (pointer: coarse) { .mr-card__all, .mr-card__foot a { min-height: 44px; } }
+
+/* The map summary at the head of a one-map vertical view. */
+.mrv-sum {
+  margin: var(--s-5) 0 var(--s-5); padding: var(--s-4) var(--s-4) 0; border-radius: var(--r-4);
+  border: 1px solid hsl(var(--mh) 50% 50% / .35);
+  background: linear-gradient(160deg, hsl(var(--mh) 55% 30% / .22), transparent 60%), var(--s1);
+}
+.mrv-sum__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.mrv-sum__facts { margin: 0; font-size: 13px; color: var(--tx-2); }
+.mrv-sum__facts b { color: var(--tx); font-family: var(--f-mono); }
+.mrv-sum__h {
+  margin: var(--s-4) 0 var(--s-2); font: 700 11.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-3);
+}
+.mrv-sum__h--list { margin: var(--s-5) calc(-1 * var(--s-4)) 0; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+.mrv-comps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: var(--s-2); }
+.mrv-comp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-3); border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .22);
+}
+.mrv-comp__faces { display: flex; gap: 4px; }
+.mrv-face { display: inline-flex; border-radius: 8px; overflow: hidden; box-shadow: inset 0 -2px 0 var(--role-c, transparent); }
+.mrv-face[data-role="Tank"] { --role-c: var(--role-tank); }
+.mrv-face[data-role="Damage"] { --role-c: var(--role-damage); }
+.mrv-face[data-role="Support"] { --role-c: var(--role-support); }
+.mrv-comp__stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-3); font-size: 12.5px; color: var(--tx-2); }
+.mrv-comp__n b { color: var(--tx); font: 700 15px/1 var(--f-mono); }
+.mrv-comp__wl { font-family: var(--f-mono); }
+.mrv-comp__wl.is-up { color: #7ee2b4; }
+.mrv-comp__wl.is-down { color: #f2a0a3; }
+.mrv-comp__who { color: var(--tx); }
+.mrv-comp__last { color: var(--tx-3); }
+.mrv-sum__more { margin: var(--s-2) 0 0; font-size: 12.5px; color: var(--tx-3); }
+.mrv-bans { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.mrv-ban {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: var(--r-pill);
+  border: 1px solid rgba(229, 72, 77, .45); background: var(--wash-red); font-size: 12.5px; font-weight: 600;
+}
+.mrv-ban .mrv-face { border-radius: 50%; box-shadow: none; }
+.mrv-ban b { font-family: var(--f-mono); color: var(--tx-2); font-weight: 600; }
+@media (max-width: 640px) {
+  .mrv-comps { grid-template-columns: 1fr; }
+  .mrv-sum { padding: var(--s-3) var(--s-3) 0; }
+  .mrv-sum__h--list { margin-left: calc(-1 * var(--s-3)); margin-right: calc(-1 * var(--s-3)); padding: var(--s-3); }
+}
 @media (prefers-reduced-motion: reduce) {
   .mrv { animation: none; }
   .mrv__scroll { scroll-behavior: auto; }

@@ -217,7 +217,10 @@
       sideHtml(s, c, "a", 0) +
       '<div class="mr-vs" aria-hidden="true"><span>vs</span></div>' +
       sideHtml(s, c, "b", 1) +
-      '<footer class="mr-card__foot"><a href="map.html?ext=' + encodeURIComponent(m.id) + '">Map details <span aria-hidden="true">→</span></a></footer>' +
+      '<footer class="mr-card__foot">' +
+        (state.map === m.map ? "" : '<button type="button" class="mr-card__all" data-mr-map="' + esc(m.map) + '">Every game on ' + esc(info.name) +
+          ' <span aria-hidden="true">→</span></button>') +
+        '<a href="map.html?ext=' + encodeURIComponent(m.id) + '">Map details <span aria-hidden="true">→</span></a></footer>' +
     "</article>";
   }
 
@@ -485,7 +488,7 @@
       const mp = e.target.closest("[data-mr-map]");
       if (t) state.team = state.team === t.dataset.mrTeam ? "" : t.dataset.mrTeam;
       else if (h) state.hero = state.hero === h.dataset.mrHero ? "" : h.dataset.mrHero;
-      else if (mp) state.map = state.map === mp.dataset.mrMap ? "" : mp.dataset.mrMap;
+      else if (mp) state.map = mp.dataset.mrMap;
       else if (r) { state.region = r.dataset.mrRegion; paintRegions(); }
       else if (c) {
         const k = c.dataset.mrClear;
@@ -495,11 +498,20 @@
       paint();
       return true;
     };
+    /* The map a tap means: its name, the "Every game on …" button, or
+       anywhere on the card's header (the mode, the art, the score line). */
+    const mapTapped = (e) => {
+      const mp = e.target.closest("[data-mr-map]");
+      if (mp) return mp.dataset.mrMap;
+      const head = e.target.closest(".mr-card__head");
+      if (!head || e.target.closest("a, button, input")) return "";
+      const btn = P.$("[data-mr-map]", head);
+      return btn ? btn.dataset.mrMap : "";
+    };
     root.addEventListener("click", (e) => {
-      if (act(e)) {
-        if (e.target.closest("[data-mr-map]")) root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        return;
-      }
+      const map = mapTapped(e);
+      if (map) return openMap(map);
+      if (act(e)) return;
       /* A tap on a card that is not on a team, hero or link opens the
          vertical view at that map. */
       const open = e.target.closest("[data-mr-open]");
@@ -507,12 +519,80 @@
       if (open || (card && !e.target.closest("a, button, input"))) openView((open || card).dataset.mrOpen || card.dataset.mrId);
     });
 
+    /* ---------------------------------------------- the map summary
+       Over the games in the current list (so a team or region filter
+       narrows it too): the comps run most often on the map, each with
+       its record and when it was last played, and the most banned
+       heroes. With a team filter, only that team's side counts. */
+    const sumHtml = () => {
+      const mi = P.mapInfo(state.map), mode = mi.mode || "", md = modeOf(mode);
+      const comps = new Map(), bans = new Map();
+      let games = 0;
+      list.forEach((v) => v.cards.forEach((c) => {
+        games++;
+        const m = c.m;
+        ["a", "b"].forEach((k, i) => {
+          if (state.team && v.s.x[k] !== state.team) return;
+          const side = m[k] || {};
+          (side.bn || []).forEach((h) => bans.set(h, (bans.get(h) || 0) + 1));
+          const ids = sortComp(side.c);
+          if (ids.length < 5 || (state.hero && ids.indexOf(state.hero) < 0)) return;
+          const key = ids.slice().sort().join("|");
+          const e = comps.get(key) || { ids: ids, n: 0, w: 0, l: 0, last: v.s.x.d, teams: [] };
+          e.n++;
+          if (m.w === k) e.w++;
+          else if (m.w && m.w !== "draw") e.l++;
+          if (e.teams.indexOf(v.s.names[i]) < 0) e.teams.push(v.s.names[i]);
+          comps.set(key, e);
+        });
+      }));
+      /* Most played first; a tie goes to the one seen most recently (the
+         list is newest first and the sort is stable). */
+      const top = Array.from(comps.values()).sort((p, q) => q.n - p.n).slice(0, 8);
+      const topBans = Array.from(bans.entries()).sort((p, q) => q[1] - p[1]).slice(0, 8);
+      const newest = list[0].s.x.d, oldest = list[list.length - 1].s.x.d;
+      const day = (d) => (d ? P.fmtDate(d + "T12:00:00") : "—");
+      const who = (t) => esc(t.slice(0, 2).join(", ")) + (t.length > 2 ? " +" + (t.length - 2) : "");
+      const face = (id, sz) => {
+        const h = P.hero(id);
+        return '<span class="mrv-face" data-role="' + esc(h.role || "") + '" title="' + esc(h.name) + '">' + P.heroFace(h, sz) + "</span>";
+      };
+      return '<section class="mrv-sum" style="--mh:' + md.h + '" aria-label="Comps on ' + esc(mi.name) + '">' +
+        '<div class="mrv-sum__head">' +
+          '<span class="mr-mode">' + glyph(mode) + esc(mode || "Mode not recorded") + "</span>" +
+          '<p class="mrv-sum__facts"><b>' + games.toLocaleString("en-US") + "</b> game" + (games === 1 ? "" : "s") + " on " + esc(mi.name) +
+            " · <b>" + comps.size.toLocaleString("en-US") + "</b> different comp" + (comps.size === 1 ? "" : "s") +
+            " · " + esc(day(oldest)) + " – " + esc(day(newest)) + "</p>" +
+        "</div>" +
+        (top.length
+          ? '<h3 class="mrv-sum__h">Most played comps</h3><ol class="mrv-comps">' + top.map((e) => {
+              const decided = e.w + e.l, pct = decided ? Math.round((e.w / decided) * 100) : null;
+              return '<li class="mrv-comp">' +
+                '<span class="mrv-comp__faces">' + e.ids.map((id) => face(id, 36)).join("") + "</span>" +
+                '<span class="mrv-comp__stats">' +
+                  '<span class="mrv-comp__n"><b>' + e.n + "</b> game" + (e.n === 1 ? "" : "s") + "</span>" +
+                  '<span class="mrv-comp__wl' + (pct == null ? "" : pct >= 50 ? " is-up" : " is-down") + '">' + e.w + "–" + e.l +
+                    (pct == null ? "" : " · " + pct + "%") + "</span>" +
+                  '<span class="mrv-comp__who">' + who(e.teams) + "</span>" +
+                  '<span class="mrv-comp__last">Last ' + esc(day(e.last)) + "</span>" +
+                "</span></li>";
+            }).join("") + "</ol>" +
+            (comps.size > top.length ? '<p class="mrv-sum__more">' + (comps.size - top.length) + " more comps in the games below.</p>" : "")
+          : '<p class="mrv-sum__more">No full five-hero comp is listed for these games.</p>') +
+        (topBans.length
+          ? '<h3 class="mrv-sum__h">Most banned</h3><div class="mrv-bans">' + topBans.map(([id, n]) =>
+              '<span class="mrv-ban">' + face(id, 24) + '<span class="mrv-ban__name">' + esc(P.hero(id).name) + "</span><b>×" + n + "</b></span>").join("") + "</div>"
+          : "") +
+        '<h3 class="mrv-sum__h mrv-sum__h--list">Every game, newest first</h3>' +
+      "</section>";
+    };
+
     /* ------------------------------------------------ the vertical view
        Every map in the current list, one under the other, wide enough to
        read both comps side by side; it opens at the map you tapped and
        scrolls down through the older ones (and up to the newer). Back,
        Escape or × closes it and returns you to where you were. */
-    let view = null, vDrawn = 0, vIo = null, opener = null, pushed = false;
+    let view = null, vDrawn = 0, vIo = null, opener = null, pushed = false, restore = null;
     const lenis = () => (window.OWCSMotion && window.OWCSMotion.lenis) || null;
     const vDrawMore = () => {
       if (!view || vDrawn >= list.length) return;
@@ -523,15 +603,19 @@
     };
     const vHead = () => {
       const maps = list.reduce((n, v) => n + v.cards.length, 0);
+      const mi = state.map ? P.mapInfo(state.map) : null;
+      P.$(".mrv__title > b", view).textContent = mi ? mi.name : "Latest maps";
+      view.setAttribute("aria-label", mi ? "Every recent game on " + mi.name : "Maps, one under the other");
       P.$(".mrv__count", view).innerHTML = "<b>" + maps.toLocaleString("en-US") + "</b> map" + (maps === 1 ? "" : "s") +
         " · <b>" + list.length.toLocaleString("en-US") + "</b> series";
       P.$(".mrv__chips", view).innerHTML = P.$$(".mr-chip", active).map((c) => c.outerHTML).join("");
     };
     const vPaint = (targetId) => {
       const box = P.$(".mrv__scroll", view);
-      P.$$(".mr-series, .mr-none", box).forEach((n) => n.remove());
+      P.$$(".mr-series, .mr-none, .mrv-sum", box).forEach((n) => n.remove());
       vDrawn = 0;
       vHead();
+      if (state.map && list.length) box.insertAdjacentHTML("afterbegin", sumHtml());
       if (!list.length) {
         P.$(".mrv__sentinel", view).insertAdjacentHTML("beforebegin", '<div class="mr-none">' + P.empty("◇", "No map matches",
           '<button type="button" class="btn btn--sm btn--ghost u-mt-3" data-mr-clear="all">Clear the filters</button>') + "</div>");
@@ -552,6 +636,9 @@
       if (!view) return;
       view.remove();
       view = null;
+      /* A map view was a look at one map: closing it puts the reel back
+         the way it was. */
+      if (restore) { state.map = restore.map; restore = null; paint(); }
       document.removeEventListener("keydown", onKey);
       if (vIo) { vIo.disconnect(); vIo = null; }
       document.documentElement.classList.remove("mrv-open");
@@ -561,6 +648,21 @@
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
       opener = null;
     };
+    /* Tapping a map: every recent game on it, newest first, under a
+       summary of the comps teams ran there. */
+    function openMap(map) {
+      /* The view opens (and takes its history entry) first, so Back and
+         × return to an address without the map in it. */
+      if (!view) {
+        const prev = { map: state.map };
+        openView(null);
+        restore = prev;
+        opener = track;
+      }
+      state.map = map;
+      paint(true);
+      vPaint(null);
+    }
     function openView(id) {
       if (view) closeView(true);
       opener = P.$('[data-mr-open="' + id + '"]', track) || null;
@@ -591,6 +693,8 @@
       }, { passive: true });
       view.addEventListener("click", (e) => {
         if (e.target.closest(".mrv__close")) return closeView();
+        const map = mapTapped(e);
+        if (map) return openMap(map);
         if (act(e)) vPaint(null);
       });
       document.addEventListener("keydown", onKey);
