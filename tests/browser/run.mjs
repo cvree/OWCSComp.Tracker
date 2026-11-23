@@ -423,6 +423,23 @@ scenario("teams: the map reel shows the latest maps map by map, winner marked, a
   await t.page.waitForTimeout(300);
   const teamOk = await t.page.$$eval(".mr-card", (cs, id) => cs.every((c) => !!c.querySelector('.mr-team[data-mr-team="' + id + '"]')), team);
   check(teamOk, "every card left has " + team + " playing");
+  await t.page.locator('[data-mr-clear="team"]').click();
+  await t.page.waitForTimeout(200);
+
+  const mapBtn = t.page.locator(".mr-map__btn").first();
+  const map = await mapBtn.getAttribute("data-mr-map");
+  await mapBtn.click();
+  await t.page.waitForTimeout(300);
+  eq(new URL(t.page.url()).searchParams.get("mm"), map, "tapping a map puts it in the address");
+  const onlyMap = await t.page.$$eval(".mr-map__btn", (bs, m) => bs.length > 1 && bs.every((b) => b.dataset.mrMap === m), map);
+  check(onlyMap, "tapping a map lists every recent game on " + map + " and nothing else");
+
+  const href = await t.page.locator(".mr-card .mr-card__foot a").first().getAttribute("href");
+  await t.go(href);
+  await t.page.waitForSelector("#on-this-map .mr-card:not(.mr-card--skel)", { timeout: 20000 });
+  const onPage = await t.page.$$eval("#on-this-map .mr-map__btn", (bs, m) => bs.length > 1 && bs.every((b) => b.dataset.mrMap === m), map);
+  check(onPage, "the map's own page lists every recent game on it");
+  eq(await t.page.locator("#on-this-map .mr-card.is-current").count(), 1, "and marks the one you are on");
 });
 
 scenario("teams: the table finds, filters, sorts, and remembers it in the address", async (t) => {

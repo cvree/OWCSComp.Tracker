@@ -42,6 +42,13 @@
     Flashpoint: { h: 52,  g: '<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/>' },
     Clash:      { h: 0,   g: '<path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' },
   };
+  /* Region and stage names come from app/extui.js where a page loads it;
+     a map page does not, so these fall back to the same words. */
+  const REGION = { na: "North America", emea: "EMEA", korea: "Korea", japan: "Japan", china: "China",
+    pacific: "Pacific", asia: "Asia", international: "International", none: "Pre-Season" };
+  const regionName = (r) => (P.extRegionName ? P.extRegionName(r) : REGION[r == null ? "none" : r] || r);
+  const stageName = (st) => (P.extStageName ? P.extStageName(st)
+    : String(st || "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
   const modeOf = (m) => MODE[m] || { h: 220, g: '<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/>' };
   const glyph = (m) => '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">' + modeOf(m).g + "</svg>";
 
@@ -87,7 +94,8 @@
   });
 
   /* --------------------------------------------------------- filters */
-  const state = { region: "", team: "", hero: "", q: "" };
+  const state = { region: "", team: "", hero: "", q: "", map: "" };
+  let current = "";   /* on a map's own page: that map, marked on its card */
   function matches(s) {
     const x = s.x;
     if (state.region && (x.r || "none") !== state.region) return false;
@@ -101,8 +109,8 @@
   }
   /* The hero filter works per map, not per series: a series in which a
      team ran Juno on one map shows that map, not the other four. */
-  const cardOk = (c) => !state.hero ||
-    (c.m.a.c || []).indexOf(state.hero) >= 0 || (c.m.b.c || []).indexOf(state.hero) >= 0;
+  const cardOk = (c) => (!state.map || c.m.map === state.map) && (!state.hero ||
+    (c.m.a.c || []).indexOf(state.hero) >= 0 || (c.m.b.c || []).indexOf(state.hero) >= 0);
   /* With a search that names a map, only that map's cards are shown. */
   const cardSearchOk = (s, c) => {
     if (!state.q) return true;
@@ -181,13 +189,17 @@
       : (run[0] > run[1] ? s.names[0] : s.names[1]) + " lead" + "s " + Math.max(run[0], run[1]) + "–" + Math.min(run[0], run[1]);
     const label = info.name + ", map " + (m.o || "?") + ": " + s.names[0] + " vs " + s.names[1] +
       (wName ? ", " + wName + " won" : ", no winner recorded");
-    return '<article class="mr-card" role="listitem" aria-label="' + esc(label) + '" style="--mh:' + md.h +
+    const here = current && m.id === current;
+    return '<article class="mr-card' + (here ? " is-current" : "") + '" role="listitem" data-mr-id="' + esc(m.id) +
+      '" aria-label="' + esc(label + (here ? ", the map you are on" : "")) + '" style="--mh:' + md.h +
       (wKey ? ";--wh:" + P.teamHue(s.x[wKey]) : "") + '">' +
       (art ? '<img class="mr-card__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">' : "") +
       '<header class="mr-card__head">' +
         '<div class="mr-card__meta"><span class="mr-mode">' + glyph(mode) + esc(mode || "Mode not recorded") + "</span>" +
+        (here ? '<span class="mr-here">You are here</span>' : "") +
         '<span class="mr-num">Map ' + esc(m.o || "?") + "</span></div>" +
-        '<h3 class="mr-map">' + esc(info.name) + "</h3>" +
+        '<h3 class="mr-map"><button type="button" class="mr-map__btn" data-mr-map="' + esc(m.map) + '" aria-pressed="' +
+          (state.map === m.map) + '" title="Tap to see every recent game on ' + esc(info.name) + '">' + esc(info.name) + "</button></h3>" +
         '<p class="mr-run">' + esc(runTxt) + "</p>" +
       "</header>" +
       sideHtml(s, c, "a", 0) +
@@ -201,7 +213,7 @@
     const s = v.s, x = s.x;
     const est = x.dc && x.dc !== "liquipedia";
     const when = x.d ? (est ? "≈ " : "") + P.fmtDate(x.d + "T12:00:00") : "Date not recorded";
-    const ev = [x.r ? P.extRegionName(x.r) : "", P.extStageName ? P.extStageName(x.s) : x.s, x.f || ""].filter(Boolean).join(" · ");
+    const ev = [x.r ? regionName(x.r) : "", stageName(x.s), x.f || ""].filter(Boolean).join(" · ");
     const [a, b] = s.score;
     const wa = a > b, wb = b > a;
     const crest = (id, nm) => '<span class="mr-sh__logo">' + P.teamMark(teamObj(id, nm), 22) + "</span>";
@@ -247,9 +259,15 @@
         '<span class="mr-progress__lbl" id="mr-to"></span></div>' +
     "</div>";
 
-  P.mapReel.mount = (host) => {
+  /* opts.map:     start filtered to one map (a map's own page)
+     opts.current: the sheet map id of the page you are on, marked and
+                   scrolled into view */
+  P.mapReel.mount = (host, opts) => {
+    opts = opts || {};
     const root = host && P.$("#mr", host);
     if (!root) return;
+    if (opts.map && !P.qs("mm")) state.map = opts.map;
+    current = opts.current || "";
     if (window.OWCS_SHEET_TIERS) return start(root);
     const s = document.createElement("script");
     s.src = SRC;
@@ -277,7 +295,9 @@
     state.team = P.qs("mt") || "";
     state.hero = P.qs("mh") || "";
     state.q = P.qs("mq") || "";
+    if (P.qs("mm")) state.map = P.qs("mm");
     if (state.region && model.regions.indexOf(state.region) < 0) state.region = "";
+    const initialMap = P.qs("mm") ? "" : state.map;
     q.value = state.q;
 
     /* Regions, most recently active first, so the region that just
@@ -286,7 +306,7 @@
       (state.region === v) + '">' + esc(label) + "</button>";
     const paintRegions = () => {
       regionsEl.innerHTML = regionBtn("", "All regions") +
-        model.regions.map((r) => regionBtn(r, r === "none" ? "Pre-Season" : P.extRegionName(r))).join("");
+        model.regions.map((r) => regionBtn(r, r === "none" ? "Pre-Season" : regionName(r))).join("");
     };
 
     let list = [], drawn = 0;
@@ -313,12 +333,19 @@
       }
       paintActive();
       progress();
-      P.setQs({ mr: state.region || null, mt: state.team || null, mh: state.hero || null, mq: state.q.trim() || null });
+      P.setQs({ mr: state.region || null, mt: state.team || null, mh: state.hero || null, mq: state.q.trim() || null,
+        mm: state.map && state.map !== initialMap ? state.map : null });
     };
 
     const paintActive = () => {
       const maps = list.reduce((n, v) => n + v.cards.length, 0);
       const chips = [];
+      if (state.map) {
+        const mi = P.mapInfo(state.map), md = modeOf(mi.mode);
+        chips.push('<span class="mr-chip mr-chip--map" style="--mh:' + md.h + '"><span class="mr-chip__glyph">' + glyph(mi.mode) + "</span>" +
+          esc(mi.name) + (mi.mode ? ' <span class="mr-chip__go">' + esc(mi.mode) + "</span>" : "") +
+          '<button type="button" class="mr-chip__x" data-mr-clear="map" aria-label="Show every map, not just ' + esc(mi.name) + '">×</button></span>');
+      }
       if (state.team) {
         chips.push('<span class="mr-chip">' + '<span class="mr-chip__logo">' + P.teamMark(teamObj(state.team, model.name(state.team)), 18) + "</span>" +
           esc(model.name(state.team)) +
@@ -422,12 +449,18 @@
       const h = e.target.closest("[data-mr-hero]");
       const r = e.target.closest("[data-mr-region]");
       const c = e.target.closest("[data-mr-clear]");
+      const mp = e.target.closest("[data-mr-map]");
       if (t) { state.team = state.team === t.dataset.mrTeam ? "" : t.dataset.mrTeam; paint(); }
       else if (h) { state.hero = state.hero === h.dataset.mrHero ? "" : h.dataset.mrHero; paint(); }
+      else if (mp) {
+        state.map = state.map === mp.dataset.mrMap ? "" : mp.dataset.mrMap;
+        paint();
+        root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
       else if (r) { state.region = r.dataset.mrRegion; paintRegions(); paint(); }
       else if (c) {
         const k = c.dataset.mrClear;
-        if (k === "all") { state.team = state.hero = state.region = state.q = ""; q.value = ""; paintRegions(); }
+        if (k === "all") { state.team = state.hero = state.region = state.q = state.map = ""; q.value = ""; paintRegions(); }
         else state[k] = "";
         paint();
       }
@@ -438,5 +471,15 @@
 
     paintRegions();
     paint();
+    /* On a map's own page, bring its card into view (drawing further
+       batches if it is older than the first few). */
+    if (current) {
+      let card = null;
+      for (let i = 0; i < 40 && !(card = P.$('[data-mr-id="' + current + '"]', track)) && drawn < list.length; i++) drawMore();
+      if (card) {
+        track.scrollLeft = Math.max(0, track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left - 24);
+        progress();
+      }
+    }
   }
 })();

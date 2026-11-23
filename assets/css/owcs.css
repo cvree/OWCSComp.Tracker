@@ -3942,7 +3942,7 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 .mr-none { flex: 1 0 100%; }
 
 /* A series: its header spans its cards. */
-.mr-series { flex: 0 0 auto; display: flex; flex-direction: column; gap: var(--s-3); scroll-snap-align: start; }
+.mr-series { flex: 0 0 auto; width: min-content; display: flex; flex-direction: column; gap: var(--s-3); scroll-snap-align: start; }
 .mr-series + .mr-series { position: relative; }
 .mr-series + .mr-series::before {
   content: ""; position: absolute; left: calc(var(--s-5) / -2); top: 8px; bottom: 8px; width: 1px;
@@ -3961,7 +3961,7 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 .mr-sh__score { display: inline-flex; align-items: center; gap: var(--s-2); }
 .mr-sh__info { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-3); }
 .mr-sh__t { display: inline-flex; align-items: center; gap: 7px; color: var(--tx-3); font-size: 14.5px; }
-.mr-sh__t b { font-weight: 600; max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mr-sh__t b { font-weight: 600; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mr-sh__t.is-win { color: var(--win); }
 .mr-sh__t.is-win b { font-weight: 800; }
 .mr-sh__logo { display: inline-flex; width: 24px; height: 24px; }
@@ -4112,3 +4112,21 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 }
 .mr-wrap { margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 16px); }
 .mr-title { font: 700 clamp(1.15rem, 1.8vw, 1.45rem)/1.1 var(--f-display); letter-spacing: .01em; margin: 0 0 var(--s-2); }
+/* The map name is a button: tap it for every recent game on that map. */
+.mr-map__btn {
+  appearance: none; border: 0; background: none; padding: 0; margin: 0; max-width: 100%;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 2px;
+  transition: text-decoration-color var(--t-1) var(--ease), color var(--t-1) var(--ease);
+}
+.mr-map__btn:hover, .mr-map__btn:focus-visible { color: hsl(var(--mh) 85% 82%); text-decoration-color: hsl(var(--mh) 70% 65% / .8); }
+.mr-map__btn[aria-pressed="true"] { text-decoration-color: var(--bone); }
+.mr-chip--map { border-color: hsl(var(--mh) 60% 60% / .8); background: hsl(var(--mh) 60% 40% / .18); }
+.mr-chip__glyph { display: inline-flex; color: hsl(var(--mh) 85% 78%); }
+.mr-here {
+  margin-left: auto; margin-right: var(--s-2); font: 800 10.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 8px; border-radius: var(--r-pill); color: var(--ink); background: var(--bone);
+}
+.mr-card.is-current { border-color: var(--bone); box-shadow: 0 0 0 1px var(--bone), 0 16px 40px -18px rgba(232, 234, 238, .45); }
+.mr-onmap { margin-top: var(--s-7); }

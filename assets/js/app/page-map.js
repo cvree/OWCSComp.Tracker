@@ -43,6 +43,10 @@
     const L = P.mapLog;
     log = L ? L.byId(entry.extId || (entry.sheet && entry.sheet.id) || ext) : null;
     render();
+    if (P.mapReel && entry.map) {
+      P.mapReel.mount(document.getElementById("body"),
+        { map: entry.map, current: entry.extId || (entry.sheet && entry.sheet.id) || "" });
+    }
     loadSheetDetail();
     if (P.evidence) P.evidence.wire(document);
     const match = entry.vodId ? P.match(entry.vodId.replace(/-m\d+$/, "")) : null;
@@ -96,12 +100,27 @@
         '<div class="row u-mt-4">' + watch + "</div>" +
       "</div>");
 
-    const parts = [P.extIsFixture() ? P.extProvenanceLine() : "", matchSection(), compsSection(),
+    const parts = [P.extIsFixture() ? P.extProvenanceLine() : "", matchSection(), compsSection(), reelSection(),
       /* With the match and comps above, the source-by-source facts table
          only earns its place when a broadcast reading can disagree. */
       log && !entry.vod ? "" : factsSection(), seriesSection(), vodSection(), sheetSection()];
     if (entry.sheet) parts.push(reconSection());
     document.getElementById("body").innerHTML = parts.filter(Boolean).join("");
+  }
+
+  /* ------------------------------------------- every game on this map */
+  /* The reel from the Teams page (app/mapreel.js), filtered to this map:
+     every recent game played on it, newest first, scrollable, with this
+     one marked. */
+  function reelSection() {
+    if (!P.mapReel || !entry.map) return "";
+    const name = title();
+    return '<section class="band mr-onmap" id="on-this-map" aria-labelledby="h-on-map"><div class="sec-head">' +
+      '<h2 id="h-on-map">Every recent game on ' + esc(name) + "</h2>" + P.srcBadge("sheet") +
+      '<a class="sec-link" href="teams.html#latest-maps">Every map →</a></div>' +
+      '<p class="dim small">Newest first: both teams’ heroes, the bans and who won, with this map marked. ' +
+      "Scroll sideways; tap a team or a hero to follow it, or the map’s name to see every map.</p>" +
+      P.mapReel.html() + "</section>";
   }
 
   /* ------------------------------------------------------- the match */
