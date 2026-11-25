@@ -2208,7 +2208,9 @@ html.palette-open, html.palette-open body { overflow: hidden; }
  * ------------------------------------------------------------------ */
 .rv { opacity: 1; }
 html.motion-on .rv:not(.rv-in) { opacity: 0; transform: translateY(10px); }
-html.motion-on .rv-in { opacity: 1; transform: none; transition: opacity var(--t-3) var(--ease), transform var(--t-3) var(--ease); }
+/* 0.45 s quadratic ease-out: the rise app/shell.js used to tween in GSAP,
+   now a compositor-only transition (shell.js staggers the delay). */
+html.motion-on .rv-in { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.25, .46, .45, .94), transform .45s cubic-bezier(.25, .46, .45, .94); }
 
 #atmosphere {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;

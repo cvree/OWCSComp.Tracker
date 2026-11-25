@@ -319,14 +319,14 @@
       "no ambient movement anywhere in the system.</p>" +
       P.dl([
         ["Smooth scroll", "Lenis, one instance, owned by app/motion.js"],
-        ["Entrances", "GSAP + ScrollTrigger, with a watchdog that force-reveals"],
+        ["Entrances", "a CSS transition (no tween library), with a watchdog that force-reveals"],
         ["Hover", "1px lift + surface and border shift, 130ms, cubic-bezier(.2,.6,.3,1)"],
         ["Dataset status", "a static provenance line — there is no marquee"],
         ["Reduced motion", "transforms drop, transitions collapse, reveals go inert"],
         ["Save-Data", "the motion layer never boots at all"],
       ]) +
       '<p class="small dim" style="margin:0">Content is never withheld by an animation: reveals ' +
-      "add their visible class <b>before</b> the tween runs, a MutationObserver arms anything " +
+      "add their visible class <b>before</b> anything animates, a MutationObserver arms anything " +
       "rendered later, and a watchdog force-reveals whatever is still pending — so print, " +
       "find-in-page and deep links can never land on an empty page.</p>" +
     "</div>");
@@ -345,10 +345,7 @@
         ["Panzoom · MIT",
           "Zoom and pan in the evidence viewer, so a 40px portrait inside a 1280px frame can " +
           "actually be judged. Without it the frame still opens, fit to the window."],
-        ["GSAP + ScrollTrigger · standard licence",
-          "Entrance tweens. Reveals add their visible class before any tween, so a missing " +
-          "GSAP cannot withhold content."],
-        ["Lenis · MIT", "One smooth-scroll instance, driven by GSAP's ticker."],
+        ["Lenis · MIT", "One smooth-scroll instance, on its own requestAnimationFrame loop."],
         ["Archivo, Saira Condensed, IBM Plex Mono · SIL OFL 1.1",
           "Self-hosted Latin subsets. These used to load from fonts.googleapis.com, which " +
           "meant a render-blocking third-party request and a product that did not look like " +

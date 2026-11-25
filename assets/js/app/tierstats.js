@@ -71,6 +71,20 @@
     return eventWeight(match, W) * bracketWeight(match.f, W);
   }
 
+  /* importance() for a match of this dataset, worked out once: every
+     sweep and every aggregate asks for it again, map after map, and it is
+     a lower-casing, a scan of the bracket table and a regex each time. */
+  function importanceOf(T, mi, m, W) {
+    let c = T._imp;
+    if (!c || c.W !== W) {
+      c = { W: W, v: new Map() };
+      Object.defineProperty(T, "_imp", { value: c, enumerable: false, configurable: true, writable: true });
+    }
+    let v = c.v.get(mi);
+    if (v === undefined) { v = importance(m, W); c.v.set(mi, v); }
+    return v;
+  }
+
   /* --------------------------------------------------------- dates */
   const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
 
@@ -136,7 +150,7 @@
       if (m.d > asOf) break;
       if (from && !before && m.d >= from) before = table();
       if (!m.a || !m.b) continue;
-      const imp = importance(m, W);
+      const imp = importanceOf(T, mp.m, m, W);
       const pa = power(m.a), pb = power(m.b);
       const ea = 1 / (1 + Math.pow(10, (pb - pa) / SCALE));
       per.set(mp.id, { ea: ea, imp: imp, pa: pa, pb: pb });
@@ -203,33 +217,46 @@
       }
       return buckets.get(k);
     };
+    const SIDES = ["a", "b"];
+    const W = T.weights || {};
     for (const mp of T.maps || []) {
       const m = (T.matches || [])[mp.m];
       if (!m || !inScope(m, f)) continue;
       const r = per.get(mp.id);
-      const keys = [mp.map, "*"];
-      for (const key of keys) {
+      /* Everything below that does not depend on the bucket is worked out
+         once per map, not once per bucket: the map's own bucket and "*"
+         read the same bans, the same comp key and the same context. `ctx`
+         is only ever copied (Object.assign), never kept, so sharing it
+         between the two buckets is safe. */
+      const banned = new Set((mp.a.bn || []).concat(mp.b.bn || []));
+      const pairKey = banned.size === 2 ? Array.from(banned).sort().join("|") : null;
+      const sideInfo = SIDES.map((side) => {
+        const sd = mp[side];
+        if (!sd) return null;
+        const team = side === "a" ? m.a : m.b;
+        const opp = side === "a" ? m.b : m.a;
+        const res = mp.w ? (mp.w === side ? 1 : 0) : null;
+        const e = r ? (side === "a" ? r.ea : 1 - r.ea) : null;
+        const imp = r ? r.imp : importanceOf(T, mp.m, m, W);
+        return {
+          side: side, sd: sd, team: team, opp: opp, res: res, e: e, imp: imp,
+          ctx: { mapId: mp.id, map: mp.map, match: mp.m, team: team, opp: opp, e: e, imp: imp, d: m.d },
+          k: sd.c && sd.c.length ? compKey(sd.c) : null,
+        };
+      });
+      for (let ki = 0; ki < 2; ki++) {
+        const key = ki ? "*" : mp.map;
         const B = bucket(key, key === "*" ? null : mp.mode);
         B.maps += 1;
         if (mp.w) B.decided += 1;
         B.from = !B.from || m.d < B.from ? m.d : B.from;
         B.to = !B.to || m.d > B.to ? m.d : B.to;
-        const banned = new Set((mp.a.bn || []).concat(mp.b.bn || []));
         banned.forEach((h) => B.bans.set(h, (B.bans.get(h) || 0) + 1));
         if (banned.size) B.banned += 1;
-        if (banned.size === 2) {
-          const pk = Array.from(banned).sort().join("|");
-          B.banPairs.set(pk, (B.banPairs.get(pk) || 0) + 1);
-        }
-        ["a", "b"].forEach((side) => {
-          const sd = mp[side];
-          const team = side === "a" ? m.a : m.b;
-          const opp = side === "a" ? m.b : m.a;
-          if (!sd) return;
-          const res = mp.w ? (mp.w === side ? 1 : 0) : null;
-          const e = r ? (side === "a" ? r.ea : 1 - r.ea) : null;
-          const imp = r ? r.imp : importance(m, T.weights || {});
-          const ctx = { mapId: mp.id, map: mp.map, match: mp.m, team: team, opp: opp, e: e, imp: imp, d: m.d };
+        if (pairKey !== null) B.banPairs.set(pairKey, (B.banPairs.get(pairKey) || 0) + 1);
+        sideInfo.forEach((si) => {
+          if (!si) return;
+          const side = si.side, sd = si.sd, team = si.team, res = si.res, e = si.e, imp = si.imp, ctx = si.ctx;
           /* this side's own ban: how did the team that took it off the board do? */
           (sd.bn || []).forEach((h) => {
             let acc = B.banBy.get(h);
@@ -251,8 +278,8 @@
             acc.teams.set(team, (acc.teams.get(team) || 0) + x);
             if (res != null && e != null) addResult(acc, x, res, e, imp, ctx);
           });
-          if (sd.c && sd.c.length) {
-            const k = compKey(sd.c);
+          if (si.k !== null) {
+            const k = si.k;
             let acc = B.comps.get(k);
             if (!acc) { acc = newAcc(k); acc.heroes = sd.c.slice(); acc.swaps = new Map(); acc.regions = new Map(); B.comps.set(k, acc); }
             acc.picks += 1;
@@ -409,6 +436,27 @@
     return { days: days, result: cur, prev: prev };
   }
 
+  /* ------------------------------------------------------------ cache
+     sweep() and aggregate() are pure functions of the dataset and the
+     window, and every page asks for the same few windows over and over: the
+     home page computes the current window, the one before it and a 90-day
+     fallback on every render, and flipping the time range back and forth
+     recomputes windows it has already seen. Results are kept per dataset
+     (like `ordered`, the dataset is treated as immutable once loaded), a
+     handful at a time, and nothing a caller can reach is shared mutably:
+     compute() still builds a fresh result object, `maps` array and tier
+     rows on every call. */
+  const CACHE_MAX = 24;
+  function memo(T, name, key, make) {
+    let c = T[name];
+    if (!c) { c = new Map(); Object.defineProperty(T, name, { value: c, enumerable: false }); }
+    if (c.has(key)) { const v = c.get(key); c.delete(key); c.set(key, v); return v; }
+    const v = make();
+    c.set(key, v);
+    if (c.size > CACHE_MAX) c.delete(c.keys().next().value);
+    return v;
+  }
+
   /* ----------------------------------------------------------- driver */
   /* opts: { asOf, from | days, region, team }  roles: {heroId: role} */
   function compute(T, roles, opts) {
@@ -417,9 +465,10 @@
     const maxDate = (T.dates || {}).max || "9999-12-31";
     const asOf = opts.asOf && opts.asOf < maxDate ? opts.asOf : maxDate;
     const from = opts.from || (opts.days ? addDays(asOf, -(Number(opts.days) - 1)) : null);
-    const R = sweep(T, asOf, from);
+    const sk = asOf + "|" + (from || "");
+    const R = memo(T, "_sweeps", sk, () => sweep(T, asOf, from));
     const f = { asOf: asOf, from: from, region: opts.region || null, team: opts.team || null, teams: T.teams || {} };
-    const buckets = aggregate(T, f, R.per);
+    const buckets = memo(T, "_aggs", sk + "|" + (f.region || "") + "|" + (f.team || ""), () => aggregate(T, f, R.per));
     return {
       asOf: asOf, from: from, region: f.region,
       power: R.table, rankOf: R.rankOf, per: R.per,

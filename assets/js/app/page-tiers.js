@@ -93,10 +93,11 @@
     if (missingMap) state.map = "";
     renderSummary();
     renderMaps();
-    renderHeroes();
-    renderComps();
-    renderBans();
-    renderPower();
+    /* Each tab is drawn when it is (or next becomes) visible. */
+    P.whenShown("p-heroes", renderHeroes);
+    P.whenShown("p-comps", renderComps);
+    P.whenShown("p-bans", renderBans);
+    P.whenShown("p-power", renderPower);
   }
 
   function renderProvenance() {

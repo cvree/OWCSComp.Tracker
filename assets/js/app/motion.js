@@ -5,8 +5,8 @@
    What survived the redesign, and why:
      flow      Lenis smooth scroll — the single biggest feel improvement
                on a long page, and the one effect users notice by its
-               absence. ONE instance, driven by GSAP's ticker so there is
-               never a second rAF loop fighting it.
+               absence. ONE instance on ONE rAF loop, so there is never a
+               second loop fighting it.
      reveals   Content rises in once as it enters view. Orientation, not
                decoration — and it can NEVER withhold content (see below).
      progress  A 2px hairline showing position on long pages.
@@ -70,15 +70,13 @@
     $$(".console, .rw__queue, .picker__grid, .table-wrap, [data-scroll-region]")
       .forEach((el) => el.setAttribute("data-lenis-prevent", ""));
 
-    if (window.gsap && window.ScrollTrigger) {
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((t) => lenis.raf(t * 1000));
-      window.gsap.ticker.lagSmoothing(0);
-      window.addEventListener("load", () => window.ScrollTrigger.refresh());
-    } else {
-      const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
-    }
+    /* One rAF loop, owned here. (It used to ride GSAP's ticker so that
+       ScrollTrigger could follow it — but no page ever created a trigger,
+       so ScrollTrigger only re-measured the whole page on load and on every
+       scroll frame, and GSAP and ScrollTrigger were 115 KB loaded on every
+       page for nothing. Both are gone; the scroll feels exactly the same.) */
+    const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
 
     /* In-page anchors go through Lenis, offset by whatever sticky chrome
        this page actually has, measured at click time. */
@@ -142,20 +140,25 @@
     update();
   }
 
-  /* -------------------------------------------------------- countUp */
+  /* -------------------------------------------------------- countUp
+     0 → target over 0.8 s, quadratic ease-out (what GSAP calls
+     "power2.out"), on plain requestAnimationFrame. */
   M.countUp = function (el) {
     const target = parseFloat(el.dataset.countTo || el.textContent) || 0;
     const suffix = el.dataset.countSuffix || "";
     const settle = () => { el.textContent = (target % 1 ? target.toFixed(1) : target) + suffix; };
-    if (reduced || !window.gsap) { settle(); return; }
-    const obj = { v: 0 };
-    window.gsap.to(obj, {
-      v: target, duration: 0.8, ease: "power2.out",
-      onUpdate: () => {
-        el.textContent = (target % 1 ? obj.v.toFixed(1) : Math.round(obj.v)) + suffix;
-      },
-      onComplete: settle,
-    });
+    if (reduced || typeof requestAnimationFrame !== "function") { settle(); return; }
+    const DUR = 800;
+    let t0 = null;
+    const frame = (now) => {
+      if (t0 === null) t0 = now;
+      const p = Math.min(1, (now - t0) / DUR);
+      if (p >= 1) { settle(); return; }
+      const v = target * (1 - (1 - p) * (1 - p));
+      el.textContent = (target % 1 ? v.toFixed(1) : Math.round(v)) + suffix;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   };
 
   /* ---------------------------------------------------------- boot */

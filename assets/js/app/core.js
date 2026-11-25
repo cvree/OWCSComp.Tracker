@@ -152,19 +152,35 @@
   };
 
   /* --------------------------------------------------------------- time */
-  P.fmtDate = (iso) => {
-    if (!iso) return "Date unknown";
-    const d = new Date(iso);
-    return isNaN(d) ? "Date unknown"
-      : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  /* Dates are formatted thousands of times per render (every card, row
+     and tooltip), and `toLocale*String(undefined, opts)` builds a fresh
+     Intl.DateTimeFormat on every call — the single most expensive line in
+     a page render. One formatter per shape, built on first use, gives the
+     identical string (that is exactly what toLocale*String does inside),
+     and each distinct input is formatted once. */
+  const memoFmt = (opts, bad) => {
+    let f = null;
+    const seen = new Map();
+    return (iso) => {
+      if (!iso) return bad;
+      const key = typeof iso === "string" ? iso : null;   /* only strings are memoised */
+      let s = key !== null ? seen.get(key) : undefined;
+      if (s !== undefined) return s;
+      const d = new Date(iso);
+      if (isNaN(d)) s = bad;
+      else {
+        try { f = f || new Intl.DateTimeFormat(undefined, opts); s = f.format(d); }
+        catch (e) { s = d.toLocaleString(undefined, opts); }
+      }
+      if (key !== null) {
+        if (seen.size > 5000) seen.clear();
+        seen.set(key, s);
+      }
+      return s;
+    };
   };
-  P.fmtDateTime = (iso) => {
-    if (!iso) return "—";
-    const d = new Date(iso);
-    return isNaN(d) ? "—" : d.toLocaleString(undefined, {
-      month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
-    });
-  };
+  P.fmtDate = memoFmt({ month: "short", day: "numeric", year: "numeric" }, "Date unknown");
+  P.fmtDateTime = memoFmt({ month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }, "—");
   P.fmtRel = (iso) => {
     if (!iso) return "";
     const ms = new Date(iso).getTime();
@@ -556,6 +572,36 @@
   }, true);
 
   /* -------------------------------------------------------------- tabs */
+  /* Work for a tab nobody is looking at waits until it is opened. A page
+     that redraws every view of itself on each change (the time range, a
+     filter) would otherwise rebuild hidden panels nobody can see. When the
+     host sits inside a hidden tab panel the draw is queued — latest wins —
+     and runs the moment the panel is shown: from a MutationObserver, so in
+     the same task as the tab click and before anything is painted; the
+     panel never appears empty. Anywhere else it simply runs now. */
+  const lazyQueue = new Map();
+  let lazyWatch = null;
+  P.whenShown = (host, fn) => {
+    const el = typeof host === "string" ? document.getElementById(host) : host;
+    const panel = el && el.closest && el.closest('[role="tabpanel"]');
+    if (!panel || !panel.hidden || !window.MutationObserver) {
+      if (panel) lazyQueue.delete(panel);
+      fn();
+      return;
+    }
+    if (!lazyWatch) {
+      lazyWatch = new MutationObserver((records) => records.forEach((r) => {
+        const p = r.target;
+        if (p.hidden || !lazyQueue.has(p)) return;
+        const run = lazyQueue.get(p);
+        lazyQueue.delete(p);
+        run();
+      }));
+    }
+    if (!lazyQueue.has(panel)) lazyWatch.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    lazyQueue.set(panel, fn);
+  };
+
   P.initTabs = (root, opt) => {
     opt = opt || {};
     const tabs = P.$$('[role="tab"]', root);

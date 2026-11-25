@@ -639,18 +639,26 @@
     if (reduced) { P.observeReveals = function () {}; return; }
     document.documentElement.classList.add("motion-on");
 
+    /* The rise itself is a CSS transition (owcs.css, `.rv-in`): it runs on
+       the compositor and never reads layout or computed style. Each batch
+       is staggered 50 ms apart — capped, so a screenful of cards never
+       trickles in for seconds — and the delay is cleared once the
+       transition is over, so it can never slow a later hover. */
+    const STAGGER = 50, STAGGER_CAP = 12, RISE = 450;
     const pending = new Set();
     const reveal = (els) => {
       els = els.filter((e) => pending.has(e));
       if (!els.length) return;
-      els.forEach((e) => { pending.delete(e); e.classList.add("rv-in"); });
-      if (window.gsap) {
-        window.gsap.to(els, {
-          opacity: 1, y: 0, duration: 0.45, ease: "power2.out",
-          stagger: 0.05, overwrite: true, clearProps: "opacity,transform",
-        });
-      } else {
-        els.forEach((e) => { e.style.opacity = ""; e.style.transform = ""; });
+      let delayed = false;
+      els.forEach((e, i) => {
+        pending.delete(e);
+        const d = Math.min(i, STAGGER_CAP) * STAGGER;
+        if (d) { e.style.transitionDelay = d + "ms"; delayed = true; }
+        e.classList.add("rv-in");
+      });
+      if (delayed) {
+        setTimeout(() => els.forEach((e) => { e.style.transitionDelay = ""; }),
+          STAGGER_CAP * STAGGER + RISE + 100);
       }
     };
     const revealAll = () => reveal(Array.from(pending));
@@ -741,25 +749,35 @@
      edge. Segs are rendered by page scripts after boot, so one observer
      re-checks whenever the page changes, at most once a frame. */
   function initScrollRows() {
-    const clip = (el) => {
+    /* Measure, then write: reading a row's widths after writing another
+       row's data-clip would force a fresh style + layout pass per row. */
+    const want = (el) => {
       const max = el.scrollWidth - el.clientWidth;
-      if (max <= 1) { el.removeAttribute("data-clip"); return; }
+      if (max <= 1) return null;
       const atStart = el.scrollLeft <= 1, atEnd = el.scrollLeft >= max - 1;
-      el.setAttribute("data-clip", atStart ? "end" : atEnd ? "start" : "both");
+      return atStart ? "end" : atEnd ? "start" : "both";
     };
+    const apply = (el, v) => {
+      if (el.getAttribute("data-clip") === v) return;
+      if (v === null) el.removeAttribute("data-clip"); else el.setAttribute("data-clip", v);
+    };
+    const clip = (el) => apply(el, want(el));
     const seen = new WeakSet();
     let queued = false;
     const scan = () => {
       queued = false;
-      document.querySelectorAll(".seg").forEach((el) => {
-        if (!seen.has(el)) {
-          seen.add(el);
-          el.addEventListener("scroll", () => clip(el), { passive: true });
-          const on = el.querySelector('[aria-pressed="true"],[aria-selected="true"],[aria-current]');
-          if (on && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, on.offsetLeft - el.clientWidth / 3);
-        }
-        clip(el);
+      const els = Array.prototype.slice.call(document.querySelectorAll(".seg"));
+      const scrollTo = [];
+      els.forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        el.addEventListener("scroll", () => clip(el), { passive: true });
+        const on = el.querySelector('[aria-pressed="true"],[aria-selected="true"],[aria-current]');
+        if (on && el.scrollWidth > el.clientWidth) scrollTo.push([el, Math.max(0, on.offsetLeft - el.clientWidth / 3)]);
       });
+      scrollTo.forEach((x) => { x[0].scrollLeft = x[1]; });
+      const states = els.map(want);
+      els.forEach((el, i) => apply(el, states[i]));
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(scan); } };
     queue();

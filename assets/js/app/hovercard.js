@@ -106,7 +106,8 @@
     clearTimeout(timer);
     timer = null;
     anchor = null;
-    if (!panel) return;
+    /* Runs on every scroll event: when nothing is open, touch nothing. */
+    if (!panel || (panel.hidden && !panel.classList.contains("is-in"))) return;
     panel.classList.remove("is-in");
     panel.hidden = true;
   }

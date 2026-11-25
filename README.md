@@ -229,9 +229,9 @@ used anywhere a verified comp pick is being shown. Non-commercial fan use
 per Blizzard's Fan Content Policy; validated by
 `pipeline/test_hero_official_assets.py`.
 
-**Motion**: one Lenis instance driven by one GSAP ticker loop
-(`assets/js/motion.js`), ScrollTrigger synced from Lenis' scroll event,
-native touch scrolling, and a complete static experience under
+**Motion**: one Lenis instance on one requestAnimationFrame loop
+(`assets/js/app/motion.js`), entrance reveals as compositor-only CSS
+transitions (no tween library), native touch scrolling, and a complete static experience under
 `prefers-reduced-motion`. No scroll-jacking anywhere.
 
 **Swap data contract**: `heroSwaps` in `public_data.v1.js` is exported
@@ -756,7 +756,7 @@ owcs-comp-tracker/
 │   ├── vendor/                  # vendored OSS builds — no CDN, no build step
 │   │                            #   fuse.basic.min.js  fuzzy search
 │   │                            #   panzoom.min.js     evidence zoom/pan
-│   │                            #   gsap + ScrollTrigger, lenis  motion
+│   │                            #   lenis.min.js       smooth scroll
 │   └── data/
 │       ├── public_data.v1.js    # PRODUCTION export (real Nepal data)
 │       ├── discovered.v1.js     # what the unattended scan found (self-fill)

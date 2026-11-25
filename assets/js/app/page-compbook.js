@@ -163,9 +163,9 @@
       shown = PAGE;
       updateMore(form);
       if (k === "cr" && TR) TR.setRegion("cb-range", state.cr);
-      drawHeroes();
+      whenShown("cb-heroes", drawHeroes);
       draw();
-      drawByMap();
+      whenShown("cb-bymap", drawByMap);
     });
     document.getElementById("cb-reset").addEventListener("click", () => {
       Object.assign(state, DEFAULTS);
@@ -174,7 +174,7 @@
       updateMore(form);
       shown = PAGE;
       draw();
-      drawByMap();
+      whenShown("cb-bymap", drawByMap);
     });
   }
 
@@ -347,6 +347,8 @@
     }).join("") + "</div>";
   }
 
+  const whenShown = (id, fn) => P.whenShown(id, fn);
+
   /* -------------------------------------------------------------- boot */
   function mount() {
     const host = document.getElementById("comp-book");
@@ -362,11 +364,11 @@
       if (heroes && P.tierStats) {
         heroes.insertAdjacentHTML("afterbegin", '<div class="sec-head u-mt-5"><h2>Heroes in this time range</h2>' +
           U.sourceBadge() + '</div><div id="cb-heroes"></div>');
-        drawHeroes();
+        whenShown("cb-heroes", drawHeroes);
       }
       if (TR) {
         TR.mount("cb-range", { region: state.cr || null });
-        TR.onChange(() => { shown = PAGE; draw(); drawByMap(); drawHeroes(); });
+        TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); });
       }
     }
     const bm = document.getElementById("cb-bymap-wrap");
@@ -375,7 +377,7 @@
         '<p class="dim small">From the community spreadsheet, using the Comps tab\'s window, stage, region, mode, team and hero ' +
         "filters. \"Winning most\" is the best adjusted win among comps run at least three times.</p>" +
         '<div id="cb-bymap" class="u-mt-4"></div>';
-      drawByMap();
+      whenShown("cb-bymap", drawByMap);
     }
   }
 
