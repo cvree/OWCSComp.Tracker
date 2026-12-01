@@ -690,6 +690,20 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
     for m in matches:
         by_event.setdefault(m["event"], []).append(m)
     skip = skip or set()
+    # Liquipedia's bracket templates print `bestof` on the first match of a
+    # run and leave it off the rest: a match with none takes the format of
+    # the match before it on the same page. Carry it the same way, in page
+    # order, so a Bo3 round does not read "format TBA" from its second
+    # series on. Only a value Liquipedia printed is ever carried.
+    carried: dict[int, int] = {}
+    last_bo: dict[str, int] = {}
+    for i, x in sorted(enumerate(lp.get("matches") or []),
+                       key=lambda ix: (ix[1].get("page") or "", ix[1].get("order") or 0)):
+        page = x.get("page") or ""
+        if x.get("bestOf"):
+            last_bo[page] = x["bestOf"]
+        elif page in last_bo:
+            carried[i] = last_bo[page]
     for i, x in sorted(enumerate(lp.get("matches") or []),
                        key=lambda ix: (ix[1].get("startsAt") or "9999", ix[1].get("order") or 0)):
         if i in skip:
@@ -765,7 +779,8 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
         if done and x["scoreA"] != x["scoreB"]:
             winner = (ta or None) if x["scoreA"] > x["scoreB"] else (tb or None)
         m = {"id": mid, "event": key, "label": x.get("section"), "nth": None, "week": None, "day": None,
-             "game": x.get("order"), "format": x.get("round"), "bestOf": x.get("bestOf") or cl["bestOf"],
+             "game": x.get("order"), "format": x.get("round"),
+             "bestOf": x.get("bestOf") or cl["bestOf"] or carried.get(i),
              "phase": cl["phase"], "kind": cl["kind"] if x.get("round") else "list", "side": cl["side"],
              "round": cl["round"] if x.get("round") else (x.get("section") or "Match"), "depth": cl["depth"],
              "teamA": ta, "teamB": tb, "nameA": None if ta else na, "nameB": None if tb else nb,

@@ -3,7 +3,7 @@
    series.html: the Matches page — the season's schedule (app/schedule.js)
    and the community spreadsheet's series, as its own record.
 
-     series.html              Upcoming · Schedule · Brackets · Results
+     series.html              (World Finals) · Upcoming · Schedule · Brackets · Results
                               (?view=); Results is every series,
                               filterable by region, stage, event and team
      series.html?id=xm-…      one series, the way the sheet's match card
@@ -41,7 +41,7 @@
        Results   — every played series (the spreadsheet's record)
      ?view= picks one; the old filter links (?stage=, ?region=, ?team=…)
      still open Results, filtered, as they always did. */
-  const VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"], ["results", "Results"]];
+  const BASE_VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"], ["results", "Results"]];
   function renderList() {
     set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Matches" }]));
     const sched = P.sched && P.sched.data;
@@ -54,7 +54,15 @@
       (next.length || live ? '<p class="small u-mt-3 dim">' + (live ? "<b>" + plural(live, "event") + " on now</b> · " : "") +
         (next.length ? plural(next.length, "dated series") + " ahead" : "") + "</p>" : "") + "</div>");
     const legacy = ["stage", "event", "source", "team", "q"].some((k) => P.qs(k));
-    const want = P.qs("view") || (legacy ? "results" : "upcoming");
+    /* The World Finals match centre (app/matchday.js) gets its own tab
+       while the event has series left to play, and leads the page from
+       two weeks before it starts. Otherwise Upcoming leads, as before. */
+    const MD = P.matchday;
+    const finalsTab = !!(MD && MD.event() && !MD.isOver());
+    const finalsFirst = finalsTab && MD.isDefault();
+    const VIEWS = finalsFirst ? [["finals", "World Finals"]].concat(BASE_VIEWS)
+      : finalsTab ? BASE_VIEWS.slice(0, 1).concat([["finals", "World Finals"]], BASE_VIEWS.slice(1)) : BASE_VIEWS;
+    const want = P.qs("view") || (legacy ? "results" : finalsFirst ? "finals" : "upcoming");
     if (!P.qs("view") && legacy) P.setQs({ view: "results" });
     set("body", '<div role="tablist" aria-label="Matches" class="sx-tabs">' + VIEWS.map((v) =>
       '<button type="button" role="tab" id="tab-' + v[0] + '" data-tab="' + v[0] + '" aria-controls="view-' + v[0] + '" aria-selected="' +
@@ -75,6 +83,7 @@
         P.mountSeriesBrowser("browser", { page: 40, newestFirst: true });
         return;
       }
+      if (name === "finals") { MD.mount(host); return; }
       if (!P.sched) {
         host.innerHTML = P.note("info", "The schedule could not load", "<p>Results are still on the Results tab.</p>");
         return;

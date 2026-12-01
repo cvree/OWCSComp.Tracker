@@ -458,6 +458,27 @@ def test_reproducible() -> None:
     check("the committed schedule.v1.js is what the committed inputs build", committed == SB.render(SB.build()))
 
 
+def test_best_of_carries() -> None:
+    print("a Liquipedia format printed once covers the matches after it:")
+    lp = {"fetchedAt": "2026-11-04T00:00:00+00:00", "pages": [{"title": "x"}], "matches": [
+        {"event": "international/world-finals", "page": "WF", "order": 1, "bestOf": 3, "teamA": "Team Liquid",
+         "startsAt": "2026-12-02T14:30:00-06:00", "date": "2026-12-02", "finished": False},
+        {"event": "international/world-finals", "page": "WF", "order": 2, "bestOf": None, "teamA": "Team Peps",
+         "startsAt": "2026-12-02T12:00:00-06:00", "date": "2026-12-02", "finished": False},
+        {"event": "international/world-finals", "page": "WF", "order": 3, "bestOf": 5, "teamA": "T1",
+         "startsAt": "2026-12-03T12:00:00-06:00", "date": "2026-12-03", "finished": False},
+        {"event": "international/world-finals", "page": "WF", "order": 4, "bestOf": None,
+         "startsAt": "2026-12-03T14:00:00-06:00", "date": "2026-12-03", "finished": False},
+    ]}
+    events = {"international/world-finals": {"id": "international/world-finals", "phases": []}}
+    out: list[dict] = []
+    SB.merge_liquipedia(lp, out, events, SB.Teams(None, {}))
+    bo = {m["game"]: m["bestOf"] for m in out}
+    check("the second match of a Bo3 run is a Bo3", bo.get(2) == 3)
+    check("a printed format starts a new run", bo.get(3) == 5 and bo.get(4) == 5)
+    check("a printed format is kept as printed", bo.get(1) == 3)
+
+
 def main() -> int:
     test_classify()
     test_export()
@@ -465,6 +486,7 @@ def main() -> int:
     season_dependent(test_merge)
     season_dependent(test_merge_real_pages)
     test_played_dates()
+    test_best_of_carries()
     test_reproducible()
     if WARNS:
         print(f"\n{len(WARNS)} WARNING(S): no longer true of the live season — update or retire these checks:")

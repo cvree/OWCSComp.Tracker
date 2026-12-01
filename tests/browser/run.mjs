@@ -746,6 +746,74 @@ scenario("matches: times are shown in the viewer's zone and say which", { timezo
   await t.shot("pacific");
 });
 
+/* ======================================================= WORLD FINALS */
+scenario("world finals: the day before, the match centre leads Matches with the real next series",
+  { clock: "2026-12-01T22:00:00Z" }, async (t) => {
+    await t.go("series.html");
+    eq(await t.page.getAttribute("[role=tab][aria-selected=true]", "data-tab"), "finals", "the World Finals tab is selected");
+    const hero = t.page.locator(".wf-hero");
+    await hero.waitFor();
+    const want = await t.page.evaluate(() => {
+      const S = window.OWCS_SCHEDULE;
+      const m = S.matches.filter((x) => x.event === "international/world-finals" && x.startsAt)
+        .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt))[0];
+      return [m.teamA, m.teamB].map((id) => (window.OWCS.team(id) || {}).name);
+    });
+    const text = (await hero.innerText()).replace(/\s+/g, " ");
+    for (const n of want) check(new RegExp(n, "i").test(text), "next up names " + n + ": " + text.slice(0, 120));
+    check(/next up/i.test(text), "it is marked next up");
+    await t.page.waitForFunction(() => document.querySelector(".wf-tug"), null, { timeout: 15000 });
+    check(/power rank/i.test(text) || (await hero.innerText()).includes("#"), "power ranks are shown");
+    eq(await hero.locator(".wf-fav").count(), 1, "exactly one side is favoured");
+    check(await hero.locator(".wf-form i").count() >= 2, "both sides show recent form");
+    await t.page.waitForFunction(() => Array.from(document.querySelectorAll(".wf-hero .wf-lg img")).every((e) => e.complete), null, { timeout: 15000 });
+    const logos = await hero.locator(".wf-side .wf-lg img").evaluateAll((els) => els.map((e) => e.naturalWidth > 0));
+    check(logos.length === 2 && logos.every(Boolean), "both team logos load from the team's own file");
+    await t.shot("finals-next-up");
+  });
+
+scenario("world finals: a pick and a follow survive a reload; an unrated team gets no odds",
+  { clock: "2026-12-01T22:00:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const pick = t.page.locator(".wf-list .wf-pick").first();
+    await pick.waitFor();
+    const id = await pick.getAttribute("data-pick"), team = await pick.getAttribute("data-team");
+    await pick.click();
+    const sel = '.wf-pick[data-pick="' + id + '"][data-team="' + team + '"]';
+    eq(await t.page.locator(".wf-list " + sel).getAttribute("aria-pressed"), "true", "the pick is pressed");
+    const chip = t.page.locator(".wf-fchip").first();
+    const who = await chip.getAttribute("data-follow-team");
+    await chip.click();
+    await t.page.reload({ waitUntil: "load" });
+    await t.page.locator(".wf-list").waitFor();
+    eq(await t.page.locator(".wf-list " + sel).getAttribute("aria-pressed"), "true", "and still pressed after a reload");
+    eq(await t.page.locator('.wf-fchip[data-follow-team="' + who + '"]').getAttribute("aria-pressed"), "true", "the follow is kept");
+    check(await t.page.locator(".wf-mine").count() === 1, "the 'your next series' strip appears");
+    check(/1<\/b> of \d+/.test(await t.page.locator(".wf-dayhead").innerHTML()), "the pick is counted");
+    /* TSM: named by Liquipedia, never rated by the spreadsheet. */
+    const tsm = t.page.locator(".wf-m", { hasText: "TSM" }).first();
+    if (await tsm.count()) check(!/% to win/.test(await tsm.innerText()), "a series with an unrated team shows no odds");
+    await t.shot("finals-picked");
+  });
+
+scenario("world finals: day tabs switch days and stay pinned while the list scrolls",
+  { clock: "2026-12-01T22:00:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const days = t.page.locator(".wf-day");
+    await days.first().waitFor();
+    check(await days.count() >= 5, "a tab for each day, plus any undated series (" + await days.count() + ")");
+    const second = days.nth(1);
+    const before = await t.page.locator(".wf-list").innerText();
+    await second.click();
+    eq(await second.getAttribute("aria-pressed"), "true", "the clicked day is selected");
+    check(before !== await t.page.locator(".wf-list").innerText(), "the list changes with the day");
+    await t.page.mouse.wheel(0, 900);
+    await t.page.waitForTimeout(300);
+    const top = await t.page.locator(".wf-days").evaluate((el) => el.getBoundingClientRect().top);
+    check(top >= 0 && top < 200, "the day tabs are still on screen after scrolling (top " + Math.round(top) + "px)");
+    await t.shot("finals-sticky");
+  });
+
 /* ======================================================== DETAIL PAGES */
 scenario("hero page: opens from the tier list with the hero's name and numbers", async (t) => {
   await t.go("tiers.html");
