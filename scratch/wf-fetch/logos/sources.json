@@ -1,0 +1,56 @@
+{
+  "_note": "Fetched 2026-12-01 (UTC) from each organization's own site only. Pixel sizes read from the files. 'recommended' marks the best square full-colour mark per team. Teams with official_site null have no official source confirmed in this run, and nothing was saved for them.",
+  "t1": {
+    "official_site": "https://www.t1.gg/",
+    "files": [
+      {"file": "t1/1-header-logo-red.webp", "source": "https://images.squarespace-cdn.com/content/v1/62d09f54a49d6f1c78455cce/38786c61-a739-4de6-bf76-da0b1ada05d7/T1+red.png", "kind": "header-logo", "format": "webp (the CDN serves WebP even though the URL ends .png)", "size": "2500x2500", "description": "Red T1 wordmark with speed lines, transparent background, square canvas", "recommended": true},
+      {"file": "t1/2-og-image-red.webp", "source": "https://static1.squarespace.com/static/62d09f54a49d6f1c78455cce/t/678f2fd99fdde4601470ee2c/1737437145217/T1+red.png", "kind": "og:image", "format": "webp", "size": "1000x1000", "description": "Same red T1 mark, smaller"},
+      {"file": "t1/3-favicon.webp", "source": "https://images.squarespace-cdn.com/content/v1/62d09f54a49d6f1c78455cce/9afee75d-1052-44c8-8278-ee5a11e35b6f/favicon.ico", "kind": "icon", "format": "webp", "size": "200x200", "description": "Same red T1 mark at favicon size"}
+    ]
+  },
+  "team-liquid": {
+    "official_site": "https://www.teamliquid.com/",
+    "files": [
+      {"file": "team-liquid/1-apple-touch-icon.png", "source": "https://cdn.prod.website-files.com/64bf6e8cda9043babe7ca006/6565ddb4130fe65e888e8794_webclip.png", "kind": "apple-touch-icon", "format": "png", "size": "256x256", "description": "Navy rounded square with a white/navy horse crest (two-colour)"},
+      {"file": "team-liquid/2-icon-32.webp", "source": "https://cdn.prod.website-files.com/64bf6e8cda9043babe7ca006/65686bf4c028ec4b907fbbea_icon-32.webp", "kind": "icon", "format": "webp", "size": "32x32", "description": "Tiny version of the navy square crest"},
+      {"file": "team-liquid/3-crest-on-light.svg", "source": "https://cdn.prod.website-files.com/64bf6e8cda9043babe7ca006/65f44cd149e66e386d8d3da7_Crest-on-light.svg", "kind": "header-logo", "format": "svg", "size": "vector, 500x600 display", "description": "Navy horse crest for light backgrounds, monochrome (used on the site's apparel section)"},
+      {"file": "team-liquid/4-header-logo.svg", "source": "inline <svg> in the nav brand link of https://www.teamliquid.com/ (viewBox 0 0 634 722)", "kind": "header-logo", "format": "svg", "size": "vector, 634x722 viewBox", "description": "Full-colour crest: white shield, navy horse, rainbow mane", "recommended": true, "recommended_note": "full-colour vector; not square (634x722), so pad it to a square. Use 1-apple-touch-icon.png if a square raster is required"}
+    ]
+  },
+  "varrel": {
+    "official_site": "https://varrel.jp/",
+    "files": [
+      {"file": "varrel/1-apple-touch-icon-180.png", "source": "https://varrel.jp/wp-content/uploads/2026/04/cropped-varrel_favi-1-180x180.png", "kind": "apple-touch-icon", "format": "png", "size": "180x180", "description": "Gold/beige VL crest (V, owl, L in a shield), transparent background"},
+      {"file": "varrel/2-icon-192.png", "source": "https://varrel.jp/wp-content/uploads/2026/04/cropped-varrel_favi-1-192x192.png", "kind": "icon", "format": "png", "size": "192x192", "description": "Same gold VL crest at 192px", "recommended": true},
+      {"file": "varrel/3-favicon.ico", "source": "https://varrel.jp/wp-content/themes/varrel_261102/favicon.ico", "kind": "icon", "format": "ico (48/32/16)", "size": "48x48", "description": "Older black 'V' mark from the theme favicon; does not match the current crest"},
+      {"file": "varrel/4-header-logo.svg", "source": "inline <svg id=vl_header_logo> in the header nav of https://varrel.jp/", "kind": "header-logo", "format": "svg", "size": "vector, 199.4x51.8 viewBox", "description": "Black horizontal lockup: VL crest plus the VARREL wordmark (not square)"}
+    ]
+  },
+  "tsm": {
+    "official_site": "https://tsm.gg/ (redirects to TSM's official store https://tsmshop.com/)",
+    "files": [
+      {"file": "tsm/1-header-logo-mark.png", "source": "https://tsmshop.com/cdn/shop/files/Black_Logo_Mark.png?v=1731376312", "kind": "header-logo", "format": "png", "size": "1024x1024", "description": "Black circular TSM monogram on a transparent background", "recommended": true, "recommended_note": "TSM's mark is monochrome black. It needs a light backdrop or an inverted version on dark themes"},
+      {"file": "tsm/2-icon-logo-mark-transparent.png", "source": "https://tsmshop.com/cdn/shop/files/Black_Logo_Mark_-_Transparent.png?v=1630525302", "kind": "apple-touch-icon", "format": "png", "size": "1024x1024", "description": "Same black TSM monogram, larger in the frame (the source of the store's apple-touch-icon and favicon)"}
+    ]
+  },
+  "dallas-fuel": {
+    "official_site": "https://dallasfuel.com/",
+    "files": [],
+    "status": "BLOCKED: dallasfuel.com and www.dallasfuel.com answer every request with a Cloudflare 'Just a moment...' bot check (HTTP 403), so no HTML or icons could be read. The site is official but nothing was retrievable. Fetch the logo by hand in a browser."
+  },
+  "weibo-gaming": {
+    "official_site": null,
+    "files": [],
+    "status": "NOT CONFIRMED: web search found only wikis and stats sites for WBG, and no domain run by the organization. Nothing saved."
+  },
+  "team-peps": {
+    "official_site": null,
+    "files": [],
+    "status": "NOT CONFIRMED: web search found only Liquipedia and stats sites, and no Team Peps-owned domain. Nothing saved."
+  },
+  "x-all-gamers": {
+    "official_site": null,
+    "files": [],
+    "status": "NOT CONFIRMED: web search found only Liquipedia and stats sites for All Gamers / AG.AL. No official site or verifiable official social profile was found. Nothing saved."
+  }
+}

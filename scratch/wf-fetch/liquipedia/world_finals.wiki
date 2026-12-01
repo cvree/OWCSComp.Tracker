@@ -1,0 +1,793 @@
+{{DISPLAYTITLE:Overwatch Champions Series 2026 World Finals}}
+{{Overwatch Champions Series navbox/2026/Stage 3}}
+{{Infobox league
+|liquipediatier=1
+|publishertier=owcs
+|series=Overwatch Champions Series
+|name=Overwatch Champions Series 2026 World Finals
+|tickername=OWCS World Finals
+|image=OWCS World Finals 2026 full lightmode.png
+|imagedark=OWCS World Finals 2026 full darkmode.png
+|organizer=Blizzard Entertainment
+|organizer2=FACEIT
+|type=Offline
+|sponsor=
+|country=China
+|city=Guangzhou
+|venue=Guangzhou Gymnasium
+|venuedesc=Day 3, 4, 5
+|venuelink=
+|game=overwatch2
+|format=Double Elimination
+|prizepoolusd=
+|sdate=2026-12-02
+|edate=2026-12-06
+|web=https://esports.overwatch.com/en-us
+|twitter=OW_Esports
+|twitch=ow_esports
+|youtube=@ow_esports
+|discord=overwatchesports
+|rulebook=https://drive.google.com/file/d/1LuvmuJR0VUxZ8oFAoynYwCj9vr_-9vyD/view
+|rulebook2=
+|weibo=6399645614
+|bilibili=365902357
+|bracket=
+|team_number=12
+|previous=Overwatch_Champions_Series/2026/Midseason Championship {{!}} Midseason Championship
+|previous2=Overwatch Champions Series/2025/World Finals {{!}} 2025 World Finals
+}}
+
+==Information==
+===Format===
+*Double elimination bracket
+**Upper and Lower Round 1 matches are {{Ft|2}}
+**All other matches ''(excl. Grand Finals)'' are {{Ft|3}}
+**Grand Finals are {{Ft|4}}
+**Top seed of each region starts in Round 2
+*'''Hero Bans'''
+**Each team bans 1 hero per map, with the ban impacting both teams
+**Each ban must be from a different role than the other team's ban
+**Teams can only ban a hero once per series, but may repeat a ban from the opposing team
+**The higher seeded team bans first, afterwards the team that lost the previous map will ban first
+
+===Map Pool===
+<div class="table-responsive">
+{|class="table2__table"
+!style="text-align: center" colspan=5|Map Pool
+|-
+![[Control]]
+![[Hybrid]]
+![[Escort]]
+![[Flashpoint]]
+![[Push]]
+|-
+|width="210"|
+*[[Ilios]]
+*[[Lijiang Tower]]
+*[[Oasis]]
+|width="210"|
+*[[Blizzard World]]
+*[[King's Row]]
+*[[Midtown]]
+|width="210"|
+*[[Rialto]]
+*[[Watchpoint: Grímsvötn]]
+*[[Watchpoint: Gibraltar]]
+|width="210"|
+*[[Aatlis]]
+*[[New Junk City]]
+*[[Suravasa]]
+|width="210"|
+*[[New Queen Street]]
+*[[Colosseo]]
+*[[Esperança]]
+
+|}
+</div>
+
+===Prize Pool===
+{{TeamPrizePool
+|{{Slot|usdprize=}}
+}}
+
+==Participants==
+{{TeamParticipants|showplayerinfo=true
+|{{Opponent|T1
+	|players={{Persons
+		|{{Person|Proud|role=dps}}
+		|{{Person|ZEST|role=dps}}
+		|{{Person|DONGHAK|role=tank}}
+		|{{Person|Jasm1ne|role=tank}}
+		|{{Person|skewed|role=sup}}
+		|{{Person|Bliss|role=sup}}
+
+		|{{Person|RUSH|role=head coach|type=staff}}
+		|{{Person|Fleta|role=Coach|type=staff}}
+		|{{Person|GgulTaek|role=Coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/Asia/Stage_3/Korea|text=OWCS Korea Stage 3|placement=1}}
+}}
+|{{Opponent|Crazy Raccoon
+	|players={{Persons
+		|{{Person|HeeSang|role=dps}}
+		|{{Person|Stalk3r|role=dps|trophies=1}}
+		|{{Person|LIP|role=dps}}
+		|{{Person|MAX|role=tank}}
+		|{{Person|JunBin|role=tank}}
+		|{{Person|CH0R0NG|role=sup}}
+		|{{Person|vigilante|role=sup}}
+		
+		|{{Person|Kong|role=Assistant coach|type=staff}}
+		|{{Person|Izayaki|role=Assistant coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/Asia/Stage_3|text=OWCS Asia Stage 3 Korea|placement=2}}
+}}
+|{{Opponent|ZETA DIVISION
+	|players={{Persons
+		|{{Person|Proper|role=dps|trophies=1}}
+		|{{Person|KNIFE|role=dps}}
+		|{{Person|Mealgaru|role=tank}}
+		|{{Person|Bernar|role=tank}}
+		|{{Person|Shu|role=sup}}
+		|{{Person|Viol2t|role=sup}}
+		
+		|{{Person|Crusty|role=head coach|type=staff|trophies=1}}
+		|{{Person|Twilight|role=coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/Asia/Stage_3|text=OWCS Asia Stage 3 Korea|placement=3}}
+}}
+|{{Opponent|VARREL
+	|players={{Persons
+		|{{Person|Nico|role=dps}}
+		|{{Person|Qki|role=dps}}
+		|{{Person|TOPDRAGON|role=dps}}
+		|{{Person|KSG|role=tank}}
+		|{{Person|Qloud|role=sup}}
+		|{{Person|Sley|role=sup}}
+
+		|{{Person|Pain|role=coach|type=staff}}
+		|{{Person|Dae1|role=coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/Asia/Stage_3|text=OWCS Asia Stage 3 Japan/Pacific|placement=5}}
+}}
+|{{Opponent|Weibo Gaming
+	|players={{Persons
+		|{{Person|Leave|role=dps}}
+		|{{Person|Shy|role=dps}}
+		|{{Person|Guxue|role=tank}}
+		|{{Person|Sunzo|role=tank}}
+		|{{Person|LeeSooMin|role=sup}}
+		|{{Person|MAKA|role=sup}}
+
+		|{{Person|Dongsu|role=Head Coach|type=staff}}
+		|{{Person|Daemin|role=coach|type=staff}}
+		|{{Person|Cogito|role=manager|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/China/Stage_3|placement=1}}
+}}
+|{{Opponent|All Gamers
+	|players={{Persons
+		|{{Person|Ezhan|role=dps}}
+		|{{Person|Alphari|role=dps}}
+		|{{Person|Mag|role=tank}}
+		|{{Person|GAGA|role=tank}}
+		|{{Person|Lengsa|role=sup}}
+		|{{Person|Recall|role=sup}}
+
+		|{{Person|Dreamer|role=Assistant Coach|type=staff}}
+		|{{Person|YoungJin|role=Manager|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/China/Stage_3|placement=2}}
+}}
+|{{Opponent|Dallas Fuel
+	|players={{Persons
+		|{{Person|Kronik|role=dps}}
+		|{{Person|SeonJun|role=dps}}
+		|{{Person|Kellan|role=tank}}
+		|{{Person|Cjay|role=sup}}
+		|{{Person|Lukemino|role=sup}}
+
+		|{{Person|Wheats|role=coach|type=staff}}
+		|{{Person|Yong|role=coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/NA/Stage_3|placement=1}}
+}}
+|{{Opponent|Team Liquid
+	|players={{Persons
+		|{{Person|TR33|role=dps}}
+		|{{Person|zeruhh|role=dps}}
+		|{{Person|Attack|role=tank}}
+		|{{Person|Vega|role=sup}}
+		|{{Person|KIVIS|role=sup}}
+		|{{Person|UltraViolet|role=sup}}
+
+		|{{Person|Casores|role=head coach|type=staff}}
+		|{{Person|Danny|link=Danny (Canadian coach)|role=assistant coach|type=staff}}
+		|{{Person|F4ze|role=coach|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/NA/Stage_3|placement=2}}
+}}
+|{{Opponent|Spacestation Gaming
+	|players={{Persons
+		|{{Person|Sugarfree|role=dps}}
+		|{{Person|Lethal|role=dps}}
+		|{{Person|Infekted|role=tank}}
+		|{{Person|Hawk|role=tank}}
+		|{{Person|Admiral|role=sup}}
+		|{{Person|Galaa|role=sup}}
+
+		|{{Person|ChrisTFer|role=coach|type=staff}}
+		|{{Person|Artemis|role=manager|type=staff}}
+
+		|{{Person|scissors|role=dps|status=sub|played=false}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/NA/Stage_3|placement=3}}
+}}
+|{{Opponent|Twisted Minds
+	|players={{Persons
+		|{{Person|Quartz|role=dps|trophies=1}}
+		|{{Person|Youbi|role=dps|trophies=1}}
+		|{{Person|JaeWoo|role=dps}}
+		|{{Person|TVNT|role=tank|trophies=1}}
+		|{{Person|KSAA|role=tank}}
+		|{{Person|FunnyAstro|role=sup|trophies=1}}
+		|{{Person|Simple|role=sup|trophies=1}}
+	
+		|{{Person|Cointree|role=Manager|type=staff|trophies=1}}
+		|{{Person|Ammar|role=Manager|type=staff|trophies=1}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/EMEA/Stage_3|placement=1}}
+}}
+|{{Opponent|Team Peps
+	|players={{Persons
+		|{{Person|Rav|role=dps}}
+		|{{Person|Xzodyal|role=dps}}
+		|{{Person|KroxZ|role=tank}}
+		|{{Person|WillyS|role=tank}}
+		|{{Person|FDGod|role=sup}}
+		|{{Person|Xerion|role=sup}}
+		
+		|{{Person|LeRenegat|role=Head Coach|type=staff}}
+		|{{Person|SoOn|role=Coach|type=staff}}
+		|{{Person|Søeny|role=Team Manager|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/EMEA/Stage_3|placement=2}}
+}}
+|{{Opponent|TSM
+	|players={{Persons
+		|{{Person|Zorrow|role=dps}}
+		|{{Person|alvicate|role=dps}}
+		|{{Person|GoldenPants|role=tank}}
+		|{{Person|crispy|role=sup}}
+		|{{Person|Khenail|role=sup}}
+
+		|{{Person|Backbone|role=coach|type=staff}}
+		|{{Person|Karma|link=Karma (British manager)|flag=uk|role=Manager|type=staff}}
+	}}
+	|qualification={{Qualification|method=qual|page=Overwatch_Champions_Series/2026/EMEA/Stage_3|placement=3}}
+	|notes={{Notes
+		|{{Notes|[[TSM]] acquire the spot of [[1234]], acquiring their roster. <ref name="TSN aquires 1234">{{cite web|url=https://x.com/TSM/status/2125288346314285333|title=The cavalry's here!|author='''[[TSM]]'''|date=2026-11-24}}</ref>}}
+	}}
+}}
+}}
+
+==Results==
+{{Bracket|Bracket/8L4DSSU8L2DSL1D|id=26WORLDFIN
+
+<!-- Upper Bracket Round 1 -->
+|R1M1={{Match
+    |bestof=3
+    |date=2026-12-02 - 14:30 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Team Liquid}}
+    |opponent2={{TeamOpponent|TSM}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R1M2={{Match
+    |date=2026-12-02 - 12:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Team Peps}}
+    |opponent2={{TeamOpponent|Spacestation Gaming}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R1M3={{Match
+    |date=2026-12-02 - 15:45 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|All Gamers}}
+    |opponent2={{TeamOpponent|ZETA Division}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R1M4={{Match
+    |date=2026-12-02 - 13:15 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Crazy Raccoon}}
+    |opponent2={{TeamOpponent|Varrel}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Upper Bracket Quarterfinals -->
+|R2M1={{Match
+	|bestof=5
+    |date=2026-12-03 - 17:15 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|T1}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M2={{Match
+    |date=2026-12-03 - 15:30 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Weibo Gaming}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M3={{Match
+    |date=2026-12-03 - 13:45 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Twisted Minds}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M4={{Match
+    |date=2026-12-03 - 12:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|Dallas Fuel}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Upper Bracket Semifinals -->
+|R4M1={{Match
+    |date=2026-12-04 - 12:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R4M2={{Match
+    |date=2026-12-04 - 13:45 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Upper Bracket Final -->
+|R6M1={{Match
+    |date=2026-12-06 - 14:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Lower Bracket Round 1 -->
+|R2M5={{Match
+    |bestof=3
+    |date=
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M6={{Match
+    |date=
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M7={{Match
+    |date=
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R2M8={{Match
+    |date=
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Lower Bracket Round 2 -->
+|R3M1={{Match
+    |bestof=5
+    |date=2026-12-04 - 17:20 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R3M2={{Match
+    |date=2026-12-04 - 19:05 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Lower Bracket Quarterfinals -->
+|R4M3={{Match
+    |date=2026-12-05 - 15:30 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+|R4M4={{Match
+    |date=2026-12-05 - 17:15 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Lower Bracket Semifinals -->
+|R5M1={{Match
+    |date=2026-12-05 - 19:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Lower Bracket Final -->
+|R6M2={{Match
+    |date=2026-12-06 - 15:45 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+
+<!-- Grand Final -->
+|R7M1={{Match
+	|bestof=7
+    |date=2026-12-06 - 18:00 {{Abbr/CST}}
+    |twitch=|youtube=|vod=
+    |opponent1={{TeamOpponent|}}
+    |opponent2={{TeamOpponent|}}
+    |map1={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map2={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map3={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map4={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map5={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map6={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |map7={{Map|map=|mode=|score1=|score2=|winner=
+        |t1b1=|t2b1=|banstart=}}
+    |mvp=
+    }}
+}}
+
+==Broadcast==
+===Streams===
+{{Streams|title=
+|lang1=usuk|youtube1=@ow_esports|twitch1=ow_esports|tiktok1=@overwatchesports
+|lang2=cn|bilibili2=23612045|douyu2=945572|huya2=660128|douyin2=1802198540
+|lang3=jp|youtube3=@ow_esports_jp|twitch3=ow_esports_jp
+|lang4=kr|soop4=owesportskr
+}}
+
+===Talent===
+{{Tabs dynamic|name1=English Broadcast|name2=Chinese Broadcast|name3=Japanese Broadcast|name4=Korean Broadcast}}
+{{tabs dynamic/tab|1}}
+====English Broadcast====
+{{box|start|padding=1em}}
+{{BroadcasterCard|lang=English
+|position=Host
+|b1=Soe
+|b2=Ash
+}}
+{{BroadcasterCard|lang=English
+|position=Interviewer
+|b1=Danny Lim
+|b2=Gavin
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard|lang=English
+|position=Commentator
+|b1=Reinforce
+|b2=Mr X
+|b3=Jaws
+|b4=Gottmoxi
+|b5=JAKE
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard|lang=English
+|position=Observer Director
+|b1=
+}}
+{{BroadcasterCard|lang=English
+|position=Observer
+|b1=
+|b2=
+|b3=
+|b4=
+}}
+{{box|end|padding=1em}}
+{{tabs dynamic/tab|2}}
+
+====Chinese Broadcast====
+{{box|start|padding=1em}}
+{{BroadcasterCard|lang=Chinese
+|position=Host
+|b1=Chixiaotu
+|b2=Wendy Lee
+|b3=Xiaozi|b3flag=cn|b3name=
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard|lang=Chinese
+|position=Commentator
+|b1=Ashi
+|b2=Time
+|b3=Muzi
+|b4=Chen
+|b5=XiaoDou
+|b6=G1nga
+|b7=9duo
+|b8=Creed
+}}
+{{box|end|padding=1em}}
+{{tabs dynamic/tab|3}}
+
+====Japanese Broadcast====
+{{BroadcasterCard|lang=Japanese
+|position=Commentator
+|b1=Aojiru
+|b2=Oyatsu
+|b3=ITOMA
+|b4=gappo3
+|b5=hoshimi
+|b6=MIMOZA
+}}
+{{tabs dynamic/tab|4}}
+
+====Korean Broadcast====
+{{BroadcasterCard|lang=Korean
+|position=Commentator
+|b1=Sim Ji-soo
+|b2=AKaros
+|b3=Strings
+|b4=ChangSik
+|b5=Park Han-eol
+|b6=Aid
+}}
+{{tabs dynamic/tab|5}}
+{{tabs dynamic/end}}
+
+==Additional Information==
+===Ban Statistics===
+{{box|start|padding=2em}}
+{{HeroBanStats
+|tournament1=Overwatch_Champions_Series/2026/World_Finals}}
+{{box|end|padding=2em}}
+
+===Country Representation===
+{{Country representation}}
+
+===Media===
+{{Event media}}
+
+==References==
+{{Reflist}}
+
+{{Overwatch Champions Series navbox}}
