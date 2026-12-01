@@ -190,15 +190,99 @@
 
   /* ----------------------------------------------------------- pieces */
   const code = (t) => (P.team(t.id || "") || {}).code || P.teamCode(t.name);
+  /* Logos. A team's badge is its own logo file. A full-colour square
+     logo (the org's site icon) fills the badge edge to edge; a mark cut
+     from the broadcast HUD is white on transparency and sits on a dark
+     plate. Each badge, the Next-up card's wash and the win-chance bar
+     take their colour from the logo itself: the dominant colour of its
+     pixels, read once in a canvas. A logo with no colour in it (a white
+     or black mark) gets no colour, so the plate stays neutral — the page
+     never invents a team colour. */
+  const BAD_LOGOS = {
+    /* The registry's file is a crop of the broadcast scoreboard (the
+       "S" of the score and a stray portrait), not Team Peps' mark. */
+    "team-peps": true,
+  };
+  const logoOf = (t) => {
+    const reg = t && t.id && P.team(t.id);
+    return reg && reg.logoUrl && !BAD_LOGOS[t.id] ? reg.logoUrl : null;
+  };
+  const LOOK = new Map();          // logo url -> { color: "rgb()" | null, square: bool }
+  const pending = new Set();
+  function sampleLogo(url) {
+    if (LOOK.has(url) || pending.has(url)) return;
+    pending.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      pending.delete(url);
+      let look = { color: null, square: false };
+      try {
+        const n = 40, c = document.createElement("canvas");
+        c.width = c.height = n;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0, n, n);
+        const d = g.getImageData(0, 0, n, n).data;
+        const at = (x, y) => d[(y * n + x) * 4 + 3];
+        look.square = [at(0, 0), at(n - 1, 0), at(0, n - 1), at(n - 1, n - 1)].every((a) => a > 245) &&
+          img.naturalWidth === img.naturalHeight;
+        /* the most common saturated hue, averaged over its own pixels */
+        const bins = new Map();
+        let opaque = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 200) continue;
+          opaque += 1;
+          const r = d[i], gg = d[i + 1], b = d[i + 2];
+          const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+          if (mx - mn < 60 || mx < 60) continue;
+          let h = mx === r ? ((gg - b) / (mx - mn)) % 6 : mx === gg ? (b - r) / (mx - mn) + 2 : (r - gg) / (mx - mn) + 4;
+          h = Math.floor(((h * 60 + 360) % 360) / 20);
+          const e = bins.get(h) || { n: 0, r: 0, g: 0, b: 0 };
+          e.n += 1; e.r += r; e.g += gg; e.b += b;
+          bins.set(h, e);
+        }
+        const top = Array.from(bins.values()).sort((x, y) => y.n - x.n)[0];
+        if (top && opaque && top.n / opaque > 0.04) {
+          look.color = "rgb(" + Math.round(top.r / top.n) + "," + Math.round(top.g / top.n) + "," + Math.round(top.b / top.n) + ")";
+        }
+      } catch (e) { /* a tainted or odd image keeps the neutral plate */ }
+      LOOK.set(url, look);
+      paint();
+    };
+    img.onerror = () => { pending.delete(url); LOOK.set(url, { color: null, square: false }); };
+    img.src = url;
+  }
+  const lookOf = (t) => { const u = logoOf(t); return (u && LOOK.get(u)) || { color: null, square: false }; };
+  const colorOf = (t) => lookOf(t).color;
+  /* Colour the badges and bars already on screen once a logo is read. */
+  function paint() {
+    if (!host) return;
+    host.querySelectorAll("[data-logo]").forEach((el) => {
+      const look = LOOK.get(el.dataset.logo);
+      if (!look) return;
+      if (look.color) el.style.setProperty("--tc", look.color);
+      el.classList.toggle("is-square", look.square);
+    });
+    const hero = host.querySelector(".wf-hero");
+    if (hero) {
+      ["a", "b"].forEach((k) => {
+        const u = hero.dataset["logo" + k.toUpperCase()];
+        const look = u && LOOK.get(u);
+        if (look && look.color) { hero.style.setProperty("--c" + k, look.color); hero.style.setProperty("--t" + k, look.color); }
+      });
+    }
+  }
   function badge(t, size) {
     const cls = "wf-lg" + (size ? " wf-lg--" + size : "");
     if (!t) return '<span class="' + cls + ' wf-lg--tbd" aria-hidden="true"><b>?</b></span>';
-    const reg = t.id && P.team(t.id);
-    const hue = P.teamHue ? P.teamHue(t.id || t.key) : 220;
-    const inner = reg && reg.logoUrl
-      ? '<img src="' + esc(reg.logoUrl) + '" alt=""' + (size === "xl" ? "" : ' loading="lazy"') + ' decoding="async" data-px="48" data-fallback="' + esc(code(t)) + '">'
-      : "<b>" + esc(code(t)) + "</b>";
-    return '<span class="' + cls + '" style="--hue:' + hue + '" aria-hidden="true">' + inner + "</span>";
+    const url = logoOf(t);
+    if (!url) return '<span class="' + cls + ' wf-lg--mono" aria-hidden="true"><b>' + esc(code(t)) + "</b></span>";
+    sampleLogo(url);
+    const look = LOOK.get(url);
+    return '<span class="' + cls + (look && look.square ? " is-square" : "") + '" data-logo="' + esc(url) + '"' +
+      (look && look.color ? ' style="--tc:' + look.color + '"' : "") + ' aria-hidden="true">' +
+      '<img src="' + esc(url) + '" alt=""' + (size === "xl" ? "" : ' loading="lazy"') + ' decoding="async" data-px="48" data-fallback="' +
+      esc(code(t)) + '"></span>';
   }
   const rankChip = (t) => {
     const r = rankOf(t);
@@ -311,12 +395,15 @@
       (c.perMap ? " per map" : "") + "</small></div><div>" + (100 - Math.round(c.p * 100)) + "%<small>" + esc(b.name) + " win chance" +
       (c.perMap ? " per map" : "") + '</small></div></div><div class="wf-tug" role="img" aria-label="' +
       esc(a.name + " " + Math.round(c.p * 100) + "%, " + b.name + " " + (100 - Math.round(c.p * 100)) + "%") + '"><i class="wf-tug__a" style="width:' +
-      (c.p * 100).toFixed(1) + '%;--hue:' + P.teamHue(a.id) + '"></i><i class="wf-tug__b" style="--hue:' + P.teamHue(b.id) + '"></i></div></div>'
+      (c.p * 100).toFixed(1) + '%"></i><i class="wf-tug__b"></i></div></div>'
       : a && b ? '<p class="wf-odds__none small dim">' + (modelState === "loading" || modelState === "idle" ? "Working out the odds…"
         : modelState === "failed" ? "The power model could not load, so there are no odds."
         : "No win chance: " + esc([a, b].filter((s) => !rankOf(s)).map((s) => s.name).join(" and ")) + " has no rated maps in the spreadsheet.") + "</p>" : "";
     const watch = (m.streams || [])[0];
-    return '<section class="wf-hero" aria-labelledby="wf-hero-h" style="--ha:' + (a ? P.teamHue(a.id || a.key) : 220) + ";--hb:" + (b ? P.teamHue(b.id || b.key) : 220) + '">' +
+    const heroStyle = [colorOf(a) ? "--ca:" + colorOf(a) + ";--ta:" + colorOf(a) : "",
+      colorOf(b) ? "--cb:" + colorOf(b) + ";--tb:" + colorOf(b) : ""].filter(Boolean).join(";");
+    return '<section class="wf-hero" aria-labelledby="wf-hero-h"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
+      (logoOf(b) ? ' data-logo-b="' + esc(logoOf(b)) + '"' : "") + (heroStyle ? ' style="' + heroStyle + '"' : "") + ">" +
       '<div class="wf-hero__tag"><span class="wf-pill' + (live ? " is-live" : "") + '"><i aria-hidden="true"></i>' + (live ? "Live now" : "Next up") + "</span>" +
       '<span id="wf-hero-h">World Finals · ' + esc(event().location || "") + "</span></div>" +
       '<div class="wf-vs">' + plate(a, "a") + '<div class="wf-mid"><p class="wf-mid__v" aria-hidden="true">VS</p>' +

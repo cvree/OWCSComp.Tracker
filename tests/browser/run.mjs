@@ -768,7 +768,10 @@ scenario("world finals: the day before, the match centre leads Matches with the 
     check(await hero.locator(".wf-form i").count() >= 2, "both sides show recent form");
     await t.page.waitForFunction(() => Array.from(document.querySelectorAll(".wf-hero .wf-lg img")).every((e) => e.complete), null, { timeout: 15000 });
     const logos = await hero.locator(".wf-side .wf-lg img").evaluateAll((els) => els.map((e) => e.naturalWidth > 0));
-    check(logos.length === 2 && logos.every(Boolean), "both team logos load from the team's own file");
+    const marks = await hero.locator(".wf-side .wf-lg").count();
+    const monos = await hero.locator(".wf-side .wf-lg--mono").count();
+    check(marks === 2 && logos.length + monos === 2 && logos.every(Boolean),
+      "each side shows its own logo file, or its initials where the tracker has no accurate logo (" + logos.length + " logos, " + monos + " initials)");
     await t.shot("finals-next-up");
   });
 
