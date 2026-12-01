@@ -25,9 +25,9 @@
        model the Tiers and Versus pages use. A team the spreadsheet never
        rated says "Not rated yet" and its series gets no odds;
      * where the winner and the loser of each series go next is printed
-       only when the schedule data says so (a row's winTo / loseTo). The
-       Liquipedia import does not carry the bracket's routing yet, so
-       until it does every card says the route is not published.
+       only when the schedule data says so (a row's winTo / loseTo), which
+       the Liquipedia importer reads off the bracket's rounds; a round
+       name, never a guessed opponent.
 
    The power model needs the spreadsheet (assets/data/sheet_tiers.v1.js,
    about 1.2 MB), so it is loaded only when this tab is opened. The page
@@ -203,9 +203,15 @@
        "S" of the score and a stray portrait), not Team Peps' mark. */
     "team-peps": true,
   };
+  /* Teams the schedule names but the registry does not hold yet: their
+     official mark, kept beside the others (assets/img/teams/<dir>/, with
+     a logo.source.json naming where it came from). */
+  const EXTRA_LOGOS = { "raw:TSM": "assets/img/teams/tsm/logo.png" };
   const logoOf = (t) => {
-    const reg = t && t.id && P.team(t.id);
-    return reg && reg.logoUrl && !BAD_LOGOS[t.id] ? reg.logoUrl : null;
+    if (!t) return null;
+    const reg = t.id && P.team(t.id);
+    if (reg && reg.logoUrl && !BAD_LOGOS[t.id]) return reg.logoUrl;
+    return EXTRA_LOGOS[t.key] || null;
   };
   const LOOK = new Map();          // logo url -> { color: "rgb()" | null, square: bool }
   const pending = new Set();
@@ -216,7 +222,7 @@
     img.decoding = "async";
     img.onload = () => {
       pending.delete(url);
-      let look = { color: null, square: false };
+      let look = { color: null, square: false, dark: false };
       try {
         const n = 40, c = document.createElement("canvas");
         c.width = c.height = n;
@@ -224,23 +230,31 @@
         g.drawImage(img, 0, 0, n, n);
         const d = g.getImageData(0, 0, n, n).data;
         const at = (x, y) => d[(y * n + x) * 4 + 3];
-        look.square = [at(0, 0), at(n - 1, 0), at(0, n - 1), at(n - 1, n - 1)].every((a) => a > 245) &&
+        /* a square tile (an app icon, even with rounded corners): opaque
+           along the middle of all four edges */
+        const mid = Math.floor(n / 2);
+        look.square = [at(mid, 0), at(mid, n - 1), at(0, mid), at(n - 1, mid)].every((a) => a > 245) &&
           img.naturalWidth === img.naturalHeight;
         /* the most common saturated hue, averaged over its own pixels */
         const bins = new Map();
-        let opaque = 0;
+        let opaque = 0, lum = 0;
         for (let i = 0; i < d.length; i += 4) {
           if (d[i + 3] < 200) continue;
           opaque += 1;
+          lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
           const r = d[i], gg = d[i + 1], b = d[i + 2];
           const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
-          if (mx - mn < 60 || mx < 60) continue;
+          /* a colour, not a grey: saturated relative to its own brightness,
+             so a deep navy counts and white, black and greys do not */
+          if (mx < 40 || (mx - mn) / mx < 0.35 || mx - mn < 24) continue;
           let h = mx === r ? ((gg - b) / (mx - mn)) % 6 : mx === gg ? (b - r) / (mx - mn) + 2 : (r - gg) / (mx - mn) + 4;
           h = Math.floor(((h * 60 + 360) % 360) / 20);
           const e = bins.get(h) || { n: 0, r: 0, g: 0, b: 0 };
           e.n += 1; e.r += r; e.g += gg; e.b += b;
           bins.set(h, e);
         }
+        /* a black mark on transparency (TSM) would vanish on a dark plate */
+        look.dark = !look.square && opaque > 0 && lum / opaque < 60;
         const top = Array.from(bins.values()).sort((x, y) => y.n - x.n)[0];
         if (top && opaque && top.n / opaque > 0.04) {
           look.color = "rgb(" + Math.round(top.r / top.n) + "," + Math.round(top.g / top.n) + "," + Math.round(top.b / top.n) + ")";
@@ -262,6 +276,7 @@
       if (!look) return;
       if (look.color) el.style.setProperty("--tc", look.color);
       el.classList.toggle("is-square", look.square);
+      el.classList.toggle("is-darkmark", look.dark);
     });
     const hero = host.querySelector(".wf-hero");
     if (hero) {
@@ -279,7 +294,7 @@
     if (!url) return '<span class="' + cls + ' wf-lg--mono" aria-hidden="true"><b>' + esc(code(t)) + "</b></span>";
     sampleLogo(url);
     const look = LOOK.get(url);
-    return '<span class="' + cls + (look && look.square ? " is-square" : "") + '" data-logo="' + esc(url) + '"' +
+    return '<span class="' + cls + (look && look.square ? " is-square" : "") + (look && look.dark ? " is-darkmark" : "") + '" data-logo="' + esc(url) + '"' +
       (look && look.color ? ' style="--tc:' + look.color + '"' : "") + ' aria-hidden="true">' +
       '<img src="' + esc(url) + '" alt=""' + (size === "xl" ? "" : ' loading="lazy"') + ' decoding="async" data-px="48" data-fallback="' +
       esc(code(t)) + '"></span>';
@@ -296,12 +311,17 @@
     return '<span class="wf-form" role="img" aria-label="Last ' + f.length + " series, newest first: " + s.split("").join(" ") + '">' +
       f.map((x) => '<i class="' + (x.w ? "w" : "l") + '" aria-hidden="true">' + (x.w ? "W" : "L") + "</i>").join("") + "</span>";
   };
+  /* Where the winner and the loser go: read off the bracket by the
+     Liquipedia importer (pipeline/liquipedia_schedule.bracket_routes). */
+  const dest = (to) => (to === "Eliminated" ? "out of the event" : to === "Champion" ? "World Champion" : to === "Runner-up" ? "runner-up" : to);
   const routeText = (m) => {
     if (m.winTo || m.loseTo) {
-      return (m.winTo ? "<span><b>Win</b> " + esc(m.winTo) + "</span>" : "") + (m.loseTo ? "<span><b>Lose</b> " + esc(m.loseTo) + "</span>" : "");
+      return (m.winTo ? '<span class="wf-route wf-route--win"><b>Win</b> → ' + esc(dest(m.winTo)) + "</span>" : "") +
+        (m.loseTo ? '<span class="wf-route wf-route--lose"><b>Lose</b> → ' + esc(dest(m.loseTo)) + "</span>" : "");
     }
     return '<span class="dim">Where the winner and loser go next is not published yet</span>';
   };
+  const roundOf = (m) => (m.round && m.round !== "Results" && m.round !== "Match" ? m.round : "");
   const boText = (m) => (m.bestOf ? "Best of " + m.bestOf : "Format TBA");
 
   function pickControl(m, big) {
@@ -405,7 +425,7 @@
     return '<section class="wf-hero" aria-labelledby="wf-hero-h"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
       (logoOf(b) ? ' data-logo-b="' + esc(logoOf(b)) + '"' : "") + (heroStyle ? ' style="' + heroStyle + '"' : "") + ">" +
       '<div class="wf-hero__tag"><span class="wf-pill' + (live ? " is-live" : "") + '"><i aria-hidden="true"></i>' + (live ? "Live now" : "Next up") + "</span>" +
-      '<span id="wf-hero-h">World Finals · ' + esc(event().location || "") + "</span></div>" +
+      '<span id="wf-hero-h">World Finals' + (roundOf(m) ? " · " + esc(roundOf(m)) : "") + " · " + esc(event().location || "") + "</span></div>" +
       '<div class="wf-vs">' + plate(a, "a") + '<div class="wf-mid"><p class="wf-mid__v" aria-hidden="true">VS</p>' +
       '<div class="wf-clock" id="wf-clock" aria-live="off"></div>' +
       '<p class="wf-mid__when">' + (t != null ? esc((F_DAY ? F_DAY.format(new Date(t)) : "") + " · " + fTime(t) + " " + tz(t)) : "Time TBA") + "</p></div>" +
@@ -430,7 +450,7 @@
     return '<article class="wf-m' + (mine ? " is-mine" : "") + (isLive(m, now) ? " is-live" : "") + '" id="wf-' + esc(m.id) + '" data-match="' + esc(m.id) + '">' +
       (mine ? '<span class="wf-m__flag">Your team</span>' : "") +
       '<div class="wf-m__t">' + (t != null ? "<b>" + esc(fTime(t)) + "</b><small>" + esc(tz(t)) + "</small>" : "<b>TBA</b>") +
-      "<small>" + esc(m.bestOf ? "Bo" + m.bestOf : "Format TBA") + "</small>" + (isLive(m, now) ? '<span class="wf-pill is-live"><i aria-hidden="true"></i>Live</span>' : "") + "</div>" +
+      "<small>" + esc(m.bestOf ? "Bo" + m.bestOf : "Format TBA") + "</small>" + (roundOf(m) ? '<small class="wf-m__round">' + esc(roundOf(m)) + "</small>" : "") + (isLive(m, now) ? '<span class="wf-pill is-live"><i aria-hidden="true"></i>Live</span>' : "") + "</div>" +
       '<div class="wf-m__pair">' + tm(a, false, c ? c.p : null) + '<span class="wf-m__x" aria-hidden="true">VS</span>' + tm(b, true, c ? 1 - c.p : null) + "</div>" +
       '<div class="wf-m__side">' + pickControl(m, false) + '<p class="wf-m__route small">' + routeText(m) + "</p></div></article>";
   }

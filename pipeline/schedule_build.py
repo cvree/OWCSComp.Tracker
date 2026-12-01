@@ -502,6 +502,11 @@ def assign_dates(matches: list[dict], events: dict, cfg: dict, sched: dict) -> N
         if m.get("date"):
             m.setdefault("dateFrom", "liquipedia-day")
             continue
+        if m.get("source") == "liquipedia" and m["id"].startswith("xl-"):
+            # A series Liquipedia lists without a day has no published day:
+            # the event's first day would be a guess dressed as a fact.
+            m["date"], m["dateFrom"] = None, None
+            continue
         pd = (((cfg.get("stages") or {}).get(m["event"]) or {}).get("phaseDates") or {}).get(m["phase"]) or {}
         if m.get("day") is not None and str(m["day"]) in pd:
             m["date"], m["dateFrom"] = pd[str(m["day"])], "published-day"
@@ -717,7 +722,10 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
         rnd = lp_round(x)
         day = lp_day(x)
         cl = classify(rnd or x.get("section") or "")
-        pool = by_event.get(key, [])
+        # Only the sheet's own cards (and config's) are slots to join onto:
+        # a match Liquipedia itself added earlier in this loop is a series
+        # of its own, never an empty slot for the next one in its round.
+        pool = [m for m in by_event.get(key, []) if m.get("source") != "liquipedia" or not m["id"].startswith("xl-")]
         covered = any(m.get("source") == "sheet" for m in pool)
         hit = None
 
@@ -789,6 +797,12 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
              "source": "liquipedia", "startsAt": x.get("startsAt"), "date": x.get("date"),
              "dateFrom": "liquipedia" if x.get("startsAt") else ("liquipedia-day" if x.get("date") else None),
              "streams": x.get("streams") or None, "wiki": x.get("url")}
+        # Where the winner and loser go next, when the importer could read
+        # it off the bracket (liquipedia_schedule.bracket_routes).
+        if x.get("winTo"):
+            m["winTo"] = x["winTo"]
+        if x.get("loseTo"):
+            m["loseTo"] = x["loseTo"]
         matches.append(m)
         by_event.setdefault(key, []).append(m)
     return {"fetchedAt": lp.get("fetchedAt"), "pages": len(lp.get("pages") or []),

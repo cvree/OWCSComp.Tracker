@@ -1,7 +1,6 @@
 {
- "source": "Official OWCS broadcast graphics (HUD team plate)",
- "sourceKind": "broadcast-hud",
- "video": "2831815423",
- "method": "median of the team's HUD logo plate over every indexed frame; dark mark kept, redrawn white on transparency",
- "recordedAt": "2026-10-30T19:47:04+00:00"
+ "source": "https://cdn.prod.website-files.com/64bf6e8cda9043babe7ca006/6565ddb4130fe65e888e8794_webclip.png",
+ "sourceKind": "official-website",
+ "method": "org's own published image, padded square and resized to 256px",
+ "recordedAt": "2026-12-01T23:38:05+00:00"
 }

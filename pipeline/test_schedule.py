@@ -479,6 +479,41 @@ def test_best_of_carries() -> None:
     check("a printed format is kept as printed", bo.get(1) == 3)
 
 
+def test_bracket_routes() -> None:
+    print("a bracket's round labels and where each winner and loser go:")
+    m = lambda key, extra="": (f"|{key}={{{{Match|opponent1={{{{TeamOpponent|a}}}}|opponent2={{{{TeamOpponent|b}}}}"
+                               f"|date=December 2, 2026 - 12:00 {{{{Abbr/CST}}}}{extra}}}}}\n")
+    page = ("{{Bracket|Bracket/8L4DSSU8L2DSL1D|id=TEST\n"
+            "<!-- Upper Bracket Round 1 -->\n" + "".join(m(f"R1M{i}") for i in range(1, 5)) +
+            "<!-- Upper Bracket Quarterfinals -->\n" + "".join(m(f"R2M{i}") for i in range(1, 5)) +
+            "<!-- Upper Bracket Semifinals -->\n" + m("R4M1") + m("R4M2") +
+            "<!-- Upper Bracket Final -->\n" + m("R6M1") +
+            "<!-- Lower Bracket Round 1 -->\n" + "".join(m(f"R2M{i}") for i in range(5, 9)) +
+            "<!-- Lower Bracket Round 2 -->\n" + m("R3M1") + m("R3M2") +
+            "<!-- Lower Bracket Quarterfinals -->\n" + m("R4M3") + m("R4M4") +
+            "<!-- Lower Bracket Semifinals -->\n" + m("R5M1") +
+            "<!-- Lower Bracket Final -->\n" + m("R6M2") +
+            "<!-- Grand Final -->\n" + m("R7M1") + "}}\n")
+    rows = {r["key"]: r for r in LQ.parse_page(page, "Overwatch Champions Series/2026/World Finals",
+                                               "international/world-finals", "https://liquipedia.net/overwatch")}
+    check("the skeleton's comment names the round", rows["R1M1"]["round"] == "Upper Round 1"
+          and rows["R2M5"]["round"] == "Lower Round 1" and rows["R7M1"]["round"] == "Grand Final")
+    check("an upper winner moves up a round", rows["R1M1"]["winTo"] == "Upper Quarterfinals")
+    check("upper round 1 and quarterfinal losers both drop to lower round 1",
+          rows["R1M2"]["loseTo"] == "Lower Round 1" and rows["R2M3"]["loseTo"] == "Lower Round 1")
+    check("semifinal losers drop to the first lower round with room",
+          rows["R4M1"]["loseTo"] == "Lower Quarterfinals")
+    check("the upper final's loser drops to the lower final", rows["R6M1"]["loseTo"] == "Lower Final")
+    check("a lower loser is out; the last rounds meet in the Grand Final",
+          rows["R3M1"]["loseTo"] == "Eliminated" and rows["R6M2"]["winTo"] == "Grand Final"
+          and rows["R6M1"]["winTo"] == "Grand Final")
+    check("the Grand Final crowns a champion", rows["R7M1"]["winTo"] == "Champion" and rows["R7M1"]["loseTo"] == "Runner-up")
+    single = LQ.parse_page("{{Bracket|Bracket/4|id=X\n<!-- Semifinals -->\n" + m("R1M1") + m("R1M2") +
+                           "<!-- Grand Final -->\n" + m("R2M1") + "}}", "x", None, "https://liquipedia.net/overwatch")
+    check("single elimination: a semifinal loser is out",
+          single[0]["loseTo"] == "Eliminated" and single[0]["winTo"] == "Grand Final")
+
+
 def main() -> int:
     test_classify()
     test_export()
@@ -487,6 +522,7 @@ def main() -> int:
     season_dependent(test_merge_real_pages)
     test_played_dates()
     test_best_of_carries()
+    test_bracket_routes()
     test_reproducible()
     if WARNS:
         print(f"\n{len(WARNS)} WARNING(S): no longer true of the live season — update or retire these checks:")

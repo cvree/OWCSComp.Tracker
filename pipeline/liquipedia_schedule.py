@@ -19,7 +19,11 @@ How (config/liquipedia.json has every knob and the API terms it keeps):
      (action=query&prop=revisions — never action=parse);
   4. parse every {{Match ...}} — both opponents, the date and its time
      zone, best-of, score, finished, streams — and the round header the
-     enclosing {{Bracket}} or {{Matchlist}} gives it;
+     enclosing {{Bracket}} or {{Matchlist}} gives it (or, failing that,
+     the round label Liquipedia's bracket skeleton writes as a comment,
+     <!-- Upper Bracket Quarterfinals -->);
+  4b. for a bracket, work out where each round's winner and loser go
+     next (bracket_routes) and write it on every match as winTo/loseTo;
   5. write the file only when its content changed.
 
 No network here? `--offline FILE` parses a saved wikitext page instead,
@@ -234,6 +238,96 @@ def section_of(text: str, at: int) -> str | None:
     return heads[-1].group(2).strip() if heads else None
 
 
+ROUND_WORDS = re.compile(r"bracket|final|round|quarter|semi|third|decider", re.I)
+
+
+def comment_round(text: str, lo: int, hi: int) -> str | None:
+    """The round label of Liquipedia's bracket skeleton — the last
+    <!-- Upper Bracket Round 1 --> comment between lo and hi — tidied to
+    'Upper Round 1'. A comment that names no round is not one."""
+    found = [c.strip() for c in re.findall(r"<!--\s*(.*?)\s*-->", text[lo:hi], re.S)]
+    found = [c for c in found if c and len(c) < 60 and ROUND_WORDS.search(c)]
+    if not found:
+        return None
+    return re.sub(r"\b(Upper|Lower)\s+Bracket\b", r"\1", found[-1]).strip()
+
+
+def _round_no(key: str | None) -> int:
+    m = re.match(r"R(\d+)", key or "")
+    return int(m.group(1)) if m else 0
+
+
+def bracket_routes(rows: list[dict]) -> None:
+    """Where the winner and the loser of each match in one bracket go next.
+
+    Written onto each row as winTo / loseTo (a round name, 'Champion',
+    'Runner-up' or 'Eliminated'), or left unset when the shape is not one
+    this can read with certainty. Rounds come from each row's `round`,
+    in the order their R-numbers run:
+
+      * a winner goes to the next round on its own side; the last upper
+        and the last lower round's winners go to the Grand Final (or win
+        the event when there is no Grand Final);
+      * a lower-bracket loser is eliminated; the Grand Final's loser is
+        the runner-up; with no lower bracket every loser is eliminated;
+      * an upper-bracket loser drops into the first lower round with
+        room for it. Lower round k holds 2 x its matches; the winners of
+        round k-1 fill some of that and dropped teams the rest. A round
+        whose losers would have to be split across two lower rounds gets
+        no loseTo — the bracket template, not this, would know.
+
+    Only a round name, never a particular match or opponent: which lower
+    match a dropped team lands in is the template's business."""
+    if not rows or not all(r.get("round") for r in rows):
+        return
+    rounds: dict[str, list[dict]] = {}
+    for r in rows:
+        rounds.setdefault(r["round"], []).append(r)
+    side = lambda name: ("upper" if name.lower().startswith("upper") else "lower" if name.lower().startswith("lower")
+                         else "final" if "grand final" in name.lower() else "third" if "third" in name.lower() else "main")
+    order = lambda names: sorted(names, key=lambda n: min(_round_no(x.get("key")) for x in rounds[n]))
+    upper = order([n for n in rounds if side(n) == "upper"])
+    lower = order([n for n in rounds if side(n) == "lower"])
+    main = order([n for n in rounds if side(n) == "main"])
+    gf = next((n for n in rounds if side(n) == "final"), None)
+    if not upper and main:            # single elimination
+        upper = main
+    elif main:
+        return                        # a shape this does not know
+    win: dict[str, str] = {}
+    lose: dict[str, str | None] = {}
+    for seq in (upper, lower):
+        for i, n in enumerate(seq):
+            win[n] = seq[i + 1] if i + 1 < len(seq) else (gf or "Champion")
+    for n in lower:
+        lose[n] = "Eliminated"
+    if gf:
+        win[gf], lose[gf] = "Champion", "Runner-up"
+    if not lower:
+        for n in upper:
+            lose[n] = "Eliminated"
+    else:
+        room = []
+        for j, n in enumerate(lower):
+            room.append(2 * len(rounds[n]) - (len(rounds[lower[j - 1]]) if j else 0))
+        j = 0
+        for n in upper:
+            losers = len(rounds[n])
+            while j < len(lower) and room[j] <= 0:
+                j += 1
+            if j < len(lower) and room[j] >= losers:
+                lose[n] = lower[j]
+                room[j] -= losers
+            else:
+                lose[n] = None
+    for n, rs in rounds.items():
+        for r in rs:
+            if win.get(n):
+                r["winTo"] = win[n]
+            if lose.get(n):
+                r["loseTo"] = lose[n]
+
+
 def parse_page(text: str, title: str, event: str | None, wiki: str) -> list[dict]:
     """Every {{Match}} on a page, with its round header."""
     out: list[dict] = []
@@ -243,6 +337,7 @@ def parse_page(text: str, title: str, event: str | None, wiki: str) -> list[dict
     for start, end, body in containers:
         cname, _, named = split_params(body)
         spans.append((start, end, cname, named))
+    boxes: dict[int, list[dict]] = {}      # bracket start -> its matches, for bracket_routes
     for start, end, body in templates(text, r"Match"):
         # The key this match sits under (R1M2= / M3=) and its container.
         cont = next((s for s in spans if s[0] <= start < s[1]), None)
@@ -271,6 +366,8 @@ def parse_page(text: str, title: str, event: str | None, wiki: str) -> list[dict
                             break
             if not header and key == "RxMTP":
                 header = "Third Place Match"
+            if not header and cont[2].lower().startswith("bracket"):
+                header = comment_round(text, cont[0], start)
         if not header and cont:
             title_param = strip_markup(cont[3].get("title"))
             header = title_param or None
@@ -308,6 +405,10 @@ def parse_page(text: str, title: str, event: str | None, wiki: str) -> list[dict
             "bestOf": bo, "startsAt": starts, "date": day, "finished": finished,
             "streams": streams or None,
         })
+        if cont and cont[2].lower().startswith("bracket"):
+            boxes.setdefault(cont[0], []).append(out[-1])
+    for rows in boxes.values():
+        bracket_routes(rows)
     return out
 
 

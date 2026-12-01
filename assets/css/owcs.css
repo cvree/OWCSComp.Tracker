@@ -4337,13 +4337,18 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
   --s: 40px; --tc: var(--s3);
   position: relative; flex: 0 0 auto; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .22);
   display: grid; place-items: center; overflow: hidden;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 70%, #fff 6%), color-mix(in srgb, var(--tc) 60%, #000));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, var(--line-3)), 0 2px 10px color-mix(in srgb, var(--tc) 35%, transparent);
+  /* a dark plate lit by the logo's own colour, so a coloured mark keeps
+     its contrast (VARREL's gold, T1's red) */
+  background: radial-gradient(120% 120% at 30% 15%, color-mix(in srgb, var(--tc) 30%, var(--s2)), color-mix(in srgb, var(--tc) 12%, var(--well)) 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, var(--line-3)), 0 2px 12px color-mix(in srgb, var(--tc) 35%, transparent);
 }
 .wf-lg img, .wf-lg svg { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
 /* A full-colour square logo is the badge: edge to edge, nothing behind it. */
 .wf-lg.is-square { background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 2px 10px color-mix(in srgb, var(--tc) 35%, transparent); }
-.wf-lg.is-square img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.wf-lg.is-square img { width: 100%; height: 100%; object-fit: cover; filter: none; transform: scale(1.04); }
+/* A black mark (TSM) sits on a bone plate, the way the org prints it. */
+.wf-lg.is-darkmark { background: var(--bone); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2), 0 2px 10px rgba(0, 0, 0, .35); }
+.wf-lg.is-darkmark img { filter: none; }
 .wf-lg b { font: 800 calc(var(--s) * .36)/1 var(--f-display); color: var(--tx); letter-spacing: .01em; }
 .wf-lg--tbd { background: repeating-linear-gradient(135deg, var(--s3) 0 6px, var(--s1) 6px 12px); box-shadow: inset 0 0 0 1px var(--line-2); }
 .wf-lg--tbd b { color: var(--tx-3); }
@@ -4448,7 +4453,7 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
 .wf-dayhead h3 { font: 800 clamp(1.4rem, 3vw, 2rem)/1 var(--f-display); text-transform: uppercase; }
 .wf-dayhead b { color: var(--tx); }
 
-.wf-m { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(360px, 36%); gap: var(--s-3) var(--s-6); align-items: center;
+.wf-m { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(380px, 38%); gap: var(--s-3) var(--s-6); align-items: center;
   margin-bottom: var(--s-3); padding: var(--s-5) var(--s-6); border: 1px solid var(--line); border-radius: var(--r-4); background: var(--s1);
   scroll-margin-top: calc(var(--wf-top) + 90px); }
 .wf-m.is-mine { border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel); }
@@ -4472,17 +4477,21 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
 .wf-tm--tbd .wf-tm__name { color: var(--tx-3); font-weight: 500; font-style: italic; }
 .wf-m__side { display: grid; gap: var(--s-2); justify-items: end; align-self: center; padding-left: var(--s-6); border-left: 1px solid var(--line); }
 .wf-m__side .wf-who__row { justify-content: flex-end; flex-wrap: nowrap; }
+.wf-m__side .wf-who__q { flex: 1 0 100%; text-align: right; margin-bottom: -2px; }
+.wf-m__side .wf-who__row { flex-wrap: wrap; }
 .wf-m__side .wf-pick { white-space: nowrap; }
-.wf-m__route { margin: 0; text-align: right; color: var(--tx-2); }
-.wf-m__route span { margin-left: var(--s-2); }
+.wf-m__route { margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px var(--s-3); color: var(--tx-2); }
 .wf-m__route b { color: var(--tx); }
+.wf-route { white-space: nowrap; }
+.wf-route--lose b { color: var(--tx-2); }
+.wf-m__t .wf-m__round { color: var(--tx); font-weight: 600; white-space: nowrap; }
 .wf-foot { margin-top: var(--s-6); max-width: 80ch; }
 @media (max-width: 1100px) {
   .wf-m { grid-template-columns: 72px minmax(0, 1fr); padding: var(--s-5); }
   .wf-m__side { grid-column: 1 / -1; justify-items: center; padding: var(--s-4) 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .wf-m__side .wf-who__row { justify-content: center; }
-  .wf-m__route { text-align: center; }
-  .wf-m__route span { margin: 0 var(--s-2) 0 0; }
+  .wf-m__side .wf-who__q { text-align: center; }
+  .wf-m__route { justify-content: center; }
 }
 @media (max-width: 640px) {
   .wf-vs { grid-template-columns: minmax(0, 1fr); }
@@ -4497,7 +4506,8 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
   .wf-tm, .wf-tm:not(.wf-tm--r) { flex-direction: row; text-align: left; }
   .wf-tm:not(.wf-tm--r) .wf-tm__meta { justify-content: flex-start; }
   .wf-m__side { justify-items: stretch; }
-  .wf-m__route { text-align: left; }
+  .wf-m__route { justify-content: flex-start; }
+  .wf-m__side .wf-who__q { text-align: left; }
   .wf-who__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .wf-who__q { grid-column: 1 / -1; }
   .wf-pick { white-space: normal; }

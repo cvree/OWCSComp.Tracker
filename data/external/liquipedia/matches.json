@@ -15157,9 +15157,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Round 1",
    "order": 1,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15167,7 +15168,8 @@
    "streams": null,
    "teamA": "Team Liquid",
    "teamB": "TSM",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Quarterfinals"
   },
   {
    "bestOf": null,
@@ -15175,9 +15177,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Round 1",
    "order": 2,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15185,7 +15188,8 @@
    "streams": null,
    "teamA": "Team Peps",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Quarterfinals"
   },
   {
    "bestOf": null,
@@ -15193,9 +15197,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Lower Round 1",
    "order": 3,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15203,7 +15208,8 @@
    "streams": null,
    "teamA": "All Gamers",
    "teamB": "ZETA Division",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Quarterfinals"
   },
   {
    "bestOf": null,
@@ -15211,9 +15217,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R1M4",
+   "loseTo": "Lower Round 1",
    "order": 4,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15221,7 +15228,8 @@
    "streams": null,
    "teamA": "Crazy Raccoon",
    "teamB": "Varrel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Quarterfinals"
   },
   {
    "bestOf": 5,
@@ -15229,9 +15237,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Round 1",
    "order": 5,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15239,7 +15248,8 @@
    "streams": null,
    "teamA": "T1",
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -15247,9 +15257,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Lower Round 1",
    "order": 6,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15257,7 +15268,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -15265,9 +15277,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M3",
+   "loseTo": "Lower Round 1",
    "order": 7,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15275,7 +15288,8 @@
    "streams": null,
    "teamA": "Twisted Minds",
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -15283,9 +15297,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M4",
+   "loseTo": "Lower Round 1",
    "order": 8,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15293,7 +15308,8 @@
    "streams": null,
    "teamA": "Dallas Fuel",
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -15301,9 +15317,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R4M1",
+   "loseTo": "Lower Quarterfinals",
    "order": 9,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15311,7 +15328,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -15319,9 +15337,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R4M2",
+   "loseTo": "Lower Quarterfinals",
    "order": 10,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15329,7 +15348,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -15337,9 +15357,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R6M1",
+   "loseTo": "Lower Final",
    "order": 11,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15347,7 +15368,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 3,
@@ -15355,9 +15377,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M5",
+   "loseTo": "Eliminated",
    "order": 12,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15365,7 +15388,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Round 2"
   },
   {
    "bestOf": null,
@@ -15373,9 +15397,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M6",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15383,7 +15408,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Round 2"
   },
   {
    "bestOf": null,
@@ -15391,9 +15417,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M7",
+   "loseTo": "Eliminated",
    "order": 14,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15401,7 +15428,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Round 2"
   },
   {
    "bestOf": null,
@@ -15409,9 +15437,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R2M8",
+   "loseTo": "Eliminated",
    "order": 15,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15419,7 +15448,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Round 2"
   },
   {
    "bestOf": 5,
@@ -15427,9 +15457,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Eliminated",
    "order": 16,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 2",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15437,7 +15468,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Quarterfinals"
   },
   {
    "bestOf": null,
@@ -15445,9 +15477,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R3M2",
+   "loseTo": "Eliminated",
    "order": 17,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Round 2",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15455,7 +15488,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Quarterfinals"
   },
   {
    "bestOf": null,
@@ -15463,9 +15497,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R4M3",
+   "loseTo": "Eliminated",
    "order": 18,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15473,7 +15508,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Semifinals"
   },
   {
    "bestOf": null,
@@ -15481,9 +15517,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R4M4",
+   "loseTo": "Eliminated",
    "order": 19,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Quarterfinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15491,7 +15528,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Semifinals"
   },
   {
    "bestOf": null,
@@ -15499,9 +15537,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R5M1",
+   "loseTo": "Eliminated",
    "order": 20,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Semifinals",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15509,7 +15548,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -15517,9 +15557,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R6M2",
+   "loseTo": "Eliminated",
    "order": 21,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15527,7 +15568,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -15535,9 +15577,10 @@
    "event": "international/world-finals",
    "finished": false,
    "key": "R7M1",
+   "loseTo": "Runner-up",
    "order": 22,
    "page": "Overwatch Champions Series/2026/World Finals",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
@@ -15545,7 +15588,8 @@
    "streams": null,
    "teamA": null,
    "teamB": null,
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
+   "winTo": "Champion"
   }
  ],
  "pages": [
