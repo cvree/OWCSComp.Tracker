@@ -94,7 +94,7 @@
   function skeleton() {
     return '<section class="band pr" aria-labelledby="pr-h" aria-busy="true">' + head(null) +
       '<div class="pr-skel" aria-hidden="true">' + Array.from({ length: 6 }, (_, i) =>
-        '<div class="pr-skel__row" style="--i:' + i + '"></div>').join("") + "</div>" +
+        '<div class="pr-skel__row skeleton" style="--i:' + i + '"></div>').join("") + "</div>" +
       '<p class="visually-hidden" role="status">Loading the rankings…</p></section>';
   }
 
@@ -334,7 +334,7 @@
         (r.prevPos > r.pos ? "Up " : "Down ") + Math.abs(r.prevPos - r.pos) + " since " + state.win + ' days ago">' +
         (r.prevPos > r.pos ? "▲" : "▼") + Math.abs(r.prevPos - r.pos) + "</span>";
     return '<li class="pr-row' + (open ? " is-open" : "") + '" data-team="' + esc(r.team) + '" data-pos="' + r.pos +
-      '" style="--hue:' + hue(r.team) + ";--w:" + w.toFixed(1) + '%">' +
+      '" style="--hue:' + hue(r.team) + ";--w:" + w.toFixed(1) + "%;--d:" + (r.pos - 1) + '">' +
       '<div class="pr-row__main">' +
       '<span class="pr-rank" data-place="' + (r.pos <= 3 ? r.pos : "") + '">' + r.pos + "</span>" + mv +
       '<a class="pr-team" href="team.html?id=' + encodeURIComponent(r.team) + '">' + mark(r, 28) +

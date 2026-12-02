@@ -4709,8 +4709,7 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
 
 /* loading */
 .pr-skel { display: grid; gap: 6px; }
-.pr-skel__row { height: 56px; border-radius: var(--r-3); background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: pr-shimmer 1.4s linear infinite; animation-delay: calc(var(--i) * 80ms); }
-@keyframes pr-shimmer { to { background-position: -200% 0; } }
+.pr-skel__row { height: 56px; border-radius: var(--r-3); animation-delay: calc(var(--i) * 80ms); }
 
 /* first draw: rows rise in, bars grow, sparklines draw */
 .pr--intro .pr-row { opacity: 0; transform: translateY(6px); }
