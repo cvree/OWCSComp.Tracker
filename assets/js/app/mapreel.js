@@ -348,7 +348,10 @@
     const drawMore = () => {
       if (drawn >= list.length) return;
       const next = list.slice(drawn, drawn + BATCH);
-      track.insertAdjacentHTML("beforeend", next.map(seriesHtml).join(""));
+      /* Not next.map(seriesHtml): map passes the index as the second
+         argument, which is `wide`, so every series after the first in a
+         batch drew in the vertical view's sideways layout. */
+      track.insertAdjacentHTML("beforeend", next.map((v) => seriesHtml(v, false)).join(""));
       drawn += next.length;
       reveal();
     };

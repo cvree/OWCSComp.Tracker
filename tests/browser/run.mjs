@@ -407,6 +407,7 @@ scenario("teams: the map reel shows the latest maps map by map, winner marked, a
   check(await first.locator(".mr-comp").first().locator(".mr-hero").count() === 5, "a team's comp is five heroes");
   const wins = await t.page.$$eval(".mr-card", (cs) => cs.map((c) => c.querySelectorAll(".mr-side.is-win").length));
   check(wins.every((n) => n <= 1) && wins.filter((n) => n === 1).length > wins.length / 2, "a card marks at most one winner");
+  eq(await t.page.locator("#mr-track .mr-card--wide").count(), 0, "every reel card uses the reel layout (the sideways one is the vertical view's)");
   const dates = await t.page.$$eval(".mr-series", (ss) => ss.map((s) => s.getAttribute("aria-label")));
   check(dates.length > 3, "series are grouped (" + dates.length + ")");
   await t.shot("map-reel");
@@ -560,6 +561,46 @@ scenario("teams: the table finds, filters, sorts, and remembers it in the addres
   await t.page.click("#tt-reset");
   await t.page.waitForTimeout(200);
   eq(await rows(), all, "Clear the filters restores every team");
+});
+
+scenario("teams: power rankings rank by power, filter by region, open a team and predict a head-to-head", async (t) => {
+  await t.go("teams.html");
+  await t.page.waitForSelector(".pr-row", { timeout: 20000 });
+  const powers = () => t.page.$$eval(".pr-row .pr-power__v", (ns) => ns.map((n) => Number(n.textContent)));
+  const p = await powers();
+  check(p.length >= 10, "the board lists the top teams (" + p.length + ")");
+  check(p.every((v, i) => i === 0 || p[i - 1] >= v), "highest power first");
+  eq(await t.page.locator(".pr-podium .pr-pod").count(), 3, "the top three stand on a podium");
+  const ranks = await t.page.$$eval(".pr-row .pr-rank", (ns) => ns.map((n) => Number(n.textContent)));
+  eq(JSON.stringify(ranks), JSON.stringify(ranks.map((_, i) => i + 1)), "ranks count 1, 2, 3…");
+
+  await t.page.click('.pr-seg [data-pr="region"][data-v="korea"]');
+  await t.page.waitForTimeout(200);
+  const kr = await t.page.$$eval(".pr-row .pr-tag:first-child", (ns) => ns.map((n) => n.textContent));
+  check(kr.length > 1 && kr.every((x) => x === "KR"), "a region shows only its teams: " + kr.join(","));
+  eq(await t.page.locator(".pr-row .pr-rank").first().innerText(), "1", "ranks renumber within the region");
+  check(/pr=korea/.test(t.page.url()), "the region is in the address");
+
+  const first = t.page.locator(".pr-row .pr-open").first();
+  await first.click();
+  await t.page.waitForTimeout(200);
+  eq(await first.getAttribute("aria-expanded"), "true", "a row opens");
+  check(/Series[\s\S]*Maps/i.test(await t.page.locator(".pr-detail").innerText()), "an open row shows the season record");
+  await t.shot("open-team");
+
+  const bar = t.page.locator(".pr-vs__bar");
+  check(await bar.isVisible(), "the head-to-head shows a split");
+  const split = (await bar.innerText()).match(/\d+%/g).map((x) => parseInt(x, 10));
+  check(Math.abs(split[0] + split[1] - 100) <= 1, "the two chances add up to 100% (" + split.join(" + ") + ")");
+  await t.page.click('[data-pr="bo"][data-v="7"]');
+  await t.page.waitForTimeout(200);
+  check(/Bo7/.test(await t.page.locator(".pr-vs__verdict").innerText()), "the series length changes the odds");
+  const before = [await t.page.inputValue('[data-pr-sel="a"]'), await t.page.inputValue('[data-pr-sel="b"]')];
+  await t.page.click('[data-pr="swap"]');
+  await t.page.waitForTimeout(200);
+  const after = [await t.page.inputValue('[data-pr-sel="a"]'), await t.page.inputValue('[data-pr-sel="b"]')];
+  eq(JSON.stringify(after), JSON.stringify([before[1], before[0]]), "swap trades the two teams");
+  await t.shot("head-to-head");
 });
 
 scenario("teams: sorting by win share ranks the numbers, missing values last", async (t) => {
