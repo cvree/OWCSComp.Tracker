@@ -102,10 +102,13 @@ def main() -> None:
           and "--sh-1: 0 1px 2px" in css)
     check("elevation is restrained and blurred, not stacked blocks",
           "0 8px 30px" in css and "rgba(0, 0, 0, .28)" in css)
-    check("surfaces are the neutral dark palette, not a black-out",
+    check("surfaces are the broadcast dark palette: deep ground, panels that lift off it",
           all(f"{c};" in css for c in
-              ["--bg: #090a0d", "--s1: #111319", "--s2: #171a21",
-               "--s3: #1c2028", "--line: #272b34"]))
+              ["--bg: #07080b", "--s1: #10131a", "--s2: #161a23",
+               "--s3: #1c212b", "--line: #272b34"]))
+    check("panels take the crest cut where the browser can draw it, a plain round where not",
+          "--cut: 14px" in css and "--r-panel: var(--r-3)" in css
+          and "@supports (corner-shape: bevel)" in css and "corner-shape: bevel round bevel round" in css)
     check("the product accent is the classy lime",
           "--accent: #c7e770" in css)
     check("the signal colours kept their meanings",
@@ -121,8 +124,9 @@ def main() -> None:
     check("headings are not uppercased by the system",
           "text-transform: none;" in css
           and not re.search(r"h1,\s*h2\s*\{[^}]*text-transform:\s*uppercase", css))
-    check("the h1 is editorial scale with tight negative tracking",
-          "clamp(2.15rem, 4.2vw, 3.4rem)" in css and "letter-spacing: -.025em" in css)
+    check("the h1 is set like an on-air name: heavy condensed capitals, untracked",
+          re.search(r"\nh1 \{[^}]*clamp\(2\.3rem, 4\.6vw, 3\.75rem\)[^}]*font-weight: 800[^}]*letter-spacing: 0;"
+                    r"[^}]*text-transform: uppercase", css) is not None)
     check("all three families are still in play, each with a job",
           all(f in css for f in ["--f-display:", "--f-body:", "--f-mono:"])
           and "Saira Condensed" in css and "Archivo" in css and "IBM Plex Mono" in css)

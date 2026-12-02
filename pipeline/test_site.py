@@ -402,6 +402,9 @@ ACCENT_ALLOWED = (
     "a.hero:hover .hero__face", ".teamwall__team:hover", ".teamwall__team:focus-visible",
     ".hm-map:hover", ".mf-map:hover", ".mf-map:focus-within", ".cb-pick:hover", ".cb-pick:focus-visible",
     ".dl-team.is-active", ".dl-hero:hover:not([disabled])", ".dl-chip:hover",   # Draft Lab: the side you are picking for, hover
+    # Broadcast package (direction A): lime is the on-air slab that marks a
+    # section, and the selected state. Nothing else.
+    ".eyebrow::before", ".sec-head", ".sec-head h2::before", '[role="tab"][aria-selected="true"]',
 )
 
 
@@ -471,7 +474,7 @@ def test_design_rules() -> None:
         if re.search(r"var\(--(accent|accent-hi|accent-line|wash-accent)\)|199,\s*231,\s*112|214,\s*242,\s*144", body):
             if not any(part.strip().startswith(ACCENT_ALLOWED) for part in sel.split(",")):
                 spenders.append(sel)
-    check("the lime accent marks only published facts, the primary action, the brand, the headline phrase and card hover"
+    check("the lime accent marks only published facts, the primary action, the brand, the headline phrase, card hover, section slabs and the selected tab"
           + (f" (also: {', '.join(spenders[:4])})" if spenders else ""), not spenders)
     js_gold = [f for f in os.listdir(os.path.join(ROOT, "assets/js/app"))
                if f.endswith(".js") and re.search(r'class="btn btn--sm btn--primary[^"]*" href="\' \+ esc\(vodAt',

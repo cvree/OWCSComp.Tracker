@@ -35,11 +35,11 @@
 :root {
   /* Surfaces. Four steps, each a small but readable lift, so depth can
      be built from surface contrast instead of from shadows. */
-  --bg: #090a0d;          /* page */
-  --bg-deep: #06070a;     /* behind the page, header, footer wash */
-  --s1: #111319;          /* card */
-  --s2: #171a21;          /* raised / hover */
-  --s3: #1c2028;          /* active / selected / inset */
+  --bg: #07080b;          /* page: the broadcast's black, a step deeper */
+  --bg-deep: #050609;     /* behind the page, header, footer wash */
+  --s1: #10131a;          /* card / panel */
+  --s2: #161a23;          /* raised / hover */
+  --s3: #1c212b;          /* active / selected / inset */
   --well: #0b0d12;        /* sunken well, code, media, form fields */
 
   /* Borders are hairlines. One weight everywhere; importance is carried
@@ -131,6 +131,15 @@
   /* Geometry — modern, subtle, never bubbly */
   --r-1: 4px; --r-2: 6px; --r-3: 8px; --r-4: 12px; --r-pill: 999px;
 
+  /* Broadcast package (direction A). Panels take the logo crest's angled
+     corners, top-left and bottom-right, where the browser can draw them
+     (corner-shape); elsewhere they keep a plain 8px round. Scanlines and
+     a light top edge give the panels a surface instead of a flat fill. */
+  --cut: 14px;
+  --r-panel: var(--r-3);
+  --scan: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px);
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, .045);
+
   /* One border weight. The tokens survive for the handful of places
      that legitimately want a heavier rule (a table header underline,
      an accent spine) — nothing frames an ordinary card. */
@@ -194,6 +203,12 @@ body {
   overflow-x: hidden;
 }
 
+/* On body, not :root: the token block stays the one :root declaration.
+   Every panel is inside body, so it inherits this. */
+@supports (corner-shape: bevel) {
+  body { --r-panel: var(--cut) 4px var(--cut) 4px; }
+}
+
 /* One quiet light source behind everything. Static, barely there, and
    it never animates. If it ever competes with content it should go. */
 body::before {
@@ -203,14 +218,16 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(1200px 640px at 50% -22%, rgba(199, 231, 112, .045), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 3px),
+    radial-gradient(1200px 640px at 50% -22%, rgba(199, 231, 112, .05), transparent 62%),
     linear-gradient(180deg, var(--bg-deep), var(--bg) 24%);
 }
 body > * { position: relative; z-index: 1; }
 
-/* Display type is a broadcast tool, not a poster. It appears at page
-   titles, section headings, scores and large numerals — and it is not
-   uppercased, because a wall of condensed caps reads as decoration. */
+/* Display type is a broadcast tool. Page titles and section heads are set
+   the way an on-air graphic sets a name: heavy condensed capitals. Only
+   those two: h3/h4, labels and running text stay in sentence case, so
+   the capitals never become a wall. */
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--f-display);
@@ -221,9 +238,11 @@ h1, h2, h3, h4 {
   text-transform: none;
 }
 h1 {
-  font-size: clamp(2.15rem, 4.2vw, 3.4rem);
-  line-height: 1.0;
-  letter-spacing: -.025em;
+  font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: 0;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); letter-spacing: -.018em; }
@@ -551,8 +570,9 @@ main { display: block; padding-bottom: var(--s-8); }
   color: var(--tx-3); margin: 0 0 var(--s-4);
 }
 .eyebrow::before {
-  content: ""; width: 16px; height: 2px; border-radius: 2px;
-  background: var(--eyebrow-accent, var(--line-3)); flex: 0 0 auto;
+  content: ""; width: 18px; height: 4px;
+  background: var(--eyebrow-accent, var(--accent)); flex: 0 0 auto;
+  transform: skewX(-24deg);
 }
 .eyebrow--accent, .eyebrow--gold { --eyebrow-accent: var(--accent); }
 .eyebrow--cyan   { --eyebrow-accent: var(--cyan); }
@@ -580,12 +600,23 @@ main { display: block; padding-bottom: var(--s-8); }
 section.band { padding: var(--s-6) 0; }
 section.band + section.band { padding-top: 0; }
 
+/* A section head reads like a broadcast lower-third: an angled lime slab,
+   the title in capitals, and a rule whose first stretch is lime. */
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--s-4); margin-bottom: var(--s-4); flex-wrap: wrap;
   padding-bottom: var(--s-3); border-bottom: 1px solid var(--line);
+  border-image: linear-gradient(90deg, var(--accent) 0 72px, var(--line) 72px) 1;
 }
-.sec-head h2 { font-size: clamp(1.1rem, 1.7vw, 1.35rem); margin: 0; }
+.sec-head h2 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem); margin: 0;
+  font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.sec-head h2::before {
+  content: ""; flex: 0 0 auto; width: 7px; height: .78em;
+  background: var(--accent); transform: skewX(-14deg);
+}
 .sec-head .sec-link {
   font-size: 13px; font-weight: 600; text-decoration: none; color: var(--tx-2);
   transition: color var(--t-1) var(--ease);
@@ -692,11 +723,12 @@ input, select, textarea { min-width: 0; }
    6. Cards, panels, wells
  * ------------------------------------------------------------------ */
 .card {
-  background: var(--s1);
+  background: var(--scan), var(--s1);
   border: 1px solid var(--line);
-  border-radius: var(--r-3);
+  border-radius: var(--r-panel);
+  corner-shape: bevel round bevel round;
   padding: var(--s-5);
-  box-shadow: none;
+  box-shadow: var(--edge-hi);
 }
 .card--flush { padding: 0; overflow: hidden; }
 .card--raised { background: var(--s2); box-shadow: var(--sh-2); }
@@ -884,7 +916,8 @@ a.card { text-decoration: none; color: inherit; display: block; }
 .stat {
   display: grid; align-content: start; gap: var(--s-2);
   text-decoration: none; color: inherit;
-  background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--scan), var(--s1); border: 1px solid var(--line); border-radius: var(--r-panel);
+  corner-shape: bevel round bevel round; box-shadow: var(--edge-hi);
   padding: var(--s-4) var(--s-5) var(--s-5);
   transition: border-color var(--t-2) var(--ease), background var(--t-2) var(--ease),
               transform var(--t-2) var(--ease);
@@ -1025,11 +1058,12 @@ select {
   appearance: none; border: 0; background: transparent; cursor: pointer;
   padding: var(--s-3) var(--s-4); margin-bottom: -1px;
   border-bottom: 2px solid transparent;
-  color: var(--tx-3); font: 600 13.5px/1.3 var(--f-body); white-space: nowrap;
+  color: var(--tx-3); font: 700 15px/1.2 var(--f-display); letter-spacing: .05em;
+  text-transform: uppercase; white-space: nowrap;
   transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
 }
 [role="tab"]:hover { color: var(--tx); }
-[role="tab"][aria-selected="true"] { color: var(--tx); border-bottom-color: var(--sel); }
+[role="tab"][aria-selected="true"] { color: var(--tx); border-bottom-color: var(--accent); }
 
 /* ------------------------------------------------------------------ *
    11. Tables
@@ -1043,7 +1077,7 @@ select {
    correctly inside its own wrapper. `contain: paint` makes this box the
    clip boundary the overflow already implied. Hover cards mount on
    <body> (app/hovercard.js), so nothing that needs to escape does. */
-.table-wrap { overflow-x: auto; contain: paint; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--s1); }
+.table-wrap { overflow-x: auto; contain: paint; border: 1px solid var(--line); border-radius: var(--r-panel); corner-shape: bevel round bevel round; background: var(--scan), var(--s1); box-shadow: var(--edge-hi); }
 table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
 .tbl th, .tbl td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: middle; }
 .tbl thead th {
@@ -1587,7 +1621,7 @@ html.lightbox-open, html.lightbox-open body { overflow: hidden; }
 /* ------------------------------------------------------------------ *
    18. Diagnostics disclosure — where the engineering detail hides
  * ------------------------------------------------------------------ */
-.diag { border: 1px solid var(--line); border-radius: var(--r-3); background: var(--s1); }
+.diag { border: 1px solid var(--line); border-radius: var(--r-panel); corner-shape: bevel round bevel round; background: var(--scan), var(--s1); }
 .diag > summary {
   cursor: pointer; list-style: none;
   padding: var(--s-3) var(--s-4);
@@ -4805,3 +4839,21 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
   .help__fresh-list li { grid-template-columns: minmax(0, 1fr); }
   .help__fresh-list time { text-align: left; }
 }
+
+/* ------------------------------------------------------------------ *
+   Broadcast surfaces (direction A, section 1). The in-page panels that
+   carry their own fill take the same crest cut, scanlines and top edge
+   as .card / .stat / .table-wrap. Floating layers (menus, the lightbox,
+   the search palette, hover cards) and small list rows keep their own
+   shapes. Placed last so it applies over each panel's base rule; a
+   panel's hover still sets its own background.
+ * ------------------------------------------------------------------ */
+:is(.welcome, .note, .guide, .gate, .evt, .game-card, .lb-card, .mi-series, .teamwall__team, .mf-map, .oc__col,
+    .hm-banrole, .hm-map, .hm-play, .tr-clist, .cb-box, .dl-box, .wf-day, .wf-m, .pr-row, .about-data) {
+  border-radius: var(--r-panel);
+  corner-shape: bevel round bevel round;
+  background-image: var(--scan);
+  box-shadow: var(--edge-hi);
+}
+/* .welcome's fill is a gradient: keep it under the scanlines. */
+.welcome { background-image: var(--scan), linear-gradient(120deg, var(--s2), var(--s1) 60%); }
