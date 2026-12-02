@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -296,7 +297,7 @@ def test_merge() -> None:
         found = LQ.parse_page(f.read(), "Overwatch Champions Series/2026/Korea/Stage 3/Playoffs",
                               "korea/stage-3", cfg["wiki"])
     real = SB.LIQUIPEDIA
-    tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), "owcs-test-liquipedia.json")
+    tmp = os.path.join(tempfile.gettempdir(), "owcs-test-liquipedia.json")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"fetchedAt": "2026-11-04T00:00:00+00:00", "pages": [{"title": "x"}],
                    "matches": found + [{"event": "international/world-finals", "round": "Upper Quarterfinals",
@@ -355,7 +356,7 @@ def test_merge_real_pages() -> None:
         lpm("asia/stage-3", "Day 1", None, "VARREL", "2026-11-11T17:00:00+09:00", 9),
     ]
     real = SB.LIQUIPEDIA
-    tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), "owcs-test-liquipedia-live.json")
+    tmp = os.path.join(tempfile.gettempdir(), "owcs-test-liquipedia-live.json")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"fetchedAt": "2026-11-04T18:00:00+00:00", "pages": [{"title": "x"}], "matches": rows}, f)
     SB.LIQUIPEDIA = tmp

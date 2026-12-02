@@ -69,6 +69,22 @@ export function loadPlaywright() {
   }
 }
 
+/* What the chrome channel's binary calls itself, where it can be asked
+   (Linux and macOS print it for --version): "Google Chrome 131.0…" is
+   branded; "Google Chrome for Testing …" and Chromium are not. */
+function chromeBinaryIsBranded() {
+  const paths = process.platform === "darwin"
+    ? ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    : process.platform === "linux" ? ["/opt/google/chrome/chrome", "/usr/bin/google-chrome"] : [];
+  for (const p of paths) {
+    try {
+      const out = execFileSync(p, ["--version"], { encoding: "utf8", timeout: 10000 }).trim();
+      if (/^Google Chrome \d/.test(out)) return true;
+    } catch (e) { /* not there, or not answering: try the next */ }
+  }
+  return false;
+}
+
 /* Real Google Chrome first (channel: "chrome"). When it is not installed
    the run still happens, in Playwright's Chromium, and the report states
    the fallback rather than calling it Chrome. OWCS_BROWSER=chromium skips
@@ -91,14 +107,24 @@ export async function launch() {
   /* The chrome channel launching is not proof of Google Chrome: some
      images put a Chromium or "Chrome for Testing" build at Chrome's path.
      The browser's own brand list is the evidence. */
+  /* navigator.userAgentData exists only in a secure context, and a new
+     page is about:blank, which is not one: read there, the brand list was
+     always missing, so even real Google Chrome on the CI runner was called
+     "not branded" and the browser job had never passed. The check now
+     reads it on an https page answered in the browser (no network), and
+     also accepts what the channel's own binary says it is. */
   let branded = false;
   try {
     const ctx = await browser.newContext();
     const pg = await ctx.newPage();
-    branded = await pg.evaluate(() => !!(navigator.userAgentData &&
+    await pg.route("https://owcs-brand-check.invalid/", (r) =>
+      r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>brand</title>" }));
+    await pg.goto("https://owcs-brand-check.invalid/");
+    branded = await pg.evaluate(() => !!(window.isSecureContext && navigator.userAgentData &&
       navigator.userAgentData.brands.some((b) => b.brand === "Google Chrome")));
     await ctx.close();
   } catch (e) { /* treated as not branded */ }
+  if (!branded && want === "chrome" && fallback == null) branded = chromeBinaryIsBranded();
   if (fallback == null && want === "chrome" && !branded) {
     fallback = "the chrome channel on this machine is a Chromium / Chrome for Testing build, not branded Google Chrome";
   }

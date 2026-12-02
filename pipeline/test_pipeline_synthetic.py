@@ -20,6 +20,7 @@ import os
 import shutil
 import sqlite3
 import sys
+import zlib
 
 import cv2
 import numpy as np
@@ -63,7 +64,10 @@ ALL_HEROES = sorted(set(COMP_A1 + COMP_B1 + COMP_A2 + COMP_B2))
 
 def hero_icon(hero_id: str) -> np.ndarray:
     """Deterministic, visually distinct 64x64 icon per hero id."""
-    rng = np.random.default_rng(abs(hash(hero_id)) % (2**32))
+    # zlib.crc32, not hash(): str hashes are salted per process, so hash()
+    # drew different icons every run, and about one run in twelve two
+    # heroes looked alike enough to break the gap finder's tests.
+    rng = np.random.default_rng(zlib.crc32(hero_id.encode("utf-8")))
     img = rng.integers(30, 226, size=(SLOT_H, SLOT_W, 3), dtype=np.uint8)
     img = cv2.GaussianBlur(img, (5, 5), 0)
     cv2.putText(img, hero_id[:3].upper(), (4, 40),
