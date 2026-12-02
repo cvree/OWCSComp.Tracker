@@ -964,6 +964,24 @@ scenario("data: the footer states each source's age, and nothing claims to be li
 });
 
 /* ======================================================= FAILURE STATES */
+scenario("help: Last updated opens the refresh time of every data source", async (t) => {
+  await t.go("series.html");
+  await t.page.click("#help-btn");
+  const upd = t.page.locator("#help-upd");
+  check(await upd.isVisible(), "the help dialog has a Last updated button");
+  check(/Last updated/.test(await upd.innerText()), "it says Last updated: " + (await upd.innerText()).replace(/\s+/g, " "));
+  eq(await upd.getAttribute("aria-expanded"), "false", "closed at first");
+  await upd.click();
+  eq(await upd.getAttribute("aria-expanded"), "true", "a click opens it");
+  const rows = await t.page.$$eval("#help-fresh li", (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
+  check(rows.length >= 2, "every source this page loaded is listed: " + JSON.stringify(rows));
+  check(rows.some((r) => /spreadsheet/i.test(r)) && rows.some((r) => /Liquipedia/i.test(r)), "including the spreadsheet and Liquipedia");
+  check(await t.page.locator("#help-fresh time[datetime]").count() === rows.length, "each with a machine-readable time");
+  await t.shot("help-last-updated");
+  await upd.click();
+  eq(await upd.getAttribute("aria-expanded"), "false", "a second click closes it");
+});
+
 scenario("stale: two weeks without a refresh is said in words, per source", async (t) => {
   /* Two weeks after the newest refresh the committed data carries, not a
      fixed date: a fixed date stops being "two weeks later" the day the

@@ -4778,3 +4778,30 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
 .cb-map-comp { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; text-decoration: none; }
 .cb-map-comp:hover .cb-faces { outline: 1px solid var(--line-3); outline-offset: 2px; border-radius: 4px; }
 .cb-map-ban { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Help → Last updated (shell.js buildHelp) */
+.help__acts { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
+.help-upd { gap: 8px; }
+.help-upd b { color: var(--tx); font-weight: 600; }
+.help-upd__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex: 0 0 auto; }
+.help-upd__dot[data-stale="true"] { background: var(--amber); }
+.help-upd__chev { font-size: 11px; color: var(--tx-3); transition: transform var(--t-2) var(--ease); }
+.help-upd[aria-expanded="true"] .help-upd__chev { transform: rotate(180deg); }
+.help__fresh { margin: 0 0 var(--s-5); padding: var(--s-3) var(--s-4) var(--s-4); background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-3); }
+.help__fresh .help__h { margin-top: 0; }
+.help__fresh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.help__fresh-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-4); font-size: 14px; }
+.help__fresh-src { color: var(--tx); font-weight: 600; }
+.help__fresh-list time { color: var(--tx-2); text-align: right; font-variant-numeric: tabular-nums; }
+.help__fresh-list .small, .help__fresh-stale { grid-column: 1 / -1; }
+.help__fresh-stale { color: var(--amber-hi); font-size: 12.5px; font-weight: 600; }
+.help__fresh-note { margin: var(--s-3) 0 0; }
+.help__reload {
+  appearance: none; border: 0; background: none; padding: 4px 2px; min-height: 24px; cursor: pointer;
+  color: var(--tx-2); font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--link-line);
+}
+.help__reload:hover { color: var(--tx); }
+@media (max-width: 640px) {
+  .help__fresh-list li { grid-template-columns: minmax(0, 1fr); }
+  .help__fresh-list time { text-align: left; }
+}

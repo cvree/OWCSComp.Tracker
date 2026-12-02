@@ -822,8 +822,11 @@
       '<div class="palette__scrim" data-close></div>' +
       '<div class="palette__box help__box" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1">' +
         '<div class="help__hd"><h2 id="help-title">How to read this site</h2>' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-close aria-label="Close help">Close <kbd aria-hidden="true">Esc</kbd></button></div>' +
+          '<div class="help__acts">' +
+          '<button type="button" class="btn btn--ghost btn--sm help-upd" id="help-upd" aria-expanded="false" aria-controls="help-fresh" hidden></button>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-close aria-label="Close help">Close <kbd aria-hidden="true">Esc</kbd></button></div></div>' +
         '<div class="help__body">' +
+          '<div class="help__fresh" id="help-fresh" hidden></div>' +
           '<p class="help__lede">Pro Overwatch (OWCS) results turned into answers: which heroes are winning, what to run on each map, and what to ban. ' +
           "Every page uses the same time range at the top (14 days by default), and you can change it anywhere: " +
           "7, 14, 30 or 90 days, or under Custom… the last 24, 48 or 72 hours (counted back from the newest match), 60 days or your own dates.</p>" +
@@ -840,9 +843,44 @@
       "</div>";
     document.body.appendChild(wrap);
     const box = wrap.querySelector(".help__box");
+    /* Last updated: the newest refresh of the data this page loaded, on a
+       button; it opens the list of every source with its exact time.
+       Drawn on each open, so "2 hours ago" is never a stale phrase. */
+    const upd = wrap.querySelector("#help-upd");
+    const freshEl = wrap.querySelector("#help-fresh");
+    const when = (iso) => (new Date(iso).getTime() > Date.now() ? "just now" : (P.fmtRel(iso) || P.fmtDateTime(iso)));
+    const paintFresh = () => {
+      const list = (P.freshness ? P.freshness() : []).filter((x) => x.at && !isNaN(new Date(x.at).getTime()));
+      if (!list.length) { upd.hidden = true; freshEl.hidden = true; return; }
+      const newest = list.reduce((a, x) => (new Date(x.at) > new Date(a.at) ? x : a));
+      const stale = list.some((x) => x.stale);
+      upd.hidden = false;
+      upd.innerHTML = '<span class="help-upd__dot" data-stale="' + stale + '" aria-hidden="true"></span>' +
+        '<span>Last updated <b>' + esc(when(newest.at)) + "</b></span>" +
+        '<span class="help-upd__chev" aria-hidden="true">▾</span>';
+      upd.setAttribute("aria-label", "Last updated " + when(newest.at) + (stale ? ", one source is stale" : "") +
+        ". Show when each data source was refreshed");
+      freshEl.innerHTML = '<h3 class="help__h">Last updated</h3>' +
+        '<ul class="help__fresh-list">' + list.map((x) => '<li' + (x.stale ? ' data-stale="true"' : "") + ">" +
+          '<span class="help__fresh-src">' + (x.href ? '<a href="' + esc(x.href) + '">' + esc(x.label) + "</a>" : esc(x.label)) + "</span>" +
+          '<time datetime="' + esc(x.at) + '">' + esc(when(x.at)) + '<span class="dim"> · ' + esc(P.fmtDateTime(x.at)) + "</span></time>" +
+          (x.checked && x.checked !== x.at ? '<span class="dim small">checked ' + esc(when(x.checked)) + "</span>" : "") +
+          (x.stale ? '<b class="help__fresh-stale">stale: no refresh in over ' + x.staleAfterHours + "h</b>" : "") +
+          "</li>").join("") + "</ul>" +
+        '<p class="help__fresh-note dim small">Times are when each source was last pulled in; the pages reflect it on the next load. ' +
+        '<button type="button" class="help__reload" id="help-reload">Reload for the latest</button></p>';
+    };
+    upd.addEventListener("click", () => {
+      const show = freshEl.hidden;
+      freshEl.hidden = !show;
+      upd.setAttribute("aria-expanded", String(show));
+      if (show) wrap.querySelector(".help__body").scrollTop = 0;
+    });
+    freshEl.addEventListener("click", (e) => { if (e.target.closest("#help-reload")) location.reload(); });
     let last = null;
     const open = (term) => {
       last = document.activeElement;
+      paintFresh();
       wrap.hidden = false;
       document.documentElement.classList.add("palette-open");
       wrap.querySelectorAll(".is-hit").forEach((el) => el.classList.remove("is-hit"));
