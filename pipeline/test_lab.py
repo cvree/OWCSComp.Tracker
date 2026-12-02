@@ -153,7 +153,11 @@ class RealExport(unittest.TestCase):
     def test_the_tools_answer_on_the_last_14_days(self):
         roles = {h["id"]: h["role"] for h in load_js_object(PUBLIC).get("heroes") or []}
         g = run(REAL, {"exportPath": EXPORT, "roles": roles})
-        self.assertGreater(g["pool"], 100)
+        # The window is the 14 days back from the newest match, so between
+        # events it is thin: on Dec 2, 2026 (regional playoffs over, the
+        # World Finals one day in) it held 36 maps, 72 team-maps. 100 failed
+        # there; 40 still proves the tools answer on real, current data.
+        self.assertGreater(g["pool"], 40)
         self.assertGreaterEqual(g["comps"], 5)
         self.assertEqual(len(g["tops"]), 5)
         self.assertGreater(g["htMaps"], 10)
