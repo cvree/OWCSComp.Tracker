@@ -696,9 +696,22 @@ scenario("matches: a day that has passed is never 'next up'; it reads as a pendi
   await t.shot("spotlight");
 });
 
-scenario("matches: before the same series starts it IS next up, with a real countdown",
-  { clock: "2026-11-07T08:00:00Z" }, async (t) => {
-    await t.go("series.html");
+scenario("matches: before the same series starts it IS next up, with a real countdown", async (t) => {
+    /* Two hours before the earliest series the data has not played yet.
+       This used to be a fixed Nov 7 morning; once Nov 7's series had
+       results, that morning had nothing left to be next. */
+    await t.go("series.html?view=upcoming");
+    const start = await t.page.evaluate(() => {
+      const ts = window.OWCS_SCHEDULE.matches.filter((m) => m.state !== "done" && m.startsAt)
+        .map((m) => Date.parse(m.startsAt)).filter((v) => !isNaN(v)).sort((a, b) => a - b);
+      return ts[0];
+    });
+    check(isFinite(start), "the schedule has a timed series still to play");
+    const day = new Date(start).toISOString().slice(0, 10);
+    /* Two hours before, but never across midnight UTC (the test's zone):
+       "Today" is the point. */
+    await t.page.clock.setFixedTime(new Date(Math.max(start - 2 * 3600000, Date.parse(day + "T00:01:00Z"))));
+    await t.go("series.html?view=upcoming");
     const spot = t.page.locator(".sx-spot");
     check(await spot.count() === 1, "there is a spotlight");
     const text = (await spot.innerText()).replace(/\s+/g, " ");
@@ -945,7 +958,15 @@ scenario("data: the footer states each source's age, and nothing claims to be li
 });
 
 /* ======================================================= FAILURE STATES */
-scenario("stale: two weeks without a refresh is said in words, per source", { clock: "2026-11-25T12:00:00Z" }, async (t) => {
+scenario("stale: two weeks without a refresh is said in words, per source", async (t) => {
+  /* Two weeks after the newest refresh the committed data carries, not a
+     fixed date: a fixed date stops being "two weeks later" the day the
+     data is refreshed, and the check silently stops testing anything. */
+  await t.go("index.html");
+  const newest = await t.page.$$eval(".ftr__fresh time[datetime]", (ts) =>
+    Math.max(...ts.map((x) => Date.parse(x.getAttribute("datetime"))).filter((v) => !isNaN(v))));
+  check(isFinite(newest), "the footer dates its sources");
+  await t.page.clock.setFixedTime(new Date(newest + 15 * 86400000));
   await t.go("index.html");
   const stale = await t.page.$$eval('.ftr__fresh li[data-stale="true"]', (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
   check(stale.length >= 2, "the spreadsheet and the scan are both marked stale: " + JSON.stringify(stale));
