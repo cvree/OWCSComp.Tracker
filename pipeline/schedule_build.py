@@ -433,7 +433,8 @@ def build(now: dt.datetime | None = None) -> dict:
     lp_used = date_played(lp, matches, teams, (series_doc.get("meta") or {}).get("importedAt")) if lp else set()
 
     # Liquipedia: times, teams, streams; new matches for events with no cards.
-    lp_meta = merge_liquipedia(lp, matches, events, teams, skip=lp_used) if lp else None
+    lp_meta = merge_liquipedia(lp, matches, events, teams, skip=lp_used,
+                               partial={x["key"] for x in cfg.get("extraEvents") or []}) if lp else None
 
     # Hand overrides.
     apply_overrides(cfg.get("matches") or [], matches, events, teams)
@@ -689,7 +690,7 @@ def lp_decided(x: dict, best_of: int | None) -> bool:
 
 
 def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
-                     skip: set | None = None) -> dict:
+                     skip: set | None = None, partial: set | None = None) -> dict:
     """Join Liquipedia's matches onto the sheet's.
 
     In an event the sheet has cards for, Liquipedia only fills them in — it
@@ -791,7 +792,14 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
             continue
         if key not in events:
             continue          # an event this site does not track
-        if covered:
+        # An event config lists in extraEvents (the World Finals) is one the
+        # sheet fills in as it goes: its tab can hold the first days' cards
+        # and nothing for the rest. There, a Liquipedia series in a round
+        # the sheet has no card for is the only record of it and is kept;
+        # dropping it emptied every later day of the bracket.
+        sheet_rounds = {m["round"] for m in pool if m.get("source") == "sheet"}
+        keep = key in (partial or ()) and x.get("round") and cl["round"] not in sheet_rounds
+        if covered and not keep:
             dropped += 1      # the sheet is the record of this stage
             continue
         added += 1

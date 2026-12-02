@@ -300,9 +300,9 @@ def test_merge() -> None:
     tmp = os.path.join(tempfile.gettempdir(), "owcs-test-liquipedia.json")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"fetchedAt": "2026-11-04T00:00:00+00:00", "pages": [{"title": "x"}],
-                   "matches": found + [{"event": "international/world-finals", "round": "Upper Quarterfinals",
+                   "matches": found + [{"event": "international/world-finals", "round": "Grand Final",
                                         "teamA": "Crazy Raccoon", "teamB": "Twisted Minds",
-                                        "startsAt": "2026-12-02T11:00:00+08:00", "date": "2026-12-02",
+                                        "startsAt": "2026-12-06T18:00:00+08:00", "date": "2026-12-06",
                                         "finished": False, "order": 1}]}, f)
     SB.LIQUIPEDIA = tmp
     try:
@@ -326,7 +326,13 @@ def test_merge() -> None:
     check("a half-known semifinal gets its one known team", sf[0]["teamA"] == "zeta" and sf[0]["teamB"] is None)
     check("a day-only date is kept as a day", sf[1]["date"] == "2026-11-07" and not sf[1].get("startsAt"))
     wf = [m for m in doc["matches"] if m["event"] == "international/world-finals"]
-    check("an event with no sheet cards gets Liquipedia's matches", len(wf) == 1 and wf[0]["teamA"] == "cr")
+    lp_wf = [m for m in wf if m["source"] == "liquipedia"]
+    sheet_rounds = {m["round"] for m in wf if m["source"] == "sheet"}
+    check("the World Finals takes Liquipedia's series for rounds the sheet has no card for yet",
+          len(lp_wf) == 1 and lp_wf[0]["teamA"] == "cr" and lp_wf[0]["round"] == "Grand Final"
+          and "Grand Final" not in sheet_rounds)
+    check("…and keeps every card the sheet has for it, adding nothing else",
+          len(wf) == len([m for m in wf if m["source"] == "sheet"]) + 1)
     played = {m["id"]: m for m in doc["matches"] if m["series"]}
     base = {m["id"]: m for m in load_export()["matches"] if m["series"]}
     check("no played sheet result changes", all((played[i]["scoreA"], played[i]["scoreB"], played[i]["winner"]) ==

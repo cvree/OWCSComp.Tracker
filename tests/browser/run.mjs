@@ -823,15 +823,26 @@ scenario("world finals: the day before, the match centre leads Matches with the 
          data is past "the day before" for that series. */
       const m = S.matches.filter((x) => x.event === "international/world-finals" && x.startsAt && x.state !== "done")
         .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt))[0];
-      return [m.teamA, m.teamB].map((id) => (window.OWCS.team(id) || {}).name);
+      /* A side Liquipedia names but the registry does not (TSM) is shown
+         by that name and, having no rating, gets no odds. */
+      const T = window.OWCS.team;
+      return { names: [[m.teamA, m.nameA], [m.teamB, m.nameB]].map((p) => (T(p[0]) || {}).name || p[1]).filter(Boolean),
+        rated: !!(T(m.teamA) && T(m.teamB)) };
     });
     const text = (await hero.innerText()).replace(/\s+/g, " ");
-    for (const n of want) check(new RegExp(n, "i").test(text), "next up names " + n + ": " + text.slice(0, 120));
+    check(want.names.length === 2, "the next series has two named sides: " + JSON.stringify(want.names));
+    for (const n of want.names) check(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(text), "next up names " + n + ": " + text.slice(0, 120));
     check(/next up/i.test(text), "it is marked next up");
-    await t.page.waitForFunction(() => document.querySelector(".wf-tug"), null, { timeout: 15000 });
-    check(/power rank/i.test(text) || (await hero.innerText()).includes("#"), "power ranks are shown");
-    eq(await hero.locator(".wf-fav").count(), 1, "exactly one side is favoured");
-    check(await hero.locator(".wf-form i").count() >= 2, "both sides show recent form");
+    if (want.rated) {
+      await t.page.waitForFunction(() => document.querySelector(".wf-tug"), null, { timeout: 15000 });
+      check(/power rank/i.test(text) || (await hero.innerText()).includes("#"), "power ranks are shown");
+      eq(await hero.locator(".wf-fav").count(), 1, "exactly one side is favoured");
+      check(await hero.locator(".wf-form i").count() >= 2, "both sides show recent form");
+    } else {
+      await t.page.waitForTimeout(800);
+      eq(await hero.locator(".wf-tug").count(), 0, "a side with no rating gets no odds");
+      eq(await hero.locator(".wf-fav").count(), 0, "…and no favourite");
+    }
     await t.page.waitForFunction(() => Array.from(document.querySelectorAll(".wf-hero .wf-lg img")).every((e) => e.complete), null, { timeout: 15000 });
     const logos = await hero.locator(".wf-side .wf-lg img").evaluateAll((els) => els.map((e) => e.naturalWidth > 0));
     const marks = await hero.locator(".wf-side .wf-lg").count();

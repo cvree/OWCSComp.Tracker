@@ -259,7 +259,14 @@
     g.forEach((list) => list.sort(matchOrder));
     return g;
   };
-  const matchOrder = (a, b) => (a.startsAt || "~").localeCompare(b.startsAt || "~") ||
+  /* By start time, untimed series last. This compared the ISO strings with
+     localeCompare and used "~" for "no time"; locale collation sorts
+     punctuation BEFORE digits, so an untimed series came first, and once
+     the sheet added day-only World Finals cards the spotlight said
+     "Tomorrow" while a series started in two hours. */
+  const startMs = (m) => { const t = m.startsAt ? Date.parse(m.startsAt) : NaN; return isNaN(t) ? Infinity : t; };
+  const byStart = (a, b) => { const x = startMs(a), y = startMs(b); return x === y ? 0 : x < y ? -1 : 1; };
+  const matchOrder = (a, b) => byStart(a, b) ||
     (a.event > b.event ? 1 : a.event < b.event ? -1 : 0) ||
     ((a.week || 0) - (b.week || 0)) || ((a.day || 0) - (b.day || 0)) || ((a.game || 0) - (b.game || 0)) ||
     ((a.nth || 0) - (b.nth || 0));

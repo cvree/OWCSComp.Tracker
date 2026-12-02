@@ -259,7 +259,9 @@
           decided: 0, matchIds: [] });
       }
     });
-    const modeOrder = (m) => String(m.mode || "~");
+    /* A map with no mode sorts after every mode (not "~" + localeCompare,
+       which collates punctuation first). */
+    const byMode = (a, b) => (!a.mode - !b.mode) || String(a.mode || "").localeCompare(String(b.mode || ""));
     return Array.from(byId.values()).map((m) => {
       const info = P.mapInfo(m.map);
       return Object.assign({}, m, {
@@ -268,7 +270,7 @@
         played: m.played || 0, decided: m.decided || 0, matchIds: m.matchIds || [],
       });
     }).sort((a, b) => b.played - a.played ||
-      modeOrder(a).localeCompare(modeOrder(b)) || a.name.localeCompare(b.name));
+      byMode(a, b) || a.name.localeCompare(b.name));
   }
 
   function renderMaps() {
