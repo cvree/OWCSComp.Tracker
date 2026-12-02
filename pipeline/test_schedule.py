@@ -533,12 +533,28 @@ def test_bracket_routes() -> None:
           single[0]["loseTo"] == "Eliminated" and single[0]["winTo"] == "Grand Final")
 
 
+def test_world_finals_times() -> None:
+    """The World Finals on the committed data: every series Liquipedia
+    gives a start time keeps one, whether it is Liquipedia's own row or a
+    sheet card it timed (the sheet's day-2 cards pre-fill teams Liquipedia
+    pairs differently; their times still come through)."""
+    with open(SB.LIQUIPEDIA, encoding="utf-8") as f:
+        lp = json.load(f)
+    timed_lp = [x for x in lp.get("matches") or [] if x.get("event") == "international/world-finals" and x.get("startsAt")]
+    wf = [m for m in load_export()["matches"] if m["event"] == "international/world-finals"]
+    timed = [m for m in wf if m.get("startsAt")]
+    print(f"  World Finals: {len(wf)} series, {len(timed)} timed, Liquipedia times {len(timed_lp)}")
+    check("every World Finals series Liquipedia times has a start time on the page", len(timed) >= len(timed_lp))
+    check("…and no World Finals series is listed twice", len({m["id"] for m in wf}) == len(wf))
+
+
 def main() -> int:
     test_classify()
     test_export()
     test_liquipedia_parser()
     season_dependent(test_merge)
     season_dependent(test_merge_real_pages)
+    season_dependent(test_world_finals_times)
     test_played_dates()
     test_best_of_carries()
     test_bracket_routes()

@@ -758,6 +758,18 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
                 same = [m for m in same if m["round"] == cl["round"]] or \
                        [m for m in same if m["phase"] == cl["phase"]]
             hit = same[0] if same else None
+        if hit is None and rnd and key in (partial or ()):
+            # The World Finals' sheet tab pre-fills a round's cards with the
+            # teams its editors expect, and Liquipedia can pair them
+            # differently (or still read TBD on one side). Its time then
+            # belongs to the sheet card in the same round holding one of its
+            # known teams; the card's own pairing stays the record.
+            known = {v for v in ((ta or _norm(na)) if (ta or na) else None,
+                                 (tb or _norm(nb)) if (tb or nb) else None) if v}
+            hit = next((m for m in sorted(pool, key=order_key) if m["id"] not in used and m["state"] != "done"
+                        and m.get("source") == "sheet" and m["round"] == cl["round"]
+                        and known & {m["teamA"] or _norm(m.get("nameA")), m["teamB"] or _norm(m.get("nameB"))}),
+                       None) if known else None
         if hit is None and rnd:
             hit = next((m for m in sorted(pool, key=order_key) if m["id"] not in used and m["state"] != "done"
                         and m["round"] == cl["round"] and m["phase"] == cl["phase"] and same_day(m)
