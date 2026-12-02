@@ -1,6 +1,6 @@
 {
  "_readme": "Written by pipeline/liquipedia_schedule.py from Liquipedia (CC BY-SA 3.0). Do not hand-edit; put corrections in config/schedule.json `matches`.",
- "fetchedAt": "2026-11-25T12:52:59+00:00",
+ "fetchedAt": "2026-12-02T05:39:05+00:00",
  "matches": [
   {
    "bestOf": 3,
@@ -380,9 +380,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Playoffs}}",
@@ -403,7 +404,8 @@
    ],
    "teamA": "zeta division",
    "teamB": "VARREL",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -411,9 +413,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Playoffs}}",
@@ -434,7 +437,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "t1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -442,9 +446,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 15,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Playoffs}}",
@@ -465,7 +470,8 @@
    ],
    "teamA": "zeta division",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -473,9 +479,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 16,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Playoffs}}",
@@ -496,7 +503,8 @@
    ],
    "teamA": "VARREL",
    "teamB": "t1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -504,9 +512,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 17,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Playoffs}}",
@@ -527,7 +536,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "t1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -535,9 +545,10 @@
    "event": "asia/stage-1",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 18,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 3,
    "section": "{{Stage|Playoffs}}",
@@ -558,7 +569,8 @@
    ],
    "teamA": "zeta division",
    "teamB": "crazy raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1",
+   "winTo": "Champion"
   },
   {
    "bestOf": 7,
@@ -566,9 +578,10 @@
    "event": "japan/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -585,7 +598,8 @@
    ],
    "teamA": "ENTER FORCE.36",
    "teamB": "Please not Hero Ban",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -593,9 +607,10 @@
    "event": "japan/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -612,7 +627,8 @@
    ],
    "teamA": "Varrel",
    "teamB": "99DIVINE",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -620,9 +636,10 @@
    "event": "japan/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Japan",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 0,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -639,7 +656,8 @@
    ],
    "teamA": "ENTER FORCE.36",
    "teamB": "Varrel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Japan",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -1568,9 +1586,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Semifinal",
    "order": 7,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -1583,7 +1602,8 @@
    ],
    "teamA": "t1",
    "teamB": "zan esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -1591,9 +1611,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 8,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -1606,7 +1627,8 @@
    ],
    "teamA": "poker face",
    "teamB": "Cheeseburger",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -1614,9 +1636,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 9,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -1629,7 +1652,8 @@
    ],
    "teamA": "ZAN Esports",
    "teamB": "Cheeseburger",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": 7,
@@ -1637,9 +1661,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 10,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 0,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -1652,7 +1677,8 @@
    ],
    "teamA": "onside gaming",
    "teamB": "t1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -1660,9 +1686,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 11,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -1675,7 +1702,8 @@
    ],
    "teamA": "team falcons",
    "teamB": "zan esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -1683,9 +1711,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Eliminated",
    "order": 12,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -1698,7 +1727,8 @@
    ],
    "teamA": "zeta division",
    "teamB": "t1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -1706,9 +1736,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 1,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -1721,7 +1752,8 @@
    ],
    "teamA": "crazy raccoon",
    "teamB": "team falcons",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -1729,9 +1761,10 @@
    "event": "korea/stage-1",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Korea",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -1744,7 +1777,8 @@
    ],
    "teamA": "zeta division",
    "teamB": "team falcons",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -2603,9 +2637,10 @@
    "event": "pacific/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -2618,7 +2653,8 @@
    ],
    "teamA": "the gatos guapos",
    "teamB": "Quasar esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -2626,9 +2662,10 @@
    "event": "pacific/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -2641,7 +2678,8 @@
    ],
    "teamA": "team secret",
    "teamB": "Rankers",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -2649,9 +2687,10 @@
    "event": "pacific/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 1/Pacific",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -2664,7 +2703,8 @@
    ],
    "teamA": "the gatos guapos",
    "teamB": "team secret",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Pacific",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -3040,9 +3080,10 @@
    "event": "japan/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 2,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -3059,7 +3100,8 @@
    ],
    "teamA": "Enter Force.36",
    "teamB": "Murash Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -3067,9 +3109,10 @@
    "event": "japan/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -3086,7 +3129,8 @@
    ],
    "teamA": "Varrel",
    "teamB": "Please Not Hero Ban",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -3094,9 +3138,10 @@
    "event": "japan/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Japan",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 0,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -3113,7 +3158,8 @@
    ],
    "teamA": "Murash Gaming",
    "teamB": "Varrel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Japan",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -4042,9 +4088,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Semifinal",
    "order": 7,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -4057,7 +4104,8 @@
    ],
    "teamA": "O2 Blast",
    "teamB": "Zanside Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -4065,9 +4113,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 8,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -4080,7 +4129,8 @@
    ],
    "teamA": "Cheeseburger",
    "teamB": "SuperBad",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -4088,9 +4138,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 9,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -4103,7 +4154,8 @@
    ],
    "teamA": "O2 Blast",
    "teamB": "Cheeseburger",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": 7,
@@ -4111,9 +4163,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 10,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 2,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -4126,7 +4179,8 @@
    ],
    "teamA": "Team Falcons",
    "teamB": "ZANSIDE GAMING",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -4134,9 +4188,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 11,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -4149,7 +4204,8 @@
    ],
    "teamA": "ZETA DIVISION",
    "teamB": "O2 Blast",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -4157,9 +4213,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Eliminated",
    "order": 12,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -4172,7 +4229,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "ZANSIDE GAMING",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -4180,9 +4238,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 1,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -4195,7 +4254,8 @@
    ],
    "teamA": "T1",
    "teamB": "ZETA DIVISION",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -4203,9 +4263,10 @@
    "event": "korea/stage-2",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Korea",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 2,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -4218,7 +4279,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "ZETA DIVISION",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -5077,9 +5139,10 @@
    "event": "pacific/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -5092,7 +5155,8 @@
    ],
    "teamA": "Shengshi Esports",
    "teamB": "Trap12",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -5100,9 +5164,10 @@
    "event": "pacific/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -5115,7 +5180,8 @@
    ],
    "teamA": "Najdorf Esports",
    "teamB": "Team Secret",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -5123,9 +5189,10 @@
    "event": "pacific/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 2/Pacific",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 3,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -5138,7 +5205,8 @@
    ],
    "teamA": "Shengshi Esports",
    "teamB": "Team Secret",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Pacific",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -5886,6 +5954,7 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
    "round": "Seeding Match",
@@ -5909,7 +5978,8 @@
    ],
    "teamA": "Team Falcons",
    "teamB": "ZETA Division",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -5917,9 +5987,10 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Main Bracket}}",
@@ -5940,7 +6011,8 @@
    ],
    "teamA": "T1",
    "teamB": "VARREL",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -5948,9 +6020,10 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 15,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Main Bracket}}",
@@ -5971,7 +6044,8 @@
    ],
    "teamA": "The Gatos Guapos",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -5979,9 +6053,10 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Eliminated",
    "order": 16,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Main Bracket}}",
@@ -6002,7 +6077,8 @@
    ],
    "teamA": "Zeta DIVISION",
    "teamB": "T1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -6010,9 +6086,10 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 17,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Main Bracket}}",
@@ -6033,7 +6110,8 @@
    ],
    "teamA": "Team Falcons",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -6041,9 +6119,10 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 18,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Main Bracket}}",
@@ -6064,7 +6143,8 @@
    ],
    "teamA": "T1",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -6103,6 +6183,7 @@
    "event": "asia/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 20,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3",
    "round": "5-6 Tiebreaker",
@@ -6126,7 +6207,8 @@
    ],
    "teamA": "VARREL",
    "teamB": "The Gatos Guapos",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": 7,
@@ -6134,9 +6216,10 @@
    "event": "japan/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -6153,7 +6236,8 @@
    ],
    "teamA": "99DIVINE",
    "teamB": "MURASH Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -6161,9 +6245,10 @@
    "event": "japan/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Japan",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -6180,7 +6265,8 @@
    ],
    "teamA": "Varrel",
    "teamB": "Enter Force.36",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -6188,9 +6274,10 @@
    "event": "japan/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Japan",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 1,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -6207,7 +6294,8 @@
    ],
    "teamA": "MURASH Gaming",
    "teamB": "VARREL",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Japan",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -7136,9 +7224,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Semifinal",
    "order": 7,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -7151,7 +7240,8 @@
    ],
    "teamA": "Team Falcons",
    "teamB": "SEIJI ESPORTS",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -7159,9 +7249,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 8,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -7174,7 +7265,8 @@
    ],
    "teamA": "Zanside Gaming",
    "teamB": "O2 Blast",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -7182,9 +7274,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 9,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Last Chance Qualifier}}",
@@ -7197,7 +7290,8 @@
    ],
    "teamA": "SEIJI ESPORTS",
    "teamB": "Zanside Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": 7,
@@ -7205,9 +7299,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 10,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 0,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -7220,7 +7315,8 @@
    ],
    "teamA": "Cheeseburger",
    "teamB": "Team Falcons",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -7228,9 +7324,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 11,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -7243,7 +7340,8 @@
    ],
    "teamA": "T1",
    "teamB": "Zanside Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -7251,9 +7349,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Eliminated",
    "order": 12,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -7266,7 +7365,8 @@
    ],
    "teamA": "ZETA Division",
    "teamB": "Team Falcons",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -7274,9 +7374,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -7289,7 +7390,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "T1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -7297,9 +7399,10 @@
    "event": "korea/stage-3",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Korea",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 1,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -7312,7 +7415,8 @@
    ],
    "teamA": "ZETA Division",
    "teamB": "T1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+   "winTo": "Champion"
   },
   {
    "bestOf": null,
@@ -8171,9 +8275,10 @@
    "event": "pacific/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -8186,7 +8291,8 @@
    ],
    "teamA": "The Gatos Guapos",
    "teamB": "Stronghold",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -8194,9 +8300,10 @@
    "event": "pacific/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Pacific",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -8209,7 +8316,8 @@
    ],
    "teamA": "SeijiKING",
    "teamB": "Team Benxxn",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -8217,9 +8325,10 @@
    "event": "pacific/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Runner-up",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Asia/Stage 3/Pacific",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -8232,7 +8341,8 @@
    ],
    "teamA": "The Gatos Guapos",
    "teamB": "SeijiKING",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_3/Pacific",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -8608,9 +8718,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Round 1",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": 2,
    "scoreB": 0,
    "section": "Results",
@@ -8627,7 +8738,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "All Gamers",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -8635,9 +8747,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Round 1",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": 0,
    "scoreB": 2,
    "section": "Results",
@@ -8654,7 +8767,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -8662,9 +8776,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Lower Round 1",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": 1,
    "scoreB": 2,
    "section": "Results",
@@ -8681,7 +8796,8 @@
    ],
    "teamA": "Weibo Gaming",
    "teamB": "Virtus.Pro",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": null,
@@ -8689,9 +8805,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M4",
+   "loseTo": "Lower Round 1",
    "order": 4,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Quarterfinals",
    "scoreA": 2,
    "scoreB": 0,
    "section": "Results",
@@ -8708,7 +8825,8 @@
    ],
    "teamA": "ZETA DIVISION",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Semifinals"
   },
   {
    "bestOf": 5,
@@ -8716,9 +8834,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Quarterfinals",
    "order": 5,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "Results",
@@ -8735,7 +8854,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Crazy Raccoon",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -8743,9 +8863,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Lower Quarterfinals",
    "order": 6,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 1,
    "scoreB": 3,
    "section": "Results",
@@ -8762,7 +8883,8 @@
    ],
    "teamA": "Virtus.Pro",
    "teamB": "zeta division",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -8770,9 +8892,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R4M1",
+   "loseTo": "Lower Final",
    "order": 7,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "Results",
@@ -8789,7 +8912,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "ZETA DIVISION",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 3,
@@ -8797,9 +8921,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M5",
+   "loseTo": "Eliminated",
    "order": 8,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": 0,
    "scoreB": 2,
    "section": "Results",
@@ -8816,7 +8941,8 @@
    ],
    "teamA": "All Gamers",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Lower Quarterfinals"
   },
   {
    "bestOf": null,
@@ -8824,9 +8950,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R1M6",
+   "loseTo": "Eliminated",
    "order": 9,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Round 1",
    "scoreA": 2,
    "scoreB": 0,
    "section": "Results",
@@ -8843,7 +8970,8 @@
    ],
    "teamA": "Weibo Gaming",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Lower Quarterfinals"
   },
   {
    "bestOf": 5,
@@ -8851,9 +8979,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R2M3",
+   "loseTo": "Eliminated",
    "order": 10,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Quarterfinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "Results",
@@ -8870,7 +8999,8 @@
    ],
    "teamA": "Virtus.pro",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Lower Semifinal"
   },
   {
    "bestOf": null,
@@ -8878,9 +9008,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R2M4",
+   "loseTo": "Eliminated",
    "order": 11,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Quarterfinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "Results",
@@ -8897,7 +9028,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Weibo Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Lower Semifinal"
   },
   {
    "bestOf": null,
@@ -8905,9 +9037,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Eliminated",
    "order": 12,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 1,
    "scoreB": 3,
    "section": "Results",
@@ -8924,7 +9057,8 @@
    ],
    "teamA": "Virtus.pro",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -8932,9 +9066,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R4M2",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 1,
    "scoreB": 3,
    "section": "Results",
@@ -8951,7 +9086,8 @@
    ],
    "teamA": "ZETA DIVISION",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -8959,9 +9095,10 @@
    "event": "international/champions-clash",
    "finished": false,
    "key": "R5M1",
+   "loseTo": "Runner-up",
    "order": 14,
    "page": "Overwatch Champions Series/2026/Champions Clash",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 3,
    "section": "Results",
@@ -8978,7 +9115,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+   "winTo": "Champion"
   },
   {
    "bestOf": 1,
@@ -9040,9 +9178,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9050,7 +9189,8 @@
    "streams": null,
    "teamA": "weibo gaming",
    "teamB": "solus victorem",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -9058,9 +9198,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9068,7 +9209,8 @@
    "streams": null,
    "teamA": "ag",
    "teamB": "jdg",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -9076,9 +9218,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9086,7 +9229,8 @@
    "streams": null,
    "teamA": "weibo gaming",
    "teamB": "ag",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -9094,9 +9238,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9104,7 +9249,8 @@
    "streams": null,
    "teamA": "solus victorem",
    "teamB": "jdg",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -9112,9 +9258,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9122,7 +9269,8 @@
    "streams": null,
    "teamA": "ag",
    "teamB": "jdg",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -9130,9 +9278,10 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/China/Stage 1",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9140,7 +9289,8 @@
    "streams": null,
    "teamA": "weibo gaming",
    "teamB": "ag",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -9364,6 +9514,7 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/China/Stage 1/Regular Season",
    "round": "1st-2nd Decider",
@@ -9374,7 +9525,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "JD Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -9382,6 +9534,7 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 14,
    "page": "Overwatch Champions Series/2026/China/Stage 1/Regular Season",
    "round": "3rd-4th Decider",
@@ -9392,7 +9545,8 @@
    "streams": null,
    "teamA": "All Gamers",
    "teamB": "Solus Victorem",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -9400,6 +9554,7 @@
    "event": "china/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 15,
    "page": "Overwatch Champions Series/2026/China/Stage 1/Regular Season",
    "round": "5th-6th Decider",
@@ -9410,7 +9565,8 @@
    "streams": null,
    "teamA": "Milk Tea",
    "teamB": "Naive Piggy",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_1/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -9688,9 +9844,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9698,7 +9855,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "Solus Victorem",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -9706,9 +9864,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9716,7 +9875,8 @@
    "streams": null,
    "teamA": "jdg",
    "teamB": "ag",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -9724,9 +9884,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9734,7 +9895,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "jdg",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -9742,9 +9904,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9752,7 +9915,8 @@
    "streams": null,
    "teamA": "Solus Victorem",
    "teamB": "ag",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -9760,9 +9924,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9770,7 +9935,8 @@
    "streams": null,
    "teamA": "JDG",
    "teamB": "ag",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -9778,9 +9944,10 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/China/Stage 2",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -9788,7 +9955,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "JDG",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10012,6 +10180,7 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/China/Stage 2/Regular Season",
    "round": "1st-2nd Decider",
@@ -10022,7 +10191,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "JD Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10030,6 +10200,7 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 14,
    "page": "Overwatch Champions Series/2026/China/Stage 2/Regular Season",
    "round": "3rd-4th Decider",
@@ -10040,7 +10211,8 @@
    "streams": null,
    "teamA": "All Gamers",
    "teamB": "Solus Victorem",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10048,6 +10220,7 @@
    "event": "china/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 15,
    "page": "Overwatch Champions Series/2026/China/Stage 2/Regular Season",
    "round": "5th-6th Decider",
@@ -10058,7 +10231,8 @@
    "streams": null,
    "teamA": "Huneng Gaming",
    "teamB": "Four Angry Men",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_2/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10336,9 +10510,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10346,7 +10521,8 @@
    "streams": null,
    "teamA": "OU Gaming",
    "teamB": "Huneng Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -10354,9 +10530,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10364,7 +10541,8 @@
    "streams": null,
    "teamA": "All Gamers",
    "teamB": "Weibo Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -10372,9 +10550,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10382,7 +10561,8 @@
    "streams": null,
    "teamA": "Huneng Gaming",
    "teamB": "Weibo Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -10390,9 +10570,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10405,7 +10586,8 @@
    ],
    "teamA": "OU Gaming",
    "teamB": "All Gamers",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -10413,9 +10595,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10428,7 +10611,8 @@
    ],
    "teamA": "huneng Gaming",
    "teamB": "All Gamers",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -10436,9 +10620,10 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/China/Stage 3",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -10451,7 +10636,8 @@
    ],
    "teamA": "Weibo Gaming",
    "teamB": "All Gamers",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10675,6 +10861,7 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 13,
    "page": "Overwatch Champions Series/2026/China/Stage 3/Regular Season",
    "round": "1st-2nd Decider",
@@ -10685,7 +10872,8 @@
    "streams": null,
    "teamA": "Weibo Gaming",
    "teamB": "JD Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10693,6 +10881,7 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 14,
    "page": "Overwatch Champions Series/2026/China/Stage 3/Regular Season",
    "round": "3rd-4th Decider",
@@ -10703,7 +10892,8 @@
    "streams": null,
    "teamA": "All Gamers",
    "teamB": "Solus Victorem",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10711,6 +10901,7 @@
    "event": "china/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 15,
    "page": "Overwatch Champions Series/2026/China/Stage 3/Regular Season",
    "round": "5th-6th Decider",
@@ -10721,7 +10912,8 @@
    "streams": null,
    "teamA": "OU Gaming",
    "teamB": "HUNENG Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/China/Stage_3/Regular_Season",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -10999,9 +11191,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11018,7 +11211,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Al Qadsiah",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -11026,9 +11220,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11045,7 +11240,8 @@
    ],
    "teamA": "Virtus.Pro",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -11053,9 +11249,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11072,7 +11269,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -11080,9 +11278,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11099,7 +11298,8 @@
    ],
    "teamA": "Al Qadsiah",
    "teamB": "Virtus.Pro",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -11107,9 +11307,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11126,7 +11327,8 @@
    ],
    "teamA": "Geekay Esports",
    "teamB": "Virtus.Pro",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -11134,9 +11336,10 @@
    "event": "emea/stage-1",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 1",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11153,7 +11356,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Virtus.Pro",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_1",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -11566,9 +11770,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11585,7 +11790,8 @@
    ],
    "teamA": "Virtus.Pro",
    "teamB": "Al Qadsiah",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -11593,9 +11799,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11612,7 +11819,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -11620,9 +11828,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11639,7 +11848,8 @@
    ],
    "teamA": "Virtus.Pro",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -11647,9 +11857,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11666,7 +11877,8 @@
    ],
    "teamA": "Al Qadsiah",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -11674,9 +11886,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11693,7 +11906,8 @@
    ],
    "teamA": "Geekay Esports",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -11701,9 +11915,10 @@
    "event": "emea/stage-2",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 2",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -11720,7 +11935,8 @@
    ],
    "teamA": "Virtus.Pro",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_2",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -12133,9 +12349,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12152,7 +12369,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Team Risk",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -12160,9 +12378,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12179,7 +12398,8 @@
    ],
    "teamA": "Team Peps",
    "teamB": "1234",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -12187,9 +12407,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12206,7 +12427,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Team Peps",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -12214,9 +12436,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12233,7 +12456,8 @@
    ],
    "teamA": "Team Risk",
    "teamB": "1234",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -12241,9 +12465,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12260,7 +12485,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "1234",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -12268,9 +12494,10 @@
    "event": "emea/stage-3",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/EMEA/Stage 3",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 1,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -12287,7 +12514,8 @@
    ],
    "teamA": "Team Peps",
    "teamB": "Twisted Minds",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/EMEA/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -12700,9 +12928,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Eliminated",
    "order": 1,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Playoffs}}",
@@ -12719,7 +12948,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Geekay Esports",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -12727,9 +12957,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Eliminated",
    "order": 2,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Playoffs}}",
@@ -12746,7 +12977,8 @@
    ],
    "teamA": "Weibo Gaming",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -12754,9 +12986,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 3,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Playoffs}}",
@@ -12773,7 +13006,8 @@
    ],
    "teamA": "ZETA Division",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -12781,9 +13015,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R1M4",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Quarterfinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Playoffs}}",
@@ -12800,7 +13035,8 @@
    ],
    "teamA": "Crazy Raccoon",
    "teamB": "T1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Semifinals"
   },
   {
    "bestOf": null,
@@ -12808,9 +13044,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Playoffs}}",
@@ -12827,7 +13064,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Weibo Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -12835,9 +13073,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 6,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Playoffs}}",
@@ -12854,7 +13093,8 @@
    ],
    "teamA": "ZETA Division",
    "teamB": "T1",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -12862,9 +13102,10 @@
    "event": "international/midseason-championship",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 7,
    "page": "Overwatch Champions Series/2026/Midseason Championship",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 2,
    "scoreB": 4,
    "section": "{{Stage|Playoffs}}",
@@ -12881,7 +13122,8 @@
    ],
    "teamA": "Twisted Minds",
    "teamB": "Zeta Division",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -13456,9 +13698,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13475,7 +13718,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "LuneX Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -13483,9 +13727,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 2,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13502,7 +13747,8 @@
    ],
    "teamA": "spacestation gaming",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -13510,9 +13756,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13529,7 +13776,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -13537,9 +13785,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13556,7 +13805,8 @@
    ],
    "teamA": "LuneX Gaming",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -13564,9 +13814,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13583,7 +13834,8 @@
    ],
    "teamA": "Spacestation Gaming",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -13591,9 +13843,10 @@
    "event": "na/stage-1",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/NA/Stage 1",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -13610,7 +13863,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_1",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -14023,9 +14277,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14042,7 +14297,8 @@
    ],
    "teamA": "Spacestation Gaming",
    "teamB": "Lunex Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -14050,9 +14306,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14069,7 +14326,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -14077,9 +14335,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14096,7 +14355,8 @@
    ],
    "teamA": "Spacestation Gaming",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -14104,9 +14364,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 0,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14123,7 +14384,8 @@
    ],
    "teamA": "Lunex Gaming",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -14131,9 +14393,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14150,7 +14413,8 @@
    ],
    "teamA": "Team Liquid",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -14158,9 +14422,10 @@
    "event": "na/stage-2",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/NA/Stage 2",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 2,
    "scoreB": 4,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14177,7 +14442,8 @@
    ],
    "teamA": "Spacestation Gaming",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_2",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -14590,9 +14856,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R1M1",
+   "loseTo": "Lower Semifinal",
    "order": 1,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 1,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14609,7 +14876,8 @@
    ],
    "teamA": "Team Liquid",
    "teamB": "The Kafe",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -14617,9 +14885,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R1M2",
+   "loseTo": "Lower Semifinal",
    "order": 2,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Upper Semifinals",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14636,7 +14905,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Upper Final"
   },
   {
    "bestOf": null,
@@ -14644,9 +14914,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R2M1",
+   "loseTo": "Lower Final",
    "order": 3,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Upper Final",
    "scoreA": 1,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14663,7 +14934,8 @@
    ],
    "teamA": "Team Liquid",
    "teamB": "Dallas Fuel",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": null,
@@ -14671,9 +14943,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R1M3",
+   "loseTo": "Eliminated",
    "order": 4,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Lower Semifinal",
    "scoreA": 2,
    "scoreB": 3,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14690,7 +14963,8 @@
    ],
    "teamA": "The Kafe",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Lower Final"
   },
   {
    "bestOf": null,
@@ -14698,9 +14972,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R2M2",
+   "loseTo": "Eliminated",
    "order": 5,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Lower Final",
    "scoreA": 3,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14717,7 +14992,8 @@
    ],
    "teamA": "Team Liquid",
    "teamB": "Spacestation Gaming",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Grand Final"
   },
   {
    "bestOf": 7,
@@ -14725,9 +15001,10 @@
    "event": "na/stage-3",
    "finished": false,
    "key": "R3M1",
+   "loseTo": "Runner-up",
    "order": 6,
    "page": "Overwatch Champions Series/2026/NA/Stage 3",
-   "round": null,
+   "round": "Grand Final",
    "scoreA": 4,
    "scoreB": 0,
    "section": "{{Stage|Regional Playoffs}}",
@@ -14744,7 +15021,8 @@
    ],
    "teamA": "Dallas Fuel",
    "teamB": "Team Liquid",
-   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3"
+   "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/NA/Stage_3",
+   "winTo": "Champion"
   },
   {
    "bestOf": 5,
@@ -15164,8 +15442,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-02T14:30:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-02T14:30:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Team Liquid",
    "teamB": "TSM",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15181,11 +15468,20 @@
    "order": 2,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Upper Round 1",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 2,
+   "scoreB": 0,
    "section": "Results",
-   "startsAt": "2026-12-02T12:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-02T12:30:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Team Peps",
    "teamB": "Spacestation Gaming",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15204,8 +15500,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-02T15:45:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-02T15:45:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "All Gamers",
    "teamB": "ZETA Division",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15224,8 +15529,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-02T13:15:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-02T13:30:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Crazy Raccoon",
    "teamB": "Varrel",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15244,8 +15558,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-03T17:15:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-03T17:15:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "T1",
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15264,10 +15587,19 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-03T15:30:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-03T15:30:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Weibo Gaming",
-   "teamB": null,
+   "teamB": "Team Peps",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Upper Semifinals"
   },
@@ -15284,8 +15616,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-03T13:45:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-03T13:45:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Twisted Minds",
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15304,8 +15645,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-03T12:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-03T12:00:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": "Dallas Fuel",
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15324,8 +15674,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-04T12:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-04T12:00:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15344,8 +15703,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-04T13:45:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-04T13:45:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15364,8 +15732,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-06T14:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-06T14:00:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15385,7 +15762,16 @@
    "scoreB": null,
    "section": "Results",
    "startsAt": null,
-   "streams": null,
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15405,9 +15791,18 @@
    "scoreB": null,
    "section": "Results",
    "startsAt": null,
-   "streams": null,
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
-   "teamB": null,
+   "teamB": "Spacestation Gaming",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Lower Round 2"
   },
@@ -15425,7 +15820,16 @@
    "scoreB": null,
    "section": "Results",
    "startsAt": null,
-   "streams": null,
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15445,7 +15849,16 @@
    "scoreB": null,
    "section": "Results",
    "startsAt": null,
-   "streams": null,
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15464,8 +15877,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-04T17:20:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-04T17:20:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15484,8 +15906,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-04T19:05:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-04T19:05:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15504,8 +15935,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-05T15:30:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-05T15:30:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15524,8 +15964,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-05T17:15:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-05T17:15:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15544,8 +15993,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-05T19:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-05T19:00:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15564,8 +16022,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-06T15:45:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-06T15:45:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15584,8 +16051,17 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-06T18:00:00-06:00",
-   "streams": null,
+   "startsAt": "2026-12-06T18:00:00+08:00",
+   "streams": [
+    {
+     "kind": "twitch",
+     "url": "https://www.twitch.tv/ow_esports"
+    },
+    {
+     "kind": "youtube",
+     "url": "https://www.youtube.com/@ow_esports"
+    }
+   ],
    "teamA": null,
    "teamB": null,
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
@@ -15674,7 +16150,7 @@
   {
    "event": "asia/stage-3",
    "matches": 20,
-   "revid": 1156801,
+   "revid": 1156908,
    "title": "Overwatch Champions Series/2026/Asia/Stage 3"
   },
   {
@@ -15782,7 +16258,7 @@
   {
    "event": "emea/stage-3",
    "matches": 6,
-   "revid": 1156219,
+   "revid": 1157246,
    "title": "Overwatch Champions Series/2026/EMEA/Stage 3"
   },
   {
@@ -15830,7 +16306,7 @@
   {
    "event": "na/stage-3",
    "matches": 6,
-   "revid": 1156218,
+   "revid": 1157247,
    "title": "Overwatch Champions Series/2026/NA/Stage 3"
   },
   {
@@ -15842,7 +16318,7 @@
   {
    "event": "international/world-finals",
    "matches": 22,
-   "revid": 1156857,
+   "revid": 1157493,
    "title": "Overwatch Champions Series/2026/World Finals"
   }
  ],

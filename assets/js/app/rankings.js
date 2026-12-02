@@ -194,9 +194,16 @@
         const ms = (SCH.matches || []).filter((m) => m.event === ev.id);
         ms.forEach((m) => { if (m.teamA) wfTeams.add(m.teamA); if (m.teamB) wfTeams.add(m.teamB); });
         const open = ms.filter((m) => m.state !== "done" && m.teamA && m.teamB && m.date)
-          .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : (x.nth || 0) - (y.nth || 0)));
+          .sort((x, y) => {
+            /* Start time, not the day: four series share a day, and the
+               importer's order is the bracket's, not the broadcast's. */
+            const ka = x.startsAt ? Date.parse(x.startsAt) : Date.parse(x.date + "T23:59:00Z");
+            const kb = y.startsAt ? Date.parse(y.startsAt) : Date.parse(y.date + "T23:59:00Z");
+            return ka - kb || (x.game || 0) - (y.game || 0);
+          });
         if (open[0]) nextUp = { a: open[0].teamA, b: open[0].teamB, bo: open[0].bestOf || 5,
-          label: (open[0].round || "") + " · " + fmtDate(open[0].date) };
+          label: (open[0].round || "") + " · " + fmtDate(open[0].date) +
+          (open[0].startsAt && Date.parse(open[0].startsAt) <= Date.now() ? " · on now" : "") };
       }
     }
 

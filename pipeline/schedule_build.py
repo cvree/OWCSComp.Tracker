@@ -674,6 +674,20 @@ def date_played(lp: dict, matches: list[dict], teams: Teams, imported_at: str | 
     return used
 
 
+def lp_decided(x: dict, best_of: int | None) -> bool:
+    """A Liquipedia series is over when it says so, or when its score
+    already decides it: one side has won a majority of a known best-of
+    (2-0 in a Bo3). Liquipedia often fills the score and moves the winner
+    on before it ticks `finished`; until then the page called a decided
+    series "live" and showed it ahead of the one actually on stage."""
+    a, b = x.get("scoreA"), x.get("scoreB")
+    if a is None or b is None:
+        return False
+    if x.get("finished"):
+        return True
+    return bool(best_of) and max(a, b) >= best_of // 2 + 1
+
+
 def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
                      skip: set | None = None) -> dict:
     """Join Liquipedia's matches onto the sheet's.
@@ -768,7 +782,7 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
                 hit["streams"] = x["streams"]
             if x.get("url"):
                 hit["wiki"] = x["url"]
-            if hit["state"] != "done" and x.get("finished") and x.get("scoreA") is not None:
+            if hit["state"] != "done" and lp_decided(x, hit.get("bestOf") or carried.get(i)):
                 hit["scoreA"], hit["scoreB"] = x["scoreA"], x["scoreB"]
                 hit["state"] = "done"
                 hit["winner"] = (hit["teamA"] if x["scoreA"] > x["scoreB"] else hit["teamB"]) \
@@ -782,7 +796,7 @@ def merge_liquipedia(lp: dict, matches: list[dict], events: dict, teams: Teams,
             continue
         added += 1
         mid = "xl-" + _h(key, x.get("startsAt"), x.get("teamA"), x.get("teamB"), x.get("order"))
-        done = bool(x.get("finished") and x.get("scoreA") is not None)
+        done = lp_decided(x, x.get("bestOf") or cl["bestOf"] or carried.get(i))
         winner = None
         if done and x["scoreA"] != x["scoreB"]:
             winner = (ta or None) if x["scoreA"] > x["scoreB"] else (tb or None)

@@ -228,6 +228,18 @@ def test_liquipedia_parser() -> None:
           == "2026-11-07T19:00:00+08:00")
     check("…and US Central elsewhere", LQ.parse_date("2026-11-07 - 19:00 {{Abbr/CST}}", "na/stage-3")[0]
           == "2026-11-07T19:00:00-06:00")
+    check("CST at an international event held in China (the World Finals, Guangzhou) is China time",
+          LQ.parse_date("December 2, 2026 - 13:30 {{Abbr/CST}}", "international/world-finals")[0]
+          == "2026-12-02T13:30:00+08:00")
+    check("…but not at one held elsewhere", LQ.parse_date(
+          "2026-05-24 - 14:15 {{Abbr/CST}}", "international/champions-clash")[0] == "2026-05-24T14:15:00-06:00")
+    check("a score that decides the best-of ends the series before Liquipedia ticks finished",
+          SB.lp_decided({"scoreA": 2, "scoreB": 0, "finished": False}, 3)
+          and not SB.lp_decided({"scoreA": 1, "scoreB": 1, "finished": False}, 3)
+          and not SB.lp_decided({"scoreA": 2, "scoreB": 1, "finished": False}, 5)
+          and not SB.lp_decided({"scoreA": 2, "scoreB": 0, "finished": False}, None)
+          and SB.lp_decided({"scoreA": 1, "scoreB": 0, "finished": True}, None)
+          and not SB.lp_decided({"scoreA": None, "scoreB": None, "finished": False}, 3))
     check("an unknown zone keeps the day only", LQ.parse_date("2026-11-07 - 19:00 {{Abbr/XYZ}}", None)
           == (None, "2026-11-07"))
 

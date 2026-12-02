@@ -63,6 +63,34 @@ TZ = {"UTC": 0, "GMT": 0, "WET": 0, "BST": 1, "CET": 1, "CEST": 2, "EET": 2, "EE
 #: Liquipedia's own CST is US Central in NA pages and China Standard in
 #: Chinese ones; a CST on a China page is +8, anywhere else -6.
 TZ_US_CST = -6
+SCHEDULE_CONFIG = os.path.join(ROOT, "config", "schedule.json")
+_CHINA_HOSTED: set[str] | None = None
+
+
+def china_hosted(event: str | None) -> bool:
+    """True for an event played in China: the China league (china/...) or an
+    international event config/schedule.json locates in China (the 2026
+    World Finals in Guangzhou). Its pages write CST meaning UTC+8; reading
+    it as US Central put every World Finals series 14 hours late."""
+    global _CHINA_HOSTED
+    if not event:
+        return False
+    if event.startswith("china/"):
+        return True
+    if _CHINA_HOSTED is None:
+        _CHINA_HOSTED = set()
+        try:
+            with open(SCHEDULE_CONFIG, encoding="utf-8") as f:
+                cfg = json.load(f)
+        except (OSError, ValueError):
+            cfg = {}
+        places = [(k, v) for k, v in (cfg.get("stages") or {}).items() if isinstance(v, dict)]
+        places += [(e.get("key"), e) for e in (cfg.get("extraEvents") or []) if isinstance(e, dict)]
+        for key, v in places:
+            where = " ".join(str(v.get(x) or "") for x in ("location", "city"))
+            if key and re.search(r"\bChina\b", where):
+                _CHINA_HOSTED.add(key)
+    return event in _CHINA_HOSTED
 
 STREAM_URL = {"twitch": "https://www.twitch.tv/{}", "youtube": "https://www.youtube.com/{}",
               "afreeca": "https://play.afreecatv.com/{}", "soop": "https://ch.sooplive.co.kr/{}",
@@ -220,7 +248,7 @@ def parse_date(v: str | None, page_event: str | None) -> tuple[str | None, str |
     if tz is None:
         tz = "UTC"
     if tz == "CST":
-        off = TZ["CST"] if (page_event or "").startswith("china/") else TZ_US_CST
+        off = TZ["CST"] if china_hosted(page_event) else TZ_US_CST
     elif tz in TZ:
         off = TZ[tz]
     else:

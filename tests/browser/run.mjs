@@ -800,7 +800,9 @@ scenario("world finals: the day before, the match centre leads Matches with the 
     await hero.waitFor();
     const want = await t.page.evaluate(() => {
       const S = window.OWCS_SCHEDULE;
-      const m = S.matches.filter((x) => x.event === "international/world-finals" && x.startsAt)
+      /* The earliest series not yet played: once a result is in, the
+         data is past "the day before" for that series. */
+      const m = S.matches.filter((x) => x.event === "international/world-finals" && x.startsAt && x.state !== "done")
         .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt))[0];
       return [m.teamA, m.teamB].map((id) => (window.OWCS.team(id) || {}).name);
     });
