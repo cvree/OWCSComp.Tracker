@@ -22,7 +22,10 @@
   document.addEventListener("DOMContentLoaded", () => {
     P.evidence.wire(document);
     const page = document.body.dataset.page;
-    if (page === "teams") return renderDirectory();
+    if (page === "teams") {
+      if (P.rankings) P.rankings.mount("rankings");
+      return renderDirectory();
+    }
     if (page === "team") return renderTeam();
     if (page === "hero") return renderHero();
   });
