@@ -326,6 +326,12 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
   const listed = await t.page.$$eval("#maps-table tbody tr[data-map]", (rs) => rs.map((r) => r.dataset.map).sort());
   check(catalog.length > 0, "the map catalog loaded (" + catalog.length + " maps)");
   eq(JSON.stringify(listed), JSON.stringify(catalog), "the Maps tab lists every map in the catalog");
+  await t.page.waitForSelector("#cb-maps-table", { timeout: 15000 });
+  const sheet = await t.page.$$eval("#cb-maps-table tbody tr[data-map]", (rs) => rs.map((r) => ({
+    id: r.dataset.map, n: Number(r.children[2].textContent.replace(/,/g, "")) })));
+  eq(JSON.stringify(sheet.map((x) => x.id).sort()), JSON.stringify(catalog), "the spreadsheet's map table lists every map too");
+  check(sheet.reduce((a, x) => a + x.n, 0) > 10, "and counts the spreadsheet's maps, not only the broadcast's");
+  check(sheet.every((x, i) => i === 0 || sheet[i - 1].n >= x.n), "most played first");
 });
 
 /* ================================================================ TIERS */

@@ -4764,3 +4764,17 @@ html.mrv-open, html.mrv-open body { overflow: hidden; }
   .pr-pod, .pr-row, .pr-bar__fill, .pr-swap, .pr-open, .pr-vs__fa, .pr-vs__fb { transition: none; }
   .pr-pod:hover, .pr-swap:hover { transform: none; }
 }
+
+/* Comps → Maps: the spreadsheet's map table (page-compbook.js drawMaps) */
+.cb-maptbl td { vertical-align: middle; }
+.cb-map-name { font-weight: 600; color: var(--tx); }
+.cb-share { min-width: 140px; }
+.cb-share { display: table-cell; }
+.cb-share__bar {
+  display: inline-block; vertical-align: middle; height: 8px; width: calc(var(--w) * .7); min-width: 3px; max-width: 70%;
+  border-radius: 4px; background: linear-gradient(90deg, #6b7383, var(--bar)); margin-right: 8px;
+}
+.cb-share__v { font: 500 12.5px/1 var(--f-mono); color: var(--tx-2); vertical-align: middle; }
+.cb-map-comp { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; text-decoration: none; }
+.cb-map-comp:hover .cb-faces { outline: 1px solid var(--line-3); outline-offset: 2px; border-radius: 4px; }
+.cb-map-ban { display: inline-flex; align-items: center; gap: 6px; }

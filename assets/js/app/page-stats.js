@@ -277,7 +277,17 @@
     const played = stats.filter((m) => m.played > 0);
     const host = document.getElementById("p-maps");
 
-    host.innerHTML =
+    /* The spreadsheet's maps lead (page-compbook.js fills #cb-maps-wrap,
+       following the time range); what was read off the broadcast follows
+       as its own labelled section. Two sources, never added together. */
+    /* Closed by default: it is a much smaller record (whole season, one
+       map today) and the spreadsheet table above already lists every map. */
+    host.innerHTML = '<div id="cb-maps-wrap"></div>' +
+      '<details class="about-data card u-mt-7" id="maps-vod"><summary><span class="about-data__title">Read off the broadcast ' +
+      P.srcBadge("vod") + '</span><span class="dim small">' + played.length + " of " + stats.length +
+      " maps with approved line-ups, whole season</span></summary><div class=\"about-data__body\">" +
+      '<p class="dim small u-mt-4">Maps whose line-ups were read off a VOD and approved: a separate, much smaller record ' +
+      "than the spreadsheet, never added to it.</p>" +
       (modes.length
         ? '<div class="grid grid--4 u-mt-5">' + modes.map((m) =>
           '<div class="stat"><span class="stat__k">' + esc(m.mode) + "</span>" +
@@ -313,7 +323,8 @@
             "</td></tr>").join("") +
           "</tbody><caption>Counted from approved line-ups only, so a map played on a " +
           "broadcast nobody has read yet shows as no matches.</caption></table></div>"
-        : P.empty("◇", "No maps in the catalog", "The map list did not load."));
+        : P.empty("◇", "No maps in the catalog", "The map list did not load.")) +
+      "</div></details>";
   }
 
   /* ------------------------------------------------------------ teams */

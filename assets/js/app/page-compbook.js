@@ -368,8 +368,14 @@
       }
       if (TR) {
         TR.mount("cb-range", { region: state.cr || null });
-        TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); });
+        TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps); });
       }
+    }
+    const mw = document.getElementById("cb-maps-wrap");
+    if (mw) {
+      mw.innerHTML = '<div class="sec-head u-mt-5"><h2>Maps in this time range</h2>' + U.sourceBadge() + "</div>" +
+        '<div id="cb-maps"></div>';
+      whenShown("cb-maps", drawMaps);
     }
     const bm = document.getElementById("cb-bymap-wrap");
     if (bm) {
@@ -428,6 +434,135 @@
       'opponent\'s power; ± is pick change against the window before. <a href="tiers.html">Map by map on Hero tiers →</a></span></p>' +
       (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps — a small sample moves a lot." + TR.widenHtml() + "</p>" : "") +
       '<div class="cb-grid cb-grid--heroes u-mt-4">' + ["Tank", "Damage", "Support"].map(table).join("") + "</div>";
+  }
+
+  /* --------------------------------------------------------- maps tab
+     Every map in the pool, counted from the spreadsheet in the time range
+     (and the Comps tab's region): how often it was played, its share of
+     all maps, the change against the window just before, the comp run on
+     it most, the hero banned on it most, the team with the best record on
+     it, and when it was last played. A map not played in the range keeps
+     its row and says so, so a map out of the pool is visible, not missing. */
+  function mapTally(from, to, region) {
+    const S = P.tierStats;
+    const f = { asOf: to, from: from || null, region: region || null, teams: T.teams || {} };
+    const out = new Map();
+    let total = 0;
+    (T.maps || []).forEach((mp) => {
+      const m = (T.matches || [])[mp.m];
+      if (!m || !mp.map || !(S ? S.inScope(m, f) : (!to || m.d <= to) && (!from || m.d >= from))) return;
+      total += 1;
+      let r = out.get(mp.map);
+      if (!r) {
+        r = { id: mp.map, mode: mp.mode || "", n: 0, decided: 0, last: null, lastId: null, comps: new Map(), bans: new Map(), teams: new Map() };
+        out.set(mp.map, r);
+      }
+      r.n += 1;
+      if (!r.last || m.d > r.last) { r.last = m.d; r.lastId = mp.id; }
+      const won = mp.w === "a" || mp.w === "b" ? mp.w : null;
+      if (won) r.decided += 1;
+      ["a", "b"].forEach((k) => {
+        const side = mp[k] || {};
+        const team = m[k];
+        (side.bn || []).forEach((h) => r.bans.set(h, (r.bans.get(h) || 0) + 1));
+        if (side.c && side.c.length === 5) {
+          const key = side.c.slice().sort().join("+");
+          const c = r.comps.get(key) || { heroes: side.c, n: 0, w: 0, l: 0 };
+          c.n += 1;
+          if (won) { if (won === k) c.w += 1; else c.l += 1; }
+          r.comps.set(key, c);
+        }
+        if (team && won) {
+          const t = r.teams.get(team) || { id: team, w: 0, l: 0 };
+          if (won === k) t.w += 1; else t.l += 1;
+          r.teams.set(team, t);
+        }
+      });
+    });
+    return { maps: out, total: total };
+  }
+
+  function drawMaps() {
+    const host = document.getElementById("cb-maps");
+    if (!host) return;
+    const region = state.cr || null;
+    const r = TR ? TR.resolve({ region: region }) : { to: (T.dates || {}).max, from: null };
+    const cur = mapTally(r.from, r.to, region);
+    const prev = r.prev && r.prev.from >= ((T.dates || {}).min || "") ? mapTally(r.prev.from, r.prev.to, region) : null;
+    /* Every map in the catalog, plus any the spreadsheet names that the
+       catalog does not (none today; kept so one is never dropped). */
+    const ids = new Set(P.maps().map((m) => m.id));
+    cur.maps.forEach((_, id) => ids.add(id));
+    const rows = Array.from(ids).map((id) => {
+      const x = cur.maps.get(id) || { id: id, n: 0, decided: 0, comps: new Map(), bans: new Map(), teams: new Map() };
+      const info = P.mapInfo(id);
+      const share = cur.total ? x.n / cur.total : 0;
+      const p = prev && prev.maps.get(id);
+      const pShare = prev && prev.total ? (p ? p.n : 0) / prev.total : null;
+      const comp = Array.from(x.comps.values()).sort((a, b) => b.n - a.n || b.w - a.w)[0] || null;
+      const ban = Array.from(x.bans.entries()).sort((a, b) => b[1] - a[1])[0] || null;
+      const best = Array.from(x.teams.values()).filter((t) => t.w + t.l >= 3)
+        .sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l) || b.w - a.w)[0] || null;
+      return Object.assign({}, x, { name: info.name || id, mode: x.mode || info.mode || "", share: share,
+        delta: pShare == null ? null : share - pShare, comp: comp, ban: ban, best: best });
+    }).sort((a, b) => b.n - a.n || a.mode.localeCompare(b.mode) || a.name.localeCompare(b.name));
+    const played = rows.filter((x) => x.n);
+    if (!cur.total) {
+      host.innerHTML = P.empty("◇", "No pro maps in this time range", "Widen it to see every map.") + (TR ? TR.widenHtml() : "");
+      return;
+    }
+    /* Modes: maps played and how many of the mode's maps saw play. */
+    const modes = new Map();
+    rows.forEach((x) => {
+      const k = x.mode || "Other";
+      const mo = modes.get(k) || { mode: k, n: 0, pool: 0, used: 0 };
+      mo.n += x.n; mo.pool += 1; if (x.n) mo.used += 1;
+      modes.set(k, mo);
+    });
+    const modeTiles = Array.from(modes.values()).sort((a, b) => b.n - a.n).map((m) =>
+      '<div class="stat"><span class="stat__k">' + esc(m.mode) + '</span><span class="stat__v">' + n(m.n) + "</span>" +
+      '<span class="stat__note">' + pct(cur.total ? m.n / cur.total : 0) + " of maps · " + m.used + " of " + m.pool +
+      " map" + (m.pool === 1 ? "" : "s") + " played</span></div>").join("");
+    const top = rows[0] ? rows[0].n : 1;
+    const trend = (x) => {
+      if (x.delta == null) return "";
+      const d = Math.round(x.delta * 1000) / 10;
+      if (Math.abs(d) < 1) return '<span class="trend" data-dir="flat">±' + Math.abs(d).toFixed(0) + "</span>";
+      return '<span class="trend" data-dir="' + (d > 0 ? "up" : "down") + '" title="Share of maps against the window before">' +
+        (d > 0 ? "▲" : "▼") + " " + Math.abs(d).toFixed(0) + "</span>";
+    };
+    const compsHref = (id) => "stats.html?tab=comps&cm=" + encodeURIComponent(id) + "&cmin=1" + (state.cr ? "&cr=" + encodeURIComponent(state.cr) : "");
+    const row = (x) => '<tr data-map="' + esc(x.id) + '"' + (x.n ? "" : ' class="dim"') + ">" +
+      '<td><a class="cb-map-name" href="tiers.html?map=' + encodeURIComponent(x.id) + '" title="Hero tiers on ' + esc(x.name) + '">' +
+        esc(x.name) + "</a></td>" +
+      "<td>" + esc(x.mode || "—") + "</td>" +
+      '<td class="num">' + (x.n ? "<b>" + n(x.n) + "</b>" : "0") + "</td>" +
+      '<td class="cb-share">' + (x.n ? '<span class="cb-share__bar" style="--w:' + (x.n / top * 100).toFixed(1) + '%"></span>' +
+        '<span class="cb-share__v">' + pct(x.share) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
+      '<td class="num">' + trend(x) + "</td>" +
+      "<td>" + (x.comp ? '<a class="cb-map-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
+        facesPlain(x.comp.heroes, 22) + '<span class="dim small">×' + x.comp.n + "</span></a>"
+        : x.n ? '<span class="dim small">no full line-up</span>' : '<span class="dim small">Not played in this range</span>') + "</td>" +
+      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 22) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
+        : '<span class="dim small">—</span>') + "</td>" +
+      "<td>" + (x.best ? teamLink(x.best.id) + ' <span class="dim small">' + wl(x.best.w, x.best.l) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
+      '<td class="small">' + (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>"
+        : esc(dateLabel(x.last))) : '<span class="dim">—</span>') + "</td></tr>";
+    const chart = played.length > 1 && P.chart ? '<div class="card u-mt-5">' + P.chart.bars(played.slice(0, 16).map((x) => ({
+      label: x.name, value: x.n, note: x.mode, href: compsHref(x.id),
+    })), { title: "Most played maps" + (played.length > 16 ? " — top 16 of " + played.length : ""),
+      caption: "Maps the community spreadsheet records in " + (TR ? TR.phrase({ region: region }) : "the season") +
+        ". Every value is also in the table below." }) + "</div>" : "";
+    host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> pro maps on <b>" + played.length + "</b> of the " + rows.length +
+      " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
+      (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
+      '. <span class="dim">Share is of every map in the range; ± is the change in share against the window before. ' +
+      "Most-run comp is one team's five; best team needs 3+ decided maps on it.</span></p>" +
+      '<div class="grid grid--4 u-mt-4">' + modeTiles + "</div>" + chart +
+      '<div class="table-wrap u-mt-5"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
+      '<th>Map</th><th>Mode</th><th class="num">Played</th><th>Share</th><th class="num" aria-label="Change in share">±</th>' +
+      "<th>Most-run comp</th><th>Top ban</th><th>Best record</th><th>Last played</th></tr></thead><tbody>" +
+      rows.map(row).join("") + "</tbody></table></div>";
   }
 
   /* --------------------------------------------- deep link to a comp
