@@ -322,6 +322,10 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
   }
   await t.go("stats.html?tab=maps");
   eq(await t.page.getAttribute('[role="tab"][data-tab="maps"]', "aria-selected"), "true", "?tab=maps opens Maps");
+  const catalog = await t.page.evaluate(() => ((window.OWCS_PUBLIC && window.OWCS_PUBLIC.mapsCatalog) || []).map((m) => m.id).sort());
+  const listed = await t.page.$$eval("#maps-table tbody tr[data-map]", (rs) => rs.map((r) => r.dataset.map).sort());
+  check(catalog.length > 0, "the map catalog loaded (" + catalog.length + " maps)");
+  eq(JSON.stringify(listed), JSON.stringify(catalog), "the Maps tab lists every map in the catalog");
 });
 
 /* ================================================================ TIERS */

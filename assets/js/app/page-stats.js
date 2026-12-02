@@ -244,10 +244,35 @@
     return (a ? a.code || a.name : "?") + " vs " + (b ? b.code || b.name : "?");
   }
 
-  /* ------------------------------------------------------------- maps */
+  /* ------------------------------------------------------------- maps
+     Every map in the game's map catalog gets a row. A map nobody has
+     played (or nobody has read yet) reads "No matches yet" — it is never
+     hidden, because a gap you cannot see looks like coverage. */
+  function allMapStats() {
+    const byId = new Map();
+    ((D && D.mapStats) || []).forEach((m) => byId.set(m.map, m));
+    /* The catalog is the source of truth for which maps exist; a map the
+       stats export somehow lacks still gets an empty row. */
+    P.maps().forEach((c) => {
+      if (!byId.has(c.id)) {
+        byId.set(c.id, { map: c.id, name: c.name, mode: c.mode, played: 0,
+          decided: 0, matchIds: [] });
+      }
+    });
+    const modeOrder = (m) => String(m.mode || "~");
+    return Array.from(byId.values()).map((m) => {
+      const info = P.mapInfo(m.map);
+      return Object.assign({}, m, {
+        name: m.name && m.name !== m.map ? m.name : info.name,
+        mode: m.mode || info.mode || "",
+        played: m.played || 0, decided: m.decided || 0, matchIds: m.matchIds || [],
+      });
+    }).sort((a, b) => b.played - a.played ||
+      modeOrder(a).localeCompare(modeOrder(b)) || a.name.localeCompare(b.name));
+  }
+
   function renderMaps() {
-    const stats = ((D && D.mapStats) || []).slice()
-      .sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
+    const stats = allMapStats();
     const modes = (D && D.modeStats) || [];
     const played = stats.filter((m) => m.played > 0);
     const host = document.getElementById("p-maps");
@@ -269,22 +294,26 @@
               "broadcast nobody has reviewed yet shows as zero.",
           }) + "</div>"
         : "") +
-      (played.length
-        ? '<div class="table-wrap u-mt-5"><table class="tbl">' +
+      '<p class="dim small u-mt-5">All ' + stats.length + " map" + (stats.length === 1 ? "" : "s") +
+        " in the pool — " + played.length + " with approved line-ups, " +
+        (stats.length - played.length) + " with no matches read yet.</p>" +
+      (stats.length
+        ? '<div class="table-wrap u-mt-4"><table class="tbl" id="maps-table">' +
           "<thead><tr><th>Map</th><th>Mode</th><th class=\"num\">Played</th>" +
           "<th class=\"num\">Decided</th><th>Games</th></tr></thead><tbody>" +
-          played.map((m) => "<tr><td><b>" + esc(m.name) + "</b></td><td>" + esc(m.mode) +
-            '</td><td class="num">' + m.played + '</td><td class="num">' + m.decided +
-            "</td><td>" + m.matchIds.map((id) =>
-              '<a href="game.html?id=' + encodeURIComponent(id) + '">' + esc(gameTitle(id)) +
-              "</a>").join(", ") + "</td></tr>").join("") +
-          "</tbody></table></div>"
-        : P.empty("◇", "No map has approved data yet",
-          "The full map pool is listed below so you can see what is not covered.")) +
-      P.diag("The rest of the map pool (" + (stats.length - played.length) + " with no data yet)",
-        '<div class="row">' + stats.filter((m) => !m.played).map((m) =>
-          '<span class="chip chip--outline">' + esc(m.name) + '<span class="dim"> · ' +
-          esc(m.mode) + "</span></span>").join("") + "</div>");
+          stats.map((m) => '<tr data-map="' + esc(m.map) + '"' +
+            (m.played ? "" : ' class="dim"') + "><td><b>" + esc(m.name) + "</b></td><td>" +
+            esc(m.mode || "—") + '</td><td class="num">' + m.played + '</td><td class="num">' +
+            (m.played ? m.decided : "—") + "</td><td>" +
+            (m.matchIds.length
+              ? m.matchIds.map((id) =>
+                '<a href="game.html?id=' + encodeURIComponent(id) + '">' + esc(gameTitle(id)) +
+                "</a>").join(", ")
+              : '<span class="dim small">No matches yet</span>') +
+            "</td></tr>").join("") +
+          "</tbody><caption>Counted from approved line-ups only, so a map played on a " +
+          "broadcast nobody has read yet shows as no matches.</caption></table></div>"
+        : P.empty("◇", "No maps in the catalog", "The map list did not load."));
   }
 
   /* ------------------------------------------------------------ teams */
