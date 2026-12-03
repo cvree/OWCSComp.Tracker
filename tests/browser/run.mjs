@@ -287,6 +287,38 @@ scenario("home: the VOD feed filters by team and every Watch link carries a star
   check(/team=t1/.test(t.page.url()), "the filter is in the address bar");
 });
 
+scenario("home: a highlight card opens its whole series; Back, Escape and a shared link all work", async (t) => {
+  await t.go("index.html");
+  const card = t.page.locator("#hm-upsets .hm-play[data-open]").first();
+  check(await card.count(), "a highlight card can be opened");
+  const focus = await card.locator("[data-series]").getAttribute("data-focus");
+  await card.locator("[data-series]").click();
+  await t.page.waitForSelector("dialog.sv[open]");
+  await t.page.waitForTimeout(500);
+  const maps = await t.page.locator(".sv-map").count();
+  check(maps >= 2, "the dialog lists every map of the series (" + maps + ")");
+  eq(await t.page.locator(".sv-map[data-focus]").count(), 1, "the map the card was about is marked");
+  check(focus && (await t.page.locator(".sv-map[data-focus] .sv-side").count()) === 2, "each map shows both line-ups");
+  check(/^#series=/.test(new URL(t.page.url()).hash), "the series is in the address bar");
+  const score = (await t.page.locator(".sv__num").innerText()).replace(/\s/g, "");
+  const last = (await t.page.locator(".sv-map__score").last().innerText()).replace(/\s/g, "");
+  eq(score, last, "the scoreline matches the running score after the last map");
+  await t.shot("series-open");
+  await t.page.goBack();
+  await t.page.waitForTimeout(500);
+  check(!(await t.page.locator("dialog.sv[open]").count()), "Back closes it");
+  await card.locator("[data-series]").click();
+  await t.page.waitForSelector("dialog.sv[open]");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(500);
+  check(!(await t.page.locator("dialog.sv[open]").count()), "Escape closes it");
+  check(!/series=/.test(t.page.url()), "closing clears the address bar");
+  const id = await t.page.evaluate(() => window.OWCS_SHEET_TIERS.matches.find((m) => m && m.bo === 5).id);
+  await t.go("index.html#series=" + id);
+  await t.page.waitForSelector("dialog.sv[open]");
+  check(true, "a shared #series= link opens the series");
+});
+
 /* ================================================================ COMPS */
 scenario("comps: filtering by map narrows the book, a comp opens, reset restores it", async (t) => {
   await t.go("stats.html");

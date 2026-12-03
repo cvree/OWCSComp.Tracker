@@ -7,7 +7,8 @@
      2. Most banned           — ban rate, the usual ban per role, pairs
      3. Every map             — most-run comp (details on hover), S-tier
                                 heroes, the usual tank / damage / support ban
-     4. Comps that made noise — the biggest wins, upsets accented
+     4. Comps that made noise — the biggest wins, upsets accented; a
+                                card opens its whole series (app/seriesview.js)
    (the broadcast VOD feed, page-maps.js, stays below)
 
    Window + region live in the URL (?w=recent|30|stage|season&region=…).
@@ -288,7 +289,15 @@
     const card = (w) => {
       const m = T.matches[w.match];
       const upset = w.e < 0.4;
-      return '<article class="hm-play"' + (upset ? " data-upset" : "") + ">" +
+      const SV = P.seriesView && P.seriesView.build(w.match);
+      /* the series from this card's team's side: a map win can sit in a series loss */
+      const mine = SV && (m.a === w.team ? "a" : "b");
+      const score = SV ? (mine === "a" ? SV.a + "–" + SV.b : SV.b + "–" + SV.a) : "";
+      const verdict = SV && SV.win ? (SV.win === mine ? "Won series" : "Lost series") : "Series";
+      const who = SV ? U.teamName(m.a) + " " + SV.a + "–" + SV.b + " " + U.teamName(m.b) : "";
+      return '<article class="hm-play"' + (upset ? " data-upset" : "") + (SV ? " data-open" : "") + ">" +
+        (SV ? '<button type="button" class="hm-play__open" data-series="' + w.match + '" data-focus="' + esc(w.mapId) + '"' +
+          ' aria-label="' + esc("Open the series" + (who ? ": " + who : "")) + '"></button>' : "") +
         '<div class="hm-play__tag">' + (upset ? '<span class="hm-upset">Upset</span> <span>won as a ' + pct(w.e) + " underdog</span>"
           : "<span>" + pct(w.e) + " to win</span>") + '<span class="hm-play__ev">' + esc(U.matchLabel(m)) + "</span></div>" +
         '<p class="hm-play__who"><b>' + esc(U.teamName(w.team)) + "</b> beat " + esc(U.teamName(w.opp)) + " on " +
@@ -296,7 +305,10 @@
         ' <span class="dim">· ' + esc(U.fmtDate(m && m.d)) + "</span></p>" +
         '<div class="hm-play__comps"><span class="hm-play__k">Ran</span>' + U.faces(U.byRole(w.heroes), 34) +
         (w.oppComp ? '<span class="hm-play__k">vs</span>' + U.faces(U.byRole(w.oppComp), 26) : "") + "</div>" +
-        '<p class="hm-play__v" title="Event weight × bracket weight × (1 − chance to win)">Win value <b>' + U.signed(w.v, 2) + "</b></p></article>";
+        '<div class="hm-play__foot"><p class="hm-play__v" title="Event weight × bracket weight × (1 − chance to win)">Win value <b>' + U.signed(w.v, 2) + "</b></p>" +
+        (SV ? '<span class="hm-play__series" aria-hidden="true">' + verdict + " <b>" + score + "</b>" +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' : "") +
+        "</div></article>";
     };
     P.mount("hm-upsets", list.length ? '<div class="hm-plays">' + list.map(card).join("") + "</div>"
       : P.empty("◇", "No full line-ups in this window", ""));
@@ -344,6 +356,11 @@
       state.mode = b.dataset.mode;
       bar.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       renderMaps();
+    });
+    document.getElementById("hm-upsets").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-series]");
+      if (!b || !P.seriesView) return;
+      P.seriesView.open(Number(b.dataset.series), { from: b.closest(".hm-play"), focus: b.dataset.focus });
     });
     document.getElementById("hm-maps").addEventListener("click", (e) => {
       if (!e.target.closest("[data-more-maps]")) return;
