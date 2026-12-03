@@ -28,6 +28,21 @@
     renderSwaps();
     if (P.compBookPage) P.compBookPage.mount();
     P.initTabs(document, { key: "tab" });
+    /* The full comp list has no tab of its own: a "see every comp" link
+       (?tab=comps) opens it in place of the tabs, and any tab closes it. */
+    const pc = document.getElementById("p-comps");
+    if (pc) {
+      const linked = P.qs("tab") === "comps";
+      pc.hidden = !linked;
+      P.$$('[role="tab"]').forEach((t) => {
+        if (linked) {
+          t.setAttribute("aria-selected", "false");
+          const panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = true;
+        }
+        t.addEventListener("click", () => { pc.hidden = true; });
+      });
+    }
   });
 
   /* The spreadsheet's headline numbers and coverage, as their own labelled

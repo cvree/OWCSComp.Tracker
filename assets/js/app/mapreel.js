@@ -98,18 +98,18 @@
   });
 
   /* --------------------------------------------------------- filters */
-  /* A home region's games include the Asia championship / LAN games its
-     teams played — the rule in app/tierstats.js (inRegion), repeated here
-     for the pages that do not load it. */
+  /* A region is where a team is from: a map is a region's when one of its
+     teams is — the rule in app/tierstats.js (inRegion), repeated here for
+     the pages that do not load it. */
   const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
   function inRegion(x, region) {
     const teams = (model && model.teams) || {};
     if (P.tierStats && P.tierStats.inRegion) return P.tierStats.inRegion(x, region, teams);
     if (!region) return true;
     if (region === "none") return !x.r;
-    if (x.r === region) return true;
-    if (HOME.indexOf(region) < 0 || !x.r || HOME.indexOf(x.r) >= 0) return false;
-    return (teams[x.a] || [])[1] === region || (teams[x.b] || [])[1] === region;
+    if (HOME.indexOf(region) < 0) return x.r === region;
+    const home = (t) => (teams[t] || [])[1] || (HOME.indexOf(x.r) >= 0 ? x.r : null);
+    return home(x.a) === region || home(x.b) === region;
   }
   const state = { region: "", team: "", hero: "", q: "", map: "" };
   let current = "";   /* on a map's own page: that map, marked on its card */

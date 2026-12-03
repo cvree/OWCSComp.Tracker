@@ -151,11 +151,15 @@ def _team_names(normalized: dict) -> dict:
     sheet's own spelling — shown with an 'unmapped' marker, never as a
     verified organisation."""
     names = {}
+    home = normalized.get("teamRegions") or {}
     for m in normalized.get("matches") or []:
         for side in ("A", "B"):
             tid, raw, method = m.get("team" + side), m.get(f"team{side}Raw"), m.get(f"team{side}Method")
             if tid and tid not in names:
                 names[tid] = {"id": tid, "name": raw, "mapped": method not in ("slug", None)}
+                if home.get(tid):
+                    # where the team is from, as the sheet's team index files it
+                    names[tid]["home"] = home[tid]
     return dict(sorted(names.items()))
 
 

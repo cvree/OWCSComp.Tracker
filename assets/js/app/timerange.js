@@ -7,16 +7,14 @@
    bar that sticks under the header, so the range is never more than a
    glance and a tap away however far down a page someone has scrolled.
 
-   Default: the last 14 days. People open this site for what is winning
+   Default: the last 7 days. People open this site for what is winning
    now; a season average buries this week's meta under February's.
 
-   Presets
-     7 · 14 · 30 · 60 · 90   the last N days, counted back from the newest
+   Four choices, nothing else
+     7 · 30                  the last N days, counted back from the newest
                              map in view (the region's own newest map when
                              a region is chosen, so a region that has not
                              played this week is not simply empty)
-     1 · 2 · 3               the last 24 / 48 / 72 hours: the newest match
-                             day, two days or three (dates are per day)
      patch                   since the newest balance patch
                              (assets/data/patches.v1.js), up to the newest
                              map; its "previous window" is the patch before
@@ -29,7 +27,7 @@
    Region: a page can put a region menu in the bar (opt.regions), so the
    region sits beside the dates however far down the page someone is.
 
-   State: ?t=14 | ?t=1 | ?t=patch | ?t=custom&tf=…&tt=…
+   State: ?t=7 | ?t=30 | ?t=patch | ?t=custom&tf=…&tt=…
    The URL wins, so a shared link shows what its sender saw; otherwise the
    last range this browser chose is remembered (localStorage, a per-viewer
    convenience — a missing or blocked store simply means the default).
@@ -48,19 +46,20 @@
   if (!P) return;
   const esc = P.esc;
 
-  const DEFAULT = "14";
-  const HOURS = ["1", "2", "3"];
-  const DAYS = HOURS.concat(["7", "14", "30", "60", "90"]);
-  const QUICK = [["7", "7 days"], ["14", "14 days"], ["30", "30 days"], ["90", "90 days"]];
-  /* "Since patch" joins the quick buttons when a patch is on record. */
-  const quickList = () => (latestPatch() ? QUICK.concat([[PATCH, "Since patch"]]) : QUICK);
+  /* Four choices, nothing else: 7 days, 30 days, the current patch, or
+     your own dates. */
+  const DEFAULT = "7";
+  const HOURS = [];
+  const DAYS = ["7", "30"];
+  const QUICK = [["7", "7 days"], ["30", "30 days"]];
+  const quickList = () => QUICK.concat(latestPatch() ? [[PATCH, "Patch"]] : []).concat([["custom", "Custom"]]);
   const STORE = "owcs.range.v1";
   /* "Last 24 hours" for 1–3 days, "Last 30 days" otherwise. */
   const isHours = (t) => HOURS.indexOf(String(t)) >= 0;
   const PATCH = "patch";
   const longLabel = (t) => (t === PATCH ? "Since patch day" :
     isHours(t) ? "Last " + Number(t) * 24 + " hours" : "Last " + t + " days");
-  const shortLabel = (t) => (t === PATCH ? "Since patch" : isHours(t) ? Number(t) * 24 + " hours" : t + " days");
+  const shortLabel = (t) => (t === PATCH ? "Patch" : isHours(t) ? Number(t) * 24 + " hours" : t + " days");
 
   const DAY = 86400000;
   const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
@@ -73,17 +72,17 @@
   const minDate = () => ((T && T.dates) || {}).min || null;
 
   /* Is match m one of the region's games? The rule lives in
-     app/tierstats.js (a region's own league plus the Asia championship /
-     LAN games its teams played); this copy is for a page without it. */
+     app/tierstats.js (a map is a region's when one of its teams is from
+     there, wherever it was played); this copy is for a page without it. */
   const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
   function inRegion(m, region) {
     const teams = (T && T.teams) || {};
     if (P.tierStats && P.tierStats.inRegion) return P.tierStats.inRegion(m, region, teams);
     if (!region) return true;
     if (region === "none") return !m.r;
-    if (m.r === region) return true;
-    if (HOME.indexOf(region) < 0 || !m.r || HOME.indexOf(m.r) >= 0) return false;
-    return (teams[m.a] || [])[1] === region || (teams[m.b] || [])[1] === region;
+    if (HOME.indexOf(region) < 0) return m.r === region;
+    const home = (t) => (teams[t] || [])[1] || (HOME.indexOf(m.r) >= 0 ? m.r : null);
+    return home(m.a) === region || home(m.b) === region;
   }
 
   /* The newest map in a region (or overall). */
@@ -155,7 +154,7 @@
       const p = latestPatch(), before = patchList()[1];
       const from = p.from, to = max && max >= from ? max : from, n = span(from, to);
       const pto = addDays(from, -1);
-      return { key: t, from: from, to: to, days: n, patch: p, label: "Since patch day · " + fmt(from), short: "Since patch",
+      return { key: t, from: from, to: to, days: n, patch: p, label: "Since patch day · " + fmt(from), short: "Patch",
         /* The window before is the previous patch, whatever its length:
            "before the patch" is the comparison people want. */
         prev: before ? { from: before.from, to: pto, days: span(before.from, pto), patch: before }
@@ -205,21 +204,11 @@
     const r = resolve({ region: (host && host.dataset.region) || null });
     const sel = (v) => (state.t === v ? " selected" : "");
     const patch = latestPatch();
-    const patchOpt = patch ? '<option value="' + PATCH + '"' + sel(PATCH) + ">Since patch day (" + esc(fmt(patch.from)) + ")</option>" : "";
+    const patchOpt = patch ? '<option value="' + PATCH + '"' + sel(PATCH) + ">Patch</option>" : "";
     const quick = '<div class="seg trange__seg" role="group" aria-label="Time range">' + quickList().map((q) =>
       '<button type="button" data-t="' + q[0] + '" aria-pressed="' + (state.t === q[0] ? "true" : "false") + '"' +
       (q[0] === PATCH ? ' title="Every map since the ' + esc(fmt(patch.from)) + ' balance patch"' : "") + ">" +
       esc(q[1]) + "</button>").join("") + "</div>";
-    /* "Custom…": the short windows (24 / 48 / 72 hours), 60 days, and
-       your own dates. */
-    const hours = HOURS.map((h) => '<option value="' + h + '"' + sel(h) + ">" + esc(longLabel(h)) + "</option>").join("");
-    const more = '<label class="trange__more"><span class="visually-hidden">Custom range</span>' +
-      '<select class="input" data-t-select>' +
-      '<option value="">' + (quickList().some((q) => q[0] === state.t) ? "Custom…" : esc(r.short)) + "</option>" +
-      hours + patchOpt +
-      '<option value="60"' + sel("60") + ">Last 60 days</option>" +
-      '<option value="custom"' + sel("custom") + ">Pick dates…</option>" +
-      "</select></label>";
     const custom = '<span class="trange__custom"' + (state.t === "custom" ? "" : " hidden") + ">" +
       '<label><span class="visually-hidden">From</span><input class="input" type="date" data-tf value="' +
         esc(state.tf || r.from || minDate() || "") + '" min="' + esc(minDate() || "") + '" max="' + esc(maxDate() || "") + '"></label>' +
@@ -230,8 +219,8 @@
        row high: every window and custom dates. */
     const all = '<label class="trange__all"><span class="visually-hidden">Time range</span>' +
       '<select class="input" data-t-select>' +
-      DAYS.map((d) => '<option value="' + d + '"' + sel(d) + ">" + esc(longLabel(d)) + "</option>").join("") + patchOpt +
-      '<option value="custom"' + sel("custom") + ">Pick dates…</option>" +
+      DAYS.map((d) => '<option value="' + d + '"' + sel(d) + ">" + esc(shortLabel(d)) + "</option>").join("") + patchOpt +
+      '<option value="custom"' + sel("custom") + ">Custom</option>" +
       "</select></label>";
     /* The region menu, when the page asked for one (opt.regions). */
     const regs = host && host._regions;
@@ -240,7 +229,7 @@
       '<select class="input" data-t-region aria-label="Region">' + regs.map((x) => '<option value="' + esc(x[0]) + '"' +
         (String(x[0]) === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>").join("") + "</select></label>" : "";
     return '<div class="trange__in">' +
-      '<span class="trange__k" aria-hidden="true">◷</span>' + region + quick + more + all + custom +
+      '<span class="trange__k" aria-hidden="true">◷</span>' + region + quick + all + custom +
       '<span class="trange__res" data-tr-res aria-live="polite"></span></div>';
   }
 
@@ -289,7 +278,13 @@
       el._wired = true;
       el.addEventListener("click", (e) => {
         const b = e.target.closest && e.target.closest("[data-t]");
-        if (b) set({ t: b.dataset.t });
+        if (!b) return;
+        if (b.dataset.t === "custom") {
+          if (state.t === "custom") return;
+          /* Custom opens on the window that was showing, ready to edit. */
+          const r = resolve({ region: el.dataset.region || null });
+          set({ t: "custom", tf: r.from || minDate(), tt: r.to || maxDate() });
+        } else set({ t: b.dataset.t });
       });
       el.addEventListener("change", (e) => {
         const t = e.target;
@@ -339,10 +334,10 @@
 
   /* For an empty or thin result: one tap to a wider window. */
   function widenHtml() {
-    const i = DAYS.indexOf(state.t);
-    const next = i >= 0 && i < DAYS.length - 2 ? DAYS.slice(i + 1, i + 3) : i === DAYS.length - 2 ? ["90"] : ["30", "90"];
+    const next = (state.t === "30" ? [] : ["30"]).concat(latestPatch() && state.t !== PATCH ? [PATCH] : []);
+    if (!next.length) return "";
     return '<span class="row trange__widen">' + next.map((t) => '<button type="button" class="btn btn--sm btn--ghost" data-t-widen="' +
-      t + '">' + esc(longLabel(t)) + "</button>").join("") + "</span>";
+      t + '">' + esc(t === PATCH ? "Since the patch" : longLabel(t)) + "</button>").join("") + "</span>";
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-t-widen]");

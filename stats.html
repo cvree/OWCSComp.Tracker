@@ -20,8 +20,7 @@
   <div class="page-head page-head--tight">
     <p class="eyebrow">Overall</p>
     <h1>Comps</h1>
-    <p class="lede">Every five-hero comp OWCS teams ran this season. Pick a map or a hero,
-      then open a comp for its record, matchups, bans and every game.</p>
+    <p class="lede">Every map: how often it is played, and the comps teams run on it.</p>
   </div>
 
   <!-- The site-wide time range: every tab below follows it. Directly in
@@ -29,18 +28,19 @@
   <div id="cb-range"></div>
 
   <div role="tablist" aria-label="Comp views" class="u-mt-4">
-    <button role="tab" data-tab="comps" aria-controls="p-comps" id="t-comps">Comps</button>
+    <button role="tab" data-tab="maps" aria-controls="p-maps" id="t-maps">Maps</button>
     <button role="tab" data-tab="bymap" aria-controls="p-bymap" id="t-bymap">By map</button>
     <button role="tab" data-tab="heroes" aria-controls="p-heroes" id="t-heroes">Heroes</button>
-    <button role="tab" data-tab="maps" aria-controls="p-maps" id="t-maps">Maps</button>
     <button role="tab" data-tab="teams" aria-controls="p-teams" id="t-teams">Teams</button>
     <button role="tab" data-tab="swaps" aria-controls="p-swaps" id="t-swaps">Swaps</button>
   </div>
 
-  <div id="p-comps" role="tabpanel" aria-labelledby="t-comps" tabindex="0"></div>
+  <div id="p-maps" role="tabpanel" aria-labelledby="t-maps" tabindex="0"></div>
   <div id="p-bymap" role="tabpanel" aria-labelledby="t-bymap" tabindex="0" hidden></div>
   <div id="p-heroes" role="tabpanel" aria-labelledby="t-heroes" tabindex="0" hidden></div>
-  <div id="p-maps" role="tabpanel" aria-labelledby="t-maps" tabindex="0" hidden></div>
+  <!-- The full comp list has no tab: it opens only from a "see every comp"
+       link (?tab=comps) on a map, team or hero. -->
+  <div id="p-comps" aria-label="Every comp" tabindex="0" hidden></div>
   <div id="p-teams" role="tabpanel" aria-labelledby="t-teams" tabindex="0" hidden></div>
   <div id="p-swaps" role="tabpanel" aria-labelledby="t-swaps" tabindex="0" hidden></div>
 

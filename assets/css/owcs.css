@@ -2933,25 +2933,47 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-pair { display: inline-flex; gap: var(--s-2); align-items: center; padding: 4px 10px 4px 4px; border-radius: var(--r-pill);
   background: var(--s1); border: 1px solid var(--line); font: 600 12px/1 var(--f-mono); }
 
-.hm-mapgrid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
-.hm-map { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-4); background: var(--s1);
-  border: 1px solid var(--line); transition: border-color var(--t-1) var(--ease); }
+/* Best comp per map: two big cards a row, each led by the sheet's own
+   map picture. One look, four plain rows, portraits large enough to read
+   without hovering. */
+.hm-mapgrid { display: grid; gap: var(--s-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hm-map { display: grid; align-content: start; border-radius: var(--r-4); background: var(--s1); overflow: hidden;
+  border: 1px solid var(--line); transition: border-color var(--t-1) var(--ease), transform var(--t-1) var(--ease); }
 .hm-map:hover { border-color: var(--accent-line); }
-.hm-map__hd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
-.hm-map__hd h3 { margin: 0; font: 700 21px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
-.hm-map__hd h3 a { color: var(--tx); text-decoration: none; }
-.hm-map__hd h3 a:hover { color: var(--tx); text-decoration: underline; }
-.hm-map__meta { font: 500 11.5px/1 var(--f-mono); color: var(--tx-3); white-space: nowrap; }
-.hm-map__row { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; min-height: 36px; }
-.hm-map__k { font: 600 11px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
-.hm-map__n { font: 600 12px/1 var(--f-mono); color: var(--tx-2); white-space: nowrap; }
+.hm-map__banner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px var(--s-3);
+  min-height: 140px; padding: var(--s-4) var(--s-5); color: var(--tx); text-decoration: none; isolation: isolate;
+  background: var(--s2) center / cover no-repeat; }
+/* The darkening sits on top of the inline map picture, under the text. */
+.hm-map__banner::before, .cb-mapcard__hd::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 10, 14, .05) 0%, rgba(8, 10, 14, .5) 55%, rgba(8, 10, 14, .94) 100%); }
+.hm-map__banner h3 { grid-column: 1; margin: 0; font: 700 clamp(26px, 2.4vw, 34px)/1 var(--f-display); text-transform: uppercase;
+  letter-spacing: .02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.hm-map__banner:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.hm-map__mode { grid-column: 1; display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--f-mono);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.hm-map__mode .mode-icon { width: 18px; height: 18px; }
+.hm-map__count { grid-column: 2; grid-row: 2; font: 600 13px/1 var(--f-mono); color: var(--tx-2);
+  padding: 6px 10px; border-radius: var(--r-pill); background: rgba(8, 10, 14, .7); }
+.hm-map__body { display: grid; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-5); }
+.hm-map__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
+.hm-map__k { display: grid; gap: 3px; font: 600 12.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
+.hm-map__note { font: 500 11px/1.2 var(--f-body, inherit); letter-spacing: 0; text-transform: none; color: var(--tx-3); opacity: .8; }
+.hm-map__n { font: 600 15px/1.2 var(--f-mono); color: var(--tx-2); white-space: nowrap; text-align: right; }
+.hm-map__n b { display: block; font-size: 20px; color: var(--tx); }
 .hm-map__k--win { color: var(--emerald); }
-.hm-mbans { display: inline-flex; gap: var(--s-3); }
-.hm-mban { display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--f-mono); color: var(--tx-2); }
-.hm-mban img, .hm-mban .hero-mono { width: 26px; height: 26px; border-radius: var(--r-1); filter: grayscale(.35);
-  box-shadow: inset 0 0 0 1px rgba(255, 110, 115, .5); }
-.hm-map__go { justify-self: end; font-size: 12.5px; color: var(--tx-3); text-decoration: none; }
-.hm-map__go:hover { color: var(--tx); }
+.hm-map .faces { gap: 6px; }
+.hm-map .faces__one { border-radius: var(--r-2); }
+.hm-mbans { display: inline-flex; flex-wrap: wrap; gap: var(--s-4); }
+.hm-mban { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1 var(--f-mono); color: var(--tx); }
+.hm-mban img, .hm-mban .hero-mono { width: 44px; height: 44px; border-radius: var(--r-2); filter: grayscale(.35);
+  box-shadow: inset 0 0 0 2px rgba(255, 110, 115, .6); }
+@media (max-width: 980px) { .hm-mapgrid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .hm-map__banner { min-height: 104px; padding: var(--s-3) var(--s-4); }
+  .hm-map__body { padding: var(--s-3) var(--s-4) var(--s-4); }
+  .hm-map__row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s-3); }
+  .hm-map__row > .hm-map__k { grid-column: 1 / -1; }
+}
 
 .hm-plays { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
 .hm-play { position: relative; display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-4);
@@ -2979,8 +3001,7 @@ table.tbl.tbl--fit { min-width: 0; }
   .hm-ban .tip--row { grid-template-columns: 1.2rem 36px 1fr 3rem; }
   .hm-ban__bar, .hm-ban .trend { display: none; }
   .hm-ban__face img, .hm-ban__face .hero-mono { width: 36px; height: 36px; }
-  .hm-map__row { grid-template-columns: 1fr; gap: 4px; }
-  .hm-mapgrid, .hm-plays { grid-template-columns: 1fr; }
+  .hm-plays { grid-template-columns: 1fr; }
   .hm-controls .tip--src { margin-left: 0; }
   .tip__card { max-width: 86vw; }
 }
@@ -3105,13 +3126,21 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .cb-more { margin-top: var(--s-2); }
 .cb-more summary { cursor: pointer; color: var(--tx-2); }
 
-.cb-mapgrid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.cb-mapcard { display: grid; gap: var(--s-2); align-content: start; }
-.cb-mapcard__hd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-2); }
-.cb-mapcard__hd h3 { margin: 0; font: 700 1.15rem/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
-.cb-mline { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--s-2); font-size: 12.5px; }
+.cb-mapgrid { display: grid; gap: var(--s-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-mapcard { display: grid; gap: var(--s-3); align-content: start; padding: 0; overflow: hidden; }
+.cb-mapcard > :not(.cb-mapcard__hd) { margin-left: var(--s-5); margin-right: var(--s-5); }
+.cb-mapcard > :last-child { margin-bottom: var(--s-5); }
+.cb-mapcard__hd { position: relative; isolation: isolate; display: grid; align-content: end; gap: 6px; min-height: 120px;
+  padding: var(--s-4) var(--s-5); background: var(--s2) center / cover no-repeat; }
+.cb-mapcard__hd h3 { margin: 0; font: 700 clamp(24px, 2.2vw, 32px)/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.cb-mapcard__meta { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--f-mono); color: var(--tx-2);
+  text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.cb-mline { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--s-3); font-size: 14px; }
+.cb-mapcard .cb-faces { gap: 5px; }
+@media (max-width: 980px) { .cb-mapgrid { grid-template-columns: 1fr; } }
 .cb-mline__n { color: var(--tx-3); }
-.cb-mline b { font: 600 12.5px/1 var(--f-mono); }
+.cb-mline b { font: 700 15px/1 var(--f-mono); }
 
 @media (max-width: 1180px) {
   .cb-head { display: none; }
