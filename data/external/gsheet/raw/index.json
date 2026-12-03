@@ -1,165 +1,165 @@
 {
  "format": "gsheet-raw.v2",
- "importedAt": "2026-12-03T02:18:08+00:00",
+ "importedAt": "2026-12-03T08:17:55+00:00",
  "package": {
-  "bytes": 56963198,
+  "bytes": 56960165,
   "largestMembers": [
    {
-    "bytes": 4048915,
+    "bytes": 4048809,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047551,
+    "bytes": 4047412,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995325,
+    "bytes": 3995299,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 3488524,
+    "bytes": 3489180,
     "path": "xl/drawings/drawing8.xml"
    },
    {
-    "bytes": 3401034,
+    "bytes": 3401575,
     "path": "xl/drawings/drawing7.xml"
    },
    {
-    "bytes": 3228816,
+    "bytes": 3229233,
     "path": "xl/drawings/drawing6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867639,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2789982,
+    "bytes": 2789993,
     "path": "xl/worksheets/sheet9.xml"
    }
   ],
   "mediaBytes": 49091054,
   "mediaFiles": 236,
   "members": 412,
-  "uncompressedBytes": 147333267,
+  "uncompressedBytes": 147491572,
   "worksheetXml": [
    {
-    "bytes": 4048915,
+    "bytes": 4048809,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047551,
+    "bytes": 4047412,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995325,
+    "bytes": 3995299,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867639,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2789982,
+    "bytes": 2789993,
     "path": "xl/worksheets/sheet9.xml"
    },
    {
-    "bytes": 2764367,
+    "bytes": 2764645,
     "path": "xl/worksheets/sheet10.xml"
    },
    {
-    "bytes": 2509969,
+    "bytes": 2509893,
     "path": "xl/worksheets/sheet5.xml"
    },
    {
-    "bytes": 2483615,
+    "bytes": 2483582,
     "path": "xl/worksheets/sheet3.xml"
    },
    {
-    "bytes": 2471126,
+    "bytes": 2471037,
     "path": "xl/worksheets/sheet4.xml"
    },
    {
-    "bytes": 2173168,
+    "bytes": 2173137,
     "path": "xl/worksheets/sheet24.xml"
    },
    {
-    "bytes": 2107482,
+    "bytes": 2113343,
     "path": "xl/worksheets/sheet25.xml"
    },
    {
-    "bytes": 1651393,
+    "bytes": 1651458,
     "path": "xl/worksheets/sheet14.xml"
    },
    {
-    "bytes": 1648434,
+    "bytes": 1648399,
     "path": "xl/worksheets/sheet17.xml"
    },
    {
-    "bytes": 1648146,
+    "bytes": 1648123,
     "path": "xl/worksheets/sheet16.xml"
    },
    {
-    "bytes": 1632266,
+    "bytes": 1632246,
     "path": "xl/worksheets/sheet15.xml"
    },
    {
-    "bytes": 1630290,
+    "bytes": 1630251,
     "path": "xl/worksheets/sheet13.xml"
    },
    {
-    "bytes": 1625922,
+    "bytes": 1626002,
     "path": "xl/worksheets/sheet12.xml"
    },
    {
-    "bytes": 1537396,
+    "bytes": 1537372,
     "path": "xl/worksheets/sheet22.xml"
    },
    {
-    "bytes": 1493888,
+    "bytes": 1493872,
     "path": "xl/worksheets/sheet19.xml"
    },
    {
-    "bytes": 1477518,
+    "bytes": 1477495,
     "path": "xl/worksheets/sheet18.xml"
    },
    {
-    "bytes": 1467720,
+    "bytes": 1467694,
     "path": "xl/worksheets/sheet20.xml"
    },
    {
-    "bytes": 1393850,
+    "bytes": 1393816,
     "path": "xl/worksheets/sheet21.xml"
    },
    {
-    "bytes": 1077652,
+    "bytes": 1077634,
     "path": "xl/worksheets/sheet23.xml"
    },
    {
-    "bytes": 851341,
+    "bytes": 851387,
     "path": "xl/worksheets/sheet2.xml"
    },
    {
-    "bytes": 721872,
+    "bytes": 721911,
     "path": "xl/worksheets/sheet40.xml"
    },
    {
-    "bytes": 502482,
+    "bytes": 502480,
     "path": "xl/worksheets/sheet39.xml"
    },
    {
-    "bytes": 178886,
+    "bytes": 178890,
     "path": "xl/worksheets/sheet38.xml"
    },
    {
-    "bytes": 168164,
+    "bytes": 168124,
     "path": "xl/worksheets/sheet27.xml"
    },
    {
-    "bytes": 154133,
+    "bytes": 154097,
     "path": "xl/worksheets/sheet29.xml"
    },
    {
-    "bytes": 134811,
+    "bytes": 134779,
     "path": "xl/worksheets/sheet28.xml"
    },
    {
@@ -191,7 +191,7 @@
     "path": "xl/worksheets/sheet35.xml"
    },
    {
-    "bytes": 25297,
+    "bytes": 25302,
     "path": "xl/worksheets/sheet41.xml"
    },
    {
@@ -205,7 +205,7 @@
   ]
  },
  "parserVersion": "gsheet-parser-2",
- "sha256": "5d402eb38300d75ba6b6711b2a4d151605ab34f548f4ea20254772bbf8591106",
+ "sha256": "bf58d424c9d554b27e1462228e01157d1411e0e8522f645cb4017c378fe0a34a",
  "sheets": [
   {
    "bytes": 1630,
@@ -424,12 +424,12 @@
    "state": "visible"
   },
   {
-   "bytes": 13184,
+   "bytes": 16683,
    "file": "sheets/024-world-finals-guangzhou.json.gz",
    "index": 24,
    "name": "World Finals Guangzhou",
-   "rows": 112,
-   "sha256": "315d3763a2d57c55da4e581da95bab7cc0adb51cc82725e07132932369d0307f",
+   "rows": 121,
+   "sha256": "9bcec69dffa2c77e108075459ad3c28dfeb505863a64475da0dc10f84fe6255a",
    "state": "visible"
   },
   {
@@ -460,12 +460,12 @@
    "state": "visible"
   },
   {
-   "bytes": 6622,
+   "bytes": 6629,
    "file": "sheets/028-stage-3-hero-bans.json.gz",
    "index": 28,
    "name": "Stage 3 Hero Bans",
    "rows": 90,
-   "sha256": "630a694e75e1df0b03588fc411c99d3a9357ebe8952a847752ed455b11a19ea0",
+   "sha256": "bebcbd88d225fdaf565c16d8232dbefa1a9623320ac7900d2cb4674837e19546",
    "state": "visible"
   },
   {
@@ -532,12 +532,12 @@
    "state": "visible"
   },
   {
-   "bytes": 948,
+   "bytes": 955,
    "file": "sheets/036-stage-3-lan-maps.json.gz",
    "index": 36,
    "name": "Stage 3 LAN Maps",
    "rows": 18,
-   "sha256": "2a5c40bbe8c65b42d780b9e06fe66b892fb37ddd54901a542e87923e5cdfec1b",
+   "sha256": "9b0dbba9be372bf8711dbcaced0827df8409ce25d448d5172b78c39099d8a14d",
    "state": "visible"
   },
   {
@@ -568,12 +568,12 @@
    "state": "visible"
   },
   {
-   "bytes": 848,
+   "bytes": 849,
    "file": "sheets/040-self-check.json.gz",
    "index": 40,
    "name": "Self-Check",
    "rows": 26,
-   "sha256": "04162afcefdb400eb78805822d4d99b12c91d0c9aa4856d41aaccc715096a6bb",
+   "sha256": "494bc6a2ec8ee4197818a0d11e37441d0056cfafa9a0d753a04ab3e3ea453521",
    "state": "visible"
   },
   {
