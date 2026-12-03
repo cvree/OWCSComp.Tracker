@@ -435,6 +435,8 @@ def build(now: dt.datetime | None = None) -> dict:
     # Liquipedia: times, teams, streams; new matches for events with no cards.
     lp_meta = merge_liquipedia(lp, matches, events, teams, skip=lp_used,
                                partial={x["key"] for x in cfg.get("extraEvents") or []}) if lp else None
+    if lp:
+        carry_routes(lp, matches)
 
     # Hand overrides.
     apply_overrides(cfg.get("matches") or [], matches, events, teams)
@@ -673,6 +675,42 @@ def date_played(lp: dict, matches: list[dict], teams: Teams, imported_at: str | 
         if hit.get("url"):
             m["wiki"] = hit["url"]
     return used
+
+
+def carry_routes(lp: dict, matches: list[dict]) -> None:
+    """Where the winner and loser of a series go, for the sheet's own cards.
+
+    The importer reads routes off the bracket by round name only
+    (liquipedia_schedule.bracket_routes), so every series in a round shares
+    them. A sheet card joined to Liquipedia by pair or slot took its time and
+    streams but not its route, and the World Finals' played and next-up
+    series read "not published yet" while every later round had one. A card
+    with no route takes its round's, when Liquipedia gives that round exactly
+    one. Only bracket rounds: a seeding match or tiebreaker sits in a
+    one-match bracket of its own on the wiki, so its "winner" reads as the
+    event's champion. Round names are spelt as the sheet's are
+    ("Lower Semifinal" → "Lower Semifinals")."""
+    ends = {"Champion", "Runner-up", "Eliminated"}
+    name = lambda r: r if not r or r in ends else classify(r)["round"]
+    seen: dict[tuple, set] = {}
+    for x in lp.get("matches") or []:
+        rnd = lp_round(x)
+        if not x.get("event") or not rnd or not (x.get("winTo") or x.get("loseTo")):
+            continue
+        cl = classify(rnd)
+        if cl["kind"] != "bracket":
+            continue
+        seen.setdefault((x["event"], cl["round"]), set()).add((name(x.get("winTo")), name(x.get("loseTo"))))
+    for m in matches:
+        if m.get("winTo") or m.get("loseTo"):
+            continue
+        routes = seen.get((m["event"], m.get("round")))
+        if routes and len(routes) == 1:
+            win, lose = next(iter(routes))
+            if win:
+                m["winTo"] = win
+            if lose:
+                m["loseTo"] = lose
 
 
 def lp_decided(x: dict, best_of: int | None) -> bool:

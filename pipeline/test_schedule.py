@@ -531,6 +531,25 @@ def test_bracket_routes() -> None:
                            "<!-- Grand Final -->\n" + m("R2M1") + "}}", "x", None, "https://liquipedia.net/overwatch")
     check("single elimination: a semifinal loser is out",
           single[0]["loseTo"] == "Eliminated" and single[0]["winTo"] == "Grand Final")
+    # The sheet's own cards take their round's route (carry_routes).
+    lp = {"matches": [
+        {"event": "e", "round": "Upper Semifinals", "winTo": "Upper Final", "loseTo": "Lower Semifinal"},
+        {"event": "e", "round": "Upper Semifinals", "winTo": "Upper Final", "loseTo": "Lower Semifinal"},
+        {"event": "e", "round": "Seeding Match", "winTo": "Champion", "loseTo": "Eliminated"},
+        {"event": "e", "round": "Lower Round 1", "winTo": "Lower Round 2", "loseTo": "Eliminated"},
+        {"event": "e", "round": "Lower Round 1", "winTo": "Lower Quarterfinals", "loseTo": "Eliminated"}]}
+    cards = [{"event": "e", "round": "Upper Semifinals"}, {"event": "e", "round": "Seeding decider"},
+             {"event": "e", "round": "Lower Round 1"}, {"event": "f", "round": "Upper Semifinals"},
+             {"event": "e", "round": "Upper Semifinals", "winTo": "Kept"}]
+    SB.carry_routes(lp, cards)
+    check("a sheet card takes its round's route, round names as the sheet spells them",
+          cards[0].get("winTo") == "Upper Final" and cards[0].get("loseTo") == "Lower Semifinals")
+    check("…never a seeding match's (its wiki bracket would crown the winner)", "winTo" not in cards[1])
+    check("…nor a round whose matches disagree, nor another event's", "winTo" not in cards[2] and "winTo" not in cards[3])
+    check("…and a route already set is kept", cards[4]["winTo"] == "Kept")
+    wf = [m for m in load_export()["matches"] if m["event"] == "international/world-finals" and m.get("round")]
+    fact("every World Finals series says where its winner goes",
+         bool(wf) and all(m.get("winTo") for m in wf))
 
 
 def test_world_finals_times() -> None:

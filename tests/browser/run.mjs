@@ -882,7 +882,10 @@ scenario("world finals: day tabs switch days and stay pinned while the list scro
     const days = t.page.locator(".wf-day");
     await days.first().waitFor();
     check(await days.count() >= 5, "a tab for each day, plus any undated series (" + await days.count() + ")");
-    const second = days.nth(1);
+    // The page opens on the day of the next series, which moves as the
+    // event is played; click whichever day is not already open.
+    const other = await t.page.locator('.wf-day[aria-pressed="false"]').first().getAttribute("data-day");
+    const second = t.page.locator('.wf-day[data-day="' + other + '"]');
     const before = await t.page.locator(".wf-list").innerText();
     await second.click();
     eq(await second.getAttribute("aria-pressed"), "true", "the clicked day is selected");

@@ -431,7 +431,7 @@
       '<p class="wf-mid__when">' + (t != null ? esc((F_DAY ? F_DAY.format(new Date(t)) : "") + " · " + fTime(t) + " " + tz(t)) : "Time TBA") + "</p></div>" +
       plate(b, "b") + "</div>" + odds +
       '<dl class="wf-facts"><div><dt>Format</dt><dd>' + esc(boText(m)) + (m.bestOf ? "<small>first to " + Math.ceil(m.bestOf / 2) + " maps</small>" : "") + "</dd></div>" +
-      "<div><dt>Power rank gap</dt><dd>" + (ra && rb ? Math.abs(ra.rank - rb.rank) + " places" : "—") + "</dd></div>" +
+      "<div><dt>Power rank gap</dt><dd>" + (ra && rb ? (Math.abs(ra.rank - rb.rank) === 1 ? "1 place" : Math.abs(ra.rank - rb.rank) + " places") : "—") + "</dd></div>" +
       '<div class="wf-facts__route"><dt>Next for each</dt><dd>' + routeText(m) + "</dd></div></dl>" +
       '<div class="wf-hero__cta">' + pickControl(m, true) + '<span class="wf-grow"></span>' +
       '<a class="btn btn--primary" href="' + esc(watch && watch.url ? watch.url : "https://www.twitch.tv/ow_esports") + '" rel="noopener">Watch on Twitch</a>' +
