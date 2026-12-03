@@ -270,6 +270,47 @@
     return out;
   };
 
+  /* ------------------------------------------------- spreadsheet icons
+     The community sheet's own pictures (sheet_icons.v1.js, written by
+     `sheet_sync.py icons`): team logos, hero faces, maps, modes and roles,
+     keyed by the ids the site uses. They are what the sheet shows, so they
+     come first everywhere; the older sources stay as the fallback. */
+  const SHEET_ICONS = window.OWCS_SHEET_ICONS || {};
+  P.sheetIcon = (kind, id) => {
+    const t = SHEET_ICONS[kind];
+    return (t && id != null && t[id]) || null;
+  };
+  const mapKey = (m) => {
+    if (!m) return null;
+    if (typeof m === "object") return m.id || m.map || m.name;
+    return m;
+  };
+  /* A map's picture: by catalogue id ('esperanca'), or by name when the
+     name is all a caller has. */
+  P.mapArt = (m) => {
+    const k = mapKey(m);
+    if (!k) return null;
+    const direct = P.sheetIcon("maps", k);
+    if (direct) return direct;
+    const want = String(k).normalize("NFKD").replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+    const cat = ((window.OWCS_DATA || {}).mapsCatalog) || [];
+    const hit = cat.find((x) => String(x.name || "").normalize("NFKD")
+      .replace(/[^A-Za-z0-9]/g, "").toLowerCase() === want);
+    return hit ? P.sheetIcon("maps", hit.id) : null;
+  };
+  P.modeIcon = (mode, px) => {
+    const src = P.sheetIcon("modes", mode);
+    px = px || 16;
+    return src ? '<img class="mode-icon" src="' + esc(src) + '" alt="" title="' + esc(mode) +
+      '" width="' + px + '" height="' + px + '" loading="lazy" decoding="async">' : "";
+  };
+  P.roleIcon = (role, px) => {
+    const src = P.sheetIcon("roles", role);
+    px = px || 16;
+    return src ? '<img class="role-icon" src="' + esc(src) + '" alt="" title="' + esc(role) +
+      '" width="' + px + '" height="' + px + '" loading="lazy" decoding="async">' : "";
+  };
+
   /* ------------------------------------------------------- hero artwork */
   const ART = new Set(window.OWCS_HERO_ART || []);
   const ROLE_HUE = { Tank: 210, Damage: 4, Support: 145 };
@@ -291,6 +332,12 @@
   P.heroFace = (hero, px) => {
     px = px || 62;
     const name = (hero && hero.name) || "";
+    const sheetFace = hero && P.sheetIcon("heroes", hero.id);
+    if (sheetFace) {
+      return '<img src="' + esc(sheetFace) + '" alt="" title="' + esc(name) + '" loading="lazy" decoding="async"' +
+        ' width="' + px + '" height="' + px + '" data-fallback="' + esc(P.heroInitials(hero)) +
+        '" data-px="' + px + '" data-mono-h="' + P.roleHue(hero && hero.role) + '">';
+    }
     if (hero && ART.has(hero.id)) {
       const base = "assets/img/heroes/official/" + encodeURIComponent(hero.id) + "/";
       const file = px <= 40 ? "icon.webp" : "portrait.webp";
@@ -362,6 +409,8 @@
     let t = typeof teamOrId === "string" ? P.team(teamOrId) : teamOrId;
     if (t && !t.logoUrl && t.id && P.team(t.id)) t = P.team(t.id);
     if (t && !t.code) t = { id: t.id || t.name, name: t.name, code: P.teamCode(t.name) };
+    const sheetLogo = t && P.sheetIcon("teams", t.id);
+    if (sheetLogo) t = Object.assign({}, t, { logoUrl: sheetLogo });
     if (t && t.logoUrl) {
       const size = px ? ' width="' + px + '" height="' + px + '"' : "";
       return '<img src="' + esc(t.logoUrl) + '" alt=""' + size + ' loading="lazy" decoding="async"' +

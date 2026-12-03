@@ -209,6 +209,8 @@
   const EXTRA_LOGOS = { "raw:TSM": "assets/img/teams/tsm/logo.png" };
   const logoOf = (t) => {
     if (!t) return null;
+    const sheet = P.sheetIcon && P.sheetIcon("teams", t.id);
+    if (sheet) return sheet;
     const reg = t.id && P.team(t.id);
     if (reg && reg.logoUrl && !BAD_LOGOS[t.id]) return reg.logoUrl;
     return EXTRA_LOGOS[t.key] || null;
