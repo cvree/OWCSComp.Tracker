@@ -72,7 +72,9 @@ jobs:
           if [ -n "$URL" ]; then
             echo "url=$URL" >> "$GITHUB_OUTPUT"; echo "layout=$LAYOUT" >> "$GITHUB_OUTPUT"
           else
-            read -r url layout < <(python3 pipeline/broadcast_maps.py --next || true)
+            # Nothing left to index prints nothing; `read` then returns 1 at
+            # end of input, which `bash -e` made a failed run every day.
+            read -r url layout < <(python3 pipeline/broadcast_maps.py --next || true) || true
             echo "url=${url:-}" >> "$GITHUB_OUTPUT"; echo "layout=${layout:-}" >> "$GITHUB_OUTPUT"
           fi
           echo "broadcast: ${URL:-${url:-none left to index}}"
