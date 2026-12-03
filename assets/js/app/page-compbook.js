@@ -14,7 +14,7 @@
      ?tab=comps&cr=region&cs=stage&cm=map&cmo=mode
        &ct=team&ch=hero&cmin=N&csort=played|win|tier|recent
    The time window is the site-wide range (app/timerange.js: ?t=…), shown
-   in the bar pinned under the header, 14 days unless changed.
+   in the bar pinned under the header, 7 days unless changed.
    ===================================================================== */
 (function () {
   "use strict";
@@ -27,8 +27,7 @@
   const pct = U.pct;
 
   const REGIONS = [["", "All regions"], ["na", "North America"], ["emea", "EMEA"], ["korea", "Korea"],
-    ["japan", "Japan"], ["china", "China"], ["pacific", "Pacific"], ["asia", "Asia championship"],
-    ["international", "International LANs"]];
+    ["japan", "Japan"], ["china", "China"], ["pacific", "Pacific"]];
   const TR = P.timeRange;
   const SORTS = [["played", "Most played"], ["win", "Best adjusted win"], ["tier", "Tier score"], ["recent", "Most recent"]];
   const MINS = [["1", "Every comp"], ["2", "Run 2+ times"], ["3", "Run 3+ times"], ["5", "Run 5+ times"], ["10", "Run 10+ times"]];
@@ -40,7 +39,7 @@
   if (P.qs("cs")) P.setQs({ cs: null });
 
   const state = {
-    cr: P.qs("cr") || "", cm: P.qs("cm") || "",
+    cr: REGIONS.some((r) => r[0] === P.qs("cr")) ? P.qs("cr") : "", cm: P.qs("cm") || "",
     cmo: P.qs("cmo") || "", ct: P.qs("ct") || "", ch: P.qs("ch") || "",
     cmin: P.qs("cmin") || "2", csort: P.qs("csort") || "played",
   };
@@ -131,7 +130,6 @@
       '<div class="cb-fgrid">' +
       sel("cm", "Map", [["", "Every map"]].concat(maps)) +
       sel("ch", "Includes hero", [["", "Any hero"]].concat(heroes)) +
-      sel("cr", "Region", REGIONS) +
       sel("csort", "Sort by", SORTS) +
       "</div>" +
       '<details class="cb-more-filters"' + (more ? " open" : "") + '><summary class="small">More filters' +
@@ -331,15 +329,18 @@
       return { id: id, r: r };
     }).filter((x) => x.r.comps.length).sort((a, b) => b.r.teamMaps - a.r.teamMaps || mapLabel(a.id).localeCompare(mapLabel(b.id)));
     if (!cards.length) { host.innerHTML = P.empty("◇", "No comp matches these filters", "Widen the time range or reset the filters on the Comps tab.") + (TR ? TR.widenHtml() : ""); return; }
-    const line = (c) => '<li class="cb-mline">' + faces(c.heroes, 26) + '<span class="cb-mline__n">' + plural(c.n, "map") + "</span>" +
+    const line = (c) => '<li class="cb-mline">' + faces(c.heroes, 48) + '<span class="cb-mline__n">' + plural(c.n, "map") + "</span>" +
       "<b>" + wl(c.wins, c.losses) + '</b><span class="dim small">' + pct(c.adjWin) + " adj.</span></li>";
     host.innerHTML = '<div class="cb-mapgrid">' + cards.map((x) => {
       const top = x.r.comps.slice(0, 3);
       const topKeys = new Set(top.map((c) => c.key));
       const winner = x.r.comps.filter((c) => c.n >= 3 && c.decided >= 3 && !topKeys.has(c.key))
         .sort((a, b) => b.adjWin - a.adjWin)[0];
-      return '<section class="card cb-mapcard"><div class="cb-mapcard__hd"><h3>' + esc(mapLabel(x.id)) + "</h3>" +
-        '<span class="dim small">' + esc(F.maps.get(x.id) || "") + " · " + plural(x.r.teamMaps, "line-up") + "</span></div>" +
+      const art = P.mapArt ? P.mapArt(x.id) : null;
+      return '<section class="card cb-mapcard"><div class="cb-mapcard__hd"' + (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + "><h3>" +
+        esc(mapLabel(x.id)) + "</h3>" +
+        '<span class="cb-mapcard__meta">' + (P.modeIcon ? P.modeIcon(F.maps.get(x.id), 16) : "") + esc(F.maps.get(x.id) || "") + " · " +
+        plural(x.r.teamMaps, "line-up") + "</span></div>" +
         '<p class="cb-sub">Most run</p><ol class="cb-mlist">' + top.map(line).join("") + "</ol>" +
         (winner ? '<p class="cb-sub cb-sub--gap">Winning most</p><ol class="cb-mlist">' + line(winner) + "</ol>" : "") +
         '<a class="sec-link small" href="' + esc(compsLink(x.id)) + '">All ' +
@@ -367,7 +368,15 @@
         whenShown("cb-heroes", drawHeroes);
       }
       if (TR) {
-        TR.mount("cb-range", { region: state.cr || null });
+        /* Region sits in the bar, beside the dates, for every tab. It is
+           where a TEAM is from, not where the match was played. */
+        TR.mount("cb-range", { region: state.cr || null, regions: REGIONS, onRegion: (v) => {
+          state.cr = v;
+          P.setQs({ cr: v || null });
+          shown = PAGE;
+          draw();
+          whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps);
+        } });
         TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps); });
       }
     }
@@ -380,8 +389,7 @@
     const bm = document.getElementById("cb-bymap-wrap");
     if (bm) {
       bm.innerHTML = '<div class="sec-head u-mt-5"><h2>What teams run on each map</h2>' + U.sourceBadge() + "</div>" +
-        '<p class="dim small">From the community spreadsheet, using the Comps tab\'s window, stage, region, mode, team and hero ' +
-        "filters. \"Winning most\" is the best adjusted win among comps run at least three times.</p>" +
+        '<p class="dim small">"Winning most" is the best adjusted win among comps run at least three times.</p>' +
         '<div id="cb-bymap" class="u-mt-4"></div>';
       whenShown("cb-bymap", drawByMap);
     }
@@ -541,9 +549,9 @@
         '<span class="cb-share__v">' + pct(x.share) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
       '<td class="num">' + trend(x) + "</td>" +
       "<td>" + (x.comp ? '<a class="cb-map-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
-        facesPlain(x.comp.heroes, 22) + '<span class="dim small">×' + x.comp.n + "</span></a>"
+        facesPlain(x.comp.heroes, 40) + '<span class="dim small">×' + x.comp.n + "</span></a>"
         : x.n ? '<span class="dim small">no full line-up</span>' : '<span class="dim small">Not played in this range</span>') + "</td>" +
-      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 22) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
+      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 40) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
         : '<span class="dim small">—</span>') + "</td>" +
       "<td>" + (x.best ? teamLink(x.best.id) + ' <span class="dim small">' + wl(x.best.w, x.best.l) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
       '<td class="small">' + (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>"
@@ -556,8 +564,7 @@
     host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> pro maps on <b>" + played.length + "</b> of the " + rows.length +
       " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
       (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      '. <span class="dim">Share is of every map in the range; ± is the change in share against the window before. ' +
-      "Most-run comp is one team's five; best team needs 3+ decided maps on it.</span></p>" +
+      ".</p>" +
       '<div class="grid grid--4 u-mt-4">' + modeTiles + "</div>" + chart +
       '<div class="table-wrap u-mt-5"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
       '<th>Map</th><th>Mode</th><th class="num">Played</th><th>Share</th><th class="num" aria-label="Change in share">±</th>' +

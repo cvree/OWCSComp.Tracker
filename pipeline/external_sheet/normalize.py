@@ -291,8 +291,14 @@ def import_workbook(raw: dict, aliases: AliasBook, layout: Layout,
         "appearances": sorted(ctx.appearances.values(), key=lambda x: x["id"]),
         "compositions": sorted(ctx.compositions.values(), key=lambda x: x["id"]),
         "fieldProvenance": ctx.provenance,
+        "teamRegions": _team_regions(raw, aliases),
         "inventory": inventory,
     }
+
+
+def _team_regions(raw: dict, aliases: AliasBook) -> dict:
+    from .team_regions import team_regions
+    return team_regions(raw, aliases)
 
 
 # ------------------------------------------------------------- per sheet

@@ -104,6 +104,7 @@
         const od = mp[os] || {};
         const team = m[side], opp = m[os];
         if (!sd || !(sd.h || []).length) return;
+        if (!S.sideIn(team, m, scope.region, scope.teams)) return;
         out.listedSides += 1;
         if (!sd.c || sd.c.length !== 5) return;
         if (opts.team && team !== opts.team) return;

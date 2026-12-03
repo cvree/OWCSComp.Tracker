@@ -48,6 +48,22 @@ class Index(unittest.TestCase):
         self.assertFalse(roles & set(self.idx["heroes"].values()))
 
 
+class TeamRegions(unittest.TestCase):
+    """Where a team is from, as the sheet's team index tabs file it."""
+
+    def test_index_tabs_place_teams(self):
+        from external_sheet.team_regions import team_regions
+        paths = Paths()
+        raw = read_raw(paths)
+        if not raw:
+            raise unittest.SkipTest("no raw layer committed")
+        tr = team_regions(raw["workbook"], Bundle.load(paths).aliases())
+        self.assertGreater(len(tr), 40)
+        self.assertTrue(set(tr.values()) <= {"na", "emea", "korea", "japan", "china", "pacific"})
+        self.assertEqual(tr.get("team-liquid"), "na")
+        self.assertEqual(tr.get("team-peps"), "emea")
+
+
 class Write(unittest.TestCase):
     def test_writes_only_indexed_pictures_and_the_index(self):
         try:

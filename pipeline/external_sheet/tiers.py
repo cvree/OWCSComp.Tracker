@@ -196,7 +196,11 @@ def build_tiers(payload: dict, details: dict, schedule: dict, weights: dict,
 
     teams = {}
     for t in sorted({x for r in m_rows for x in (r["a"], r["b"]) if x}):
-        reg = home[t].most_common(1)[0][0] if home[t] else None
+        # Where the team is FROM: the league it plays in; a team that has
+        # only played international events takes the region the sheet's
+        # team index files it under.
+        listed = team_names.get(t) if isinstance(team_names.get(t), dict) else {}
+        reg = home[t].most_common(1)[0][0] if home[t] else (listed.get("home") or None)
         name = (team_names.get(t) or {}).get("name") if isinstance(team_names.get(t), dict) else None
         teams[t] = [name or t, reg]
 

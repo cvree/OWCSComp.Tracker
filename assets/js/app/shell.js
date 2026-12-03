@@ -62,14 +62,14 @@
   const NAV = [
     { href: "index.html", label: "Meta", note: "What's winning right now: top heroes, bans, best comp per map",
       match: ["index.html", "", "game.html", "map.html"] },
-    { href: "stats.html", label: "Comps", note: "Every five-hero line-up pros ran, with its record",
-      match: ["stats.html", "meta.html"] },
     { href: "tiers.html", label: "Tiers", note: "Heroes and comps ranked S to D, map by map",
       match: ["tiers.html", "hero.html"] },
     { href: "teams.html", label: "Teams", note: "Every team, what they run, and head-to-head",
       match: ["teams.html", "team.html", "versus.html"] },
     { href: "series.html", label: "Matches", note: "Results, series by series",
       match: ["series.html"] },
+    { href: "stats.html", label: "Comps", note: "Every map: how often it is played and what teams run on it",
+      match: ["stats.html", "meta.html"] },
   ];
   P.PUBLIC_NAV = NAV;
 
@@ -828,8 +828,8 @@
         '<div class="help__body">' +
           '<div class="help__fresh" id="help-fresh" hidden></div>' +
           '<p class="help__lede">Pro Overwatch (OWCS) results turned into answers: which heroes are winning, what to run on each map, and what to ban. ' +
-          "Every page uses the same time range at the top (14 days by default), and you can change it anywhere: " +
-          "7, 14, 30 or 90 days, or under Custom… the last 24, 48 or 72 hours (counted back from the newest match), 60 days or your own dates.</p>" +
+          "Every page uses the same time range at the top (7 days by default), and you can change it anywhere: " +
+          "7 days, 30 days, since the latest patch, or your own dates.</p>" +
           '<h3 class="help__h">Where to go</h3><ul class="help__pages">' +
           NAV.map((n) => '<li><a href="' + n.href + '"><b>' + esc(n.label) + "</b><span>" + esc(n.note) + "</span></a></li>").join("") +
           "</ul>" +
