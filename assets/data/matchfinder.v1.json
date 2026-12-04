@@ -4,10 +4,41 @@
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "Overwatch Esports",
+      "durationSeconds": 39192,
+      "firstSeenAt": "2026-12-03T08:19:42+00:00",
+      "job": null,
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 653m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (39192s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "youtube",
+      "publishedAt": "2026-12-04T15:12:15+00:00",
+      "sources": [
+        "rss",
+        "streams"
+      ],
+      "title": "[DROPS] 2026 OWCS World Finals | Day 3",
+      "url": "https://www.youtube.com/watch?v=0crY158FMV4",
+      "videoId": "0crY158FMV4"
+    },
+    {
+      "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+      "channelRegistryId": "ow_esports_global",
+      "channelTitle": "Overwatch Esports",
       "durationSeconds": 28138,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -38,7 +69,7 @@
       "durationSeconds": 28440,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -69,7 +100,7 @@
       "durationSeconds": 20193,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -100,7 +131,7 @@
       "durationSeconds": 20550,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -131,18 +162,18 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
-          "+25 livestream metadata (upcoming)",
+          "+25 livestream metadata (live)",
           "+15 tournament/broadcast terminology in title/description"
         ],
         "refusalReason": null,
         "refused": false,
         "score": 40
       },
-      "liveBroadcastStatus": "upcoming",
+      "liveBroadcastStatus": "live",
       "platform": "youtube",
       "publishedAt": "2026-12-01T20:27:34+00:00",
       "sources": [
@@ -160,7 +191,7 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -189,7 +220,7 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -218,7 +249,7 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -247,7 +278,7 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-12-03T08:19:42+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -274,38 +305,9 @@
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "Overwatch Esports",
       "durationSeconds": null,
-      "firstSeenAt": "2026-12-03T08:19:42+00:00",
-      "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "+25 livestream metadata (live)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 40
-      },
-      "liveBroadcastStatus": "live",
-      "platform": "youtube",
-      "publishedAt": "2026-11-30T10:55:12+00:00",
-      "sources": [
-        "rss",
-        "streams"
-      ],
-      "title": "[DROPS] 2026 OWCS World Finals | Day 3",
-      "url": "https://www.youtube.com/watch?v=0crY158FMV4",
-      "videoId": "0crY158FMV4"
-    },
-    {
-      "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-      "channelRegistryId": "ow_esports_global",
-      "channelTitle": "Overwatch Esports",
-      "durationSeconds": null,
       "firstSeenAt": "2026-11-25T21:59:12+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "unlikely",
         "reasons": [
@@ -334,7 +336,7 @@
       "durationSeconds": 21184,
       "firstSeenAt": "2026-11-16T22:31:40+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -365,7 +367,7 @@
       "durationSeconds": 19858,
       "firstSeenAt": "2026-11-16T22:31:40+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -396,7 +398,7 @@
       "durationSeconds": null,
       "firstSeenAt": "2026-11-18T20:54:46+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "unlikely",
         "reasons": [
@@ -455,7 +457,7 @@
       "durationSeconds": 20319,
       "firstSeenAt": "2026-11-15T19:07:13+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -486,7 +488,7 @@
       "durationSeconds": 23121,
       "firstSeenAt": "2026-11-14T18:30:08+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -517,7 +519,7 @@
       "durationSeconds": 30834,
       "firstSeenAt": "2026-11-08T18:05:23+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -548,7 +550,7 @@
       "durationSeconds": 20290,
       "firstSeenAt": "2026-11-08T06:43:16+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -609,7 +611,7 @@
       "durationSeconds": 25139,
       "firstSeenAt": "2026-11-01T18:07:30+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -640,7 +642,7 @@
       "durationSeconds": 29208,
       "firstSeenAt": "2026-10-31T13:05:25+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -701,7 +703,7 @@
       "durationSeconds": 20778,
       "firstSeenAt": "2026-10-30T13:36:18+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -791,7 +793,7 @@
       "durationSeconds": 23208,
       "firstSeenAt": "2026-10-25T12:01:09+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -822,7 +824,7 @@
       "durationSeconds": 30363,
       "firstSeenAt": "2026-10-24T11:38:47+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -853,7 +855,7 @@
       "durationSeconds": 28505,
       "firstSeenAt": "2026-10-18T11:44:07+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -913,7 +915,7 @@
       "durationSeconds": 27862,
       "firstSeenAt": "2026-10-17T11:11:38+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1063,7 +1065,7 @@
       "durationSeconds": 30271,
       "firstSeenAt": "2026-10-11T13:32:53+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1094,7 +1096,7 @@
       "durationSeconds": 29558,
       "firstSeenAt": "2026-10-10T13:04:10+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1509,7 +1511,7 @@
       "durationSeconds": 33695,
       "firstSeenAt": "2026-09-13T16:38:24+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1599,7 +1601,7 @@
       "durationSeconds": 38653,
       "firstSeenAt": "2026-09-12T20:57:52+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1835,7 +1837,7 @@
       "durationSeconds": 19369,
       "firstSeenAt": "2026-09-06T11:21:51+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1866,7 +1868,7 @@
       "durationSeconds": 14837,
       "firstSeenAt": "2026-09-05T10:55:41+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -1985,7 +1987,7 @@
       "durationSeconds": 18406,
       "firstSeenAt": "2026-08-28T12:14:46+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2016,7 +2018,7 @@
       "durationSeconds": 17463,
       "firstSeenAt": "2026-08-28T12:14:46+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2284,7 +2286,7 @@
       "durationSeconds": 31900,
       "firstSeenAt": "2026-08-25T21:20:04+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2437,7 +2439,7 @@
       "durationSeconds": 34071,
       "firstSeenAt": "2026-08-25T21:20:04+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2559,7 +2561,7 @@
       "durationSeconds": 37741,
       "firstSeenAt": "2026-08-25T21:20:04+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2650,7 +2652,7 @@
       "durationSeconds": 42900,
       "firstSeenAt": "2026-08-25T21:20:04+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2886,7 +2888,7 @@
       "durationSeconds": 24375,
       "firstSeenAt": "2026-08-10T08:17:09+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2917,7 +2919,7 @@
       "durationSeconds": 22789,
       "firstSeenAt": "2026-08-03T22:34:18+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -2979,7 +2981,7 @@
       "durationSeconds": 21185,
       "firstSeenAt": "2026-08-03T22:34:18+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -3272,7 +3274,7 @@
       "durationSeconds": 31849,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -3421,7 +3423,7 @@
       "durationSeconds": 24861,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -3627,7 +3629,7 @@
       "durationSeconds": 25656,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -3749,7 +3751,7 @@
       "durationSeconds": 25087,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -3898,7 +3900,7 @@
       "durationSeconds": 40894,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4192,7 +4194,7 @@
       "durationSeconds": 2502,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4251,7 +4253,7 @@
       "durationSeconds": 34113,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4313,7 +4315,7 @@
       "durationSeconds": 24414,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4375,7 +4377,7 @@
       "durationSeconds": 20606,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4468,7 +4470,7 @@
       "durationSeconds": 28383,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4499,7 +4501,7 @@
       "durationSeconds": 25657,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4561,7 +4563,7 @@
       "durationSeconds": 27361,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4623,7 +4625,7 @@
       "durationSeconds": 28697,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4685,7 +4687,7 @@
       "durationSeconds": 28455,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4747,7 +4749,7 @@
       "durationSeconds": 25714,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4809,7 +4811,7 @@
       "durationSeconds": 42373,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4834,13 +4836,44 @@
       "videoId": "SrVV_lrHSHI"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 42389,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-12-03T08:19:42+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 706m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (42389s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-06-07T08:42:32+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 5",
+      "url": "https://www.twitch.tv/videos/2790779193",
+      "videoId": "2790779193"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
       "durationSeconds": 42899,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4865,13 +4898,44 @@
       "videoId": "WeRIASu3eIA"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 43240,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-25T09:12:05+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 720m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (43240s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-06-06T11:42:06+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
+      "url": "https://www.twitch.tv/videos/2790017925",
+      "videoId": "2790017925"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
       "durationSeconds": 37659,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4896,13 +4960,44 @@
       "videoId": "8G52yz1iXsQ"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 37836,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-25T09:12:05+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 630m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (37836s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-31T11:38:48+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
+      "url": "https://www.twitch.tv/videos/2785237297",
+      "videoId": "2785237297"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
       "durationSeconds": 20974,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4927,13 +5022,44 @@
       "videoId": "fEye24gKxVw"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 21882,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-25T09:12:05+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 364m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (21882s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-31T05:32:15+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
+      "url": "https://www.twitch.tv/videos/2785103643",
+      "videoId": "2785103643"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
       "durationSeconds": 42899,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4958,13 +5084,44 @@
       "videoId": "WP8Hhfx7jDQ"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 58055,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-25T09:12:05+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 967m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (58055s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-30T05:33:30+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 2",
+      "url": "https://www.twitch.tv/videos/2784299609",
+      "videoId": "2784299609"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
       "durationSeconds": 20389,
       "firstSeenAt": "2026-07-29T23:14:15+00:00",
       "job": null,
-      "lastSeenAt": "2026-12-04T08:11:33+00:00",
+      "lastSeenAt": "2026-12-04T21:15:16+00:00",
       "likeness": {
         "confidence": "likely",
         "reasons": [
@@ -4987,6 +5144,68 @@
       "title": "OWWC 2026 | Online Qualifiers Day 1",
       "url": "https://www.youtube.com/watch?v=V2EbSwDME8M",
       "videoId": "V2EbSwDME8M"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 20430,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-25T09:12:05+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 340m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (20430s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-29T05:46:03+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 1",
+      "url": "https://www.twitch.tv/videos/2783498121",
+      "videoId": "2783498121"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 33033,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-22T07:29:09+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 550m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (33033s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-24T16:14:49+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] [REBROADCAST] 2026 OWCS Champions Clash | Day 3",
+      "url": "https://www.twitch.tv/videos/2779850491",
+      "videoId": "2779850491"
     },
     {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
@@ -5018,6 +5237,37 @@
       "title": "[DROPS] OWCS 2026 | Champions Clash Day 3",
       "url": "https://www.youtube.com/watch?v=jS8r0kqgoV4",
       "videoId": "jS8r0kqgoV4"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 33170,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-11-21T07:43:34+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 552m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (33170s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-05-24T02:31:20+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] 2026 OWCS Champions Clash | Day 3",
+      "url": "https://www.twitch.tv/videos/2779464510",
+      "videoId": "2779464510"
     },
     {
       "channelId": "ow_esports",
@@ -5391,6 +5641,37 @@
       "videoId": "Q998tVE7B-w"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 24569,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-25T12:01:09+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 409m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (24569s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-04-12T16:32:17+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 3",
+      "url": "https://www.twitch.tv/videos/2746400306",
+      "videoId": "2746400306"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
@@ -5420,6 +5701,37 @@
       "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 2",
       "url": "https://www.youtube.com/watch?v=HnFJBXRmXLk",
       "videoId": "HnFJBXRmXLk"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 22772,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-24T16:15:46+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 379m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (22772s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-04-11T16:31:42+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 2",
+      "url": "https://www.twitch.tv/videos/2745534471",
+      "videoId": "2745534471"
     },
     {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
@@ -5453,6 +5765,37 @@
       "videoId": "E0xzLwD9sS0"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 24195,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-18T16:08:56+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 403m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (24195s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-04-10T16:31:26+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 1",
+      "url": "https://www.twitch.tv/videos/2744663576",
+      "videoId": "2744663576"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
@@ -5484,6 +5827,37 @@
       "videoId": "4UUdEv86ky8"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 28568,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-17T15:57:02+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 476m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (28568s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-04-05T16:31:35+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 3 Day 2",
+      "url": "https://www.twitch.tv/videos/2740680838",
+      "videoId": "2740680838"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
@@ -5513,6 +5887,37 @@
       "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 3 Day 1",
       "url": "https://www.youtube.com/watch?v=NkhPh-56KFI",
       "videoId": "NkhPh-56KFI"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 29873,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-11T13:32:53+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 497m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (29873s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-04-04T16:31:20+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 3 Day 1",
+      "url": "https://www.twitch.tv/videos/2739836744",
+      "videoId": "2739836744"
     },
     {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
@@ -5577,6 +5982,37 @@
       "videoId": "8hgnhV9lqCA"
     },
     {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 27082,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-10-10T13:04:10+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 451m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (27082s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-03-28T16:32:04+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 2 Day 1",
+      "url": "https://www.twitch.tv/videos/2733972881",
+      "videoId": "2733972881"
+    },
+    {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
       "channelRegistryId": "ow_esports_global",
       "channelTitle": "ow_esports_global",
@@ -5606,6 +6042,37 @@
       "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Day 2",
       "url": "https://www.youtube.com/watch?v=KCoiZ7xO1ao",
       "videoId": "KCoiZ7xO1ao"
+    },
+    {
+      "channelId": "ow_esports",
+      "channelRegistryId": "ow_esports_twitch",
+      "channelTitle": "ow_esports_twitch",
+      "durationSeconds": 26982,
+      "firstSeenAt": "2026-08-27T10:34:20+00:00",
+      "job": null,
+      "lastSeenAt": "2026-09-13T21:07:51+00:00",
+      "likeness": {
+        "confidence": "likely",
+        "reasons": [
+          "long-form: 449m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
+          "+25 livestream metadata (completed)",
+          "+20 substantial duration (26982s)",
+          "+15 tournament/broadcast terminology in title/description"
+        ],
+        "refusalReason": null,
+        "refused": false,
+        "score": 60
+      },
+      "liveBroadcastStatus": "completed",
+      "platform": "twitch",
+      "publishedAt": "2026-03-22T16:32:58+00:00",
+      "sources": [
+        "twitch-videos",
+        "video-metadata"
+      ],
+      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Day 2",
+      "url": "https://www.twitch.tv/videos/2729037415",
+      "videoId": "2729037415"
     },
     {
       "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
@@ -11902,456 +12369,6 @@
       "channelId": "ow_esports",
       "channelRegistryId": "ow_esports_twitch",
       "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 42389,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-12-03T08:19:42+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 706m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (42389s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 5",
-      "url": "https://www.twitch.tv/videos/2790779193",
-      "videoId": "2790779193"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 43240,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-25T09:12:05+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 720m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (43240s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
-      "url": "https://www.twitch.tv/videos/2790017925",
-      "videoId": "2790017925"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 37836,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-25T09:12:05+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 630m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (37836s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
-      "url": "https://www.twitch.tv/videos/2785237297",
-      "videoId": "2785237297"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 21882,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-25T09:12:05+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 364m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (21882s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 3",
-      "url": "https://www.twitch.tv/videos/2785103643",
-      "videoId": "2785103643"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 58055,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-25T09:12:05+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 967m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (58055s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 2",
-      "url": "https://www.twitch.tv/videos/2784299609",
-      "videoId": "2784299609"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 20430,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-25T09:12:05+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 340m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (20430s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWWC 2026 | Online Qualifiers Day 1",
-      "url": "https://www.twitch.tv/videos/2783498121",
-      "videoId": "2783498121"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 33033,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-22T07:29:09+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 550m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (33033s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] [REBROADCAST] 2026 OWCS Champions Clash | Day 3",
-      "url": "https://www.twitch.tv/videos/2779850491",
-      "videoId": "2779850491"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 33170,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-11-21T07:43:34+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 552m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (33170s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] 2026 OWCS Champions Clash | Day 3",
-      "url": "https://www.twitch.tv/videos/2779464510",
-      "videoId": "2779464510"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 24569,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-25T12:01:09+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 409m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (24569s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 3",
-      "url": "https://www.twitch.tv/videos/2746400306",
-      "videoId": "2746400306"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 22772,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-24T16:15:46+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 379m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (22772s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 2",
-      "url": "https://www.twitch.tv/videos/2745534471",
-      "videoId": "2745534471"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 24195,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-18T16:08:56+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 403m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (24195s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Playoffs Day 1",
-      "url": "https://www.twitch.tv/videos/2744663576",
-      "videoId": "2744663576"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 28568,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-17T15:57:02+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 476m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (28568s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 3 Day 2",
-      "url": "https://www.twitch.tv/videos/2740680838",
-      "videoId": "2740680838"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 29873,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-11T13:32:53+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 497m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (29873s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 3 Day 1",
-      "url": "https://www.twitch.tv/videos/2739836744",
-      "videoId": "2739836744"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 27082,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-10-10T13:04:10+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 451m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (27082s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Week 2 Day 1",
-      "url": "https://www.twitch.tv/videos/2733972881",
-      "videoId": "2733972881"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
-      "durationSeconds": 26982,
-      "firstSeenAt": "2026-08-27T10:34:20+00:00",
-      "job": null,
-      "lastSeenAt": "2026-09-13T21:07:51+00:00",
-      "likeness": {
-        "confidence": "likely",
-        "reasons": [
-          "long-form: 449m of runtime is longer than any promo, clip or cutdown \u2014 considered a broadcast regardless of what the title says",
-          "-10 no livestream timing metadata",
-          "+20 substantial duration (26982s)",
-          "+15 tournament/broadcast terminology in title/description"
-        ],
-        "refusalReason": null,
-        "refused": false,
-        "score": 25
-      },
-      "liveBroadcastStatus": null,
-      "platform": "twitch",
-      "publishedAt": null,
-      "sources": [
-        "twitch-videos"
-      ],
-      "title": "[DROPS] OWCS 2026 | NA/EMEA | Stage 1 Day 2",
-      "url": "https://www.twitch.tv/videos/2729037415",
-      "videoId": "2729037415"
-    },
-    {
-      "channelId": "ow_esports",
-      "channelRegistryId": "ow_esports_twitch",
-      "channelTitle": "ow_esports_twitch",
       "durationSeconds": 30296,
       "firstSeenAt": "2026-08-27T10:34:20+00:00",
       "job": null,
@@ -13414,7 +13431,7 @@
       "title": "ow_esports_twitch"
     }
   ],
-  "generatedAt": "2026-12-04T08:11:33+00:00",
+  "generatedAt": "2026-12-04T21:15:16+00:00",
   "schema": "matchfinder.v1",
   "sourceErrors": [],
   "summary": {
