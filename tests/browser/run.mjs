@@ -911,6 +911,33 @@ scenario("world finals: the day before, the match centre leads Matches with the 
     await t.shot("finals-next-up");
   });
 
+/* 9:40 PM Pacific on Dec 3: Dallas Fuel vs TSM (8:20 PM) has no result in
+   the data yet, but Twisted Minds vs Spacestation (9:35 PM) is on stage.
+   The later series is the live one; the earlier is no longer marked live. */
+scenario("world finals: the series on stage now is the one featured, and it swaps in without a reload",
+  { clock: "2026-12-04T05:33:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const hero = t.page.locator(".wf-hero");
+    await hero.waitFor();
+    const ids = await t.page.evaluate(() => {
+      const S = window.OWCS_SCHEDULE, wf = (x) => x.event === "international/world-finals";
+      const at = (iso) => S.matches.find((x) => wf(x) && x.startsAt === iso);
+      return { early: at("2026-12-04T12:20:00+08:00"), late: at("2026-12-04T13:35:00+08:00") };
+    });
+    check(ids.early && ids.late && ids.early.state !== "done" && ids.late.state !== "done", "both Dec 4 (Guangzhou) series are unplayed in the data");
+    /* 9:33 PM: only the 8:20 PM series has started, so it is the live one. */
+    eq(await hero.getAttribute("data-hero-match"), ids.early.id, "before 9:35 PM the 8:20 PM series is featured");
+    check(/live now/i.test(await hero.innerText()), "and marked live now");
+    /* The clock reaches 9:40 PM: the page swaps the hero by itself. */
+    await t.page.clock.setFixedTime(new Date("2026-12-04T05:40:00Z"));
+    await t.page.waitForFunction((id) => (document.querySelector(".wf-hero") || {}).dataset.heroMatch === id, ids.late.id, { timeout: 5000 });
+    check(/live now/i.test(await t.page.locator(".wf-hero").innerText()), "the 9:35 PM series is featured as live now, with no reload");
+    eq(await t.page.locator("#wf-" + ids.early.id + ".is-live").count(), 0, "the 8:20 PM series is no longer marked live");
+    eq(await t.page.locator("#wf-" + ids.late.id + ".is-live").count(), 1, "the 9:35 PM series card is marked live");
+    eq(await t.page.locator(".wf-list .wf-m.is-live").count(), 1, "one series is live at a time");
+    await t.shot("finals-live-swap");
+  });
+
 scenario("world finals: a pick and a follow survive a reload; an unrated team gets no odds",
   { clock: "2026-12-01T22:00:00Z" }, async (t) => {
     await t.go("series.html?view=finals");

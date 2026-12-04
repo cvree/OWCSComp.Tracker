@@ -68,7 +68,25 @@
   const lengthMs = (m) => (HOURS[m.bestOf] || 3) * 36e5;
   const startOf = (m) => (m.startsAt ? new Date(m.startsAt).getTime() : null);
   const isDone = (m) => m.state === "done" || !!m.winner;
-  const isLive = (m, now) => { const t = startOf(m); return t != null && !isDone(m) && now >= t && now < t + lengthMs(m); };
+  /* The World Finals run on one stage: a series is over, as far as the
+     page can tell, once the next series on the schedule has started,
+     even before its result reaches the data. Otherwise it runs for at
+     most its usual length. A series still waiting on its teams cannot
+     be on stage, so a placeholder time (Liquipedia often lists one for
+     a final before the semis are done) never ends the live one. */
+  const supersededAt = (m, now) => {
+    const t = startOf(m);
+    let at = Infinity;
+    matchesOf(event()).forEach((o) => {
+      const u = startOf(o);
+      if (o !== m && u != null && u > t && u <= now && u < at && (o.teamA || o.nameA) && (o.teamB || o.nameB)) at = u;
+    });
+    return at;
+  };
+  const isLive = (m, now) => {
+    const t = startOf(m);
+    return t != null && !isDone(m) && now >= t && now < t + lengthMs(m) && now < supersededAt(m, now);
+  };
   const byTime = (a, b) => (startOf(a) || Infinity) - (startOf(b) || Infinity) || (a.game || 0) - (b.game || 0);
 
   /* A side of a series: a known team id, a named-but-unregistered team
@@ -363,7 +381,8 @@
   let timer = null;
 
   function nextMatch(list, now) {
-    const live = list.filter((m) => isLive(m, now)).sort(byTime)[0];
+    // The most live series: of those on now, the one that started last.
+    const live = list.filter((m) => isLive(m, now)).sort(byTime).pop();
     if (live) return live;
     return list.filter((m) => !isDone(m) && startOf(m) != null && startOf(m) > now).sort(byTime)[0] || null;
   }
@@ -424,7 +443,7 @@
     const watch = (m.streams || [])[0];
     const heroStyle = [colorOf(a) ? "--ca:" + colorOf(a) + ";--ta:" + colorOf(a) : "",
       colorOf(b) ? "--cb:" + colorOf(b) + ";--tb:" + colorOf(b) : ""].filter(Boolean).join(";");
-    return '<section class="wf-hero" aria-labelledby="wf-hero-h"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
+    return '<section class="wf-hero" aria-labelledby="wf-hero-h" data-hero-match="' + esc(m.id) + '"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
       (logoOf(b) ? ' data-logo-b="' + esc(logoOf(b)) + '"' : "") + (heroStyle ? ' style="' + heroStyle + '"' : "") + ">" +
       '<div class="wf-hero__tag"><span class="wf-pill' + (live ? " is-live" : "") + '"><i aria-hidden="true"></i>' + (live ? "Live now" : "Next up") + "</span>" +
       '<span id="wf-hero-h">World Finals' + (roundOf(m) ? " · " + esc(roundOf(m)) : "") + " · " + esc(event().location || "") + "</span></div>" +
@@ -499,9 +518,14 @@
   }
 
   function tick() {
-    const el = host && host.querySelector("#wf-clock");
-    if (!el) return;
+    if (!host) return;
     const nx = nextMatch(matchesOf(event()), Date.now());
+    /* The featured series changed (one went live, or ended): put the new
+       one up at once, and the Live pills on the cards with it. */
+    const shown = host.querySelector(".wf-hero");
+    if (shown && (shown.dataset.heroMatch || "") !== (nx ? nx.id : "")) { draw(); return; }
+    const el = host.querySelector("#wf-clock");
+    if (!el) return;
     if (!nx || startOf(nx) == null) { el.innerHTML = ""; return; }
     let s = Math.max(0, Math.floor((startOf(nx) - Date.now()) / 1000));
     if (!s) { el.innerHTML = '<div><b>LIVE</b><span>on now</span></div>'; return; }
