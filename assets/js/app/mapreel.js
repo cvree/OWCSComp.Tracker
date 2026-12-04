@@ -443,25 +443,8 @@
       });
     }, { passive: true });
 
-    /* Wheel: up and down always scroll the PAGE, through the site's
-       smooth scroller like everywhere else; only a sideways gesture (a
-       trackpad swipe, or Shift + wheel) scrolls the reel. The reel was
-       once marked data-lenis-prevent, which handed vertical wheel over it
-       to the browser while Lenis was still easing the page: the two
-       fought, and scrolling stalled, then lurched, every time the reel
-       passed under the pointer. */
-    track.addEventListener("wheel", (e) => {
-      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY) || (e.shiftKey && e.deltaY !== 0);
-      if (!sideways) return;                       /* let it reach Lenis */
-      e.stopPropagation();                         /* Lenis never sees it */
-      if (e.shiftKey && !e.deltaX) {               /* Shift + wheel: one card per notch */
-        e.preventDefault();
-        track.scrollBy({ left: Math.sign(e.deltaY) * 360, behavior: reduced ? "auto" : "smooth" });
-      }                                            /* otherwise the browser scrolls it natively */
-    }, { passive: false });
-
     const step = () => Math.max(320, Math.round(track.clientWidth * 0.8));
-    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduced ? "auto" : "smooth" });
+    const go = (dir) => track.scrollBy({ left: dir * step() });
     P.$("#mr-prev", root).addEventListener("click", () => go(-1));
     const nearEnd = () => track.scrollLeft + track.clientWidth > track.scrollWidth - step() * 1.5;
     P.$("#mr-next", root).addEventListener("click", () => { if (nearEnd()) drawMore(); go(1); });
@@ -469,7 +452,7 @@
       if (e.target !== track) return;
       if (e.key === "ArrowRight") { e.preventDefault(); if (nearEnd()) drawMore(); go(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-      else if (e.key === "Home") { e.preventDefault(); track.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" }); }
+      else if (e.key === "Home") { e.preventDefault(); track.scrollTo({ left: 0 }); }
     });
 
     /* Drag to scroll with a mouse. Touch and pens scroll natively; a drag

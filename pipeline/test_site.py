@@ -368,11 +368,11 @@ def test_accessibility_and_motion() -> None:
           "prefers-reduced-motion" in motion and "saveData" in motion)
     check("every motion layer is crash-isolated", "safely(" in motion)
     css = read("assets/css/owcs.css")
-    check("the page scrolls natively (no JS scroll engine to stutter)",
+    check("the page scrolls natively, with no scroll effects added",
           "new window.Lenis" not in motion
-          and not os.path.exists(os.path.join(ROOT, "assets/vendor/lenis.min.js")))
-    check("hovers are paused while the page scrolls",
-          "is-scrolling" in motion and "html.is-scrolling" in css)
+          and not os.path.exists(os.path.join(ROOT, "assets/vendor/lenis.min.js"))
+          and "scroll-progress" not in motion and "is-scrolling" not in css
+          and "scroll-behavior: smooth" not in css)
     check("an open modal locks the page behind it, without a jump to the top",
           "html:has(dialog:modal)" in css and "body > :not(dialog)" in css)
     check("the heavy ambience layer is gone (three.js/Vanta removed)",
@@ -380,8 +380,8 @@ def test_accessibility_and_motion() -> None:
           and not os.path.exists(os.path.join(ROOT, "assets/vendor/three.min.js")))
 
     shell = read("assets/js/app/shell.js")
-    check("reveals can never permanently withhold content",
-          "revealAll" in shell and "beforeprint" in shell and "watchdog" in shell)
+    check("no reveal-on-scroll: content is never held back",
+          "IntersectionObserver" not in shell and ".rv-in" not in css)
 
 
 #: Every rule allowed to spend the lime accent (--accent, formerly gold).
@@ -509,8 +509,8 @@ def test_design_rules() -> None:
     shell = read("assets/js/app/shell.js")
     check("a row that scrolls sideways says so (edge fade)",
           "data-clip" in shell and '.seg[data-clip="end"]' in css)
-    check("the tab you are on returns to the top instead of reloading",
-          "initCurrentTab" in shell)
+    check("the nav behaves like plain links (no scroll-to-top interception)",
+          "initCurrentTab" not in shell)
     check("the design principles are written down",
           os.path.exists(os.path.join(ROOT, "docs/DESIGN.md")))
 

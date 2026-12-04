@@ -187,7 +187,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--s-5));
 }
-/* The browser owns scrolling (app/motion.js). The gutter is reserved so
+/* The browser owns scrolling, with nothing added. The gutter is reserved so
    the page never shifts sideways when a dialog locks it below.
    The sideways-overflow guard lives on html, NOT body: with it on body,
    locking html below stopped body's overflow reaching the viewport, the
@@ -203,10 +203,6 @@ html:has(dialog:modal), html.palette-open, html.lightbox-open, html.mrv-open {
   overflow: hidden; overscroll-behavior: none;
 }
 
-/* While the page is moving, nothing under a resting pointer may change
-   its :hover state: each change repainted the page mid-scroll. Off again
-   140 ms after the last scroll event (app/motion.js). */
-html.is-scrolling body > :not(dialog):not(.hdr) { pointer-events: none; }
 
 body {
   margin: 0;
@@ -2258,22 +2254,14 @@ a.arc-cell:hover, a.arc-cell:focus-visible { outline: 2px solid var(--tx); }
    21. Reveals — orientation only, and never able to withhold content
  * ------------------------------------------------------------------ */
 .rv { opacity: 1; }
-html.motion-on .rv:not(.rv-in) { opacity: 0; transform: translateY(10px); }
 /* 0.45 s quadratic ease-out: the rise app/shell.js used to tween in GSAP,
    now a compositor-only transition (shell.js staggers the delay). */
-html.motion-on .rv-in { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.25, .46, .45, .94), transform .45s cubic-bezier(.25, .46, .45, .94); }
 
 #atmosphere {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
 }
 #atmosphere canvas { display: block; width: 100% !important; height: 100% !important; }
 
-.scroll-progress {
-  position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 90;
-  transform: scaleX(0); transform-origin: 0 50%; will-change: transform;
-  background: var(--bar);
-  pointer-events: none;
-}
 
 /* ------------------------------------------------------------------ *
    22. Utilities
@@ -2383,10 +2371,6 @@ html.motion-on .rv-in { opacity: 1; transform: none; transition: opacity .45s cu
   a.stat:hover, .btn:hover, .btn:active,
   html.motion-on a.hero:hover .hero__face {
     transform: none !important;
-  }
-  html.motion-on .rv:not(.rv-in) { opacity: 1; transform: none; }
-  html.motion-on .rv, html.motion-on .rv.rv-in {
-    opacity: 1 !important; transform: none !important; transition: none !important;
   }
   .pulse::after { display: none; }
   #atmosphere { display: none; }
@@ -3590,17 +3574,7 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .term:hover { text-decoration-color: var(--tx); color: var(--tx); }
 .term:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; border-radius: 2px; }
 
-.to-top {
-  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 90; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--s3); color: var(--tx); border: 1px solid var(--line-2); box-shadow: var(--sh-3);
-  cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none;
-  transition: opacity var(--t-2) var(--ease), transform var(--t-2) var(--ease);
-}
-.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.to-top:hover { border-color: var(--tx-3); }
-.to-top:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; }
-@media print { .to-top, .help-btn { display: none !important; } }
+@media print { .help-btn { display: none !important; } }
 
 /* Home wayfinding (index.html, app/page-home.js) */
 .band { scroll-margin-top: calc(var(--header-h) + 72px); }
@@ -4398,7 +4372,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 }
 .mrv__close:hover, .mrv__close:focus-visible { background: var(--bone); color: var(--ink); }
 .mrv__scroll {
-  flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth;
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
   padding: 0 max(var(--s-4), calc((100vw - 1180px) / 2)) var(--s-8);
 }
 /* No top padding: a sticky header pins below the padding, which let the
