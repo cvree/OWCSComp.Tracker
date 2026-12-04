@@ -8,7 +8,7 @@ easing lagged the wheel; (2) with the pointer resting on content, `:hover` flipp
 under it, which repainted the whole document on ~every frame (311 paints in one gesture). Lenis is gone
 (`assets/vendor/lenis.min.js` and every `<script>` for it); `motion.js` keeps `OWCSMotion.lenis = null`
 so old callers fall back to native scrolling, glides in-page anchors with `scrollIntoView`, and sets
-`html.is-scrolling` while the page moves, which turns pointer events off on the page body (`owcs.css`).
+`html.is-scrolling` while the wheel moves the page (not on scrolls made by code, so a click right after `scrollIntoView` still lands), which turns pointer events off on the page body (`owcs.css`).
 The progress hairline animates `transform` rather than `width`. Dropped-frame time per gesture fell
 from ~620 ms to ~70–150 ms, paints from 311 to ~75.
 

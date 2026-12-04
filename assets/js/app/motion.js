@@ -83,16 +83,35 @@
      change :hover on every frame: card lifts, glows and tooltips, each
      one a repaint of the page in the middle of a scroll. That was most of
      the jank. html.is-scrolling turns pointer events off on the page body
-     until the wheel has been still for a moment (owcs.css). */
+     until the wheel has been still for a moment (owcs.css).
+
+     Only a wheel turns it on, never a scroll event: a scroll made by code
+     (a tab scrolled into view, an anchor, a test driver bringing a button
+     into view before clicking it) must leave the next click alone. A wheel
+     over something that scrolls inside itself (a dialog, a sideways row)
+     is not a page scroll, so it does not count either. */
   function initScrollState() {
     const root = document.documentElement;
     let timer = 0, on = false;
     const settle = () => { timer = 0; on = false; root.classList.remove("is-scrolling"); };
-    addEventListener("scroll", () => {
-      if (!on) { on = true; root.classList.add("is-scrolling"); }
+    const inner = (el) => {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1) {
+          const oy = getComputedStyle(el).overflowY;
+          if (oy === "auto" || oy === "scroll") return true;
+        }
+      }
+      return false;
+    };
+    addEventListener("wheel", (e) => {
+      if (!on) {
+        if (e.ctrlKey || !e.deltaY || root.scrollHeight <= innerHeight || inner(e.target)) return;
+        on = true; root.classList.add("is-scrolling");
+      }
       clearTimeout(timer);
       timer = setTimeout(settle, 140);
     }, { passive: true });
+    addEventListener("pointerdown", () => { if (on) { clearTimeout(timer); settle(); } }, { passive: true });
   }
 
   /* ------------------------------------------------------- progress */
