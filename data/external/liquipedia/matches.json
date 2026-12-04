@@ -1,6 +1,6 @@
 {
  "_readme": "Written by pipeline/liquipedia_schedule.py from Liquipedia (CC BY-SA 3.0). Do not hand-edit; put corrections in config/schedule.json `matches`.",
- "fetchedAt": "2026-12-04T13:48:34+00:00",
+ "fetchedAt": "2026-12-04T22:36:29+00:00",
  "matches": [
   {
    "bestOf": 3,
@@ -15904,7 +15904,7 @@
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 2",
    "scoreA": 2,
-   "scoreB": 2,
+   "scoreB": 3,
    "section": "Results",
    "startsAt": "2026-12-04T20:10:00+08:00",
    "streams": [
@@ -15976,7 +15976,7 @@
     }
    ],
    "teamA": null,
-   "teamB": null,
+   "teamB": "Team Liquid",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Lower Semifinals"
   },
@@ -16318,7 +16318,7 @@
   {
    "event": "international/world-finals",
    "matches": 22,
-   "revid": 1157735,
+   "revid": 1157736,
    "title": "Overwatch Champions Series/2026/World Finals"
   }
  ],
