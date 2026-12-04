@@ -396,44 +396,37 @@ class TestWorkflowsThatWaitOnOtherWorkflows(unittest.TestCase):
                         f"{ci_timeout}m) but gives up sooner")
 
 
-class TestDiscoveryAutoMergeIsRobust(unittest.TestCase):
-    """Regression coverage for the PR #82 incident: the discovery workflow
-    opened a real PR whose CI (ci.yml) went green about ten minutes later,
-    but the workflow's own "Open data-update PR" step had already reported
-    merged=false and moved on within ~6 seconds of pushing — before ci.yml
-    had even started. `gh pr checks "$BR" --watch --fail-fast` was called
-    immediately after `gh pr create`, and a PR that reports zero checks at
-    that instant is treated by gh as "nothing to watch", not "not started
-    yet". The fix polls for at least one check to be reported before ever
-    calling --watch."""
+class TestDiscoveryPublishesTheNewestData(unittest.TestCase):
+    """Discovery used to publish through a pull request that merged only on
+    a green ci.yml, and skipped every later run while one was open. A red
+    check anywhere in the repo then froze it: PR #99 sat open from 31 Oct to
+    4 Dec and every hourly update in between was thrown away. It now
+    publishes straight to main, like sheet-sync and liquipedia, once its own
+    validation step has passed."""
 
     def setUp(self):
         self.text = _workflow_text("discovery.yml")
 
-    def test_checks_watch_is_preceded_by_a_registration_wait(self):
-        watch_idx = self.text.index('gh pr checks "$BR" --watch --fail-fast')
-        preceding = self.text[:watch_idx]
-        # The wait loop must appear AFTER the PR is created/pushed and
-        # BEFORE --watch is ever called, so --watch always has a real
-        # check to block on instead of racing ci.yml's check-suite creation.
-        self.assertIn(
-            'gh pr checks "$BR" --json state --jq \'length\'', preceding,
-            "discovery.yml calls `gh pr checks --watch` without first "
-            "confirming a check has actually been reported for $BR — this "
-            "is the exact race that left PR #82 open despite green CI")
-        self.assertIn("sleep 10", preceding)
+    def test_publishes_to_main_only_after_validation(self):
+        steps = _load_workflow("discovery.yml")["jobs"]["discover"]["steps"]
+        pub = next(s for s in steps if s.get("id") == "pr")
+        self.assertEqual(pub.get("if"), "steps.validate.conclusion == 'success'")
+        self.assertIn('git push origin "HEAD:${GITHUB_REF_NAME}"', pub["run"])
+        self.assertNotIn("gh pr create", pub["run"],
+                         "discovery must not queue its data behind a pull request")
+        self.assertNotIn("gh pr merge", pub["run"])
 
-    def test_no_uncontrolled_backlog_of_open_discovery_prs(self):
-        """An open auto/discovery-* PR must block a new one from being
-        opened on top of it — otherwise every hour with real changes and
-        an unresolved previous PR compounds into a growing backlog (this
-        is literally how #79, #80, #81 and #82 accumulated)."""
-        self.assertIn('startswith("auto/discovery-")', self.text)
-        guard_idx = self.text.index('startswith("auto/discovery-")')
-        create_idx = self.text.index("if gh pr create")
-        self.assertLess(
-            guard_idx, create_idx,
-            "the open-PR guard must run BEFORE a new branch/PR is created")
+    def test_an_open_discovery_pr_is_closed_not_waited_on(self):
+        pub = self.text[self.text.index("PUBLISH STRAIGHT TO MAIN"):]
+        self.assertIn('startswith("auto/discovery-")', pub)
+        self.assertIn("gh pr close", pub)
+        self.assertNotIn("skipping a new PR", self.text)
+
+    def test_a_conflict_is_never_forced_through(self):
+        pub = self.text[self.text.index("PUBLISH STRAIGHT TO MAIN"):]
+        self.assertIn("git rebase --abort", pub)
+        self.assertNotIn("-X theirs", pub)
+        self.assertNotIn("--force", pub)
 
     def test_bot_pat_is_the_only_credential_for_push_and_pr_creation(self):
         """The checkout token and the PR step's GH_TOKEN must both be
