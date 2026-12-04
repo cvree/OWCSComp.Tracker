@@ -45,6 +45,8 @@
   };
   let result = null;
   let shown = PAGE;
+  /* The Maps tab's own view: a mode to narrow to and an order. */
+  const mapView = { mode: P.qs("mmo") || "", sort: ["played", "trend", "az"].indexOf(P.qs("msort")) >= 0 ? P.qs("msort") : "played" };
 
   const opts = (over) => {
     const s = Object.assign({}, state, over || {});
@@ -527,10 +529,17 @@
       mo.n += x.n; mo.pool += 1; if (x.n) mo.used += 1;
       modes.set(k, mo);
     });
-    const modeTiles = Array.from(modes.values()).sort((a, b) => b.n - a.n).map((m) =>
-      '<div class="stat"><span class="stat__k">' + esc(m.mode) + '</span><span class="stat__v">' + n(m.n) + "</span>" +
-      '<span class="stat__note">' + pct(cur.total ? m.n / cur.total : 0) + " of maps · " + m.used + " of " + m.pool +
-      " map" + (m.pool === 1 ? "" : "s") + " played</span></div>").join("");
+    const modeList = Array.from(modes.values()).sort((a, b) => b.n - a.n);
+    if (mapView.mode && !modes.has(mapView.mode)) mapView.mode = "";
+    const topMode = modeList[0] ? modeList[0].n : 1;
+    const modeTiles = '<div class="mp-modes" role="group" aria-label="Filter maps by mode">' + modeList.map((m) =>
+      '<button type="button" class="mp-mode" data-mode="' + esc(m.mode) + '" aria-pressed="' + (mapView.mode === m.mode ? "true" : "false") + '"' +
+        (m.n ? "" : " data-empty") + ">" +
+        '<span class="mp-mode__hd">' + (P.modeIcon ? P.modeIcon(m.mode, 22) : "") + "<span>" + esc(m.mode) + "</span></span>" +
+        '<span class="mp-mode__n">' + n(m.n) + "</span>" +
+        '<span class="mp-mode__bar"><span style="width:' + (m.n / topMode * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="mp-mode__note">' + pct(cur.total ? m.n / cur.total : 0) + " of maps · " + m.used + "/" + m.pool + " played</span></button>").join("") +
+      "</div>";
     const top = rows[0] ? rows[0].n : 1;
     const trend = (x) => {
       if (x.delta == null) return "";
@@ -549,27 +558,94 @@
         '<span class="cb-share__v">' + pct(x.share) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
       '<td class="num">' + trend(x) + "</td>" +
       "<td>" + (x.comp ? '<a class="cb-map-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
-        facesPlain(x.comp.heroes, 40) + '<span class="dim small">×' + x.comp.n + "</span></a>"
+        facesPlain(x.comp.heroes, 32) + '<span class="dim small">×' + x.comp.n + "</span></a>"
         : x.n ? '<span class="dim small">no full line-up</span>' : '<span class="dim small">Not played in this range</span>') + "</td>" +
-      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 40) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
+      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 32) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
         : '<span class="dim small">—</span>') + "</td>" +
       "<td>" + (x.best ? teamLink(x.best.id) + ' <span class="dim small">' + wl(x.best.w, x.best.l) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
       '<td class="small">' + (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>"
         : esc(dateLabel(x.last))) : '<span class="dim">—</span>') + "</td></tr>";
-    const chart = played.length > 1 && P.chart ? '<div class="card u-mt-5">' + P.chart.bars(played.slice(0, 16).map((x) => ({
-      label: x.name, value: x.n, note: x.mode, href: compsHref(x.id),
-    })), { title: "Most played maps" + (played.length > 16 ? " — top 16 of " + played.length : ""),
-      caption: "Maps the community spreadsheet records in " + (TR ? TR.phrase({ region: region }) : "the season") +
-        ". Every value is also in the table below." }) + "</div>" : "";
+
+    /* The pool strip: every played map as one slice of a single bar, as
+       wide as its share, painted with the map itself. Tap to jump. */
+    const inMode = (x) => !mapView.mode || (x.mode || "Other") === mapView.mode;
+    const strip = '<div class="mp-strip" role="list" aria-label="Share of maps played">' + played.map((x) => {
+      const art = P.mapArt ? P.mapArt(x.id) : null;
+      return '<a role="listitem" class="mp-strip__seg' + (inMode(x) ? "" : " is-out") + '" href="#mp-' + esc(x.id) + '" style="flex:' + x.n +
+        (art ? ";background-image:url('" + esc(art) + "')" : "") + '" title="' + esc(x.name + " · " + plural(x.n, "map") + " · " + pct(x.share)) + '">' +
+        '<span class="mp-strip__name">' + esc(x.name) + '</span><span class="mp-strip__n">' + pct(x.share) + "</span></a>";
+    }).join("") + "</div>";
+
+    const rankOf = new Map(played.map((x, i) => [x.id, i + 1]));
+    const sorters = { played: (a, b) => rankOf.get(a.id) - rankOf.get(b.id),
+      trend: (a, b) => (b.delta || 0) - (a.delta || 0) || b.n - a.n,
+      az: (a, b) => a.name.localeCompare(b.name) };
+    const list = played.filter(inMode).sort(sorters[mapView.sort] || sorters.played);
+    const card = (x, i) => {
+      const art = P.mapArt ? P.mapArt(x.id) : null;
+      const big = mapView.sort === "played" && !mapView.mode && i < 3;
+      return '<article class="mp-card' + (big ? " mp-card--top" : "") + '" id="mp-' + esc(x.id) + '" style="--i:' + Math.min(i, 14) + '">' +
+        '<a class="mp-card__hd" href="tiers.html?map=' + encodeURIComponent(x.id) + '" title="Hero tiers on ' + esc(x.name) + '"' +
+          (art ? " style=\"background-image:url('" + esc(art) + "')\"" : "") + ">" +
+          '<span class="mp-card__rank">#' + rankOf.get(x.id) + "</span>" +
+          '<span class="mp-card__mode">' + (P.modeIcon ? P.modeIcon(x.mode, 16) : "") + esc(x.mode || "") + "</span>" +
+          '<span class="mp-card__name">' + esc(x.name) + "</span>" +
+        "</a>" +
+        '<div class="mp-card__count">' +
+          '<span class="mp-card__n"><b>' + n(x.n) + "</b> played</span>" +
+          '<span class="mp-card__share">' + pct(x.share) + " of maps " + trend(x) + "</span>" +
+          '<span class="mp-card__bar"><span style="width:' + (x.n / top * 100).toFixed(1) + '%"></span></span>' +
+        "</div>" +
+        '<div class="mp-card__facts">' +
+          '<div class="mp-fact mp-fact--comp"><span class="mp-fact__k">Most-run comp</span>' +
+            (x.comp ? '<a class="mp-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
+              facesPlain(x.comp.heroes, big ? 50 : 42) + '<span class="mp-comp__n">×' + x.comp.n + "</span></a>"
+              : '<span class="dim small">No full line-up recorded</span>') + "</div>" +
+          '<div class="mp-fact"><span class="mp-fact__k">Top ban</span>' +
+            (x.ban ? '<span class="mp-ban">' + face(x.ban[0], 42) + "<b>" + pct(x.ban[1] / x.n) + "</b></span>" : '<span class="dim small">—</span>') + "</div>" +
+          '<div class="mp-fact"><span class="mp-fact__k">Best record</span>' +
+            (x.best ? '<span class="mp-best">' + teamLink(x.best.id) + "<b>" + wl(x.best.w, x.best.l) + "</b></span>" : '<span class="dim small">Nobody 3+ maps</span>') + "</div>" +
+        "</div>" +
+        '<footer class="mp-card__foot"><span class="dim small">Last played ' +
+          (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>" : esc(dateLabel(x.last))) : "—") +
+          '</span><a class="mp-card__go" href="' + esc(compsHref(x.id)) + '">All comps →</a></footer></article>';
+    };
+    const idle = rows.filter((x) => !x.n && inMode(x));
+    const bar = '<div class="mp-bar"><div class="tc-sort" role="group" aria-label="Sort maps">' +
+      [["played", "Most played"], ["trend", "Trending"], ["az", "A–Z"]].map((o) =>
+        '<button type="button" data-msort="' + o[0] + '" aria-pressed="' + (mapView.sort === o[0] ? "true" : "false") + '">' + o[1] + "</button>").join("") +
+      "</div>" + (mapView.mode ? '<button type="button" class="tc-clear" data-mode="">' + esc(mapView.mode) + " only · show all ✕</button>" : "") + "</div>";
     host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> pro maps on <b>" + played.length + "</b> of the " + rows.length +
       " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
       (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      ".</p>" +
-      '<div class="grid grid--4 u-mt-4">' + modeTiles + "</div>" + chart +
-      '<div class="table-wrap u-mt-5"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
+      '. <span class="dim">Tap a mode to filter, a slice to jump to its map.</span></p>' +
+      modeTiles + strip + bar +
+      (list.length ? '<div class="mp-grid">' + list.map(card).join("") + "</div>"
+        : P.empty("◇", "No " + esc(mapView.mode) + " map was played in this range", "Pick another mode or widen the range.")) +
+      (idle.length ? '<div class="mp-idle"><span class="mp-idle__k">Not played in this range</span>' + idle.map((x) => {
+        const art = P.mapArt ? P.mapArt(x.id) : null;
+        return '<a class="mp-idle__map" href="tiers.html?map=' + encodeURIComponent(x.id) + '"' +
+          (art ? " style=\"background-image:url('" + esc(art) + "')\"" : "") + "><span>" + esc(x.name) + "</span>" +
+          (x.delta != null && x.delta < -0.005 ? trend(x) : "") + "</a>";
+      }).join("") + "</div>" : "") +
+      '<details class="about-data card u-mt-6"><summary><span class="about-data__title">Every number as a table</span>' +
+        '<span class="dim small">all ' + rows.length + " maps, sortable by eye</span></summary><div class=\"about-data__body\">" +
+      '<div class="table-wrap u-mt-4"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
       '<th>Map</th><th>Mode</th><th class="num">Played</th><th>Share</th><th class="num" aria-label="Change in share">±</th>' +
       "<th>Most-run comp</th><th>Top ban</th><th>Best record</th><th>Last played</th></tr></thead><tbody>" +
-      rows.map(row).join("") + "</tbody></table></div>";
+      rows.map(row).join("") + "</tbody></table></div></div></details>";
+    if (!host.dataset.bound) {
+      host.dataset.bound = "1";
+      host.addEventListener("click", (e) => {
+        const m = e.target.closest("[data-mode]");
+        const so = e.target.closest("[data-msort]");
+        if (m) mapView.mode = mapView.mode === m.dataset.mode ? "" : m.dataset.mode;
+        else if (so) mapView.sort = so.dataset.msort;
+        else return;
+        P.setQs({ mmo: mapView.mode, msort: mapView.sort === "played" ? "" : mapView.sort });
+        drawMaps();
+      });
+    }
   }
 
   /* --------------------------------------------- deep link to a comp

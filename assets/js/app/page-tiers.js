@@ -17,6 +17,7 @@
   if (!P || !S) return;
   const esc = P.esc;
   const W = (T && T.weights) || {};
+  const reduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const ROLES = {};
   P.heroes().forEach((h) => { ROLES[h.id] = h.role; });
@@ -252,79 +253,243 @@
   }
 
   /* ------------------------------------------------------------ comps */
+  /* Comp cards, not a table: five big portraits, a win ring, a W–L pip
+     strip and a pick meter, grouped into the same S–D bands as the hero
+     tiers. Tap a portrait to keep only comps with that hero (tap more to
+     narrow further); the sort switch flattens the bands into one ranking. */
+  const compState = { heroes: (P.qs("ch") || "").split(",").filter(Boolean), sort: P.qs("cs") || "tier" };
+  const COMP_SORTS = [["tier", "By tier"], ["played", "Most played"], ["win", "Best win"]];
+  const compKey = (heroes) => heroes.slice().sort().join("+");
+  const compHref = (r) => "stats.html?tab=comps&cmin=1&cc=" + encodeURIComponent(compKey(r.heroes)) +
+    (state.map ? "&cm=" + encodeURIComponent(state.map) : "");
+  const teamMark = (id, px) => P.teamMark({ id: id, name: teamName(id) }, px);
+
+  function pips(w, l) {
+    const W2 = Math.round(w), L2 = Math.round(l), tot = W2 + L2;
+    if (!tot) return '<span class="tc-pips tc-pips--none">No result recorded</span>';
+    if (tot > 16) {
+      return '<span class="tc-split" title="' + W2 + " won, " + L2 + ' lost"><span class="tc-split__w" style="flex:' + W2 +
+        '"></span><span class="tc-split__l" style="flex:' + L2 + '"></span></span>';
+    }
+    let out = "";
+    for (let i = 0; i < W2; i++) out += '<i class="tc-pip" data-r="w"></i>';
+    for (let i = 0; i < L2; i++) out += '<i class="tc-pip" data-r="l"></i>';
+    return '<span class="tc-pips" title="' + W2 + " won, " + L2 + ' lost">' + out + "</span>";
+  }
+
+  function compCard(r, i, maxShare) {
+    const heroes = P.tierUI.byRole(r.heroes);
+    const want = new Set(compState.heroes);
+    const aw = r.adjWin == null ? 0.5 : r.adjWin;
+    const v = r.value || 0;
+    const dir = v > 0.05 ? "up" : v < -0.05 ? "down" : "flat";
+    return '<article class="tc-card" data-tier="' + esc(r.tier || "") + '" data-heroes="' + esc(heroes.join(" ")) + '" style="--i:' + Math.min(i, 12) + '">' +
+      '<header class="tc-card__top">' +
+        '<span class="tc-rank">#' + (i + 1) + "</span>" +
+        '<span class="tr-badge" data-tier="' + esc(r.tier || "") + '">' + esc(r.tier || "–") + "</span>" +
+        '<span class="tc-card__maps"><b>' + r.apps + "</b> map" + (r.apps === 1 ? "" : "s") + "</span>" +
+      "</header>" +
+      '<div class="tc-heroes">' + heroes.map((id) => {
+        const h = P.hero(id);
+        return '<button type="button" class="tc-hero" data-hero="' + esc(id) + '" data-role="' + esc(h.role || "") + '" aria-pressed="' +
+          (want.has(id) ? "true" : "false") + '" title="' + esc(h.name + " — show only comps with " + h.name) + '">' +
+          '<span class="tc-hero__face">' + P.heroFace(h, 76) + "</span>" +
+          '<span class="tc-hero__name">' + esc(h.name) + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="tc-stats">' +
+        '<span class="tc-ring" style="--p:' + (aw * 100).toFixed(1) + '" title="Adjusted win: weighed for event, bracket and opponent power">' +
+          "<b>" + pct(r.adjWin, 1) + "</b><small>adj. win</small></span>" +
+        '<span class="tc-facts">' +
+          '<span class="tc-fact"><span class="tc-fact__k">Record</span><b class="tc-fact__v">' + Math.round(r.wins) + "–" + Math.round(r.losses) + "</b>" + pips(r.wins, r.losses) + "</span>" +
+          '<span class="tc-fact"><span class="tc-fact__k">Pick</span><b class="tc-fact__v">' + pct(r.pickShare, 1) + "</b>" +
+            '<span class="tc-meter"><span style="width:' + Math.max(4, Math.round((r.pickShare / (maxShare || 1)) * 100)) + '%"></span></span></span>' +
+          '<span class="tc-val" data-dir="' + dir + '" title="Importance-weighted wins above what the two teams\' power predicted">' +
+            (dir === "up" ? "▲ " : dir === "down" ? "▼ " : "") + signed(v) + " wins vs expected</span>" +
+        "</span>" +
+      "</div>" +
+      '<footer class="tc-card__foot">' +
+        '<span class="tc-teams">' + (r.teams || []).slice(0, 4).map((t) => '<span class="tc-team" title="' + esc(teamName(t[0]) + " ran it " + Math.round(t[1]) + "×") + '">' +
+          '<span class="tc-team__mark">' + teamMark(t[0], 22) + "</span><span class=\"tc-team__n\">" + Math.round(t[1]) + "</span></span>").join("") + "</span>" +
+        '<a class="tc-go" href="' + esc(compHref(r)) + '">Full record →</a>' +
+      "</footer></article>";
+  }
+
   function renderComps() {
     const B = R.bucket(state.map || "*");
     if (!B) { P.mount("p-comps", ""); return; }
     const rows = R.compTiers(state.map || "*");
     const ok = rows.filter((r) => !r.lowSample);
-    /* A list, not a table: table wrappers clip, and each comp carries a
-       hover card (record, swaps, teams). */
-    const head = '<div class="tr-crow tr-crow--hd" aria-hidden="true"><span>Tier</span><span>Comp · hover for details</span>' +
-      '<span class="num">Maps</span><span class="num">W–L</span><span class="num">Pick</span><span class="num">Adj. win</span>' +
-      '<span class="num">Value</span><span>Run by</span></div>';
-    const row = (r) => '<div class="tr-crow">' +
-      '<span><span class="tr-badge" data-tier="' + esc(r.tier || "") + '">' + esc(r.tier || "–") + "</span></span>" +
-      "<span>" + P.tierUI.comp(r, { px: 32 }) + "</span>" +
-      '<span class="num">' + r.apps + '</span><span class="num">' + Math.round(r.wins) + "–" + Math.round(r.losses) + "</span>" +
-      '<span class="num">' + pct(r.pickShare, 1) + '</span><span class="num"><strong>' + pct(r.adjWin, 1) + "</strong></span>" +
-      '<span class="num">' + signed(r.value) + "</span>" +
-      '<span class="small dim">' + r.teams.slice(0, 3).map((t) => esc(teamName(t[0])) + " (" + t[1] + ")").join(", ") + "</span></div>";
+    const maxShare = ok.reduce((m, r) => Math.max(m, r.pickShare || 0), 0);
+    /* Every hero that appears in a tiered comp, for the filter strip. */
+    const seen = new Map();
+    ok.forEach((r) => r.heroes.forEach((h) => seen.set(h, (seen.get(h) || 0) + r.apps)));
+    compState.heroes = compState.heroes.filter((h) => seen.has(h));
+    const roleRank = (id) => { const k = ROLE_ORDER.indexOf(P.hero(id).role); return k < 0 ? 9 : k; };
+    const pool = Array.from(seen.keys()).sort((a, b) => roleRank(a) - roleRank(b) || seen.get(b) - seen.get(a));
+    const want = compState.heroes;
+    const list = ok.filter((r) => want.every((h) => r.heroes.indexOf(h) >= 0));
+    const by = compState.sort === "played" ? (a, b) => b.apps - a.apps || b.adjWin - a.adjWin
+      : compState.sort === "win" ? (a, b) => b.adjWin - a.adjWin || b.apps - a.apps
+        : (a, b) => (b.score || 0) - (a.score || 0) || b.apps - a.apps;
+    list.sort(by);
+    const shown = list.slice(0, 60);
+
+    const bar = '<div class="tc-bar">' +
+      '<div class="tc-sort" role="group" aria-label="Sort comps">' + COMP_SORTS.map((o) =>
+        '<button type="button" data-sort="' + o[0] + '" aria-pressed="' + (compState.sort === o[0] ? "true" : "false") + '">' + esc(o[1]) + "</button>").join("") + "</div>" +
+      '<div class="tc-filter"><span class="tc-filter__k">Must include</span><div class="tc-filter__heroes">' +
+        pool.map((id) => {
+          const h = P.hero(id);
+          return '<button type="button" class="tc-chip" data-hero="' + esc(id) + '" data-role="' + esc(h.role || "") + '" aria-pressed="' +
+            (want.indexOf(id) >= 0 ? "true" : "false") + '" title="' + esc(h.name + " · in " + seen.get(id) + " comp line-ups") + '">' +
+            P.heroFace(h, 34) + "</button>";
+        }).join("") + "</div>" +
+        (want.length ? '<button type="button" class="tc-clear" data-clear="1">Clear ✕</button>' : "") +
+      "</div></div>";
+
+    let body;
+    if (!ok.length) body = P.empty("◇", "No comp was run " + esc(String(W.compMinMaps)) + "+ times in this range", "Widen the range or pick All maps.");
+    else if (!shown.length) body = P.empty("◇", "No tiered comp has all of those heroes", "Tap a highlighted hero to drop it, or clear the filter.");
+    else if (compState.sort === "tier") {
+      let idx = 0;
+      body = (W.tiers || []).map((t) => {
+        const inTier = shown.filter((r) => r.tier === t.id);
+        if (!inTier.length) return "";
+        const cards = inTier.map((r) => compCard(r, idx++, maxShare)).join("");
+        return '<section class="tr-tier tc-tier u-mt-5" data-tier="' + esc(t.id) + '">' +
+          '<header class="tr-tier__rank"><span class="tr-tier__letter" aria-hidden="true">' + esc(t.id) + "</span>" +
+          '<h3 class="tr-tier__title"><span class="visually-hidden">Tier ' + esc(t.id) + ": </span>" + esc(TIER_NAME[t.id] || "Tier " + t.id) + "</h3>" +
+          '<span class="tr-tier__count">' + inTier.length + " comp" + (inTier.length === 1 ? "" : "s") + "</span></header>" +
+          '<div class="tr-tier__main"><div class="tc-grid">' + cards + "</div></div></section>";
+      }).join("");
+    } else {
+      body = '<div class="tc-grid tc-grid--flat u-mt-5">' + shown.map((r, i) => compCard(r, i, maxShare)).join("") + "</div>";
+    }
+
     P.mount("p-comps",
-      '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + B.teamMaps + " team-maps</span></h2>" +
+      '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + B.teamMaps + " team-maps · " + ok.length + " tiered comps</span></h2>" +
       '<p class="small dim">The five heroes each team\'s players are listed with first, when all five are known. ' +
-      "Comps run at least " + esc(String(W.compMinMaps)) + " times are tiered; tiers are cut across all comps on the map.</p>" +
-      (ok.length ? '<div class="tr-clist u-mt-4">' + head + ok.slice(0, 60).map(row).join("") + "</div>"
-        : P.empty("◇", "No comp was run twice in this range", "Widen the range or pick All maps.")));
+      "Comps run at least " + esc(String(W.compMinMaps)) + " times are tiered; tiers are cut across all comps on the map. " +
+      "Tap any hero to see only comps with them.</p>" + bar + body);
+
+    const el = document.getElementById("p-comps");
+    if (el && !el.dataset.bound) {
+      el.dataset.bound = "1";
+      el.addEventListener("click", (e) => {
+        const s2 = e.target.closest("[data-sort]");
+        const h = e.target.closest("button[data-hero]");
+        const c = e.target.closest("[data-clear]");
+        if (s2) compState.sort = s2.dataset.sort;
+        else if (c) compState.heroes = [];
+        else if (h) {
+          const id = h.dataset.hero;
+          const k = compState.heroes.indexOf(id);
+          if (k >= 0) compState.heroes.splice(k, 1); else compState.heroes.push(id);
+        } else return;
+        P.setQs({ ch: compState.heroes.join(","), cs: compState.sort === "tier" ? "" : compState.sort });
+        renderComps();
+      });
+      /* Hovering a hero lights up every comp that runs them. */
+      const lite = (id) => el.querySelectorAll(".tc-card").forEach((card) => {
+        const has = id && (" " + card.dataset.heroes + " ").indexOf(" " + id + " ") >= 0;
+        card.classList.toggle("is-lit", !!has);
+        card.classList.toggle("is-dim", !!id && !has);
+      });
+      let lit = null;
+      const hover = (id) => { if (id !== lit) { lit = id; lite(id); } };
+      el.addEventListener("mouseover", (e) => { const h = e.target.closest("button[data-hero]"); hover(h ? h.dataset.hero : null); });
+      el.addEventListener("mouseleave", () => hover(null));
+    }
   }
 
   /* ------------------------------------------------------------- bans */
   /* What pros take off the board here. Each team bans one hero a map and
-     the two teams can't ban the same role, so bans read by role. */
+     the two teams can't ban the same role, so bans read by role: the
+     three most-banned heroes as big "banned" posters, the role split as
+     one bar, each role's ban list, every map's usual bans as map cards
+     (tap one to open its own list) and the pairs that go together. */
+  const roleIcon = (role, px) => (P.roleIcon ? P.roleIcon(role, px) : "");
   function renderBans() {
     const key = state.map || "*";
     const bp = R.banProfile(key);
     if (!bp || !bp.rows.length) { P.mount("p-bans", P.empty("⊘", "No bans recorded in this range", "Widen the range.")); return; }
-    const max = bp.rows[0].rate || 1;
-    const heroLine = (r) => {
+    const top3 = bp.rows.slice().sort((a, b) => b.rate - a.rate).slice(0, 3);
+    const poster = (r, i) => {
       const h = P.hero(r.id);
-      return '<div class="tr-banrow" title="' + esc(h.name + ": banned on " + pct(r.rate) + " of maps; the team that banned it won " +
-        pct(r.afterWin) + " (" + pct(r.afterAdj, 1) + " weighed)") + '">' + P.heroFace(h, 32) +
-        '<span class="tr-banrow__name">' + esc(h.name) + "</span>" +
-        '<span class="hm-ban__bar"><span style="width:' + Math.round((r.rate / max) * 100) + '%"></span></span>' +
-        '<b class="tr-banrow__rate">' + pct(r.rate) + "</b>" +
-        '<span class="tr-banrow__after" title="How the team that banned it did">' + pct(r.afterWin) + " won</span></div>";
+      const art = P.heroCard(r.id) || P.heroArtwork(r.id);
+      return '<a class="bn-poster" href="hero.html?id=' + encodeURIComponent(r.id) + '" data-place="' + (i + 1) + '" style="--role-h:' + P.roleHue(h.role) + '">' +
+        '<span class="bn-poster__art">' + (art ? '<img src="' + esc(art) + '" alt="" loading="lazy" decoding="async">'
+          : '<span class="bn-poster__face">' + P.heroFace(h, 120) + "</span>") + "</span>" +
+        '<span class="bn-stamp" aria-hidden="true">Banned</span>' +
+        '<span class="bn-poster__body">' +
+          '<span class="bn-poster__place">#' + (i + 1) + " most banned</span>" +
+          '<span class="bn-poster__name">' + esc(h.name) + "</span>" +
+          '<span class="bn-poster__rate"><b>' + pct(r.rate) + '</b> of maps</span>' +
+          '<span class="bn-poster__after">' + roleIcon(h.role, 14) + esc(h.role || "") + " · the banning team won " + pct(r.afterWin) + "</span>" +
+        "</span></a>";
+    };
+    const split = '<div class="bn-split" role="img" aria-label="' + esc(ROLE_ORDER.map((role) => role + " " + pct((bp.byRole[role] || {}).share || 0)).join(", ") + " of bans") + '">' +
+      ROLE_ORDER.map((role) => {
+        const x = bp.byRole[role];
+        const sh = x ? x.share : 0;
+        return sh ? '<span class="bn-split__seg" data-role="' + esc(role) + '" style="flex:' + sh.toFixed(3) + '">' + roleIcon(role, 18) +
+          "<b>" + esc(role) + "</b><span>" + pct(sh) + "</span></span>" : "";
+      }).join("") + "</div>";
+    const heroLine = (r, max) => {
+      const h = P.hero(r.id);
+      return '<a class="bn-row" href="hero.html?id=' + encodeURIComponent(r.id) + '" title="' + esc(h.name + ": banned on " + pct(r.rate) +
+        " of maps; the team that banned it won " + pct(r.afterWin) + " (" + pct(r.afterAdj, 1) + " weighed)") + '">' +
+        '<span class="bn-row__face">' + P.heroFace(h, 48) + "</span>" +
+        '<span class="bn-row__mid"><span class="bn-row__name">' + esc(h.name) + "</span>" +
+          '<span class="bn-row__bar"><span style="width:' + Math.max(3, Math.round((r.rate / max) * 100)) + '%"></span></span></span>' +
+        '<span class="bn-row__end"><b class="bn-row__rate">' + pct(r.rate) + '</b><span class="bn-row__after">' + pct(r.afterWin) + " won</span></span></a>";
     };
     const cols = ROLE_ORDER.map((role) => {
       const x = bp.byRole[role];
       const list = bp.rows.filter((r) => r.role === role);
-      return '<section class="card tr-bancol"><h3 class="tr-bancol__hd">' + esc(role) + " ban" +
-        (x ? ' <span class="dim small">' + pct(x.share) + " of bans</span>" : "") + "</h3>" +
-        (list.length ? list.slice(0, 8).map(heroLine).join("") : '<p class="dim small">None in this range.</p>') + "</section>";
+      const max = list.reduce((m, r) => Math.max(m, r.rate), 0) || 1;
+      return '<section class="bn-col" data-role="' + esc(role) + '"><h3 class="bn-col__hd">' + roleIcon(role, 22) + esc(role) + " bans" +
+        (x ? ' <span class="bn-col__share">' + pct(x.share) + " of bans</span>" : "") + "</h3>" +
+        (list.length ? '<div class="bn-col__list">' + list.slice(0, 8).map((r) => heroLine(r, max)).join("") + "</div>"
+          : '<p class="dim small">None in this range.</p>') + "</section>";
     }).join("");
     let byMap = "";
     if (!state.map) {
-      const cell = (B, role) => {
+      const slot = (B, role) => {
         const p2 = R.banProfile(B.map);
         const r = p2 && p2.byRole[role] && p2.byRole[role].top[0];
-        return "<td>" + (r ? '<span class="tr-mban">' + P.heroFace(P.hero(r.id), 26) + esc(P.hero(r.id).name) +
-          " <b>" + pct(r.rate) + "</b></span>" : '<span class="dim">—</span>') + "</td>";
+        if (!r) return '<span class="bn-slot bn-slot--none" data-role="' + esc(role) + '"><span class="bn-slot__face">' + roleIcon(role, 22) + '</span><span class="bn-slot__name">No ban</span><span class="bn-slot__pct">—</span></span>';
+        const h = P.hero(r.id);
+        return '<span class="bn-slot" data-role="' + esc(role) + '" title="' + esc(role + " ban: " + h.name + ", " + pct(r.rate) + " of maps") + '">' +
+          '<span class="bn-slot__face">' + P.heroFace(h, 52) + "</span>" +
+          '<span class="bn-slot__name">' + esc(h.name) + '</span><span class="bn-slot__pct">' + pct(r.rate) + "</span></span>";
       };
-      byMap = '<h3 class="u-mt-6">The usual bans on every map</h3>' +
-        '<p class="small dim">The most-banned hero in each role, and how often it goes. Click a map for its full ban list.</p>' +
-        '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact"><thead><tr><th scope="col">Map</th>' +
-        '<th scope="col" class="num">Maps</th><th scope="col">Tank ban</th><th scope="col">Damage ban</th><th scope="col">Support ban</th>' +
-        "</tr></thead><tbody>" + R.maps.map((B) => '<tr><th scope="row"><button type="button" class="link-btn" data-map="' + esc(B.map) +
-          '">' + esc(mapName(B.map)) + '</button></th><td class="num">' + B.maps + "</td>" +
-          ROLE_ORDER.map((role) => cell(B, role)).join("") + "</tr>").join("") + "</tbody></table></div>";
+      byMap = '<h3 class="bn-h u-mt-7">The usual bans on every map</h3>' +
+        '<p class="small dim">The most-banned hero in each role, and how often it goes. Tap a map for its full ban list.</p>' +
+        '<div class="bn-maps u-mt-4">' + R.maps.map((B) => {
+          const art = P.mapArt ? P.mapArt(B.map) : null;
+          return '<button type="button" class="bn-map" data-map="' + esc(B.map) + '">' +
+            '<span class="bn-map__hd"' + (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + ">" +
+              '<span class="bn-map__name">' + esc(mapName(B.map)) + "</span>" +
+              '<span class="bn-map__n">' + B.maps + " map" + (B.maps === 1 ? "" : "s") + "</span></span>" +
+            '<span class="bn-map__slots">' + ROLE_ORDER.map((role) => slot(B, role)).join("") + "</span></button>";
+        }).join("") + "</div>";
     }
-    const pairs = bp.pairs.length ? '<h3 class="u-mt-6">Most common ban pairs</h3><div class="hm-pairs u-mt-3">' +
-      bp.pairs.map((p2) => '<span class="hm-pair" title="' + esc(p2.heroes.map((h) => P.hero(h).name).join(" + ")) + '">' +
-        P.tierUI.faces(P.tierUI.byRole(p2.heroes), 26) + "<b>" + p2.n + "× · " + pct(p2.rate) + "</b></span>").join("") + "</div>" : "";
+    const pairs = bp.pairs.length ? '<h3 class="bn-h u-mt-7">Banned together</h3>' +
+      '<p class="small dim">The two bans that land on the same map most often.</p><div class="bn-pairs u-mt-4">' +
+      bp.pairs.map((p2) => {
+        const hs = P.tierUI.byRole(p2.heroes);
+        return '<span class="bn-pair" title="' + esc(hs.map((h) => P.hero(h).name).join(" + ")) + '">' +
+          hs.map((id) => '<span class="bn-pair__face">' + P.heroFace(P.hero(id), 52) + "</span>").join('<span class="bn-pair__plus">+</span>') +
+          '<span class="bn-pair__n"><b>' + p2.n + "×</b><span>" + pct(p2.rate) + " of maps</span></span></span>";
+      }).join("") + "</div>" : "";
     P.mount("p-bans",
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + bp.maps + " maps · " + bp.total + " bans</span></h2>" +
       '<p class="small hm-rule"><b>How bans work:</b> each team bans one hero per map and the two teams can\'t ban the same role, ' +
-      "so a map loses heroes from two different roles. Bars show how often each hero is banned; \"won\" is how the team that banned it did.</p>" +
-      '<div class="tr-bancols u-mt-4">' + cols + "</div>" + byMap + pairs);
+      "so a map loses heroes from two different roles. \"Won\" is how the team that banned it did.</p>" +
+      '<div class="bn-posters u-mt-5">' + top3.map(poster).join("") + "</div>" +
+      '<h3 class="bn-h u-mt-6">Which role gets banned</h3>' + split +
+      '<div class="bn-cols u-mt-5">' + cols + "</div>" + byMap + pairs);
     const el = document.getElementById("p-bans");
     if (el && !el.dataset.bound) {
       el.dataset.bound = "1";
@@ -333,6 +498,8 @@
         if (!b) return;
         state.map = b.dataset.map;
         update();
+        const maps = document.getElementById("maps");
+        if (maps) maps.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
       });
     }
   }
