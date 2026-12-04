@@ -269,8 +269,26 @@ scenario("home: map search narrows the list and an unknown map gets an empty sta
   await t.shot("empty");
 });
 
+scenario("home: player POVs from ObsSojourn, grouped by series, each opening YouTube", async (t) => {
+  await t.go("index.html");
+  const series = t.page.locator("#pov .pv-series");
+  check((await series.count()) >= 1, "at least one series of POVs is shown");
+  const first = await series.first().innerText();
+  check(/vs/i.test(first), "a series card names both teams");
+  const hrefs = await t.page.$$eval("#pov a.pv-pov", (as) => as.map((a) => a.href));
+  check(hrefs.length >= 2, "the series lists its players' POVs");
+  check(hrefs.every((h) => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(h)), "every POV links a YouTube video");
+  check(!(await t.page.locator("#bvods").evaluate((d) => d.open)), "the map-by-map broadcast index starts folded");
+  eq(await t.page.locator("#feed .mf-map").count(), 0, "and is not drawn until opened");
+  await t.page.evaluate(() => document.getElementById("h-maps").scrollIntoView());
+  await t.shot("povs");
+});
+
 scenario("home: the VOD feed filters by team and every Watch link carries a start time", async (t) => {
   await t.go("index.html");
+  await t.page.locator("#bvods > summary").click();
+  await t.page.waitForSelector("#feed .mf-map", { timeout: 5000 }).catch(() => {});
+  check((await t.page.locator("#feed .mf-map").count()) > 0, "opening the fold draws the broadcast maps");
   const opts = await t.page.$$eval("#f-team option", (os) => os.map((o) => o.value).filter(Boolean));
   check(opts.length > 5, "the team filter lists teams");
   const names = await t.page.$$eval("#f-team option", (os) => os.map((o) => o.textContent.trim()));
@@ -317,6 +335,32 @@ scenario("home: a highlight card opens its whole series; Back, Escape and a shar
   await t.go("index.html#series=" + id);
   await t.page.waitForSelector("dialog.sv[open]");
   check(true, "a shared #series= link opens the series");
+});
+
+scenario("home: the series dialog fades in once, with no second flash", { reducedMotion: false }, async (t) => {
+  await t.go("index.html");
+  const card = t.page.locator("#hm-upsets .hm-play[data-open]").first();
+  await card.scrollIntoViewIfNeeded();
+  /* Sample the box's opacity every frame while it opens. It used to morph
+     in with a View Transition, then replay its CSS fade from 0: two flashes. */
+  await t.page.evaluate(() => {
+    const seen = window.__svOpacity = [];
+    const t0 = performance.now();
+    const tick = () => {
+      const d = document.querySelector("dialog.sv[open] .sv__box");
+      if (d) seen.push(+getComputedStyle(d).opacity);
+      if (performance.now() - t0 < 1200) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await card.locator("[data-series]").click();
+  await t.page.waitForSelector("dialog.sv[open]");
+  await t.page.waitForTimeout(1300);
+  const ops = await t.page.evaluate(() => window.__svOpacity);
+  check(ops.length > 5, "the dialog was sampled while opening (" + ops.length + " frames)");
+  const dips = ops.filter((v, i) => i && v < ops[i - 1] - 0.05).length;
+  eq(dips, 0, "its opacity only rises (" + ops.map((v) => v.toFixed(2)).join(" ") + ")");
+  eq(ops[ops.length - 1], 1, "and ends fully shown");
 });
 
 scenario("home: a map card opens the whole map in a dialog on the same page; Back, Escape and a shared link work", async (t) => {

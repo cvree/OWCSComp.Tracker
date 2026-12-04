@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OWCS Comp Tracker</title>
-<meta name="description" content="The OWCS pro meta right now: S-tier heroes by role, the most-banned heroes and the usual ban per role, the most-run comp on every map and the biggest upsets, plus every broadcast map with its VOD.">
+<meta name="description" content="The OWCS pro meta right now: S-tier heroes by role, the most-banned heroes and the usual ban per role, the most-run comp on every map and the biggest upsets, plus every player's POV of the latest series.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +37,7 @@
     <a href="#h-bans">Bans</a>
     <a href="#h-every">Best comp per map</a>
     <a href="#h-plays">Upsets</a>
-    <a href="#h-maps">VODs</a>
+    <a href="#h-maps">POVs</a>
   </nav>
 
   <section class="band" aria-labelledby="h-stier">
@@ -76,11 +76,23 @@
 
   <section class="band" aria-labelledby="h-maps">
     <div class="sec-head">
-      <h2 id="h-maps">Broadcast VODs, map by map</h2>
-      <span class="dim small" id="feed-count"></span>
+      <h2 id="h-maps">Player POVs</h2>
+      <span id="pov-channel"></span>
     </div>
-    <div class="mf-filters" id="filters" role="group" aria-label="Filter maps"></div>
-    <div id="feed" class="u-mt-5" aria-live="polite"></div>
+    <p class="dim small" id="pov-lede">Every player's own view of the latest OWCS series, from ObsSojourn, an OWCS observer.</p>
+    <div id="pov" class="u-mt-4"></div>
+
+    <!-- The tracker's own map-by-map broadcast index, folded away: it is
+         drawn the first time it is opened (or straight away when the URL
+         carries one of its filters). -->
+    <details class="about-data card u-mt-6" id="bvods">
+      <summary><span class="about-data__title">Official broadcast VODs, map by map</span>
+        <span class="dim small" id="feed-count"></span></summary>
+      <div class="about-data__body">
+        <div class="mf-filters" id="filters" role="group" aria-label="Filter maps"></div>
+        <div id="feed" class="u-mt-5" aria-live="polite"></div>
+      </div>
+    </details>
   </section>
 
 </main>
@@ -92,6 +104,7 @@
 <script src="assets/data/public_data.v1.js"></script>
 <script src="assets/data/discovered.v1.js"></script>
 <script src="assets/data/broadcast_maps.v1.js"></script>
+<script src="assets/data/pov_vods.v1.js"></script>
 <script src="assets/data/external_summary.v1.js"></script>
 <script src="assets/data/sheet_tiers.v1.js"></script>
 <script src="assets/data/patches.v1.js"></script>
@@ -109,6 +122,7 @@
 <script src="assets/js/app/mapview.js"></script>
 <script src="assets/js/app/hovercard.js" defer></script>
 <script src="assets/js/app/shell.js"></script>
+<script src="assets/js/app/povfeed.js"></script>
 <script src="assets/js/app/page-maps.js"></script>
 <script src="assets/js/app/page-home.js"></script>
 </body>

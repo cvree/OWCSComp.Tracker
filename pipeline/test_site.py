@@ -404,7 +404,9 @@ ACCENT_ALLOWED = (
     ".card--hoverable:hover", ".card--hoverable:focus-within", ".press:hover",
     ".press:focus-visible", ".game-card:hover", ".game-card:focus-within",
     "a.hero:hover .hero__face", ".teamwall__team:hover", ".teamwall__team:focus-visible",
-    ".hm-map:hover", ".mf-map:hover", ".mf-map:focus-within", ".cb-pick:hover", ".cb-pick:focus-visible",
+    ".hm-map:hover", ".mf-map:hover", ".mf-map:focus-within",
+    ".cb-pick:hover", ".cb-pick:focus-visible",
+    ".pv-pov:hover .pv-pov__thumb", ".pv-pov:focus-visible .pv-pov__thumb",   # a player-POV tile on hover
     ".dl-team.is-active", ".dl-hero:hover:not([disabled])", ".dl-chip:hover",   # Draft Lab: the side you are picking for, hover
     # Broadcast package (direction A): lime is the on-air slab that marks a
     # section, and the selected state. Nothing else.

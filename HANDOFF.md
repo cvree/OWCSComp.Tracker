@@ -1,5 +1,22 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-04, evening) — player POVs from ObsSojourn; series dialog flashed twice
+
+**VODs → player POVs.** The home page's VOD section now shows ObsSojourn's newest OWCS uploads (one video
+per player per series), grouped by series, newest first, four series at a time; each tile opens that
+player's POV on YouTube. Data: `assets/data/pov_vods.v1.js`, written by `pipeline/pov_feed.py` from the
+channel's public RSS feed (channel `UCWcMwj6iZCuQ8Klgd42P2Dg`, no API key) and refreshed every 3 h by
+`.github/workflows/pov-feed.yml`. Titles parse as `[ Player ] Tagline | Team A vs Team B | Event`; only
+OWCS events are shown (the channel also posts collegiate games). The tracker's own map-by-map broadcast
+index is folded into a `<details>` under it and is drawn only when opened (or when the URL carries one
+of its filters).
+
+**Double flash.** The series dialog morphed in with a View Transition while its CSS fade was switched
+off by `html.sv-vt`; removing that class at the end of the morph started the fade from opacity 0, so
+every open showed the dialog, blanked it, and faded it in again. The morph is gone; the dialog fades
+up once. Browser check: "home: the series dialog fades in once" (runs with motion on; it fails on the
+old code).
+
 ## UPDATE (2026-12-04, later) — plain scrolling, nothing added
 
 The owner asked for a normal scrolling site with no scroll effects. Removed: the hover pause while

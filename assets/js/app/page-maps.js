@@ -31,8 +31,18 @@
     if (document.getElementById("counts")) renderCounts();
     if (document.getElementById("overall")) renderOverall();
     if (document.getElementById("sheet")) renderSheet();
-    renderFilters();
-    renderFeed();
+    /* On the home page the map-by-map index sits folded in a <details>
+       under the player POVs: ~90 cards nobody sees until they ask. It is
+       drawn the first time it opens, or straight away when the URL already
+       carries one of its filters (a shared link). */
+    const fold = document.getElementById("bvods");
+    const count = document.getElementById("feed-count");
+    if (count) { const n = F.maps().length; count.textContent = n + " map" + (n === 1 ? "" : "s"); }
+    let drawn = false;
+    const draw = () => { if (drawn) return; drawn = true; renderFilters(); renderFeed(); };
+    if (!fold) { draw(); return; }
+    if (state.team || state.map || state.mode || state.comps) { fold.open = true; draw(); }
+    else fold.addEventListener("toggle", () => { if (fold.open) draw(); });
   });
 
   /* ------------------------------------------------------------ counts */

@@ -1,0 +1,90 @@
+# =====================================================================
+# OWCS Comp Tracker — ObsSojourn player POVs (pov-feed)
+# ---------------------------------------------------------------------
+# The home page's "Player POVs" section links ObsSojourn's newest uploads
+# (one video per player per series). This job reads the channel's public
+# RSS feed (pipeline/pov_feed.py — no API key), merges it into
+# assets/data/pov_vods.v1.js, and commits the file back when it changed.
+#
+# ObsSojourn posts a series' POVs about every two hours after it is played,
+# so every three hours keeps the section current. A failed fetch commits
+# nothing; the last good list stays live.
+#
+# $0, no secrets beyond the default GITHUB_TOKEN.
+# =====================================================================
+name: pov-feed
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch and print the feed, commit nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: owcs-generated-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # dispatch pages.yml after publishing
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Dry run (prints, writes nothing)
+        if: github.event.inputs.dry_run == 'true'
+        run: python pipeline/pov_feed.py --dry-run
+
+      - name: Fetch and test
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          set -euo pipefail
+          python pipeline/pov_feed.py
+          python pipeline/test_pov_feed.py
+
+      - name: Publish
+        id: publish
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain assets/data/pov_vods.v1.js)" ]; then
+            echo "POV list unchanged."; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name  "owcs-pov[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/data/pov_vods.v1.js
+          git commit -m "pov: ObsSojourn uploads ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          pushed=false
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || {
+              # only this job writes the file: on a clash, refetch on top
+              git rebase --abort || true
+              git reset --hard "origin/${GITHUB_REF_NAME}"
+              python pipeline/pov_feed.py
+              git add assets/data/pov_vods.v1.js
+              git diff --cached --quiet && { echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; }
+              git commit -m "pov: ObsSojourn uploads ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+            }
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
+            sleep $((attempt * 5))
+          done
+          [ "$pushed" = "true" ] || { echo "::error::could not push"; exit 1; }
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy the site
+        if: steps.publish.outputs.committed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

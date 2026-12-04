@@ -1,7 +1,6 @@
 /* =====================================================================
    OWCS Comp Tracker — app/seriesview.js
-   One series, map by map, in a dialog that grows out of whatever was
-   clicked: the scoreline, each map's two line-ups and bans, the running
+   One series, map by map, in a dialog: the scoreline, each map's two line-ups and bans, the running
    score, and the odds where they make a story (an upset map, a series
    won as the underdog, a comeback, a reverse sweep).
 
@@ -26,7 +25,6 @@
   const HASH = "#series=";
 
   let dlg = null, box = null, from = null, openId = null;
-  const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------ maths */
   let perCache = null;
@@ -170,26 +168,10 @@
 
   const idFromHash = () => (location.hash.indexOf(HASH) === 0 ? decodeURIComponent(location.hash.slice(HASH.length)) : null);
 
-  /* The card and the dialog share a view-transition name for the length
-     of the swap, so the browser morphs one into the other. Without View
-     Transitions (or with reduced motion) the dialog fades up on its own. */
-  function swap(fromEl, toEl, change) {
-    if (!document.startViewTransition || reduced() || !fromEl || !fromEl.isConnected || !toEl) {
-      change();
-      return Promise.resolve();
-    }
-    document.documentElement.classList.add("sv-vt");
-    fromEl.style.viewTransitionName = "sv-card";
-    const t = document.startViewTransition(() => {
-      fromEl.style.viewTransitionName = "";
-      change();
-      toEl.style.viewTransitionName = "sv-card";
-    });
-    return t.finished.catch(() => {}).then(() => {
-      toEl.style.viewTransitionName = "";
-      document.documentElement.classList.remove("sv-vt");
-    });
-  }
+  /* The dialog fades up once, from CSS. It used to morph out of the
+     clicked card with a View Transition; when the morph ended the CSS
+     fade (off only during the morph) started matching and replayed from
+     opacity 0, so every open flashed twice. */
 
   function show(mi, opts) {
     opts = opts || {};
@@ -198,15 +180,12 @@
     ensure();
     from = opts.from || null;
     openId = X.m.id;
-    const fill = () => {
-      box.innerHTML = render(X, opts.focus);
-      box.scrollTop = 0;
-      if (!dlg.open) dlg.showModal();
-      const f = box.querySelector(".sv-map[data-focus]");
-      if (f && f.previousElementSibling) f.scrollIntoView({ block: "nearest" });
-      box.focus({ preventScroll: true });          /* Tab goes to Close next; no ring on open */
-    };
-    if (opts.instant) fill(); else swap(from, box, fill);
+    box.innerHTML = render(X, opts.focus);
+    box.scrollTop = 0;
+    if (!dlg.open) dlg.showModal();
+    const f = box.querySelector(".sv-map[data-focus]");
+    if (f && f.previousElementSibling) f.scrollIntoView({ block: "nearest" });
+    box.focus({ preventScroll: true });            /* Tab goes to Close next; no ring on open */
     return true;
   }
 
@@ -214,13 +193,11 @@
     if (!dlg || !dlg.open) return;
     const back = from && from.isConnected ? from : null;
     openId = null;
-    swap(box, back, () => {
-      dlg.close();
-      if (back) {
-        const btn = back.querySelector("[data-series]") || back;
-        btn.focus({ preventScroll: true });
-      }
-    });
+    dlg.close();
+    if (back) {
+      const btn = back.querySelector("[data-series]") || back;
+      btn.focus({ preventScroll: true });
+    }
   }
 
   function requestClose() {
