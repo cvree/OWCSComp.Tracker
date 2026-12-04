@@ -198,6 +198,9 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     intl: ids({ asOf: "2026-06-10", region: "international" }), emea: ids({ asOf: "2026-06-10", region: "emea" }) };
   out.koreaMaps = S.compute(T, roles, { asOf: "2026-06-10", region: "korea" }).bucket("*").maps;
   out.recentNa = S.recent(T, roles, { windows: [10], minMaps: 1, region: "na" }).result.asOf;
+  const na = S.compute(T, roles, { asOf: "2026-05-24", region: "na" });
+  out.naSide = { heroes: na.heroTiers("busan").map((h) => h.id).sort(), teamMaps: na.bucket("*").teamMaps,
+    comps: na.compTiers("busan").map((c) => c.id) };
   console.log(JSON.stringify(out));
 });
 """
@@ -260,6 +263,14 @@ class Maths(unittest.TestCase):
         self.assertEqual(self.out["koreaMaps"], 7)
         # A region's "recent" counts back from its newest game, cross-region ones included.
         self.assertEqual(self.out["recentNa"], "2026-05-24")
+
+    def test_a_region_counts_only_its_own_teams_line_ups(self):
+        # NA at Champions Clash: weak (NA) played strong (Korea). Only the NA
+        # side's heroes and comp count toward NA; the venue does not matter.
+        na = self.out["naSide"]
+        self.assertEqual(na["teamMaps"], 1)
+        self.assertEqual(na["heroes"], ["echo", "juno", "mauga", "mercy", "pharah"])
+        self.assertEqual(na["comps"], ["echo+juno+mauga+mercy+pharah"])
 
     def test_ratings_ignore_region_filter(self):
         self.assertEqual(self.out["powerCC"], self.out["powerKoreaFilter"])

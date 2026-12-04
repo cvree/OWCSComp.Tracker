@@ -24,9 +24,557 @@ window.OWCS_DISCOVERED = {
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
    "channelTitle": "Overwatch Esports",
+   "durationSeconds": 28138,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 468m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (28138s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=p3-esEeMNQg\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=p3-esEeMNQg",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 2",
+    "companion": false,
+    "confidence": "clear",
+    "day": 2,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-04T00:12:15+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] 2026 OWCS World Finals | Day 2",
+   "url": "https://www.youtube.com/watch?v=p3-esEeMNQg",
+   "videoId": "p3-esEeMNQg",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": 28440,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 474m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (28440s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=imXDV8b4DwQ\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=imXDV8b4DwQ",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 2",
+    "companion": false,
+    "confidence": "clear",
+    "day": 2,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-03T12:27:55+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 2",
+   "url": "https://www.youtube.com/watch?v=imXDV8b4DwQ",
+   "videoId": "imXDV8b4DwQ",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": 20193,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 336m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (20193s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=an4lCv3EOvA\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=an4lCv3EOvA",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-02T21:52:42+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] 2026 OWCS World Finals | Day 1",
+   "url": "https://www.youtube.com/watch?v=an4lCv3EOvA",
+   "videoId": "an4lCv3EOvA",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": 20550,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 342m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (20550s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=kbZQnpDDgRY\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=kbZQnpDDgRY",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-02T09:32:33+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 1",
+   "url": "https://www.youtube.com/watch?v=kbZQnpDDgRY",
+   "videoId": "kbZQnpDDgRY",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (upcoming)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "upcoming",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=yP1ZFWxIRYA\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=yP1ZFWxIRYA",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 3",
+    "companion": false,
+    "confidence": "clear",
+    "day": 3,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-01T20:27:34+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] 2026 OWCS World Finals | Day 3",
+   "url": "https://www.youtube.com/watch?v=yP1ZFWxIRYA",
+   "videoId": "yP1ZFWxIRYA",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (upcoming)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "upcoming",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=kLze6nIGQJ0\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=kLze6nIGQJ0",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 4",
+    "companion": false,
+    "confidence": "clear",
+    "day": 4,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-01T20:26:37+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] 2026 OWCS World Finals | Day 4",
+   "url": "https://www.youtube.com/watch?v=kLze6nIGQJ0",
+   "videoId": "kLze6nIGQJ0",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (upcoming)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "upcoming",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=P5U7pu-7Ppk\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=P5U7pu-7Ppk",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 5",
+    "companion": false,
+    "confidence": "clear",
+    "day": 5,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-01T20:25:42+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] 2026 OWCS World Finals | Day 5",
+   "url": "https://www.youtube.com/watch?v=P5U7pu-7Ppk",
+   "videoId": "P5U7pu-7Ppk",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (upcoming)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "upcoming",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=uL06fwr5n7o\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=uL06fwr5n7o",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 5",
+    "companion": false,
+    "confidence": "clear",
+    "day": 5,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-11-30T10:59:27+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 5",
+   "url": "https://www.youtube.com/watch?v=uL06fwr5n7o",
+   "videoId": "uL06fwr5n7o",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (upcoming)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "upcoming",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=Aew7OvbT89c\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=Aew7OvbT89c",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 4",
+    "companion": false,
+    "confidence": "clear",
+    "day": 4,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-11-30T10:58:29+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 4",
+   "url": "https://www.youtube.com/watch?v=Aew7OvbT89c",
+   "videoId": "Aew7OvbT89c",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
+   "durationSeconds": null,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "+25 livestream metadata (live)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 40
+   },
+   "liveStatus": "live",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=0crY158FMV4\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=0crY158FMV4",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 3",
+    "companion": false,
+    "confidence": "clear",
+    "day": 3,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-11-30T10:55:12+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 3",
+   "url": "https://www.youtube.com/watch?v=0crY158FMV4",
+   "videoId": "0crY158FMV4",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-11-25T21:59:12+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "unlikely",
     "reasons": [
@@ -76,7 +624,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 21184,
    "firstSeenAt": "2026-11-16T22:31:40+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -132,7 +680,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 19858,
    "firstSeenAt": "2026-11-16T22:31:40+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -188,7 +736,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-11-18T20:54:46+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "unlikely",
     "reasons": [
@@ -286,10 +834,10 @@ window.OWCS_DISCOVERED = {
     "why": "no calendar event covers this date"
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 20319,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -321,10 +869,10 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": null
    },
-   "publishedAt": "2026-11-16T00:40:08+00:00",
+   "publishedAt": "2026-11-15T18:44:27Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "Overwatch Collegiate Homecoming Playoffs Day 2 | Round of 16",
@@ -342,10 +890,10 @@ window.OWCS_DISCOVERED = {
     "why": "no calendar event covers this date"
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 23121,
    "firstSeenAt": "2026-11-14T18:30:08+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -377,10 +925,10 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": null
    },
-   "publishedAt": "2026-11-15T01:36:50+00:00",
+   "publishedAt": "2026-11-14T18:53:28Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "Overwatch Collegiate Homecoming Playoffs Day 1 | Round of 32",
@@ -402,10 +950,10 @@ window.OWCS_DISCOVERED = {
     "why": null
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 30834,
    "firstSeenAt": "2026-11-08T18:05:23+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -437,10 +985,10 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": null
    },
-   "publishedAt": "2026-11-09T00:33:05+00:00",
+   "publishedAt": "2026-11-08T15:32:04Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "FACEIT League Season 10 | Master Division Playoffs | Day 2",
@@ -462,10 +1010,10 @@ window.OWCS_DISCOVERED = {
     "why": null
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 20290,
    "firstSeenAt": "2026-11-08T06:43:16+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -497,10 +1045,10 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": null
    },
-   "publishedAt": "2026-11-07T23:17:45+00:00",
+   "publishedAt": "2026-11-07T17:21:03Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "FACEIT League Season 10 | Master Division Playoffs | Day 1",
@@ -577,10 +1125,10 @@ window.OWCS_DISCOVERED = {
     "why": null
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 25139,
    "firstSeenAt": "2026-11-01T18:07:30+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -615,10 +1163,10 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": 2026
    },
-   "publishedAt": "2026-11-02T00:56:41+00:00",
+   "publishedAt": "2026-11-01T17:32:25Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 3",
@@ -628,22 +1176,18 @@ window.OWCS_DISCOVERED = {
   },
   {
    "calendar": {
-    "candidates": [
-     "owcs_2026_global_finals"
-    ],
-    "eventId": "owcs_2026_global_finals",
-    "eventIds": [
-     "owcs_2026_global_finals"
-    ],
-    "eventName": "OWCS 2026 — Global Finals",
-    "matchedBy": "date",
-    "why": null
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
+   "channelTitle": "ow_esports_global",
    "durationSeconds": 29208,
    "firstSeenAt": "2026-10-31T13:05:25+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -678,74 +1222,15 @@ window.OWCS_DISCOVERED = {
     "week": null,
     "year": 2026
    },
-   "publishedAt": "2026-11-01T01:09:56+00:00",
+   "publishedAt": "2026-10-31T16:36:33Z",
    "sources": [
-    "rss",
-    "streams"
+    "streams",
+    "youtube-api"
    ],
    "state": "found",
    "title": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 2",
    "url": "https://www.youtube.com/watch?v=AaW6p2fyjJQ",
    "videoId": "AaW6p2fyjJQ",
-   "why": "Found automatically. Nobody has processed it yet."
-  },
-  {
-   "calendar": {
-    "candidates": [],
-    "eventId": null,
-    "eventIds": [],
-    "eventName": null,
-    "matchedBy": null,
-    "why": "no calendar event covers this date"
-   },
-   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
-   "durationSeconds": 20778,
-   "firstSeenAt": "2026-10-30T13:36:18+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
-   "likeness": {
-    "confidence": "likely",
-    "reasons": [
-     "long-form: 346m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
-     "+25 livestream metadata (completed)",
-     "+20 substantial duration (20778s)",
-     "+15 tournament/broadcast terminology in title/description"
-    ],
-    "score": 60
-   },
-   "liveStatus": "completed",
-   "matchId": null,
-   "nextAction": {
-    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=rwBECBHt4Is\"",
-    "href": "submit.html?url=https://www.youtube.com/watch?v=rwBECBHt4Is",
-    "label": "Process this broadcast"
-   },
-   "parsed": {
-    "cleanTitle": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 1",
-    "companion": false,
-    "confidence": "clear",
-    "day": 1,
-    "eventKey": "owcs-2026-na-emea-stage-3-playoffs",
-    "eventName": "OWCS 2026 — NA/EMEA — Stage 3 Playoffs",
-    "fixture": null,
-    "phase": "playoffs",
-    "regions": [
-     "na",
-     "emea"
-    ],
-    "stage": 3,
-    "week": null,
-    "year": 2026
-   },
-   "publishedAt": "2026-10-30T22:45:55+00:00",
-   "sources": [
-    "rss",
-    "streams"
-   ],
-   "state": "found",
-   "title": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 1",
-   "url": "https://www.youtube.com/watch?v=rwBECBHt4Is",
-   "videoId": "rwBECBHt4Is",
    "why": "Found automatically. Nobody has processed it yet."
   },
   {
@@ -798,6 +1283,65 @@ window.OWCS_DISCOVERED = {
    "url": "https://www.youtube.com/watch?v=4pwgoONVnBs",
    "videoId": "4pwgoONVnBs",
    "why": "Scored as unlikely to be a match broadcast."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "ow_esports_global",
+   "durationSeconds": 20778,
+   "firstSeenAt": "2026-10-30T13:36:18+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 346m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (20778s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=rwBECBHt4Is\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=rwBECBHt4Is",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "owcs-2026-na-emea-stage-3-playoffs",
+    "eventName": "OWCS 2026 — NA/EMEA — Stage 3 Playoffs",
+    "fixture": null,
+    "phase": "playoffs",
+    "regions": [
+     "na",
+     "emea"
+    ],
+    "stage": 3,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-10-30T16:36:49Z",
+   "sources": [
+    "streams",
+    "youtube-api"
+   ],
+   "state": "found",
+   "title": "OWCS 2026 | NA/EMEA | Stage 3 Playoffs Day 1",
+   "url": "https://www.youtube.com/watch?v=rwBECBHt4Is",
+   "videoId": "rwBECBHt4Is",
+   "why": "Found automatically. Nobody has processed it yet."
   },
   {
    "calendar": {
@@ -913,7 +1457,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 23208,
    "firstSeenAt": "2026-10-25T12:01:09+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -972,7 +1516,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 30363,
    "firstSeenAt": "2026-10-24T11:38:47+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1031,7 +1575,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28505,
    "firstSeenAt": "2026-10-18T11:44:07+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1140,7 +1684,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 27862,
    "firstSeenAt": "2026-10-17T11:11:38+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1405,7 +1949,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 30271,
    "firstSeenAt": "2026-10-11T13:32:53+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1464,7 +2008,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 29558,
    "firstSeenAt": "2026-10-10T13:04:10+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2180,7 +2724,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 33695,
    "firstSeenAt": "2026-09-13T16:38:24+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2337,7 +2881,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 38653,
    "firstSeenAt": "2026-09-12T20:57:52+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2747,7 +3291,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 19369,
    "firstSeenAt": "2026-09-06T11:21:51+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2803,7 +3347,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 14837,
    "firstSeenAt": "2026-09-05T10:55:41+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3010,7 +3554,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 18406,
    "firstSeenAt": "2026-08-28T12:14:46+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3066,7 +3610,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 17463,
    "firstSeenAt": "2026-08-28T12:14:46+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3281,7 +3825,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30748,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3562,7 +4106,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 31900,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3622,7 +4166,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 31937,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3738,7 +4282,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32770,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3854,7 +4398,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 34071,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3914,7 +4458,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 34089,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3975,7 +4519,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32400,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4090,7 +4634,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 37741,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4150,7 +4694,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 37782,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4265,7 +4809,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42900,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4325,7 +4869,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 43424,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4658,7 +5202,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 24371,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4719,7 +5263,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24375,
    "firstSeenAt": "2026-08-10T08:17:09+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4779,7 +5323,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 22789,
    "firstSeenAt": "2026-08-03T22:34:18+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4839,7 +5383,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 22788,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4900,7 +5444,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 21185,
    "firstSeenAt": "2026-08-03T22:34:18+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4960,7 +5504,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 21184,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5185,7 +5729,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30221,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5464,7 +6008,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 31849,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5524,7 +6068,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32045,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5585,7 +6129,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23240,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5754,7 +6298,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24861,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5814,7 +6358,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25187,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5930,7 +6474,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 24070,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6153,7 +6697,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25656,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6213,7 +6757,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25830,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6329,7 +6873,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23433,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6390,7 +6934,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25087,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6450,7 +6994,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25493,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6565,7 +7109,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 39232,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6680,7 +7224,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 40894,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6740,7 +7284,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 41156,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7185,7 +7729,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 2473,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7245,7 +7789,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 2502,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7361,7 +7905,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 34113,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7428,7 +7972,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 34175,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7491,7 +8035,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24414,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7554,7 +8098,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25048,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7617,7 +8161,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20606,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7684,7 +8228,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20743,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7741,7 +8285,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28490,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7798,7 +8342,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28383,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7857,7 +8401,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25657,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7916,7 +8460,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25848,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7973,7 +8517,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 27361,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8032,7 +8576,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 27380,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8089,7 +8633,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28697,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8148,7 +8692,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28789,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8205,7 +8749,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28455,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8264,7 +8808,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28558,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8321,7 +8865,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25714,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8380,7 +8924,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25766,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8437,7 +8981,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42373,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8495,7 +9039,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42899,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8553,7 +9097,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 37659,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8609,7 +9153,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20974,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8665,7 +9209,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42899,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8721,7 +9265,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20389,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-11-25T21:59:12+00:00",
+   "lastSeenAt": "2026-12-04T08:11:33+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -21921,7 +22465,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 42389,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23232,7 +23776,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 17455,
    "firstSeenAt": "2026-08-29T21:16:21+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23288,7 +23832,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 18406,
    "firstSeenAt": "2026-08-30T21:35:25+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23344,7 +23888,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 14837,
    "firstSeenAt": "2026-09-05T20:43:28+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23400,7 +23944,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 19368,
    "firstSeenAt": "2026-09-07T05:14:27+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23456,7 +24000,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 38802,
    "firstSeenAt": "2026-09-12T20:57:52+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23512,7 +24056,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 27599,
    "firstSeenAt": "2026-09-13T05:23:28+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23568,7 +24112,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 33761,
    "firstSeenAt": "2026-09-13T16:38:24+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23624,7 +24168,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30850,
    "firstSeenAt": "2026-09-14T13:22:25+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23680,7 +24224,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 29713,
    "firstSeenAt": "2026-10-10T22:00:10+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23736,7 +24280,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30460,
    "firstSeenAt": "2026-10-11T22:28:57+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23792,7 +24336,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28027,
    "firstSeenAt": "2026-10-17T20:59:10+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23848,7 +24392,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28563,
    "firstSeenAt": "2026-10-18T21:03:08+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23904,7 +24448,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30481,
    "firstSeenAt": "2026-10-24T21:12:01+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23960,7 +24504,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23263,
    "firstSeenAt": "2026-10-25T16:49:37+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24016,7 +24560,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20860,
    "firstSeenAt": "2026-10-30T22:39:22+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24072,7 +24616,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 29349,
    "firstSeenAt": "2026-10-31T21:52:41+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24128,7 +24672,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25265,
    "firstSeenAt": "2026-11-01T18:07:30+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24184,7 +24728,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 22659,
    "firstSeenAt": "2026-11-07T22:18:35+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24240,7 +24784,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30685,
    "firstSeenAt": "2026-11-08T18:05:23+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24296,7 +24840,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20315,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24352,7 +24896,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23112,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24408,7 +24952,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 19856,
    "firstSeenAt": "2026-11-21T19:48:29+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24464,7 +25008,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 21180,
    "firstSeenAt": "2026-11-22T19:59:05+00:00",
-   "lastSeenAt": "2026-11-25T09:12:05+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24506,26 +25050,283 @@ window.OWCS_DISCOVERED = {
    "url": "https://www.twitch.tv/videos/2937585083",
    "videoId": "2937585083",
    "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "the broadcast has no publish date"
+   },
+   "channelId": "ow_esports",
+   "channelTitle": "ow_esports_twitch",
+   "durationSeconds": 17182,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 286m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "-10 no livestream timing metadata",
+     "+20 substantial duration (17182s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 25
+   },
+   "liveStatus": null,
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.twitch.tv/videos/2947712709\"",
+    "href": "submit.html?url=https://www.twitch.tv/videos/2947712709",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS World Finals | Day 2",
+    "companion": false,
+    "confidence": "clear",
+    "day": 2,
+    "eventKey": "owcs-world-finals",
+    "eventName": "OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": null
+   },
+   "platform": "twitch",
+   "publishedAt": null,
+   "sources": [
+    "twitch-videos"
+   ],
+   "state": "found",
+   "title": "[DROPS] OWCS World Finals | Day 2",
+   "url": "https://www.twitch.tv/videos/2947712709",
+   "videoId": "2947712709",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "the broadcast has no publish date"
+   },
+   "channelId": "ow_esports",
+   "channelTitle": "ow_esports_twitch",
+   "durationSeconds": 8494,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 141m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "-10 no livestream timing metadata",
+     "+20 substantial duration (8494s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 25
+   },
+   "liveStatus": null,
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.twitch.tv/videos/2947313025\"",
+    "href": "submit.html?url=https://www.twitch.tv/videos/2947313025",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS World Finals | Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "owcs-world-finals",
+    "eventName": "OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": null
+   },
+   "platform": "twitch",
+   "publishedAt": null,
+   "sources": [
+    "twitch-videos"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] OWCS World Finals | Day 1",
+   "url": "https://www.twitch.tv/videos/2947313025",
+   "videoId": "2947313025",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "the broadcast has no publish date"
+   },
+   "channelId": "ow_esports",
+   "channelTitle": "ow_esports_twitch",
+   "durationSeconds": 11412,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 190m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "-10 no livestream timing metadata",
+     "+20 substantial duration (11412s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 25
+   },
+   "liveStatus": null,
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.twitch.tv/videos/2947163275\"",
+    "href": "submit.html?url=https://www.twitch.tv/videos/2947163275",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS World Finals | Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "owcs-world-finals",
+    "eventName": "OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": null
+   },
+   "platform": "twitch",
+   "publishedAt": null,
+   "sources": [
+    "twitch-videos"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] OWCS World Finals | Day 1",
+   "url": "https://www.twitch.tv/videos/2947163275",
+   "videoId": "2947163275",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "the broadcast has no publish date"
+   },
+   "channelId": "ow_esports",
+   "channelTitle": "ow_esports_twitch",
+   "durationSeconds": 20585,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-03T08:19:42+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 343m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "-10 no livestream timing metadata",
+     "+20 substantial duration (20585s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 25
+   },
+   "liveStatus": null,
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.twitch.tv/videos/2946797620\"",
+    "href": "submit.html?url=https://www.twitch.tv/videos/2946797620",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS World Finals | Day 1",
+    "companion": false,
+    "confidence": "clear",
+    "day": 1,
+    "eventKey": "owcs-world-finals",
+    "eventName": "OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": null
+   },
+   "platform": "twitch",
+   "publishedAt": null,
+   "sources": [
+    "twitch-videos"
+   ],
+   "state": "found",
+   "title": "[DROPS] OWCS World Finals | Day 1",
+   "url": "https://www.twitch.tv/videos/2946797620",
+   "videoId": "2946797620",
+   "why": "Found automatically. Nobody has processed it yet."
   }
  ],
  "counts": {
-  "found": 353,
+  "found": 367,
   "ignored": 77,
   "published": 1,
   "queued": 0,
   "review": 0,
-  "total": 431,
+  "total": 445,
   "working": 0
  },
  "dateCoverage": {
   "blocked": false,
-  "considered": 354,
+  "considered": 368,
   "failedLookups": 0,
-  "known": 308,
+  "known": 318,
   "reason": "The scan reads a whole channel in one cheap request, and that listing carries no air date. A bounded number of per-video lookups per run fills them in over time.",
-  "unknown": 46
+  "unknown": 50
  },
  "events": [
+  {
+   "broadcasts": 10,
+   "calendarEventIds": [],
+   "channels": [
+    "Overwatch Esports"
+   ],
+   "dated": 10,
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "firstAt": "2026-11-30T10:55:12+00:00",
+   "found": 10,
+   "key": "2026-owcs-world-finals",
+   "lastAt": "2026-12-04T00:12:15+00:00",
+   "name": "2026 OWCS World Finals",
+   "phases": [
+    "finals"
+   ],
+   "published": 0,
+   "regions": [],
+   "runtimeKnown": 4,
+   "runtimeSeconds": 97321,
+   "season": 2026,
+   "stages": [],
+   "weeks": [],
+   "years": [
+    2026
+   ]
+  },
   {
    "broadcasts": 1,
    "calendarEventIds": [],
@@ -24580,16 +25381,16 @@ window.OWCS_DISCOVERED = {
    "broadcasts": 1,
    "calendarEventIds": [],
    "channels": [
-    "Overwatch Esports"
+    "ow_esports_global"
    ],
    "dated": 1,
    "days": [
     2
    ],
-   "firstAt": "2026-11-16T00:40:08+00:00",
+   "firstAt": "2026-11-15T18:44:27Z",
    "found": 1,
    "key": "overwatch-collegiate-homecoming-playoffs-round-of-16",
-   "lastAt": "2026-11-16T00:40:08+00:00",
+   "lastAt": "2026-11-15T18:44:27Z",
    "name": "Overwatch Collegiate Homecoming Playoffs — Round of 16",
    "phases": [
     "playoffs"
@@ -24607,16 +25408,16 @@ window.OWCS_DISCOVERED = {
    "broadcasts": 1,
    "calendarEventIds": [],
    "channels": [
-    "Overwatch Esports"
+    "ow_esports_global"
    ],
    "dated": 1,
    "days": [
     1
    ],
-   "firstAt": "2026-11-15T01:36:50+00:00",
+   "firstAt": "2026-11-14T18:53:28Z",
    "found": 1,
    "key": "overwatch-collegiate-homecoming-playoffs-round-of-32",
-   "lastAt": "2026-11-15T01:36:50+00:00",
+   "lastAt": "2026-11-14T18:53:28Z",
    "name": "Overwatch Collegiate Homecoming Playoffs — Round of 32",
    "phases": [
     "playoffs"
@@ -24636,7 +25437,7 @@ window.OWCS_DISCOVERED = {
     "owcs_2026_global_finals"
    ],
    "channels": [
-    "Overwatch Esports",
+    "ow_esports_global",
     "ow_esports_twitch"
    ],
    "dated": 2,
@@ -24644,10 +25445,10 @@ window.OWCS_DISCOVERED = {
     1,
     2
    ],
-   "firstAt": "2026-11-07T23:17:45+00:00",
+   "firstAt": "2026-11-07T17:21:03Z",
    "found": 4,
    "key": "faceit-league-season-10-master-division-playoffs",
-   "lastAt": "2026-11-09T00:33:05+00:00",
+   "lastAt": "2026-11-08T15:32:04Z",
    "name": "FACEIT League Season 10 — Master Division Playoffs",
    "phases": [
     "playoffs"
@@ -24667,7 +25468,7 @@ window.OWCS_DISCOVERED = {
     "owcs_2026_global_finals"
    ],
    "channels": [
-    "Overwatch Esports"
+    "ow_esports_global"
    ],
    "dated": 3,
    "days": [
@@ -24675,10 +25476,10 @@ window.OWCS_DISCOVERED = {
     2,
     3
    ],
-   "firstAt": "2026-10-30T22:45:55+00:00",
+   "firstAt": "2026-10-30T16:36:49Z",
    "found": 3,
    "key": "owcs-2026-na-emea-stage-3-playoffs",
-   "lastAt": "2026-11-02T00:56:41+00:00",
+   "lastAt": "2026-11-01T17:32:25Z",
    "name": "OWCS 2026 — NA/EMEA — Stage 3 Playoffs",
    "phases": [
     "playoffs"
@@ -28146,6 +28947,34 @@ window.OWCS_DISCOVERED = {
    ]
   },
   {
+   "broadcasts": 4,
+   "calendarEventIds": [],
+   "channels": [
+    "ow_esports_twitch"
+   ],
+   "dated": 0,
+   "days": [
+    1,
+    2
+   ],
+   "firstAt": null,
+   "found": 4,
+   "key": "owcs-world-finals",
+   "lastAt": null,
+   "name": "OWCS World Finals",
+   "phases": [
+    "finals"
+   ],
+   "published": 0,
+   "regions": [],
+   "runtimeKnown": 4,
+   "runtimeSeconds": 57673,
+   "season": null,
+   "stages": [],
+   "weeks": [],
+   "years": []
+  },
+  {
    "broadcasts": 3,
    "calendarEventIds": [],
    "channels": [
@@ -28399,7 +29228,7 @@ window.OWCS_DISCOVERED = {
    "years": []
   }
  ],
- "generatedAt": "2026-11-25T21:59:12+00:00",
+ "generatedAt": "2026-12-04T08:11:33+00:00",
  "inputs": [
   {
    "loaded": true,
@@ -28432,20 +29261,21 @@ window.OWCS_DISCOVERED = {
     "title": "ow_esports_twitch"
    }
   ],
-  "generatedAt": "2026-11-25T21:59:12+00:00",
+  "generatedAt": "2026-12-04T08:11:33+00:00",
   "intervalHours": 6.0,
-  "nextExpectedAt": "2026-11-26T03:59:12+00:00",
+  "nextExpectedAt": "2026-12-04T14:11:33+00:00",
   "sourceErrors": [],
   "staleAfterHours": 24
  },
  "schema": "discovered.v1",
  "seasons": [
   {
-   "broadcasts": 118,
-   "dated": 89,
+   "broadcasts": 128,
+   "dated": 99,
    "eventKeys": [
     "2026-owcs-champions-clash",
     "2026-owcs-pre-season-bootcamp",
+    "2026-owcs-world-finals",
     "calling-all-heroes-2026-championship",
     "calling-all-heroes-2026-championship-finals",
     "calling-all-heroes-2026-season-playoffs",
@@ -28473,11 +29303,11 @@ window.OWCS_DISCOVERED = {
     "owwc-2026-online-qualifiers",
     "owwc-2026-online-qualifiers-emea-amer"
    ],
-   "events": 28,
-   "found": 117,
+   "events": 29,
+   "found": 127,
    "published": 1,
-   "runtimeKnown": 118,
-   "runtimeSeconds": 3438768,
+   "runtimeKnown": 122,
+   "runtimeSeconds": 3536089,
    "season": 2026
   },
   {
@@ -28567,7 +29397,7 @@ window.OWCS_DISCOVERED = {
    "season": 2024
   },
   {
-   "broadcasts": 82,
+   "broadcasts": 86,
    "dated": 67,
    "eventKeys": [
     "100-soldiers-vs-1-gorilla-overwatch-2-showmatch",
@@ -28606,29 +29436,30 @@ window.OWCS_DISCOVERED = {
     "overwatch-collegiate-homecoming-playoffs-round-of-16",
     "overwatch-collegiate-homecoming-playoffs-round-of-32",
     "overwatch-spotlight",
+    "owcs-world-finals",
     "owcs-x-faceit-league-stage-3-promotion-relegation-matches",
     "owwc-group-draw"
    ],
-   "events": 38,
-   "found": 82,
+   "events": 39,
+   "found": 86,
    "published": 0,
-   "runtimeKnown": 82,
-   "runtimeSeconds": 1695885,
+   "runtimeKnown": 86,
+   "runtimeSeconds": 1753558,
    "season": null
   }
  ],
  "summary": {
-  "awaitingProcessing": 353,
-  "broadcastsKnown": 431,
-  "calendarLinked": 31,
+  "awaitingProcessing": 367,
+  "broadcastsKnown": 445,
+  "calendarLinked": 30,
   "channelsScanned": 2,
-  "datedBroadcasts": 308,
-  "events": 128,
+  "datedBroadcasts": 318,
+  "events": 130,
   "ignored": 77,
   "inFlight": 0,
   "published": 1,
-  "runtimeKnown": 354,
-  "runtimeSeconds": 8995530,
+  "runtimeKnown": 362,
+  "runtimeSeconds": 9150524,
   "seasons": 3
  }
 };

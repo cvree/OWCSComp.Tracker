@@ -7,7 +7,8 @@
      2. Most banned           — ban rate, the usual ban per role, pairs
      3. Every map             — most-run comp (details on hover), S-tier
                                 heroes, the usual tank / damage / support ban
-     4. Comps that made noise — the biggest wins, upsets accented
+     4. Comps that made noise — the biggest wins, upsets accented; a
+                                card opens its whole series (app/seriesview.js)
    (the broadcast VOD feed, page-maps.js, stays below)
 
    Window + region live in the URL (?w=recent|30|stage|season&region=…).
@@ -26,11 +27,24 @@
 
   const TR = P.timeRange;
   const REGIONS = [["", "All regions"], ["na", "NA"], ["emea", "EMEA"], ["korea", "Korea"], ["china", "China"],
-    ["japan", "Japan"], ["pacific", "Pacific"], ["asia", "Asia champ."], ["international", "LANs"]];
+    ["japan", "Japan"], ["pacific", "Pacific"]];
   const ROLE_ICON = { Tank: "⛨", Damage: "✦", Support: "✚" };
 
-  const state = { region: P.qs("region") || "", mapQ: "", mode: "", allMaps: false, allBans: false };
-  const MAPS_SHOWN = 8, BANS_SHOWN = 5;
+  const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", mapQ: "", mode: "", allMaps: false, allBans: false };
+  const BANS_SHOWN = 5;
+  /* How many map cards show before "Show all": almost every map played.
+     The maps (most played first) that cover 97% of the window's games,
+     at least 12, rounded up to fill the last row of two. Only the long
+     tail — a map or two played once — waits behind the button. */
+  const MAPS_MIN = 12, MAPS_COVER = 0.97;
+  function mapsShown(list) {
+    const total = list.reduce((s, B) => s + (B.maps || 0), 0);
+    let n = 0, sum = 0;
+    while (n < list.length && sum < total * MAPS_COVER) sum += list[n++].maps || 0;
+    n = Math.max(n, Math.min(MAPS_MIN, list.length));
+    if (n % 2 && n < list.length) n += 1;
+    return n;
+  }
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
@@ -38,7 +52,7 @@
   let cur = null, prev = null, label = "", link = "";
 
   /* ----------------------------------------------------------- window
-     The site-wide time range (app/timerange.js), 14 days unless the
+     The site-wide time range (app/timerange.js), 7 days unless the
      visitor picks another. Relative windows count back from the chosen
      region's own newest map. The arrows compare with the window of the
      same length just before — when that window is inside the season. */
@@ -86,7 +100,7 @@
     P.mount("hm-welcome",
       '<aside class="welcome" aria-labelledby="welcome-h">' +
         '<div class="welcome__txt"><h2 id="welcome-h">New here? Start with one of these</h2>' +
-        "<p>Everything comes from pro OWCS matches in the time range above (14 days unless you change it).</p></div>" +
+        "<p>Everything comes from pro OWCS matches in the time range above (7 days unless you change it).</p></div>" +
         '<ol class="welcome__steps">' +
           '<li><a href="#h-stier"><b>See the top heroes</b><span>The S tier for each role, and what\'s rising</span></a></li>' +
           '<li><a href="#h-every"><b>Find your map</b><span>The comp pros run on it and what they ban</span></a></li>' +
@@ -233,7 +247,8 @@
     const shown = cur.maps.filter((B) => (!state.mode || B.mode === state.mode) &&
       (!q || fold(U.mapName(B.map)).indexOf(q) >= 0 || fold(B.mode).indexOf(q) >= 0));
     const filtered = q || state.mode;
-    const list = filtered || state.allMaps ? shown : shown.slice(0, MAPS_SHOWN);
+    const cut = mapsShown(shown);
+    const list = filtered || state.allMaps ? shown : shown.slice(0, cut);
     const cards = list.map((B) => {
       let top = topComp(cur, B.map);
       let note = "";
@@ -252,28 +267,32 @@
       const banCell = (role) => {
         const r = bp && bp.byRole[role] && bp.byRole[role].top[0];
         return r ? '<span class="hm-mban" title="' + esc(P.hero(r.id).name + ": banned on " + pct(r.rate) + " of maps here") + '">' +
-          P.heroFace(P.hero(r.id), 26) + "<b>" + pct(r.rate) + "</b></span>" : '<span class="hm-mban dim">—</span>';
+          P.heroFace(P.hero(r.id), 44) + "<b>" + pct(r.rate) + "</b></span>" : "";
       };
+      const bans = U.ROLE_ORDER.map(banCell).join("");
+      const art = P.mapArt ? P.mapArt(B.map) : null;
+      const rec = (c) => '<span class="hm-map__n"><b>' + c.apps + "×</b> " + Math.round(c.wins) + "–" + Math.round(c.losses) + "</span>";
+      const longNote = note ? '<span class="hm-map__note">last ' + LONG_DAYS + " days</span>" : "";
       return '<article class="hm-map">' +
-        '<header class="hm-map__hd"><h3><a href="' + esc(tiersHref("map=" + encodeURIComponent(B.map))) + '">' + esc(U.mapName(B.map)) +
-        '</a></h3><span class="hm-map__meta">' + esc(B.mode || "") + " · " + B.maps + " map" + (B.maps === 1 ? "" : "s") + "</span></header>" +
-        '<div class="hm-map__row"><span class="hm-map__k">Most-run comp</span>' +
-        (top ? U.comp(top, { px: 32 }) + '<span class="hm-map__n"' + (note ? ' title="Most-run over the last ' + LONG_DAYS +
-          ' days: no line-up was run twice on this map in the current window"' : "") + ">" + top.apps + "× · " +
-          Math.round(top.wins) + "–" + Math.round(top.losses) + (note ? ' <span class="dim">(' + note + ")</span>" : "") + "</span>"
-          : '<span class="dim small">No full line-up recorded</span>') + "</div>" +
-        (showBest ? '<div class="hm-map__row"><span class="hm-map__k hm-map__k--win">Winning most</span>' + U.comp(best, { px: 32 }) +
-          '<span class="hm-map__n">' + best.apps + "× · " + Math.round(best.wins) + "–" + Math.round(best.losses) +
-          (note ? ' <span class="dim">(' + note + ")</span>" : "") + "</span></div>" : "") +
-        '<div class="hm-map__row"><span class="hm-map__k">S tier</span>' +
-        (heroes.length ? U.faces(U.byRole(heroes.map((r) => r.id)).slice(0, 6), 30) : '<span class="dim small">Too few maps to tier</span>') + "</div>" +
-        '<div class="hm-map__row"><span class="hm-map__k">Usual bans</span><span class="hm-mbans">' +
-        U.ROLE_ORDER.map(banCell).join("") + "</span></div>" +
-        '<a class="hm-map__go" href="' + esc(tiersHref("map=" + encodeURIComponent(B.map))) + '">Full tier list →</a></article>';
+        '<button type="button" class="hm-map__banner" data-map="' + esc(B.map) + '" aria-haspopup="dialog"' +
+          ' aria-label="' + esc("Open everything on " + U.mapName(B.map)) + '"' +
+          (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + ">" +
+          '<span class="hm-map__mode">' + (P.modeIcon ? P.modeIcon(B.mode, 18) : "") + esc(B.mode || "") + "</span>" +
+          "<h3>" + esc(U.mapName(B.map)) + "</h3>" +
+          '<span class="hm-map__count">' + B.maps + " map" + (B.maps === 1 ? "" : "s") + "</span></button>" +
+        '<div class="hm-map__body">' +
+        '<div class="hm-map__row"><span class="hm-map__k">Most played' + longNote + "</span>" +
+          (top ? U.comp(top, { px: 60 }) + rec(top) : '<span class="dim">No full line-up yet</span>') + "</div>" +
+        (showBest ? '<div class="hm-map__row"><span class="hm-map__k hm-map__k--win">Winning most' + longNote + "</span>" +
+          U.comp(best, { px: 60 }) + rec(best) + "</div>" : "") +
+        (heroes.length ? '<div class="hm-map__row"><span class="hm-map__k">Best heroes</span>' +
+          U.faces(U.byRole(heroes.map((r) => r.id)).slice(0, 6), 52) + "</div>" : "") +
+        (bans ? '<div class="hm-map__row"><span class="hm-map__k">Banned most</span><span class="hm-mbans">' + bans + "</span></div>" : "") +
+        "</div></article>";
     });
-    const more = !filtered && shown.length > MAPS_SHOWN
+    const more = !filtered && shown.length > cut
       ? '<button type="button" class="btn btn--ghost more-btn" data-more-maps aria-expanded="' + state.allMaps + '">' +
-        (state.allMaps ? "Show the " + MAPS_SHOWN + " most-played maps only" : "Show all " + shown.length + " maps") + "</button>" : "";
+        (state.allMaps ? "Show the " + cut + " most-played maps only" : "Show all " + shown.length + " maps (" + (shown.length - cut) + " more)") + "</button>" : "";
     P.mount("hm-maps", cards.length ? '<div class="hm-mapgrid">' + cards.join("") + "</div>" + more
       : cur.maps.length ? P.empty("◇", "No map matches \u201c" + (state.mapQ || state.mode) + "\u201d", "Clear the search to see every map.")
       : P.empty("◇", "No maps in this window", "Pick a longer window."));
@@ -285,7 +304,15 @@
     const card = (w) => {
       const m = T.matches[w.match];
       const upset = w.e < 0.4;
-      return '<article class="hm-play"' + (upset ? " data-upset" : "") + ">" +
+      const SV = P.seriesView && P.seriesView.build(w.match);
+      /* the series from this card's team's side: a map win can sit in a series loss */
+      const mine = SV && (m.a === w.team ? "a" : "b");
+      const score = SV ? (mine === "a" ? SV.a + "–" + SV.b : SV.b + "–" + SV.a) : "";
+      const verdict = SV && SV.win ? (SV.win === mine ? "Won series" : "Lost series") : "Series";
+      const who = SV ? U.teamName(m.a) + " " + SV.a + "–" + SV.b + " " + U.teamName(m.b) : "";
+      return '<article class="hm-play"' + (upset ? " data-upset" : "") + (SV ? " data-open" : "") + ">" +
+        (SV ? '<button type="button" class="hm-play__open" data-series="' + w.match + '" data-focus="' + esc(w.mapId) + '"' +
+          ' aria-label="' + esc("Open the series" + (who ? ": " + who : "")) + '"></button>' : "") +
         '<div class="hm-play__tag">' + (upset ? '<span class="hm-upset">Upset</span> <span>won as a ' + pct(w.e) + " underdog</span>"
           : "<span>" + pct(w.e) + " to win</span>") + '<span class="hm-play__ev">' + esc(U.matchLabel(m)) + "</span></div>" +
         '<p class="hm-play__who"><b>' + esc(U.teamName(w.team)) + "</b> beat " + esc(U.teamName(w.opp)) + " on " +
@@ -293,7 +320,10 @@
         ' <span class="dim">· ' + esc(U.fmtDate(m && m.d)) + "</span></p>" +
         '<div class="hm-play__comps"><span class="hm-play__k">Ran</span>' + U.faces(U.byRole(w.heroes), 34) +
         (w.oppComp ? '<span class="hm-play__k">vs</span>' + U.faces(U.byRole(w.oppComp), 26) : "") + "</div>" +
-        '<p class="hm-play__v" title="Event weight × bracket weight × (1 − chance to win)">Win value <b>' + U.signed(w.v, 2) + "</b></p></article>";
+        '<div class="hm-play__foot"><p class="hm-play__v" title="Event weight × bracket weight × (1 − chance to win)">Win value <b>' + U.signed(w.v, 2) + "</b></p>" +
+        (SV ? '<span class="hm-play__series" aria-hidden="true">' + verdict + " <b>" + score + "</b>" +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' : "") +
+        "</div></article>";
     };
     P.mount("hm-upsets", list.length ? '<div class="hm-plays">' + list.map(card).join("") + "</div>"
       : P.empty("◇", "No full line-ups in this window", ""));
@@ -342,7 +372,17 @@
       bar.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       renderMaps();
     });
+    document.getElementById("hm-upsets").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-series]");
+      if (!b || !P.seriesView) return;
+      P.seriesView.open(Number(b.dataset.series), { from: b.closest(".hm-play"), focus: b.dataset.focus });
+    });
+    /* A map's banner opens the whole map in a dialog over this page. */
+    const mapOpts = () => ({ res: cur, label: label });
+    if (P.mapView) P.mapView.attach(mapOpts);
     document.getElementById("hm-maps").addEventListener("click", (e) => {
+      const mb = e.target.closest("[data-map]");
+      if (mb && P.mapView) { P.mapView.open(mb.dataset.map, Object.assign({ from: mb }, mapOpts())); return; }
       if (!e.target.closest("[data-more-maps]")) return;
       state.allMaps = !state.allMaps;
       renderMaps();

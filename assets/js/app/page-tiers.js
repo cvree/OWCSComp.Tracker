@@ -22,10 +22,9 @@
   P.heroes().forEach((h) => { ROLES[h.id] = h.role; });
   const ROLE_ORDER = ["Tank", "Damage", "Support"];
   const REGIONS = [["", "All regions"], ["na", "North America"], ["emea", "EMEA"], ["korea", "Korea"],
-    ["japan", "Japan"], ["china", "China"], ["pacific", "Pacific"], ["asia", "Asia championship"],
-    ["international", "International LANs"]];
+    ["japan", "Japan"], ["china", "China"], ["pacific", "Pacific"]];
   /* The time range is the site-wide one (app/timerange.js): the bar under
-     the header, 14 days unless changed, with the stages and custom dates
+     the header, 7 days unless changed, with the stages and custom dates
      that this page's own "viewing date / range / jump to" used to offer. */
   const TR = P.timeRange;
   const STAGE_NAMES = { "pre-season": "Pre-Season Bootcamp", "stage-1": "Stage 1", "stage-2": "Stage 2",
@@ -34,7 +33,7 @@
   const REGION_SHORT = { na: "NA", emea: "EMEA", korea: "Korea", japan: "Japan", china: "China",
     pacific: "Pacific", asia: "Asia", international: "International" };
 
-  const state = { region: P.qs("region") || "", map: P.qs("map") || "", role: P.qs("role") || "" };
+  const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", map: P.qs("map") || "", role: P.qs("role") || "" };
   let R = null;
   let missingMap = "";
 

@@ -33,6 +33,12 @@ Commands:
   probe       print what a workbook contains (each tab's first rows, where its
               images are anchored) to design its layout. Read-only:
               probe --xlsx FILE   or   probe --download
+  icons       write the sheet's own pictures (team logos, heroes, maps, modes,
+              roles) to assets/img/sheet/ and assets/data/sheet_icons.v1.js.
+              Which picture is which comes from the committed raw layer; the
+              bytes from a workbook:  icons --xlsx FILE | --download | (newest
+              cached download in work/gsheet/).  icons --index prints the
+              mapping only (offline, no workbook needed).
   fixture     build the whole chain from the synthetic test workbook into
               --out DIR (default work/gsheet-fixture/) for previews. It can
               never write the real export.
@@ -280,6 +286,37 @@ def cmd_probe(args, paths: Paths) -> int:
     return 0
 
 
+def cmd_icons(args, paths: Paths) -> int:
+    import glob
+    from external_sheet.icons import build_index, write_icons
+    from external_sheet.store import read_raw
+    bundle = S.Bundle.load(paths)
+    raw = read_raw(paths)
+    if not raw:
+        print("[sheet-sync] no raw layer committed yet — nothing to map", file=sys.stderr)
+        return 2
+    index = build_index(raw["workbook"], bundle.aliases(), bundle.layout_cfg)
+    if args.index:
+        print(json.dumps(index, indent=1, sort_keys=True))
+        return 0
+    if args.download:
+        data = _download(paths)
+        if data is None:
+            return 2
+    else:
+        src = args.xlsx or max(glob.glob(os.path.join(paths.cache, "*.xlsx")) or [""],
+                               key=lambda f: os.path.getmtime(f) if f else 0)
+        if not src:
+            print("[sheet-sync] icons: no workbook — pass --xlsx FILE or --download", file=sys.stderr)
+            return 2
+        with open(src, "rb") as f:
+            data = f.read()
+    counts = write_icons(data, index, paths.p("assets", "img", "sheet"),
+                         paths.p("assets", "data", "sheet_icons.v1.js"), rel_root=paths.root)
+    print("[sheet-sync] icons: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    return 0
+
+
 def cmd_fixture(args, paths: Paths) -> int:
     out = os.path.abspath(args.out)
     if os.path.abspath(paths.root) == out:
@@ -337,6 +374,11 @@ def main(argv=None) -> int:
     g.add_argument("--download", action="store_true", help="download the configured sheet first")
     p.add_argument("--rows", type=int, default=30)
     p.add_argument("--dump", default="", help="'Tab!A1:CR27; Other!A1:Z20' — every cell, images in place")
+    p = sub.add_parser("icons", help="write the sheet's pictures as the site's icons")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--xlsx")
+    g.add_argument("--download", action="store_true", help="download the configured sheet first")
+    g.add_argument("--index", action="store_true", help="print which picture is which; no writes")
     p = sub.add_parser("fixture", help="preview build from the synthetic workbook")
     p.add_argument("--out", default=os.path.join(os.path.dirname(HERE), "work", "gsheet-fixture"))
     p.add_argument("--xlsx", default=None)
@@ -344,7 +386,7 @@ def main(argv=None) -> int:
     paths = Paths(root=args.root) if args.root else Paths()
     return {"sync": cmd_sync, "import": cmd_import, "rebuild": cmd_rebuild, "check": cmd_check,
             "status": cmd_status, "inventory": cmd_inventory, "fixture": cmd_fixture,
-            "probe": cmd_probe}[args.cmd](args, paths)
+            "probe": cmd_probe, "icons": cmd_icons}[args.cmd](args, paths)
 
 
 if __name__ == "__main__":

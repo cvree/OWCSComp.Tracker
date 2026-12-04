@@ -30,21 +30,29 @@
   const HOME = ["na", "emea", "korea", "japan", "china", "pacific"];
 
   /* ---------------------------------------------------------- regions
-     A home region's games are its own league PLUS the cross-region
-     events its teams played in (the Asia championship, the international
-     LANs): picking "Korea" in the weeks of Asia Stage 3 shows Korean
-     teams' Asia Stage 3 maps, not the league stage that ended weeks ago.
-     A team's home region comes from T.teams ({id: [name, region]}).
-     "asia" and "international" stay the event alone; "none" is the
-     region-less pre-season. app/timerange.js and app/mapreel.js keep the
-     same rule for pages that do not load this file. */
+     A region is where a TEAM is from, never where a match is played. A
+     map belongs to "Korea" when a Korean team played it, wherever it was
+     (a league week, the Asia championship, a world LAN), and only the
+     Korean side's line-up counts toward Korea's heroes and comps
+     (sideIn). A team's home region comes from T.teams ({id: [name,
+     region]}); a team with none recorded takes its match's league region.
+     "none" is the region-less pre-season. app/timerange.js and
+     app/mapreel.js keep the same rule for pages that do not load this file. */
+  function homeOf(team, m, teams) {
+    const r = ((teams || {})[team] || [])[1];
+    if (r) return r;
+    return m && HOME.indexOf(m.r) >= 0 ? m.r : null;
+  }
   function inRegion(m, region, teams) {
     if (!region) return true;
     if (region === "none") return !m.r;
-    if (m.r === region) return true;
-    if (HOME.indexOf(region) < 0 || !m.r || HOME.indexOf(m.r) >= 0) return false;
-    teams = teams || {};
-    return (teams[m.a] || [])[1] === region || (teams[m.b] || [])[1] === region;
+    if (HOME.indexOf(region) < 0) return m.r === region;
+    return homeOf(m.a, m, teams) === region || homeOf(m.b, m, teams) === region;
+  }
+  /* Does this side's line-up count toward the region? */
+  function sideIn(team, m, region, teams) {
+    if (!region || HOME.indexOf(region) < 0) return true;
+    return homeOf(team, m, teams) === region;
   }
   const DAY = 86400000;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -256,6 +264,7 @@
         if (pairKey !== null) B.banPairs.set(pairKey, (B.banPairs.get(pairKey) || 0) + 1);
         sideInfo.forEach((si) => {
           if (!si) return;
+          if (!sideIn(si.team, m, f.region, f.teams)) return;
           const side = si.side, sd = si.sd, team = si.team, res = si.res, e = si.e, imp = si.imp, ctx = si.ctx;
           /* this side's own ban: how did the team that took it off the board do? */
           (sd.bn || []).forEach((h) => {
@@ -485,7 +494,7 @@
 
   const api = {
     HOME: HOME, bracketWeight: bracketWeight, eventWeight: eventWeight, importance: importance,
-    addDays: addDays, ordered: ordered, sweep: sweep, inRegion: inRegion, inScope: inScope, aggregate: aggregate,
+    addDays: addDays, ordered: ordered, sweep: sweep, inRegion: inRegion, sideIn: sideIn, homeOf: homeOf, inScope: inScope, aggregate: aggregate,
     heroTiers: heroTiers, compTiers: compTiers, grade: grade, compute: compute,
     banRows: banRows, banProfile: banProfile, highlights: highlights, recent: recent,
   };

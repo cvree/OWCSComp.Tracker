@@ -575,7 +575,7 @@
     redraw(true);
     const li = host.querySelector('.pr-row[data-team="' + CSS.escape(team) + '"]');
     if (li && reveal) {
-      li.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
+      li.scrollIntoView({ block: "center" });
       const btn = li.querySelector(".pr-open");
       if (btn) btn.focus({ preventScroll: true });
     }
@@ -592,7 +592,7 @@
 
   function scrollToVs() {
     const el = document.getElementById("pr-vs");
-    if (el) el.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+    if (el) el.scrollIntoView({ block: "start" });
   }
 
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

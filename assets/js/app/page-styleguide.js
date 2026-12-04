@@ -345,7 +345,6 @@
         ["Panzoom · MIT",
           "Zoom and pan in the evidence viewer, so a 40px portrait inside a 1280px frame can " +
           "actually be judged. Without it the frame still opens, fit to the window."],
-        ["Lenis · MIT", "One smooth-scroll instance, on its own requestAnimationFrame loop."],
         ["Archivo, Saira Condensed, IBM Plex Mono · SIL OFL 1.1",
           "Self-hosted Latin subsets. These used to load from fonts.googleapis.com, which " +
           "meant a render-blocking third-party request and a product that did not look like " +

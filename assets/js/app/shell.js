@@ -62,14 +62,14 @@
   const NAV = [
     { href: "index.html", label: "Meta", note: "What's winning right now: top heroes, bans, best comp per map",
       match: ["index.html", "", "game.html", "map.html"] },
-    { href: "stats.html", label: "Comps", note: "Every five-hero line-up pros ran, with its record",
-      match: ["stats.html", "meta.html"] },
     { href: "tiers.html", label: "Tiers", note: "Heroes and comps ranked S to D, map by map",
       match: ["tiers.html", "hero.html"] },
     { href: "teams.html", label: "Teams", note: "Every team, what they run, and head-to-head",
       match: ["teams.html", "team.html", "versus.html"] },
     { href: "series.html", label: "Matches", note: "Results, series by series",
       match: ["series.html"] },
+    { href: "stats.html", label: "Comps", note: "Every map: how often it is played and what teams run on it",
+      match: ["stats.html", "meta.html"] },
   ];
   P.PUBLIC_NAV = NAV;
 
@@ -628,118 +628,12 @@
     document.body.appendChild(f);
   }
 
-  /* -------------------------------------------------------- reveals
-     Content is the product. A reveal may delay it; it may never be able
-     to withhold it. Every path adds `.rv-in` FIRST (CSS alone then makes
-     the element visible), so an interrupted or missing GSAP tween cannot
-     leave a card at opacity 0, and a watchdog reveals anything still
-     pending — for print, find-in-page, deep links that jump past a
-     section, screenshot tools and assistive technology. */
+  /* No reveal-on-scroll: content is simply there. Kept as a no-op for
+     the page scripts that still call it. */
   function initReveals() {
-    if (reduced) { P.observeReveals = function () {}; return; }
-    document.documentElement.classList.add("motion-on");
-
-    /* The rise itself is a CSS transition (owcs.css, `.rv-in`): it runs on
-       the compositor and never reads layout or computed style. Each batch
-       is staggered 50 ms apart — capped, so a screenful of cards never
-       trickles in for seconds — and the delay is cleared once the
-       transition is over, so it can never slow a later hover. */
-    const STAGGER = 50, STAGGER_CAP = 12, RISE = 450;
-    const pending = new Set();
-    const reveal = (els) => {
-      els = els.filter((e) => pending.has(e));
-      if (!els.length) return;
-      let delayed = false;
-      els.forEach((e, i) => {
-        pending.delete(e);
-        const d = Math.min(i, STAGGER_CAP) * STAGGER;
-        if (d) { e.style.transitionDelay = d + "ms"; delayed = true; }
-        e.classList.add("rv-in");
-      });
-      if (delayed) {
-        setTimeout(() => els.forEach((e) => { e.style.transitionDelay = ""; }),
-          STAGGER_CAP * STAGGER + RISE + 100);
-      }
-    };
-    const revealAll = () => reveal(Array.from(pending));
-
-    const io = "IntersectionObserver" in window
-      ? new IntersectionObserver((entries) => {
-        const batch = [];
-        entries.forEach((en) => {
-          if (en.isIntersecting) { batch.push(en.target); io.unobserve(en.target); }
-        });
-        if (batch.length) reveal(batch);
-      }, { rootMargin: "0px 0px -6% 0px" })
-      : null;
-
-    const arm = (root) => {
-      const fresh = P.$$(".rv:not(.rv-in)", root || document).filter((el) => !pending.has(el));
-      if (!fresh.length) return;
-      fresh.forEach((el) => pending.add(el));
-      if (!io) { reveal(fresh); return; }
-      const above = [], below = [];
-      fresh.forEach((el) =>
-        (el.getBoundingClientRect().top < innerHeight * 0.95 ? above : below).push(el));
-      if (above.length) reveal(above);
-      below.forEach((el) => io.observe(el));
-    };
-
-    P.observeReveals = arm;
-    arm(document);
-
-    /* Page scripts render asynchronously and some set innerHTML directly
-       rather than going through P.mount, so a `.rv` can appear long after
-       the initial arming. An un-armed `.rv` is stuck at opacity 0 forever —
-       content silently withheld, which is the one thing this system is not
-       allowed to do. Watching the document closes that hole for every call
-       site at once, including ones written later. */
-    if ("MutationObserver" in window) {
-      let queued = null;
-      new MutationObserver(() => {
-        if (queued) return;
-        queued = requestAnimationFrame(() => { queued = null; arm(document); });
-      }).observe(document.body, { childList: true, subtree: true });
-    }
-
-    let scrolled = false, watchdog = null;
-    const armWatchdog = (ms) => {
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => {
-        if (!scrolled) { revealAll(); return; }
-        scrolled = false;
-        armWatchdog(8000);
-      }, ms);
-    };
-    armWatchdog(4000);
-    addEventListener("scroll", () => { scrolled = true; }, { passive: true });
-    setTimeout(revealAll, 30000);
-    addEventListener("beforeprint", revealAll);
+    if (!reduced) document.documentElement.classList.add("motion-on");
   }
   P.observeReveals = P.observeReveals || function () {};
-
-  /* ----------------------------------------------- the tab you are on
-     Pressing the nav entry for the page you are already reading returns
-     to the top of it instead of reloading it. The home page is a very
-     long scroll on a phone, and the alternative is the status bar — the
-     one part of a phone a thumb cannot reach. Only an exact match is
-     intercepted: a link that would change the query still navigates. */
-  function initCurrentTab() {
-    document.addEventListener("click", (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest && e.target.closest('.hdr a[aria-current="page"], .nav a[aria-current="page"]');
-      if (!a || a.target === "_blank") return;
-      let url;
-      try { url = new URL(a.getAttribute("href"), location.href); } catch (err) { return; }
-      if (url.pathname !== location.pathname || url.search !== location.search || url.hash) return;
-      e.preventDefault();
-      const lenis = window.OWCSMotion && window.OWCSMotion.lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: reduced });
-      else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-      const menu = document.querySelector(".nav-toggle[aria-expanded='true']");
-      if (menu) menu.click();
-    });
-  }
 
   /* ------------------------------------------------ rows that scroll
      A segmented control wider than the screen scrolls sideways. It now
@@ -785,7 +679,7 @@
     if (window.MutationObserver) new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
     document.addEventListener("click", (e) => {
       const b = e.target.closest && e.target.closest(".seg button, .seg a");
-      if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduced ? "auto" : "smooth" });
+      if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   }
 
@@ -828,8 +722,8 @@
         '<div class="help__body">' +
           '<div class="help__fresh" id="help-fresh" hidden></div>' +
           '<p class="help__lede">Pro Overwatch (OWCS) results turned into answers: which heroes are winning, what to run on each map, and what to ban. ' +
-          "Every page uses the same time range at the top (14 days by default), and you can change it anywhere: " +
-          "7, 14, 30 or 90 days, or under Custom… the last 24, 48 or 72 hours (counted back from the newest match), 60 days or your own dates.</p>" +
+          "Every page uses the same time range at the top (7 days by default), and you can change it anywhere: " +
+          "7 days, 30 days, since the latest patch, or your own dates.</p>" +
           '<h3 class="help__h">Where to go</h3><ul class="help__pages">' +
           NAV.map((n) => '<li><a href="' + n.href + '"><b>' + esc(n.label) + "</b><span>" + esc(n.note) + "</span></a></li>").join("") +
           "</ul>" +
@@ -927,37 +821,17 @@
       (g ? ' title="' + esc(g[2]) + '"' : "") + ">" + esc(text || (g ? g[1] : key)) + "</button>";
   };
 
-  /* Long pages (the home page is several screens on a phone) get a way
-     back up that does not depend on finding the header. */
-  function buildToTop() {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "to-top";
-    b.setAttribute("aria-label", "Back to top");
-    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
-      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-    document.body.appendChild(b);
-    let shown = false;
-    const sync = () => {
-      const want = window.scrollY > window.innerHeight * 1.5;
-      if (want !== shown) { shown = want; b.classList.toggle("is-on", want); }
-    };
-    window.addEventListener("scroll", sync, { passive: true });
-    b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
-    sync();
-  }
-
   /* ----------------------------------------------------------- boot */
   document.addEventListener("DOMContentLoaded", () => {
     buildHeader();
     buildSearch();
     buildFooter();
-    [buildHelp, buildToTop].forEach((fn) => {
+    [buildHelp].forEach((fn) => {
       try { fn(); } catch (err) { if (window.console) console.warn("[shell] " + fn.name + " skipped:", err); }
     });
     initReveals();
     /* Conveniences: if either throws, the page it decorates still works. */
-    [initCurrentTab, initScrollRows].forEach((fn) => {
+    [initScrollRows].forEach((fn) => {
       try { fn(); } catch (err) { if (window.console) console.warn("[shell] " + fn.name + " skipped:", err); }
     });
     if (window.OWCSMotion) window.OWCSMotion.boot();

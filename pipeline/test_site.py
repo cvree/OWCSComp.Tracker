@@ -16,7 +16,7 @@ What it guards, in order of how much it would hurt to lose:
      detection it corrects; every published claim resolves to an evidence
      file that exists on disk.
   2. THE INFORMATION ARCHITECTURE. Two audiences: a three-entry public
-     nav (Meta · Comps · Tiers · Draft · Teams · Matches) that never asks a fan to submit or review,
+     nav (Meta · Tiers · Teams · Matches · Comps) that never asks a fan to submit or review,
      and the five-entry admin nav on the admin pages only. One page per
      job, no dead links, no orphan pages, no deleted page coming back.
   3. NO DEMO DATA CAN REACH A PAGE. The fixture is a test asset now.
@@ -138,8 +138,8 @@ def test_navigation() -> None:
     if not nav or not admin:
         return
     labels = re.findall(r'label: "([^"]+)"', nav.group(1))
-    check(f"the public nav names the fan's questions, meta and comps first ({labels})",
-          labels == ["Meta", "Comps", "Tiers", "Teams", "Matches"])
+    check(f"the public nav: meta first, comps last, after the matches ({labels})",
+          labels == ["Meta", "Tiers", "Teams", "Matches", "Comps"])
     check("Draft is parked: no public page links to it yet",
           not any("draft.html" in read(f) for f in
                   ["index.html"] + ["assets/js/app/" + j for j in os.listdir(os.path.join(ROOT, "assets/js/app"))
@@ -367,17 +367,21 @@ def test_accessibility_and_motion() -> None:
     check("motion respects reduced-motion AND Save-Data",
           "prefers-reduced-motion" in motion and "saveData" in motion)
     check("every motion layer is crash-isolated", "safely(" in motion)
-    check("inner scroll regions keep native scrolling",
-          "data-lenis-prevent" in motion)
-    check("keyboard focus is scrolled into view under smooth scroll",
-          "focusin" in motion)
+    css = read("assets/css/owcs.css")
+    check("the page scrolls natively, with no scroll effects added",
+          "new window.Lenis" not in motion
+          and not os.path.exists(os.path.join(ROOT, "assets/vendor/lenis.min.js"))
+          and "scroll-progress" not in motion and "is-scrolling" not in css
+          and "scroll-behavior: smooth" not in css)
+    check("an open modal locks the page behind it, without a jump to the top",
+          "html:has(dialog:modal)" in css and "body > :not(dialog)" in css)
     check("the heavy ambience layer is gone (three.js/Vanta removed)",
           "VANTA" not in motion and "three.min.js" not in motion
           and not os.path.exists(os.path.join(ROOT, "assets/vendor/three.min.js")))
 
     shell = read("assets/js/app/shell.js")
-    check("reveals can never permanently withhold content",
-          "revealAll" in shell and "beforeprint" in shell and "watchdog" in shell)
+    check("no reveal-on-scroll: content is never held back",
+          "IntersectionObserver" not in shell and ".rv-in" not in css)
 
 
 #: Every rule allowed to spend the lime accent (--accent, formerly gold).
@@ -505,8 +509,8 @@ def test_design_rules() -> None:
     shell = read("assets/js/app/shell.js")
     check("a row that scrolls sideways says so (edge fade)",
           "data-clip" in shell and '.seg[data-clip="end"]' in css)
-    check("the tab you are on returns to the top instead of reloading",
-          "initCurrentTab" in shell)
+    check("the nav behaves like plain links (no scroll-to-top interception)",
+          "initCurrentTab" not in shell)
     check("the design principles are written down",
           os.path.exists(os.path.join(ROOT, "docs/DESIGN.md")))
 

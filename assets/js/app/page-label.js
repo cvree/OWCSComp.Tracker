@@ -491,7 +491,7 @@
       }
       if ((t.classList.contains("lb-slot") || t.classList.contains("lb-review__card")) && t.dataset.card) {
         const el = document.querySelector('.lb-card[data-card="' + t.dataset.card + '"]');
-        if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus({ preventScroll: true }); }
+        if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); }
       }
     });
     $("label-app").addEventListener("input", (e) => {

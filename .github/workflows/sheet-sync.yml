@@ -61,6 +61,10 @@ on:
         description: "With inventory: how many parsed maps to print per tab"
         type: string
         default: "4"
+      icons:
+        description: "Refresh the sheet's pictures (team logos, heroes, maps) even if the workbook is unchanged"
+        type: boolean
+        default: false
 
 # Every workflow that commits generated data shares ONE group so they
 # serialise (test_release_reproducibility / test_discovery_workflow).
@@ -142,7 +146,17 @@ jobs:
           fi
           # The season schedule (Matches page) is built from the same import.
           python pipeline/schedule_build.py
-          if git status --porcelain -- data/external reports/external assets/data/schedule.v1.js assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/external_sheet | grep -q .; then
+          # The sheet's own pictures become the site's icons (team logos,
+          # heroes, maps, modes, roles). A new import leaves its workbook in
+          # work/gsheet/; an unchanged one is downloaded again only when
+          # asked (the icons input) or when no icons exist yet. A failure
+          # here never blocks the import.
+          if ls work/gsheet/*.xlsx >/dev/null 2>&1; then
+            python pipeline/sheet_sync.py icons || echo "::warning::sheet icons were not refreshed"
+          elif [ "${{ github.event.inputs.icons }}" = "true" ] || ! grep -q "img/sheet/" assets/data/sheet_icons.v1.js 2>/dev/null; then
+            python pipeline/sheet_sync.py icons --download || echo "::warning::sheet icons were not refreshed"
+          fi
+          if git status --porcelain -- assets/img/sheet assets/data/sheet_icons.v1.js data/external reports/external assets/data/schedule.v1.js assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/external_sheet | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -199,7 +213,7 @@ jobs:
           set -euo pipefail
           git config user.name  "owcs-sheet-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
-          PATHS=(data/external reports/external assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/schedule.v1.js)
+          PATHS=(assets/img/sheet assets/data/sheet_icons.v1.js data/external reports/external assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/schedule.v1.js)
           git add -A "${PATHS[@]}"
           if [ -d assets/data/external_sheet ]; then git add -A assets/data/external_sheet; fi
           SHA=$(python -c "import json;print(json.load(open('data/external/gsheet/manifest.json'))['lastGood'][:12])")
@@ -302,7 +316,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout -B "$BR"
           # -A also stages deletions (a tab or detail shard that no longer exists).
-          git add -A data/external reports/external assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/schedule.v1.js
+          git add -A assets/img/sheet assets/data/sheet_icons.v1.js data/external reports/external assets/data/external_sheet.v1.js assets/data/external_summary.v1.js assets/data/external_series.v1.js assets/data/sheet_tiers.v1.js assets/data/schedule.v1.js
           if [ -d assets/data/external_sheet ]; then git add -A assets/data/external_sheet; fi
           SHA=$(python -c "import json;print(json.load(open('data/external/gsheet/manifest.json'))['lastGood'][:12])")
           git commit -m "data: community spreadsheet import (workbook $SHA)"

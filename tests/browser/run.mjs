@@ -287,6 +287,65 @@ scenario("home: the VOD feed filters by team and every Watch link carries a star
   check(/team=t1/.test(t.page.url()), "the filter is in the address bar");
 });
 
+scenario("home: a highlight card opens its whole series; Back, Escape and a shared link all work", async (t) => {
+  await t.go("index.html");
+  const card = t.page.locator("#hm-upsets .hm-play[data-open]").first();
+  check(await card.count(), "a highlight card can be opened");
+  const focus = await card.locator("[data-series]").getAttribute("data-focus");
+  await card.locator("[data-series]").click();
+  await t.page.waitForSelector("dialog.sv[open]");
+  await t.page.waitForTimeout(500);
+  const maps = await t.page.locator(".sv-map").count();
+  check(maps >= 2, "the dialog lists every map of the series (" + maps + ")");
+  eq(await t.page.locator(".sv-map[data-focus]").count(), 1, "the map the card was about is marked");
+  check(focus && (await t.page.locator(".sv-map[data-focus] .sv-side").count()) === 2, "each map shows both line-ups");
+  check(/^#series=/.test(new URL(t.page.url()).hash), "the series is in the address bar");
+  const score = (await t.page.locator(".sv__num").innerText()).replace(/\s/g, "");
+  const last = (await t.page.locator(".sv-map__score").last().innerText()).replace(/\s/g, "");
+  eq(score, last, "the scoreline matches the running score after the last map");
+  await t.shot("series-open");
+  await t.page.goBack();
+  await t.page.waitForTimeout(500);
+  check(!(await t.page.locator("dialog.sv[open]").count()), "Back closes it");
+  await card.locator("[data-series]").click();
+  await t.page.waitForSelector("dialog.sv[open]");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(500);
+  check(!(await t.page.locator("dialog.sv[open]").count()), "Escape closes it");
+  check(!/series=/.test(t.page.url()), "closing clears the address bar");
+  const id = await t.page.evaluate(() => window.OWCS_SHEET_TIERS.matches.find((m) => m && m.bo === 5).id);
+  await t.go("index.html#series=" + id);
+  await t.page.waitForSelector("dialog.sv[open]");
+  check(true, "a shared #series= link opens the series");
+});
+
+scenario("home: a map card opens the whole map in a dialog on the same page; Back, Escape and a shared link work", async (t) => {
+  await t.go("index.html");
+  const page = new URL(t.page.url()).pathname;
+  const banner = t.page.locator("#hm-maps .hm-map__banner").first();
+  const key = await banner.getAttribute("data-map");
+  check(key, "a map card's banner names its map");
+  await banner.click();
+  await t.page.waitForSelector("dialog.mv[open]");
+  eq(new URL(t.page.url()).pathname, page, "clicking the map stays on the page");
+  eq(new URL(t.page.url()).hash, "#map=" + encodeURIComponent(key), "the open map is in the address bar");
+  check((await t.page.locator("dialog.mv .mv-comp").count()) >= 1, "the dialog lists the comps run on the map");
+  check((await t.page.locator("dialog.mv .mv-game").count()) >= 1, "and every game played on it");
+  await t.shot("map-open");
+  await t.page.goBack();
+  await t.page.waitForTimeout(400);
+  check(!(await t.page.locator("dialog.mv[open]").count()), "Back closes it");
+  await banner.click();
+  await t.page.waitForSelector("dialog.mv[open]");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(400);
+  check(!(await t.page.locator("dialog.mv[open]").count()), "Escape closes it");
+  check(!/map=/.test(t.page.url()), "closing clears the address bar");
+  await t.go("index.html#map=" + encodeURIComponent(key));
+  await t.page.waitForSelector("dialog.mv[open]");
+  check(true, "a shared #map= link opens the map");
+});
+
 /* ================================================================ COMPS */
 scenario("comps: filtering by map narrows the book, a comp opens, reset restores it", async (t) => {
   await t.go("stats.html");
@@ -850,6 +909,33 @@ scenario("world finals: the day before, the match centre leads Matches with the 
     check(marks === 2 && logos.length + monos === 2 && logos.every(Boolean),
       "each side shows its own logo file, or its initials where the tracker has no accurate logo (" + logos.length + " logos, " + monos + " initials)");
     await t.shot("finals-next-up");
+  });
+
+/* 9:40 PM Pacific on Dec 3: Dallas Fuel vs TSM (8:20 PM) has no result in
+   the data yet, but Twisted Minds vs Spacestation (9:35 PM) is on stage.
+   The later series is the live one; the earlier is no longer marked live. */
+scenario("world finals: the series on stage now is the one featured, and it swaps in without a reload",
+  { clock: "2026-12-04T05:33:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const hero = t.page.locator(".wf-hero");
+    await hero.waitFor();
+    const ids = await t.page.evaluate(() => {
+      const S = window.OWCS_SCHEDULE, wf = (x) => x.event === "international/world-finals";
+      const at = (iso) => S.matches.find((x) => wf(x) && x.startsAt === iso);
+      return { early: at("2026-12-04T12:20:00+08:00"), late: at("2026-12-04T13:35:00+08:00") };
+    });
+    check(ids.early && ids.late && ids.early.state !== "done" && ids.late.state !== "done", "both Dec 4 (Guangzhou) series are unplayed in the data");
+    /* 9:33 PM: only the 8:20 PM series has started, so it is the live one. */
+    eq(await hero.getAttribute("data-hero-match"), ids.early.id, "before 9:35 PM the 8:20 PM series is featured");
+    check(/live now/i.test(await hero.innerText()), "and marked live now");
+    /* The clock reaches 9:40 PM: the page swaps the hero by itself. */
+    await t.page.clock.setFixedTime(new Date("2026-12-04T05:40:00Z"));
+    await t.page.waitForFunction((id) => (document.querySelector(".wf-hero") || {}).dataset.heroMatch === id, ids.late.id, { timeout: 5000 });
+    check(/live now/i.test(await t.page.locator(".wf-hero").innerText()), "the 9:35 PM series is featured as live now, with no reload");
+    eq(await t.page.locator("#wf-" + ids.early.id + ".is-live").count(), 0, "the 8:20 PM series is no longer marked live");
+    eq(await t.page.locator("#wf-" + ids.late.id + ".is-live").count(), 1, "the 9:35 PM series card is marked live");
+    eq(await t.page.locator(".wf-list .wf-m.is-live").count(), 1, "one series is live at a time");
+    await t.shot("finals-live-swap");
   });
 
 scenario("world finals: a pick and a follow survive a reload; an unrated team gets no odds",
