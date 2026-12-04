@@ -1,5 +1,15 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-04, later) — plain scrolling, nothing added
+
+The owner asked for a normal scrolling site with no scroll effects. Removed: the hover pause while
+scrolling (`html.is-scrolling`), the scroll-progress hairline, reveal-on-scroll (`.rv` rise-in; the
+class is now inert and `P.observeReveals` a no-op), the back-to-top button, the nav's "same tab
+scrolls to top" interception, smooth anchor/`scrollIntoView`/carousel scrolling, CSS
+`scroll-behavior: smooth`, and the map reel's custom wheel handling. `motion.js` now only holds
+`countUp`. Kept: modals still lock the page behind them (`html:has(dialog:modal)` etc.) and the
+dialog positioning fix from the entry below.
+
 ## UPDATE (2026-12-04) — native scrolling, modals lock the page, more map cards
 
 **Scrolling felt laggy and juddery.** Two causes, measured with a Chromium trace while wheel-scrolling
