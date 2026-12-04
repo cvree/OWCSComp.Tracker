@@ -367,10 +367,14 @@ def test_accessibility_and_motion() -> None:
     check("motion respects reduced-motion AND Save-Data",
           "prefers-reduced-motion" in motion and "saveData" in motion)
     check("every motion layer is crash-isolated", "safely(" in motion)
-    check("inner scroll regions keep native scrolling",
-          "data-lenis-prevent" in motion)
-    check("keyboard focus is scrolled into view under smooth scroll",
-          "focusin" in motion)
+    css = read("assets/css/owcs.css")
+    check("the page scrolls natively (no JS scroll engine to stutter)",
+          "new window.Lenis" not in motion
+          and not os.path.exists(os.path.join(ROOT, "assets/vendor/lenis.min.js")))
+    check("hovers are paused while the page scrolls",
+          "is-scrolling" in motion and "html.is-scrolling" in css)
+    check("an open modal locks the page behind it, without a jump to the top",
+          "html:has(dialog:modal)" in css and "body > :not(dialog)" in css)
     check("the heavy ambience layer is gone (three.js/Vanta removed)",
           "VANTA" not in motion and "three.min.js" not in motion
           and not os.path.exists(os.path.join(ROOT, "assets/vendor/three.min.js")))

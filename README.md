@@ -756,7 +756,6 @@ owcs-comp-tracker/
 │   ├── vendor/                  # vendored OSS builds — no CDN, no build step
 │   │                            #   fuse.basic.min.js  fuzzy search
 │   │                            #   panzoom.min.js     evidence zoom/pan
-│   │                            #   lenis.min.js       smooth scroll
 │   └── data/
 │       ├── public_data.v1.js    # PRODUCTION export (real Nepal data)
 │       ├── discovered.v1.js     # what the unattended scan found (self-fill)

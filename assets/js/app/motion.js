@@ -3,10 +3,10 @@
    A deliberately small motion engine.
 
    What survived the redesign, and why:
-     flow      Lenis smooth scroll — the single biggest feel improvement
-               on a long page, and the one effect users notice by its
-               absence. ONE instance on ONE rAF loop, so there is never a
-               second loop fighting it.
+     flow      Native scrolling (compositor-threaded, wheel-smoothed by
+               the browser) with gliding in-page anchors, and pointer
+               events paused while the page moves so hovers never repaint
+               mid-scroll. Lenis was removed: see initFlow.
      reveals   Content rises in once as it enters view. Orientation, not
                decoration — and it can NEVER withhold content (see below).
      progress  A 2px hairline showing position on long pages.
@@ -43,6 +43,7 @@
     (navigator.connection && navigator.connection.saveData === true);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
 
+  /* lenis stays null: callers still check it before using it. */
   const M = (window.OWCSMotion = { reduced: reduced, booted: false, lenis: null });
 
   function safely(name, fn) {
@@ -52,70 +53,46 @@
     }
   }
 
-  /* ---------------------------------------------------- flow (Lenis) */
+  /* ------------------------------------------------------------ flow
+     The browser scrolls. Lenis used to: it moved the page from a
+     main-thread rAF loop, so every busy frame (a re-render, an image
+     decoding, a hover repaint) became a visible stutter, its easing added
+     lag between the wheel and the page, and a dialog's "no scroll" could
+     not hold because it scrolled the page with scrollTo(). Native
+     scrolling runs on the compositor and every current browser already
+     smooths wheel input, so the page simply scrolls.
+
+     In-page anchors glide (html's scroll-padding-top keeps them clear of
+     the sticky header). */
   function initFlow() {
-    if (reduced || typeof window.Lenis !== "function" || M.lenis) return;
-    const lenis = new window.Lenis({
-      lerp: 0.13,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.4,
-      smoothWheel: true,
-      syncTouch: false,        // native touch scrolling already feels best
-    });
-    M.lenis = lenis;
-
-    /* Anything that scrolls inside itself keeps native wheel behaviour —
-       a console, a review queue, a hero picker. Smooth-scrolling those
-       from the page scroller is what makes inner regions feel broken. */
-    $$(".console, .rw__queue, .picker__grid, .table-wrap, [data-scroll-region]")
-      .forEach((el) => el.setAttribute("data-lenis-prevent", ""));
-
-    /* One rAF loop, owned here. (It used to ride GSAP's ticker so that
-       ScrollTrigger could follow it — but no page ever created a trigger,
-       so ScrollTrigger only re-measured the whole page on load and on every
-       scroll frame, and GSAP and ScrollTrigger were 115 KB loaded on every
-       page for nothing. Both are gone; the scroll feels exactly the same.) */
-    const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-
-    /* In-page anchors go through Lenis, offset by whatever sticky chrome
-       this page actually has, measured at click time. */
-    const stickyOffset = () => {
-      let h = 0;
-      $$(".hdr").forEach((el) => {
-        if (getComputedStyle(el).position !== "sticky") return;
-        h += el.getBoundingClientRect().height;
-      });
-      return (h || 56) + 16;
-    };
     document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a || a.getAttribute("href") === "#") return;
-      const target = document.getElementById(a.getAttribute("href").slice(1));
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (err) { return; }
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -stickyOffset() });
-      history.replaceState(null, "", a.getAttribute("href"));
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      history.replaceState(history.state, "", a.getAttribute("href"));
     });
+  }
 
-    /* A keyboard focus that lands off-screen must scroll into view: Lenis
-       owns the scroller, so the browser's own scroll-into-view is bypassed
-       and a tabbed-to control would otherwise be focused but invisible.
-
-       `:focus-visible` is the discriminator, and it is load-bearing. A
-       PROGRAMMATIC `.focus({preventScroll:true})` — which is how a screen
-       that re-renders puts the cursor back where the operator left it —
-       does not match it, so this no longer yanks the page somewhere the
-       caller explicitly asked it not to go. Without the guard, the review
-       workspace jumped a thousand pixels after every decision. */
-    document.addEventListener("focusin", (e) => {
-      const el = e.target;
-      if (!el || !el.getBoundingClientRect) return;
-      try { if (!el.matches(":focus-visible")) return; } catch (err) { return; }
-      const r = el.getBoundingClientRect();
-      if (r.top >= stickyOffset() && r.bottom <= window.innerHeight) return;
-      lenis.scrollTo(el, { offset: -stickyOffset() - 24, immediate: true });
-    });
+  /* ------------------------------------------------------ scrolling
+     While the page is moving, the content under a resting pointer would
+     change :hover on every frame: card lifts, glows and tooltips, each
+     one a repaint of the page in the middle of a scroll. That was most of
+     the jank. html.is-scrolling turns pointer events off on the page body
+     until the wheel has been still for a moment (owcs.css). */
+  function initScrollState() {
+    const root = document.documentElement;
+    let timer = 0, on = false;
+    const settle = () => { timer = 0; on = false; root.classList.remove("is-scrolling"); };
+    addEventListener("scroll", () => {
+      if (!on) { on = true; root.classList.add("is-scrolling"); }
+      clearTimeout(timer);
+      timer = setTimeout(settle, 140);
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------- progress */
@@ -130,7 +107,7 @@
     const update = () => {
       ticking = false;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = max > 0 ? ((window.scrollY / max) * 100).toFixed(2) + "%" : "0";
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0) + ")";
     };
     addEventListener("scroll", () => {
       if (ticking) return;
@@ -166,6 +143,7 @@
     if (M.booted) return;
     M.booted = true;
     safely("flow", initFlow);
+    safely("scrolling", initScrollState);
     safely("progress", initProgress);
     safely("counts", () => $$("[data-count-to]").forEach(M.countUp));
   };

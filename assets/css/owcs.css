@@ -187,9 +187,26 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--s-5));
 }
-/* Lenis owns scrolling when it is running; without it the browser does. */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+/* The browser owns scrolling (app/motion.js). The gutter is reserved so
+   the page never shifts sideways when a dialog locks it below.
+   The sideways-overflow guard lives on html, NOT body: with it on body,
+   locking html below stopped body's overflow reaching the viewport, the
+   page's scroller changed, and the page jumped to the top behind the
+   dialog. */
+html { scrollbar-gutter: stable; overflow-x: hidden; }
+
+/* Anything modal locks the page behind it: the series dialog, search,
+   the lightbox, the map reel. Wheel, touch and keys reach only the
+   dialog, which scrolls inside itself. html only: overflow on body would
+   make body a scroller and unstick the sticky header. */
+html:has(dialog:modal), html.palette-open, html.lightbox-open, html.mrv-open {
+  overflow: hidden; overscroll-behavior: none;
+}
+
+/* While the page is moving, nothing under a resting pointer may change
+   its :hover state: each change repainted the page mid-scroll. Off again
+   140 ms after the last scroll event (app/motion.js). */
+html.is-scrolling body > :not(dialog):not(.hdr) { pointer-events: none; }
 
 body {
   margin: 0;
@@ -200,7 +217,6 @@ body {
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
 /* On body, not :root: the token block stays the one :root declaration.
@@ -222,7 +238,10 @@ body::before {
     radial-gradient(1200px 640px at 50% -22%, rgba(199, 231, 112, .05), transparent 62%),
     linear-gradient(180deg, var(--bg-deep), var(--bg) 24%);
 }
-body > * { position: relative; z-index: 1; }
+body > :not(dialog) { position: relative; z-index: 1; }
+/* A modal dialog stays fixed to the viewport. `body > *` used to make it
+   relative, which the top layer turns into absolute at the top of the
+   document, so opening one scrolled the page up to it. */
 
 /* Display type is a broadcast tool. Page titles and section heads are set
    the way an on-air graphic sets a name: heavy condensed capitals. Only
@@ -1528,7 +1547,6 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 /* Panzoom drives the element's own transform; nothing here may animate it
    or the pan lags a frame behind the pointer. */
 .lightbox__stage img { transition: none !important; }
-html.lightbox-open, html.lightbox-open body { overflow: hidden; }
 
 .icon-btn {
   display: inline-grid; place-items: center; min-width: 28px; height: 28px;
@@ -2235,7 +2253,6 @@ a.arc-cell:hover, a.arc-cell:focus-visible { outline: 2px solid var(--tx); }
   font: 400 11.5px/1.6 var(--f-body); color: var(--tx-3); margin: 0;
 }
 .palette__empty { padding: var(--s-5); text-align: center; color: var(--tx-3); font-size: 13.5px; }
-html.palette-open, html.palette-open body { overflow: hidden; }
 
 /* ------------------------------------------------------------------ *
    21. Reveals — orientation only, and never able to withhold content
@@ -2252,7 +2269,8 @@ html.motion-on .rv-in { opacity: 1; transform: none; transition: opacity .45s cu
 #atmosphere canvas { display: block; width: 100% !important; height: 100% !important; }
 
 .scroll-progress {
-  position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 90;
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 90;
+  transform: scaleX(0); transform-origin: 0 50%; will-change: transform;
   background: var(--bar);
   pointer-events: none;
 }
@@ -3011,7 +3029,6 @@ table.tbl.tbl--fit { min-width: 0; }
    Series dialog (app/seriesview.js): grows out of the clicked card
    via View Transitions; otherwise it fades up.
  * ---------------------------------------------------------------- */
-html:has(dialog.sv[open]) { overflow: hidden; }
 .sv { padding: 0; border: 0; background: none; color: var(--tx); max-width: none; max-height: none;
   width: 100%; height: 100%; display: none; place-items: center; overflow: hidden; }
 .sv[open] { display: grid; }
@@ -4359,7 +4376,6 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mr-card__meta .mr-here + .mr-num { margin-left: 0; }
 
 /* ------------------------------------------------ the vertical view */
-html.mrv-open, html.mrv-open body { overflow: hidden; }
 .mrv {
   position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
   background: rgba(6, 7, 10, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);

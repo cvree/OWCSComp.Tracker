@@ -1,5 +1,28 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-04) — native scrolling, modals lock the page, more map cards
+
+**Scrolling felt laggy and juddery.** Two causes, measured with a Chromium trace while wheel-scrolling
+the home page: (1) Lenis moved the page from a main-thread rAF loop, so any busy frame stuttered and its
+easing lagged the wheel; (2) with the pointer resting on content, `:hover` flipped on every card passing
+under it, which repainted the whole document on ~every frame (311 paints in one gesture). Lenis is gone
+(`assets/vendor/lenis.min.js` and every `<script>` for it); `motion.js` keeps `OWCSMotion.lenis = null`
+so old callers fall back to native scrolling, glides in-page anchors with `scrollIntoView`, and sets
+`html.is-scrolling` while the page moves, which turns pointer events off on the page body (`owcs.css`).
+The progress hairline animates `transform` rather than `width`. Dropped-frame time per gesture fell
+from ~620 ms to ~70–150 ms, paints from 311 to ~75.
+
+**The series dialog let the page scroll behind it, and opened over the top of the page.** Lenis
+scrolled with `scrollTo()`, which `overflow: hidden` does not stop. Separately, `body > * { position:
+relative }` matched the `<dialog>`; the top layer turns that into absolute at the top of the document,
+so `showModal()` focused it there and the page scrolled to 0. Now `body > :not(dialog)`, the sideways
+overflow guard lives on `html` (on body it switched the viewport's scroller when html was locked), and
+one rule locks the page for any modal: `html:has(dialog:modal)`, `.palette-open`, `.lightbox-open`,
+`.mrv-open`.
+
+**Home map cards.** Instead of a fixed 8, the default shows the most-played maps covering 97% of the
+window's games, at least 12, rounded up to fill the row (7 days: all 10; 30 days: 16 of 20).
+
 ## UPDATE (2026-11-17) — map catalog complete: 33 maps, every one with a mode
 
 **Symptom.** Neon Junction (Season 3, Jun 2026) sat in `game_maps` as mode `Unknown`, so its 93

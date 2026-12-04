@@ -31,7 +31,20 @@
   const ROLE_ICON = { Tank: "⛨", Damage: "✦", Support: "✚" };
 
   const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", mapQ: "", mode: "", allMaps: false, allBans: false };
-  const MAPS_SHOWN = 8, BANS_SHOWN = 5;
+  const BANS_SHOWN = 5;
+  /* How many map cards show before "Show all": almost every map played.
+     The maps (most played first) that cover 97% of the window's games,
+     at least 12, rounded up to fill the last row of two. Only the long
+     tail — a map or two played once — waits behind the button. */
+  const MAPS_MIN = 12, MAPS_COVER = 0.97;
+  function mapsShown(list) {
+    const total = list.reduce((s, B) => s + (B.maps || 0), 0);
+    let n = 0, sum = 0;
+    while (n < list.length && sum < total * MAPS_COVER) sum += list[n++].maps || 0;
+    n = Math.max(n, Math.min(MAPS_MIN, list.length));
+    if (n % 2 && n < list.length) n += 1;
+    return n;
+  }
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
@@ -234,7 +247,8 @@
     const shown = cur.maps.filter((B) => (!state.mode || B.mode === state.mode) &&
       (!q || fold(U.mapName(B.map)).indexOf(q) >= 0 || fold(B.mode).indexOf(q) >= 0));
     const filtered = q || state.mode;
-    const list = filtered || state.allMaps ? shown : shown.slice(0, MAPS_SHOWN);
+    const cut = mapsShown(shown);
+    const list = filtered || state.allMaps ? shown : shown.slice(0, cut);
     const cards = list.map((B) => {
       let top = topComp(cur, B.map);
       let note = "";
@@ -275,9 +289,9 @@
         (bans ? '<div class="hm-map__row"><span class="hm-map__k">Banned most</span><span class="hm-mbans">' + bans + "</span></div>" : "") +
         "</div></article>";
     });
-    const more = !filtered && shown.length > MAPS_SHOWN
+    const more = !filtered && shown.length > cut
       ? '<button type="button" class="btn btn--ghost more-btn" data-more-maps aria-expanded="' + state.allMaps + '">' +
-        (state.allMaps ? "Show the " + MAPS_SHOWN + " most-played maps only" : "Show all " + shown.length + " maps") + "</button>" : "";
+        (state.allMaps ? "Show the " + cut + " most-played maps only" : "Show all " + shown.length + " maps (" + (shown.length - cut) + " more)") + "</button>" : "";
     P.mount("hm-maps", cards.length ? '<div class="hm-mapgrid">' + cards.join("") + "</div>" + more
       : cur.maps.length ? P.empty("◇", "No map matches \u201c" + (state.mapQ || state.mode) + "\u201d", "Clear the search to see every map.")
       : P.empty("◇", "No maps in this window", "Pick a longer window."));

@@ -260,9 +260,9 @@ def main() -> None:
               and "assets/js/app/shell.js" in h)
         check(f"{p}: skip link, lang attr, one h1",
               "skip-link" in h and '<html lang="en">' in h and h.count("<h1") == 1)
-        check(f"{p}: no framework, no CDN, vendored motion only",
+        check(f"{p}: no framework, no CDN, native scrolling + motion.js",
               "react" not in h.lower()
-              and "assets/vendor/lenis.min.js" in h
+              and "lenis" not in h
               and "assets/js/app/motion.js" in h
               and "cdn." not in h.replace("fonts.gstatic", ""))
     for page, script in [("guide.html", "page-guide.js"),
