@@ -1,6 +1,6 @@
 {
  "_readme": "Written by pipeline/liquipedia_schedule.py from Liquipedia (CC BY-SA 3.0). Do not hand-edit; put corrections in config/schedule.json `matches`.",
- "fetchedAt": "2026-12-03T16:32:31+00:00",
+ "fetchedAt": "2026-12-04T13:32:15+00:00",
  "matches": [
   {
    "bestOf": 3,
@@ -15721,7 +15721,7 @@
   },
   {
    "bestOf": null,
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "event": "international/world-finals",
    "finished": false,
    "key": "R6M1",
@@ -15732,7 +15732,7 @@
    "scoreA": null,
    "scoreB": null,
    "section": "Results",
-   "startsAt": "2026-12-05T14:00:00+08:00",
+   "startsAt": "2026-12-06T14:00:00+08:00",
    "streams": [
     {
      "kind": "twitch",
@@ -15758,8 +15758,8 @@
    "order": 12,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 1",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 2,
+   "scoreB": 0,
    "section": "Results",
    "startsAt": "2026-12-04T12:20:00+08:00",
    "streams": [
@@ -15787,8 +15787,8 @@
    "order": 13,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 1",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 1,
+   "scoreB": 2,
    "section": "Results",
    "startsAt": "2026-12-04T13:35:00+08:00",
    "streams": [
@@ -15816,10 +15816,10 @@
    "order": 14,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 1",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 2,
+   "scoreB": 0,
    "section": "Results",
-   "startsAt": "2026-12-04T16:05:00+08:00",
+   "startsAt": "2026-12-04T16:55:00+08:00",
    "streams": [
     {
      "kind": "twitch",
@@ -15845,10 +15845,10 @@
    "order": 15,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 1",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 2,
+   "scoreB": 1,
    "section": "Results",
-   "startsAt": "2026-12-04T14:50:00+08:00",
+   "startsAt": "2026-12-04T15:15:00+08:00",
    "streams": [
     {
      "kind": "twitch",
@@ -15874,10 +15874,10 @@
    "order": 16,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 2",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 3,
+   "scoreB": 1,
    "section": "Results",
-   "startsAt": "2026-12-04T17:30:00+08:00",
+   "startsAt": "2026-12-04T18:20:00+08:00",
    "streams": [
     {
      "kind": "twitch",
@@ -15888,8 +15888,8 @@
      "url": "https://www.youtube.com/ow_esports"
     }
    ],
-   "teamA": null,
-   "teamB": null,
+   "teamA": "Dallas Fuel",
+   "teamB": "Spacestation Gaming",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Lower Quarterfinals"
   },
@@ -15903,10 +15903,10 @@
    "order": 17,
    "page": "Overwatch Champions Series/2026/World Finals",
    "round": "Lower Round 2",
-   "scoreA": null,
-   "scoreB": null,
+   "scoreA": 1,
+   "scoreB": 2,
    "section": "Results",
-   "startsAt": "2026-12-04T19:05:00+08:00",
+   "startsAt": "2026-12-04T20:10:00+08:00",
    "streams": [
     {
      "kind": "twitch",
@@ -15917,8 +15917,8 @@
      "url": "https://www.youtube.com/ow_esports"
     }
    ],
-   "teamA": null,
-   "teamB": null,
+   "teamA": "Team Peps",
+   "teamB": "Team Liquid",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Lower Quarterfinals"
   },
@@ -15947,7 +15947,7 @@
     }
    ],
    "teamA": null,
-   "teamB": null,
+   "teamB": "Dallas Fuel",
    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/World_Finals",
    "winTo": "Lower Semifinals"
   },
@@ -16318,7 +16318,7 @@
   {
    "event": "international/world-finals",
    "matches": 22,
-   "revid": 1157616,
+   "revid": 1157733,
    "title": "Overwatch Champions Series/2026/World Finals"
   }
  ],
