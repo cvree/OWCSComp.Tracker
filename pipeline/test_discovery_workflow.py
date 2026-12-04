@@ -428,6 +428,12 @@ class TestDiscoveryPublishesTheNewestData(unittest.TestCase):
         self.assertNotIn("-X theirs", pub)
         self.assertNotIn("--force", pub)
 
+    def test_a_token_without_write_access_says_so(self):
+        """A read-only BOT_PAT is refused with a 403; retrying it as if it
+        were a conflict hid the real cause on 4 Dec."""
+        pub = self.text[self.text.index("PUBLISH STRAIGHT TO MAIN"):]
+        self.assertIn("BOT_PAT cannot write to this repository", pub)
+
     def test_bot_pat_is_the_only_credential_for_push_and_pr_creation(self):
         """The checkout token and the PR step's GH_TOKEN must both be
         BOT_PAT, with no fallback to the default GITHUB_TOKEN — a

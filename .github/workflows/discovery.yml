@@ -441,7 +441,13 @@ jobs:
           # loudly and the next hourly run regenerates from the new main.
           pushed=false
           for attempt in 1 2 3; do
-            if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}" 2> push.err; then pushed=true; break; fi
+            cat push.err >&2
+            if grep -qE "Permission to .* denied|error: 403|returned error: 403" push.err; then
+              echo "::error::BOT_PAT cannot write to this repository. Edit the token (GitHub > Settings > Developer settings > Fine-grained tokens): Repository access = Only select repositories > this repo, Permissions > Contents = Read and write. Nothing was published."
+              echo "published=false" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
             echo "Push rejected (attempt $attempt) — rebasing onto the latest ${GITHUB_REF_NAME}."
             if ! git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
               git rebase --abort || true
