@@ -1,181 +1,181 @@
 {
  "format": "gsheet-raw.v2",
- "importedAt": "2026-12-03T16:30:58+00:00",
+ "importedAt": "2026-12-04T16:24:47+00:00",
  "package": {
-  "bytes": 56972359,
+  "bytes": 56990327,
   "largestMembers": [
    {
-    "bytes": 4048863,
+    "bytes": 4048914,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047590,
+    "bytes": 4047612,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995328,
+    "bytes": 3995318,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 3488064,
+    "bytes": 3487399,
     "path": "xl/drawings/drawing8.xml"
    },
    {
-    "bytes": 3400509,
+    "bytes": 3401491,
     "path": "xl/drawings/drawing7.xml"
    },
    {
-    "bytes": 3228189,
+    "bytes": 3229168,
     "path": "xl/drawings/drawing6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867691,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2790000,
+    "bytes": 2790088,
     "path": "xl/worksheets/sheet9.xml"
    }
   ],
   "mediaBytes": 49091054,
   "mediaFiles": 236,
   "members": 412,
-  "uncompressedBytes": 147562827,
+  "uncompressedBytes": 147947394,
   "worksheetXml": [
    {
-    "bytes": 4048863,
+    "bytes": 4048914,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047590,
+    "bytes": 4047612,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995328,
+    "bytes": 3995318,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867691,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2790000,
+    "bytes": 2790088,
     "path": "xl/worksheets/sheet9.xml"
    },
    {
-    "bytes": 2764810,
+    "bytes": 2764455,
     "path": "xl/worksheets/sheet10.xml"
    },
    {
-    "bytes": 2509957,
+    "bytes": 2509992,
     "path": "xl/worksheets/sheet5.xml"
    },
    {
-    "bytes": 2483456,
+    "bytes": 2483510,
     "path": "xl/worksheets/sheet3.xml"
    },
    {
-    "bytes": 2471220,
+    "bytes": 2471245,
     "path": "xl/worksheets/sheet4.xml"
    },
    {
-    "bytes": 2173156,
+    "bytes": 2173166,
     "path": "xl/worksheets/sheet24.xml"
    },
    {
-    "bytes": 2116941,
+    "bytes": 2132103,
     "path": "xl/worksheets/sheet25.xml"
    },
    {
-    "bytes": 1651507,
+    "bytes": 1651408,
     "path": "xl/worksheets/sheet14.xml"
    },
    {
-    "bytes": 1648437,
+    "bytes": 1648448,
     "path": "xl/worksheets/sheet17.xml"
    },
    {
-    "bytes": 1648154,
+    "bytes": 1648168,
     "path": "xl/worksheets/sheet16.xml"
    },
    {
-    "bytes": 1632263,
+    "bytes": 1632278,
     "path": "xl/worksheets/sheet15.xml"
    },
    {
-    "bytes": 1630337,
+    "bytes": 1630340,
     "path": "xl/worksheets/sheet13.xml"
    },
    {
-    "bytes": 1626018,
+    "bytes": 1625936,
     "path": "xl/worksheets/sheet12.xml"
    },
    {
-    "bytes": 1537394,
+    "bytes": 1537405,
     "path": "xl/worksheets/sheet22.xml"
    },
    {
-    "bytes": 1493899,
+    "bytes": 1493913,
     "path": "xl/worksheets/sheet19.xml"
    },
    {
-    "bytes": 1477501,
+    "bytes": 1477521,
     "path": "xl/worksheets/sheet18.xml"
    },
    {
-    "bytes": 1467696,
+    "bytes": 1467708,
     "path": "xl/worksheets/sheet20.xml"
    },
    {
-    "bytes": 1393804,
+    "bytes": 1393823,
     "path": "xl/worksheets/sheet21.xml"
    },
    {
-    "bytes": 1077660,
+    "bytes": 1077676,
     "path": "xl/worksheets/sheet23.xml"
    },
    {
-    "bytes": 851379,
+    "bytes": 851330,
     "path": "xl/worksheets/sheet2.xml"
    },
    {
-    "bytes": 721916,
+    "bytes": 721871,
     "path": "xl/worksheets/sheet40.xml"
    },
    {
-    "bytes": 502478,
+    "bytes": 502480,
     "path": "xl/worksheets/sheet39.xml"
    },
    {
-    "bytes": 178890,
+    "bytes": 178886,
     "path": "xl/worksheets/sheet38.xml"
    },
    {
-    "bytes": 168114,
+    "bytes": 168164,
     "path": "xl/worksheets/sheet27.xml"
    },
    {
-    "bytes": 154088,
+    "bytes": 154134,
     "path": "xl/worksheets/sheet29.xml"
    },
    {
-    "bytes": 134771,
+    "bytes": 134811,
     "path": "xl/worksheets/sheet28.xml"
    },
    {
-    "bytes": 108099,
+    "bytes": 108210,
     "path": "xl/worksheets/sheet30.xml"
    },
    {
-    "bytes": 95919,
+    "bytes": 96019,
     "path": "xl/worksheets/sheet32.xml"
    },
    {
-    "bytes": 92889,
+    "bytes": 92987,
     "path": "xl/worksheets/sheet31.xml"
    },
    {
-    "bytes": 81283,
+    "bytes": 81322,
     "path": "xl/worksheets/sheet33.xml"
    },
    {
@@ -183,15 +183,15 @@
     "path": "xl/worksheets/sheet34.xml"
    },
    {
-    "bytes": 63157,
+    "bytes": 63216,
     "path": "xl/worksheets/sheet42.xml"
    },
    {
-    "bytes": 27060,
+    "bytes": 27107,
     "path": "xl/worksheets/sheet35.xml"
    },
    {
-    "bytes": 25304,
+    "bytes": 25300,
     "path": "xl/worksheets/sheet41.xml"
    },
    {
@@ -199,13 +199,13 @@
     "path": "xl/worksheets/sheet1.xml"
    },
    {
-    "bytes": 15838,
+    "bytes": 15893,
     "path": "xl/worksheets/sheet36.xml"
    }
   ]
  },
  "parserVersion": "gsheet-parser-2",
- "sha256": "841d2f4180a87fb2537b58386e4e822990fe6ac2383fa8ab786ac3f31da26307",
+ "sha256": "490a108a3cb0ae2c93d0cc138c20833b8d1f93dd0d19569cbc0ade3bf92052f8",
  "sheets": [
   {
    "bytes": 1630,
@@ -271,48 +271,48 @@
    "state": "visible"
   },
   {
-   "bytes": 98560,
+   "bytes": 98549,
    "file": "sheets/007-korea-stage-3.json.gz",
    "index": 7,
    "name": "Korea - Stage 3",
    "rows": 717,
-   "sha256": "df91e6af259d61432925a56da6f3a82f5620857499ac51fe8ffb0ecb4f6cc6c5",
+   "sha256": "df49b45faa2d070dc68d214eabc5630dd53816780eaa6e464cb88ca35997812f",
    "state": "visible"
   },
   {
-   "bytes": 66708,
+   "bytes": 66696,
    "file": "sheets/008-china-stage-1.json.gz",
    "index": 8,
    "name": "China - Stage 1",
    "rows": 505,
-   "sha256": "d01659c86497cd935739f7046cc63b0c1b49dc4b9b981fffc39207e05700067e",
+   "sha256": "ee35ae98e7f11e896922b3d62ad2ce1e3f85d8ebf7a231228b8c92d3143bfb1b",
    "state": "visible"
   },
   {
-   "bytes": 64394,
+   "bytes": 64383,
    "file": "sheets/009-china-stage-2.json.gz",
    "index": 9,
    "name": "China - Stage 2",
    "rows": 504,
-   "sha256": "8ebec8f1db11e26020f2de4cc8804ba735e78f43dd3fdc3282161f7190b13cc9",
+   "sha256": "6d75af2fd11b04316782178e40bdf39c239e8725023a6e773f2b0b100137785f",
    "state": "visible"
   },
   {
-   "bytes": 69632,
+   "bytes": 69629,
    "file": "sheets/010-china-stage-3.json.gz",
    "index": 10,
    "name": "China - Stage 3",
    "rows": 504,
-   "sha256": "5973352d9ba54868e92643da0304875280b5b4dff906fd20c0514aa4a8d9510f",
+   "sha256": "95fe560dff64b08a65f35377756fe460883c31d446427474a11c7570e225856f",
    "state": "visible"
   },
   {
-   "bytes": 39769,
+   "bytes": 39759,
    "file": "sheets/011-emea-stage-1.json.gz",
    "index": 11,
    "name": "EMEA - Stage 1",
    "rows": 294,
-   "sha256": "a941b7d56b6467fdc5d99d5840dd65b2f2ff2d52b75b026a9c37206ec78b9193",
+   "sha256": "165e62c09870692f2899423eaf4129768418d5d84ba5e7488576c59563fa2fde",
    "state": "visible"
   },
   {
@@ -370,12 +370,12 @@
    "state": "visible"
   },
   {
-   "bytes": 37427,
+   "bytes": 37395,
    "file": "sheets/018-pacific-stage-2.json.gz",
    "index": 18,
    "name": "Pacific - Stage 2",
    "rows": 268,
-   "sha256": "0685f6b46b8cb3895aabb74dbbc9aaae3f3ef22864cd1a104b4d561626a4bdeb",
+   "sha256": "94fc8beeb514d7443b3890f4a7c02703851c7cf21b8d0b4f8d1ce63eda797dd6",
    "state": "visible"
   },
   {
@@ -424,12 +424,12 @@
    "state": "visible"
   },
   {
-   "bytes": 18550,
+   "bytes": 27357,
    "file": "sheets/024-world-finals-guangzhou.json.gz",
    "index": 24,
    "name": "World Finals Guangzhou",
-   "rows": 132,
-   "sha256": "21506d91e51815b066577045a86a7a86b3a5245e0670f682c619dc2446684689",
+   "rows": 210,
+   "sha256": "98cf69fac4da8b73417639ca9c9141e5e2745d8c4a8f3b79b50f3e6905e6c4ec",
    "state": "visible"
   },
   {
@@ -460,12 +460,12 @@
    "state": "visible"
   },
   {
-   "bytes": 6634,
+   "bytes": 6635,
    "file": "sheets/028-stage-3-hero-bans.json.gz",
    "index": 28,
    "name": "Stage 3 Hero Bans",
    "rows": 90,
-   "sha256": "f2cd3acec2798f42adcbc2e018593692574ae7dc6478ba5c3a0d4374a2b19182",
+   "sha256": "759ccb5988733e8e72548dc3d70d5a444ad8d130833d473ef0f4672e946a93ea",
    "state": "visible"
   },
   {
@@ -532,12 +532,12 @@
    "state": "visible"
   },
   {
-   "bytes": 957,
+   "bytes": 981,
    "file": "sheets/036-stage-3-lan-maps.json.gz",
    "index": 36,
    "name": "Stage 3 LAN Maps",
    "rows": 18,
-   "sha256": "9675db8b48b1575bc8b9b87d6ef37d678ba4788abf91233e49725bad31224b1a",
+   "sha256": "b4b93b61c27f1b4179daaf6f3fc625595234f12af884e722b4a000678a0b2b34",
    "state": "visible"
   },
   {
@@ -573,7 +573,7 @@
    "index": 40,
    "name": "Self-Check",
    "rows": 26,
-   "sha256": "8052f638a1c114b4c78660147a9dd04193ed3356b6b4d40d686673b5e4eb2991",
+   "sha256": "e176c4270432f4cd0991b3a265ed0b03a70be3f59c722a089d3e53438c29613b",
    "state": "visible"
   },
   {

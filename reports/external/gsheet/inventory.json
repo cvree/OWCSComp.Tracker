@@ -1,14 +1,14 @@
 {
  "aliasesVersion": 3,
  "counts": {
-  "appearances": 38270,
-  "bans": 4585,
-  "compositions": 8879,
+  "appearances": 38638,
+  "bans": 4623,
+  "compositions": 8954,
   "duplicateConflicts": 0,
   "duplicates": 0,
   "ignoredRows": 0,
-  "maps": 2329,
-  "matches": 638,
+  "maps": 2348,
+  "matches": 644,
   "tournaments": 11,
   "unmappedValues": 443
  },
@@ -100,7 +100,7 @@
  ],
  "layoutVersion": 2,
  "matchCards": {
-  "blocks": 639,
+  "blocks": 645,
   "failed": 0,
   "forfeited": 1,
   "heroIndexConflicts": [],
@@ -108,187 +108,187 @@
   "heroPictures": 54,
   "incomplete": 0,
   "pictureSuggestions": [],
-  "played": 638,
+  "played": 644,
   "rolePictures": 6,
   "scheduled": 0,
   "year": 2026,
   "yearCell": "Landing Page!B1"
  },
  "package": {
-  "bytes": 56972359,
+  "bytes": 56990327,
   "largestMembers": [
    {
-    "bytes": 4048863,
+    "bytes": 4048914,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047590,
+    "bytes": 4047612,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995328,
+    "bytes": 3995318,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 3488064,
+    "bytes": 3487399,
     "path": "xl/drawings/drawing8.xml"
    },
    {
-    "bytes": 3400509,
+    "bytes": 3401491,
     "path": "xl/drawings/drawing7.xml"
    },
    {
-    "bytes": 3228189,
+    "bytes": 3229168,
     "path": "xl/drawings/drawing6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867691,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2790000,
+    "bytes": 2790088,
     "path": "xl/worksheets/sheet9.xml"
    }
   ],
   "mediaBytes": 49091054,
   "mediaFiles": 236,
   "members": 412,
-  "uncompressedBytes": 147562827,
+  "uncompressedBytes": 147947394,
   "worksheetXml": [
    {
-    "bytes": 4048863,
+    "bytes": 4048914,
     "path": "xl/worksheets/sheet8.xml"
    },
    {
-    "bytes": 4047590,
+    "bytes": 4047612,
     "path": "xl/worksheets/sheet7.xml"
    },
    {
-    "bytes": 3995328,
+    "bytes": 3995318,
     "path": "xl/worksheets/sheet6.xml"
    },
    {
-    "bytes": 2867662,
+    "bytes": 2867691,
     "path": "xl/worksheets/sheet11.xml"
    },
    {
-    "bytes": 2790000,
+    "bytes": 2790088,
     "path": "xl/worksheets/sheet9.xml"
    },
    {
-    "bytes": 2764810,
+    "bytes": 2764455,
     "path": "xl/worksheets/sheet10.xml"
    },
    {
-    "bytes": 2509957,
+    "bytes": 2509992,
     "path": "xl/worksheets/sheet5.xml"
    },
    {
-    "bytes": 2483456,
+    "bytes": 2483510,
     "path": "xl/worksheets/sheet3.xml"
    },
    {
-    "bytes": 2471220,
+    "bytes": 2471245,
     "path": "xl/worksheets/sheet4.xml"
    },
    {
-    "bytes": 2173156,
+    "bytes": 2173166,
     "path": "xl/worksheets/sheet24.xml"
    },
    {
-    "bytes": 2116941,
+    "bytes": 2132103,
     "path": "xl/worksheets/sheet25.xml"
    },
    {
-    "bytes": 1651507,
+    "bytes": 1651408,
     "path": "xl/worksheets/sheet14.xml"
    },
    {
-    "bytes": 1648437,
+    "bytes": 1648448,
     "path": "xl/worksheets/sheet17.xml"
    },
    {
-    "bytes": 1648154,
+    "bytes": 1648168,
     "path": "xl/worksheets/sheet16.xml"
    },
    {
-    "bytes": 1632263,
+    "bytes": 1632278,
     "path": "xl/worksheets/sheet15.xml"
    },
    {
-    "bytes": 1630337,
+    "bytes": 1630340,
     "path": "xl/worksheets/sheet13.xml"
    },
    {
-    "bytes": 1626018,
+    "bytes": 1625936,
     "path": "xl/worksheets/sheet12.xml"
    },
    {
-    "bytes": 1537394,
+    "bytes": 1537405,
     "path": "xl/worksheets/sheet22.xml"
    },
    {
-    "bytes": 1493899,
+    "bytes": 1493913,
     "path": "xl/worksheets/sheet19.xml"
    },
    {
-    "bytes": 1477501,
+    "bytes": 1477521,
     "path": "xl/worksheets/sheet18.xml"
    },
    {
-    "bytes": 1467696,
+    "bytes": 1467708,
     "path": "xl/worksheets/sheet20.xml"
    },
    {
-    "bytes": 1393804,
+    "bytes": 1393823,
     "path": "xl/worksheets/sheet21.xml"
    },
    {
-    "bytes": 1077660,
+    "bytes": 1077676,
     "path": "xl/worksheets/sheet23.xml"
    },
    {
-    "bytes": 851379,
+    "bytes": 851330,
     "path": "xl/worksheets/sheet2.xml"
    },
    {
-    "bytes": 721916,
+    "bytes": 721871,
     "path": "xl/worksheets/sheet40.xml"
    },
    {
-    "bytes": 502478,
+    "bytes": 502480,
     "path": "xl/worksheets/sheet39.xml"
    },
    {
-    "bytes": 178890,
+    "bytes": 178886,
     "path": "xl/worksheets/sheet38.xml"
    },
    {
-    "bytes": 168114,
+    "bytes": 168164,
     "path": "xl/worksheets/sheet27.xml"
    },
    {
-    "bytes": 154088,
+    "bytes": 154134,
     "path": "xl/worksheets/sheet29.xml"
    },
    {
-    "bytes": 134771,
+    "bytes": 134811,
     "path": "xl/worksheets/sheet28.xml"
    },
    {
-    "bytes": 108099,
+    "bytes": 108210,
     "path": "xl/worksheets/sheet30.xml"
    },
    {
-    "bytes": 95919,
+    "bytes": 96019,
     "path": "xl/worksheets/sheet32.xml"
    },
    {
-    "bytes": 92889,
+    "bytes": 92987,
     "path": "xl/worksheets/sheet31.xml"
    },
    {
-    "bytes": 81283,
+    "bytes": 81322,
     "path": "xl/worksheets/sheet33.xml"
    },
    {
@@ -296,15 +296,15 @@
     "path": "xl/worksheets/sheet34.xml"
    },
    {
-    "bytes": 63157,
+    "bytes": 63216,
     "path": "xl/worksheets/sheet42.xml"
    },
    {
-    "bytes": 27060,
+    "bytes": 27107,
     "path": "xl/worksheets/sheet35.xml"
    },
    {
-    "bytes": 25304,
+    "bytes": 25300,
     "path": "xl/worksheets/sheet41.xml"
    },
    {
@@ -312,7 +312,7 @@
     "path": "xl/worksheets/sheet1.xml"
    },
    {
-    "bytes": 15838,
+    "bytes": 15893,
     "path": "xl/worksheets/sheet36.xml"
    }
   ]
@@ -717,14 +717,14 @@
    {
     "agree": true,
     "parsed": {
-     "maps": 23,
-     "matches": 8
+     "maps": 42,
+     "matches": 14
     },
     "region": "WF",
     "row": 26,
     "sheet": {
-     "maps": 23,
-     "matches": 8
+     "maps": 42,
+     "matches": 14
     },
     "stage": "Stage 3",
     "tabs": [
@@ -735,7 +735,7 @@
   "tab": "Self-Check",
   "unpaired": 0
  },
- "sourceRowCount": 10164,
+ "sourceRowCount": 10242,
  "tabCount": 42,
  "tabs": [
   {
@@ -968,7 +968,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 6539,
+   "images": 6536,
    "index": 7,
    "mappedColumns": [],
    "name": "Korea - Stage 3",
@@ -1000,7 +1000,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 4238,
+   "images": 4236,
    "index": 8,
    "mappedColumns": [],
    "name": "China - Stage 1",
@@ -1032,7 +1032,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 4174,
+   "images": 4172,
    "index": 9,
    "mappedColumns": [],
    "name": "China - Stage 2",
@@ -1064,7 +1064,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 4556,
+   "images": 4555,
    "index": 10,
    "mappedColumns": [],
    "name": "China - Stage 3",
@@ -1096,7 +1096,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 2464,
+   "images": 2462,
    "index": 11,
    "mappedColumns": [],
    "name": "EMEA - Stage 1",
@@ -1320,7 +1320,7 @@
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 2424,
+   "images": 2420,
    "index": 18,
    "mappedColumns": [],
    "name": "Pacific - Stage 2",
@@ -1500,33 +1500,33 @@
   },
   {
    "cards": {
-    "blocks": 8,
+    "blocks": 14,
     "failed": 0,
     "forfeited": 0,
     "incomplete": 0,
-    "played": 8,
+    "played": 14,
     "scheduled": 0
    },
    "columns": 96,
-   "dataRows": 8,
+   "dataRows": 14,
    "headerRow": null,
    "ignoredCount": 0,
    "ignoredRows": [],
-   "images": 774,
+   "images": 1458,
    "index": 24,
    "mappedColumns": [],
    "name": "World Finals Guangzhou",
    "parsed": {
-    "appearances": 390,
-    "bans": 46,
-    "compositions": 90,
+    "appearances": 758,
+    "bans": 84,
+    "compositions": 165,
     "duplicates": 0,
-    "maps": 23,
-    "matches": 8
+    "maps": 42,
+    "matches": 14
    },
    "purpose": "match_cards",
    "purposeLabel": "Match cards — one fixed-size card per series, heroes shown as pictures",
-   "rows": 132,
+   "rows": 210,
    "state": "visible",
    "unmappedColumns": []
   },
@@ -2127,6 +2127,17 @@
     ]
    },
    {
+    "count": 162,
+    "raw": "Lengsa",
+    "refs": [
+     "Pre-Season Bootcamp!AB103",
+     "Pre-Season Bootcamp!AS103",
+     "Pre-Season Bootcamp!BJ103",
+     "China - Stage 1!AB29",
+     "China - Stage 1!AS29"
+    ]
+   },
+   {
     "count": 160,
     "raw": "DONGHAK",
     "refs": [
@@ -2138,18 +2149,7 @@
     ]
    },
    {
-    "count": 160,
-    "raw": "Lengsa",
-    "refs": [
-     "Pre-Season Bootcamp!AB103",
-     "Pre-Season Bootcamp!AS103",
-     "Pre-Season Bootcamp!BJ103",
-     "China - Stage 1!AB29",
-     "China - Stage 1!AS29"
-    ]
-   },
-   {
-    "count": 157,
+    "count": 159,
     "raw": "Ezhan",
     "refs": [
      "China - Stage 1!O29",
@@ -2157,6 +2157,17 @@
      "China - Stage 1!AW29",
      "China - Stage 1!R181",
      "China - Stage 1!AI181"
+    ]
+   },
+   {
+    "count": 159,
+    "raw": "Recall",
+    "refs": [
+     "China - Stage 1!Y29",
+     "China - Stage 1!AP29",
+     "China - Stage 1!BG29",
+     "China - Stage 1!Y181",
+     "China - Stage 1!AP181"
     ]
    },
    {
@@ -2194,17 +2205,6 @@
    },
    {
     "count": 157,
-    "raw": "Recall",
-    "refs": [
-     "China - Stage 1!Y29",
-     "China - Stage 1!AP29",
-     "China - Stage 1!BG29",
-     "China - Stage 1!Y181",
-     "China - Stage 1!AP181"
-    ]
-   },
-   {
-    "count": 157,
     "raw": "Shy",
     "refs": [
      "Pre-Season Bootcamp!O133",
@@ -2215,7 +2215,7 @@
     ]
    },
    {
-    "count": 140,
+    "count": 143,
     "raw": "KSG",
     "refs": [
      "Pre-Season Bootcamp!V29",
@@ -2226,7 +2226,7 @@
     ]
    },
    {
-    "count": 140,
+    "count": 143,
     "raw": "Nico",
     "refs": [
      "Pre-Season Bootcamp!O29",
@@ -2237,7 +2237,7 @@
     ]
    },
    {
-    "count": 140,
+    "count": 143,
     "raw": "Qloud",
     "refs": [
      "Pre-Season Bootcamp!AB29",
@@ -2248,7 +2248,7 @@
     ]
    },
    {
-    "count": 140,
+    "count": 143,
     "raw": "TOPDRAGON",
     "refs": [
      "Pre-Season Bootcamp!R29",
@@ -2259,7 +2259,7 @@
     ]
    },
    {
-    "count": 139,
+    "count": 142,
     "raw": "Sley",
     "refs": [
      "Pre-Season Bootcamp!Y29",
@@ -2303,6 +2303,17 @@
     ]
    },
    {
+    "count": 129,
+    "raw": "UltraViolet",
+    "refs": [
+     "North America - Stage 1!AB29",
+     "North America - Stage 1!AS29",
+     "North America - Stage 1!BJ29",
+     "North America - Stage 1!AB81",
+     "North America - Stage 1!AS81"
+    ]
+   },
+   {
     "count": 128,
     "raw": "Checkmate",
     "refs": [
@@ -2336,6 +2347,61 @@
     ]
    },
    {
+    "count": 125,
+    "raw": "Cjay",
+    "refs": [
+     "Pre-Season Bootcamp!Y55",
+     "Pre-Season Bootcamp!AS55",
+     "Pre-Season Bootcamp!BJ55",
+     "Pre-Season Bootcamp!CA55",
+     "North America - Stage 1!AB3"
+    ]
+   },
+   {
+    "count": 125,
+    "raw": "Kellan",
+    "refs": [
+     "Pre-Season Bootcamp!V55",
+     "Pre-Season Bootcamp!AM55",
+     "Pre-Season Bootcamp!BD55",
+     "Pre-Season Bootcamp!BU55",
+     "North America - Stage 1!V3"
+    ]
+   },
+   {
+    "count": 125,
+    "raw": "Kronik",
+    "refs": [
+     "Pre-Season Bootcamp!O55",
+     "Pre-Season Bootcamp!AF55",
+     "Pre-Season Bootcamp!AW55",
+     "Pre-Season Bootcamp!BN55",
+     "North America - Stage 1!O3"
+    ]
+   },
+   {
+    "count": 125,
+    "raw": "Lukemino",
+    "refs": [
+     "Pre-Season Bootcamp!AB55",
+     "Pre-Season Bootcamp!AP55",
+     "Pre-Season Bootcamp!BG55",
+     "Pre-Season Bootcamp!BX55",
+     "North America - Stage 1!Y3"
+    ]
+   },
+   {
+    "count": 125,
+    "raw": "Seonjun",
+    "refs": [
+     "Pre-Season Bootcamp!R55",
+     "Pre-Season Bootcamp!AI55",
+     "Pre-Season Bootcamp!AZ55",
+     "Pre-Season Bootcamp!BQ55",
+     "North America - Stage 1!R3"
+    ]
+   },
+   {
     "count": 123,
     "raw": "Kaneki",
     "refs": [
@@ -2348,72 +2414,61 @@
    },
    {
     "count": 121,
-    "raw": "UltraViolet",
+    "raw": "Admiral",
     "refs": [
-     "North America - Stage 1!AB29",
-     "North America - Stage 1!AS29",
-     "North America - Stage 1!BJ29",
-     "North America - Stage 1!AB81",
-     "North America - Stage 1!AS81"
+     "North America - Stage 1!Y29",
+     "North America - Stage 1!AP29",
+     "North America - Stage 1!BG29",
+     "North America - Stage 1!Y81",
+     "North America - Stage 1!AP81"
+    ]
+   },
+   {
+    "count": 121,
+    "raw": "Lethal",
+    "refs": [
+     "North America - Stage 1!O29",
+     "North America - Stage 1!AF29",
+     "North America - Stage 1!AW29",
+     "North America - Stage 1!R81",
+     "North America - Stage 1!AI81"
+    ]
+   },
+   {
+    "count": 121,
+    "raw": "Sugarfree",
+    "refs": [
+     "North America - Stage 1!R29",
+     "North America - Stage 1!AI29",
+     "North America - Stage 1!AZ29",
+     "North America - Stage 1!O81",
+     "North America - Stage 1!AF81"
+    ]
+   },
+   {
+    "count": 121,
+    "raw": "TR33",
+    "refs": [
+     "Pre-Season Bootcamp!R185",
+     "Pre-Season Bootcamp!AI185",
+     "Pre-Season Bootcamp!AZ185",
+     "Pre-Season Bootcamp!BQ185",
+     "Pre-Season Bootcamp!R259"
+    ]
+   },
+   {
+    "count": 121,
+    "raw": "Zeruhh",
+    "refs": [
+     "Pre-Season Bootcamp!O185",
+     "Pre-Season Bootcamp!AF185",
+     "Pre-Season Bootcamp!AW185",
+     "Pre-Season Bootcamp!BN185",
+     "Pre-Season Bootcamp!O259"
     ]
    },
    {
     "count": 119,
-    "raw": "Cjay",
-    "refs": [
-     "Pre-Season Bootcamp!Y55",
-     "Pre-Season Bootcamp!AS55",
-     "Pre-Season Bootcamp!BJ55",
-     "Pre-Season Bootcamp!CA55",
-     "North America - Stage 1!AB3"
-    ]
-   },
-   {
-    "count": 119,
-    "raw": "Kellan",
-    "refs": [
-     "Pre-Season Bootcamp!V55",
-     "Pre-Season Bootcamp!AM55",
-     "Pre-Season Bootcamp!BD55",
-     "Pre-Season Bootcamp!BU55",
-     "North America - Stage 1!V3"
-    ]
-   },
-   {
-    "count": 119,
-    "raw": "Kronik",
-    "refs": [
-     "Pre-Season Bootcamp!O55",
-     "Pre-Season Bootcamp!AF55",
-     "Pre-Season Bootcamp!AW55",
-     "Pre-Season Bootcamp!BN55",
-     "North America - Stage 1!O3"
-    ]
-   },
-   {
-    "count": 119,
-    "raw": "Lukemino",
-    "refs": [
-     "Pre-Season Bootcamp!AB55",
-     "Pre-Season Bootcamp!AP55",
-     "Pre-Season Bootcamp!BG55",
-     "Pre-Season Bootcamp!BX55",
-     "North America - Stage 1!Y3"
-    ]
-   },
-   {
-    "count": 119,
-    "raw": "Seonjun",
-    "refs": [
-     "Pre-Season Bootcamp!R55",
-     "Pre-Season Bootcamp!AI55",
-     "Pre-Season Bootcamp!AZ55",
-     "Pre-Season Bootcamp!BQ55",
-     "North America - Stage 1!R3"
-    ]
-   },
-   {
-    "count": 117,
     "raw": "Alphari",
     "refs": [
      "China - Stage 1!R29",
@@ -2421,6 +2476,17 @@
      "China - Stage 1!AZ29",
      "China - Stage 1!O181",
      "China - Stage 1!AF181"
+    ]
+   },
+   {
+    "count": 119,
+    "raw": "Hawk",
+    "refs": [
+     "North America - Stage 1!V29",
+     "North America - Stage 1!AM29",
+     "North America - Stage 1!BD29",
+     "North America - Stage 1!V81",
+     "North America - Stage 1!AM81"
     ]
    },
    {
@@ -2545,69 +2611,25 @@
     ]
    },
    {
-    "count": 114,
-    "raw": "Admiral",
-    "refs": [
-     "North America - Stage 1!Y29",
-     "North America - Stage 1!AP29",
-     "North America - Stage 1!BG29",
-     "North America - Stage 1!Y81",
-     "North America - Stage 1!AP81"
-    ]
-   },
-   {
-    "count": 114,
-    "raw": "Lethal",
-    "refs": [
-     "North America - Stage 1!O29",
-     "North America - Stage 1!AF29",
-     "North America - Stage 1!AW29",
-     "North America - Stage 1!R81",
-     "North America - Stage 1!AI81"
-    ]
-   },
-   {
-    "count": 114,
-    "raw": "Sugarfree",
-    "refs": [
-     "North America - Stage 1!R29",
-     "North America - Stage 1!AI29",
-     "North America - Stage 1!AZ29",
-     "North America - Stage 1!O81",
-     "North America - Stage 1!AF81"
-    ]
-   },
-   {
     "count": 113,
-    "raw": "TR33",
+    "raw": "ATTACK",
     "refs": [
-     "Pre-Season Bootcamp!R185",
-     "Pre-Season Bootcamp!AI185",
-     "Pre-Season Bootcamp!AZ185",
-     "Pre-Season Bootcamp!BQ185",
-     "Pre-Season Bootcamp!R259"
+     "Korea - Stage 1!V77",
+     "Korea - Stage 1!AM77",
+     "Korea - Stage 1!BD77",
+     "Korea - Stage 1!BU77",
+     "Korea - Stage 1!CL77"
     ]
    },
    {
-    "count": 113,
-    "raw": "Zeruhh",
+    "count": 110,
+    "raw": "JaeWoo",
     "refs": [
-     "Pre-Season Bootcamp!O185",
-     "Pre-Season Bootcamp!AF185",
-     "Pre-Season Bootcamp!AW185",
-     "Pre-Season Bootcamp!BN185",
-     "Pre-Season Bootcamp!O259"
-    ]
-   },
-   {
-    "count": 112,
-    "raw": "Hawk",
-    "refs": [
-     "North America - Stage 1!V29",
-     "North America - Stage 1!AM29",
-     "North America - Stage 1!BD29",
-     "North America - Stage 1!V81",
-     "North America - Stage 1!AM81"
+     "Pre-Season Bootcamp!O159",
+     "Pre-Season Bootcamp!AF159",
+     "Pre-Season Bootcamp!AW159",
+     "Pre-Season Bootcamp!O237",
+     "Pre-Season Bootcamp!AF237"
     ]
    },
    {
@@ -2655,17 +2677,6 @@
     ]
    },
    {
-    "count": 107,
-    "raw": "JaeWoo",
-    "refs": [
-     "Pre-Season Bootcamp!O159",
-     "Pre-Season Bootcamp!AF159",
-     "Pre-Season Bootcamp!AW159",
-     "Pre-Season Bootcamp!O237",
-     "Pre-Season Bootcamp!AF237"
-    ]
-   },
-   {
     "count": 106,
     "raw": "HEISER",
     "refs": [
@@ -2674,17 +2685,6 @@
      "Korea - Stage 1!BD55",
      "Korea - Stage 1!BU55",
      "Korea - Stage 1!CL55"
-    ]
-   },
-   {
-    "count": 105,
-    "raw": "ATTACK",
-    "refs": [
-     "Korea - Stage 1!V77",
-     "Korea - Stage 1!AM77",
-     "Korea - Stage 1!BD77",
-     "Korea - Stage 1!BU77",
-     "Korea - Stage 1!CL77"
     ]
    },
    {
@@ -2975,6 +2975,17 @@
    },
    {
     "count": 88,
+    "raw": "Kivis",
+    "refs": [
+     "Pre-Season Bootcamp!Y103",
+     "Pre-Season Bootcamp!AP103",
+     "Pre-Season Bootcamp!BG103",
+     "Korea - Stage 1!AB55",
+     "Korea - Stage 1!AS55"
+    ]
+   },
+   {
+    "count": 88,
     "raw": "umi",
     "refs": [
      "Japan - Stage 1!AP81",
@@ -3096,13 +3107,13 @@
    },
    {
     "count": 80,
-    "raw": "Kivis",
+    "raw": "Mag",
     "refs": [
-     "Pre-Season Bootcamp!Y103",
-     "Pre-Season Bootcamp!AP103",
-     "Pre-Season Bootcamp!BG103",
-     "Korea - Stage 1!AB55",
-     "Korea - Stage 1!AS55"
+     "China - Stage 1!BD181",
+     "China - Stage 1!AM471",
+     "China - Stage 1!BD471",
+     "China - Stage 1!BU471",
+     "China - Stage 1!V653"
     ]
    },
    {
@@ -3114,17 +3125,6 @@
      "Pre-Season Bootcamp!AW103",
      "Japan - Stage 2!R3",
      "Japan - Stage 2!AI3"
-    ]
-   },
-   {
-    "count": 78,
-    "raw": "Mag",
-    "refs": [
-     "China - Stage 1!BD181",
-     "China - Stage 1!AM471",
-     "China - Stage 1!BD471",
-     "China - Stage 1!BU471",
-     "China - Stage 1!V653"
     ]
    },
    {
@@ -3184,6 +3184,17 @@
    },
    {
     "count": 75,
+    "raw": "FDGod",
+    "refs": [
+     "Pre-Season Bootcamp!Y25",
+     "Pre-Season Bootcamp!AP25",
+     "Pre-Season Bootcamp!BG25",
+     "Pre-Season Bootcamp!BX25",
+     "Pre-Season Bootcamp!CO25"
+    ]
+   },
+   {
+    "count": 75,
     "raw": "SOMEONE",
     "refs": [
      "Pre-Season Bootcamp!CL233",
@@ -3191,6 +3202,39 @@
      "Korea - Stage 1!AM497",
      "Korea - Stage 1!BD497",
      "Korea - Stage 1!V627"
+    ]
+   },
+   {
+    "count": 75,
+    "raw": "Xerion",
+    "refs": [
+     "Pre-Season Bootcamp!AB25",
+     "Pre-Season Bootcamp!AS25",
+     "Pre-Season Bootcamp!BJ25",
+     "Pre-Season Bootcamp!CA25",
+     "Pre-Season Bootcamp!CR25"
+    ]
+   },
+   {
+    "count": 74,
+    "raw": "crispy",
+    "refs": [
+     "EMEA - Stage 1!AB103",
+     "EMEA - Stage 1!AS103",
+     "EMEA - Stage 1!BJ103",
+     "EMEA - Stage 1!AB181",
+     "EMEA - Stage 1!AS181"
+    ]
+   },
+   {
+    "count": 74,
+    "raw": "Khenail",
+    "refs": [
+     "EMEA - Stage 1!Y103",
+     "EMEA - Stage 1!AP103",
+     "EMEA - Stage 1!BG103",
+     "EMEA - Stage 1!Y181",
+     "EMEA - Stage 1!AP181"
     ]
    },
    {
@@ -3239,17 +3283,6 @@
    },
    {
     "count": 72,
-    "raw": "crispy",
-    "refs": [
-     "EMEA - Stage 1!AB103",
-     "EMEA - Stage 1!AS103",
-     "EMEA - Stage 1!BJ103",
-     "EMEA - Stage 1!AB181",
-     "EMEA - Stage 1!AS181"
-    ]
-   },
-   {
-    "count": 72,
     "raw": "Diya",
     "refs": [
      "China - Stage 1!AB3",
@@ -3268,17 +3301,6 @@
      "EMEA - Stage 2!BJ3",
      "EMEA - Stage 2!AB129",
      "EMEA - Stage 2!AS129"
-    ]
-   },
-   {
-    "count": 72,
-    "raw": "Khenail",
-    "refs": [
-     "EMEA - Stage 1!Y103",
-     "EMEA - Stage 1!AP103",
-     "EMEA - Stage 1!BG103",
-     "EMEA - Stage 1!Y181",
-     "EMEA - Stage 1!AP181"
     ]
    },
    {
@@ -3316,17 +3338,6 @@
    },
    {
     "count": 68,
-    "raw": "FDGod",
-    "refs": [
-     "Pre-Season Bootcamp!Y25",
-     "Pre-Season Bootcamp!AP25",
-     "Pre-Season Bootcamp!BG25",
-     "Pre-Season Bootcamp!BX25",
-     "Pre-Season Bootcamp!CO25"
-    ]
-   },
-   {
-    "count": 68,
     "raw": "K4ne",
     "refs": [
      "Korea - Stage 2!O81",
@@ -3334,17 +3345,6 @@
      "Korea - Stage 2!AW81",
      "Korea - Stage 2!O233",
      "Korea - Stage 2!AF233"
-    ]
-   },
-   {
-    "count": 68,
-    "raw": "Xerion",
-    "refs": [
-     "Pre-Season Bootcamp!AB25",
-     "Pre-Season Bootcamp!AS25",
-     "Pre-Season Bootcamp!BJ25",
-     "Pre-Season Bootcamp!CA25",
-     "Pre-Season Bootcamp!CR25"
     ]
    },
    {
@@ -3513,6 +3513,17 @@
     ]
    },
    {
+    "count": 61,
+    "raw": "Zorrow",
+    "refs": [
+     "Pre-Season Bootcamp!O25",
+     "Pre-Season Bootcamp!AF25",
+     "Pre-Season Bootcamp!AW25",
+     "Pre-Season Bootcamp!BN25",
+     "Pre-Season Bootcamp!CE25"
+    ]
+   },
+   {
     "count": 60,
     "raw": "Yot1y",
     "refs": [
@@ -3554,17 +3565,6 @@
      "Pre-Season Bootcamp!BG3",
      "Pre-Season Bootcamp!BX3",
      "Pre-Season Bootcamp!CO3"
-    ]
-   },
-   {
-    "count": 59,
-    "raw": "Zorrow",
-    "refs": [
-     "Pre-Season Bootcamp!O25",
-     "Pre-Season Bootcamp!AF25",
-     "Pre-Season Bootcamp!AW25",
-     "Pre-Season Bootcamp!BN25",
-     "Pre-Season Bootcamp!CE25"
     ]
    },
    {
@@ -3668,6 +3668,17 @@
    },
    {
     "count": 53,
+    "raw": "GoldenPants",
+    "refs": [
+     "EMEA - Stage 2!V77",
+     "EMEA - Stage 2!AM77",
+     "EMEA - Stage 2!BD77",
+     "EMEA - Stage 2!BU77",
+     "EMEA - Stage 2!CL77"
+    ]
+   },
+   {
+    "count": 53,
     "raw": "Unkn0w",
     "refs": [
      "China - Stage 1!Y25",
@@ -3730,17 +3741,6 @@
      "Korea - Stage 1!AZ81",
      "Korea - Stage 1!R181",
      "Korea - Stage 1!AI181"
-    ]
-   },
-   {
-    "count": 51,
-    "raw": "GoldenPants",
-    "refs": [
-     "EMEA - Stage 2!V77",
-     "EMEA - Stage 2!AM77",
-     "EMEA - Stage 2!BD77",
-     "EMEA - Stage 2!BU77",
-     "EMEA - Stage 2!CL77"
     ]
    },
    {
@@ -3921,6 +3921,17 @@
    },
    {
     "count": 47,
+    "raw": "Rav",
+    "refs": [
+     "EMEA - Stage 3!O25",
+     "EMEA - Stage 3!AI25",
+     "EMEA - Stage 3!AZ25",
+     "EMEA - Stage 3!BQ25",
+     "EMEA - Stage 3!R129"
+    ]
+   },
+   {
+    "count": 47,
     "raw": "Victoria",
     "refs": [
      "China - Stage 3!R25",
@@ -3928,6 +3939,17 @@
      "China - Stage 3!AZ25",
      "China - Stage 3!BQ25",
      "China - Stage 3!CH25"
+    ]
+   },
+   {
+    "count": 47,
+    "raw": "Xzodyal",
+    "refs": [
+     "EMEA - Stage 3!R25",
+     "EMEA - Stage 3!AF25",
+     "EMEA - Stage 3!AW25",
+     "EMEA - Stage 3!BN25",
+     "EMEA - Stage 3!O129"
     ]
    },
    {
@@ -3950,6 +3972,17 @@
      "China - Stage 1!AW25",
      "China - Stage 1!BN25",
      "China - Stage 1!CE25"
+    ]
+   },
+   {
+    "count": 46,
+    "raw": "Willys",
+    "refs": [
+     "Pre-Season Bootcamp!V25",
+     "Pre-Season Bootcamp!AM25",
+     "Pre-Season Bootcamp!BD25",
+     "Pre-Season Bootcamp!BU25",
+     "Pre-Season Bootcamp!CL25"
     ]
    },
    {
@@ -4063,17 +4096,6 @@
     ]
    },
    {
-    "count": 41,
-    "raw": "Willys",
-    "refs": [
-     "Pre-Season Bootcamp!V25",
-     "Pre-Season Bootcamp!AM25",
-     "Pre-Season Bootcamp!BD25",
-     "Pre-Season Bootcamp!BU25",
-     "Pre-Season Bootcamp!CL25"
-    ]
-   },
-   {
     "count": 40,
     "raw": "Lep",
     "refs": [
@@ -4082,28 +4104,6 @@
      "Pre-Season Bootcamp!BJ3",
      "Pre-Season Bootcamp!CA3",
      "Pre-Season Bootcamp!CR3"
-    ]
-   },
-   {
-    "count": 40,
-    "raw": "Rav",
-    "refs": [
-     "EMEA - Stage 3!O25",
-     "EMEA - Stage 3!AI25",
-     "EMEA - Stage 3!AZ25",
-     "EMEA - Stage 3!BQ25",
-     "EMEA - Stage 3!R129"
-    ]
-   },
-   {
-    "count": 40,
-    "raw": "Xzodyal",
-    "refs": [
-     "EMEA - Stage 3!R25",
-     "EMEA - Stage 3!AF25",
-     "EMEA - Stage 3!AW25",
-     "EMEA - Stage 3!BN25",
-     "EMEA - Stage 3!O129"
     ]
    },
    {
@@ -4383,6 +4383,17 @@
    },
    {
     "count": 33,
+    "raw": "alvicate",
+    "refs": [
+     "EMEA - Stage 3!O81",
+     "EMEA - Stage 3!AF81",
+     "EMEA - Stage 3!AW81",
+     "EMEA - Stage 3!R181",
+     "EMEA - Stage 3!AI181"
+    ]
+   },
+   {
+    "count": 33,
     "raw": "D4IJIN",
     "refs": [
      "Japan - Stage 1!AB103",
@@ -4489,17 +4500,6 @@
      "North America - Stage 1!BJ77",
      "North America - Stage 1!CA77",
      "North America - Stage 1!CR77"
-    ]
-   },
-   {
-    "count": 31,
-    "raw": "alvicate",
-    "refs": [
-     "EMEA - Stage 3!O81",
-     "EMEA - Stage 3!AF81",
-     "EMEA - Stage 3!AW81",
-     "EMEA - Stage 3!R181",
-     "EMEA - Stage 3!AI181"
     ]
    },
    {
@@ -4713,6 +4713,17 @@
    },
    {
     "count": 28,
+    "raw": "KroxZ",
+    "refs": [
+     "EMEA - Stage 3!AM25",
+     "EMEA - Stage 3!BD25",
+     "EMEA - Stage 3!V129",
+     "EMEA - Stage 3!AM129",
+     "EMEA - Stage 3!BD129"
+    ]
+   },
+   {
+    "count": 28,
     "raw": "Lumi",
     "refs": [
      "Pacific - Stage 1!V77",
@@ -4775,17 +4786,6 @@
      "Pacific - Stage 3!AW25",
      "Pacific - Stage 3!BN25",
      "Pacific - Stage 3!CE25"
-    ]
-   },
-   {
-    "count": 26,
-    "raw": "KroxZ",
-    "refs": [
-     "EMEA - Stage 3!AM25",
-     "EMEA - Stage 3!BD25",
-     "EMEA - Stage 3!V129",
-     "EMEA - Stage 3!AM129",
-     "EMEA - Stage 3!BD129"
     ]
    },
    {
@@ -6062,7 +6062,7 @@
   ],
   "team": [
    {
-    "count": 42,
+    "count": 43,
     "raw": "All Gamers",
     "refs": [
      "Pre-Season Bootcamp!J85",
@@ -6677,10 +6677,11 @@
     ]
    },
    {
-    "count": 1,
+    "count": 2,
     "raw": "TSM",
     "refs": [
-     "World Finals Guangzhou!J59"
+     "World Finals Guangzhou!J59",
+     "World Finals Guangzhou!J215"
     ]
    }
   ],
