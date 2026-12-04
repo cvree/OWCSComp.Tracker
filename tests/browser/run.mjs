@@ -319,6 +319,33 @@ scenario("home: a highlight card opens its whole series; Back, Escape and a shar
   check(true, "a shared #series= link opens the series");
 });
 
+scenario("home: a map card opens the whole map in a dialog on the same page; Back, Escape and a shared link work", async (t) => {
+  await t.go("index.html");
+  const page = new URL(t.page.url()).pathname;
+  const banner = t.page.locator("#hm-maps .hm-map__banner").first();
+  const key = await banner.getAttribute("data-map");
+  check(key, "a map card's banner names its map");
+  await banner.click();
+  await t.page.waitForSelector("dialog.mv[open]");
+  eq(new URL(t.page.url()).pathname, page, "clicking the map stays on the page");
+  eq(new URL(t.page.url()).hash, "#map=" + encodeURIComponent(key), "the open map is in the address bar");
+  check((await t.page.locator("dialog.mv .mv-comp").count()) >= 1, "the dialog lists the comps run on the map");
+  check((await t.page.locator("dialog.mv .mv-game").count()) >= 1, "and every game played on it");
+  await t.shot("map-open");
+  await t.page.goBack();
+  await t.page.waitForTimeout(400);
+  check(!(await t.page.locator("dialog.mv[open]").count()), "Back closes it");
+  await banner.click();
+  await t.page.waitForSelector("dialog.mv[open]");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(400);
+  check(!(await t.page.locator("dialog.mv[open]").count()), "Escape closes it");
+  check(!/map=/.test(t.page.url()), "closing clears the address bar");
+  await t.go("index.html#map=" + encodeURIComponent(key));
+  await t.page.waitForSelector("dialog.mv[open]");
+  check(true, "a shared #map= link opens the map");
+});
+
 /* ================================================================ COMPS */
 scenario("comps: filtering by map narrows the book, a comp opens, reset restores it", async (t) => {
   await t.go("stats.html");

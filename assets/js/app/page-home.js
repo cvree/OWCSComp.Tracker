@@ -271,14 +271,15 @@
       };
       const bans = U.ROLE_ORDER.map(banCell).join("");
       const art = P.mapArt ? P.mapArt(B.map) : null;
-      const href = tiersHref("map=" + encodeURIComponent(B.map));
       const rec = (c) => '<span class="hm-map__n"><b>' + c.apps + "×</b> " + Math.round(c.wins) + "–" + Math.round(c.losses) + "</span>";
       const longNote = note ? '<span class="hm-map__note">last ' + LONG_DAYS + " days</span>" : "";
       return '<article class="hm-map">' +
-        '<a class="hm-map__banner" href="' + esc(href) + '"' + (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + ">" +
+        '<button type="button" class="hm-map__banner" data-map="' + esc(B.map) + '" aria-haspopup="dialog"' +
+          ' aria-label="' + esc("Open everything on " + U.mapName(B.map)) + '"' +
+          (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + ">" +
           '<span class="hm-map__mode">' + (P.modeIcon ? P.modeIcon(B.mode, 18) : "") + esc(B.mode || "") + "</span>" +
           "<h3>" + esc(U.mapName(B.map)) + "</h3>" +
-          '<span class="hm-map__count">' + B.maps + " map" + (B.maps === 1 ? "" : "s") + "</span></a>" +
+          '<span class="hm-map__count">' + B.maps + " map" + (B.maps === 1 ? "" : "s") + "</span></button>" +
         '<div class="hm-map__body">' +
         '<div class="hm-map__row"><span class="hm-map__k">Most played' + longNote + "</span>" +
           (top ? U.comp(top, { px: 60 }) + rec(top) : '<span class="dim">No full line-up yet</span>') + "</div>" +
@@ -376,7 +377,12 @@
       if (!b || !P.seriesView) return;
       P.seriesView.open(Number(b.dataset.series), { from: b.closest(".hm-play"), focus: b.dataset.focus });
     });
+    /* A map's banner opens the whole map in a dialog over this page. */
+    const mapOpts = () => ({ res: cur, label: label });
+    if (P.mapView) P.mapView.attach(mapOpts);
     document.getElementById("hm-maps").addEventListener("click", (e) => {
+      const mb = e.target.closest("[data-map]");
+      if (mb && P.mapView) { P.mapView.open(mb.dataset.map, Object.assign({ from: mb }, mapOpts())); return; }
       if (!e.target.closest("[data-more-maps]")) return;
       state.allMaps = !state.allMaps;
       renderMaps();
