@@ -118,8 +118,7 @@
         '<span class="hm-hero__body" aria-hidden="true"><span class="hm-hero__name">' + esc(h.name) + "</span>" +
         '<span class="hm-hero__stats">' + stat(pct(r.pickShare), "pick") +
           stat(pct(r.adjWin, 1), "win", "Win rate, weighted for how strong the opponent was") +
-          (r.banShare >= 0.03 ? stat(pct(r.banShare), "ban") : "") + "</span>" +
-        '<span class="hm-hero__go">Best with &amp; against →</span></span></a>';
+          (r.banShare >= 0.03 ? stat(pct(r.banShare), "ban") : "") + "</span></span></a>";
     };
     /* Hero cards and "Also strong" rows open the hero dialog
        (app/heroview.js) over this page; the href is the fallback. */

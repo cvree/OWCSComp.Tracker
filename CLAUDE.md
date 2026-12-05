@@ -64,8 +64,9 @@ stood on 2026-12-05, commit 2977d5b (restore its files with
 Screenshots: `docs/screenshots/meta-page-approved.jpg` (desktop, full
 page) and `docs/screenshots/meta-page-approved-phone.jpg`.
 
-From top to bottom it is: the pinned time range (7 days, 30 days, Patch,
-Custom, with the dates) and the region buttons, nothing above them; S
+From top to bottom it is: the pinned time range (24 hours, 7 days,
+30 days, Custom; Custom opens suggestions: this patch, last patch, 48 h,
+72 h, 14/60/90 days, then dates) and the region buttons, nothing above them; S
 tier right now (big hero art cards by
 role, "Also strong" lists); Most banned; Best comp per
 map (two map cards a row, with map search and mode filter); Upsets and
@@ -73,6 +74,9 @@ big wins; Player POVs.
 
 A hero clicked on it opens in a dialog on the same page
 (`assets/js/app/heroview.js`), never a new screen (owner, 2026-12-05).
+Its hero cards carry no "Best with & against →" hover label (owner,
+2026-12-05): hover hints in a card's corner are rare, kept only for
+something surprising or strongly positive. Users figure the site out.
 
 Do not change its layout, sections, order or card designs unless the
 owner asks for it by name. Data refreshes, bug fixes and site-wide

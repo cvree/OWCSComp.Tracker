@@ -36,6 +36,18 @@
 
    Picks and follows are per-viewer conveniences in localStorage, every
    read and write wrapped so a private window still works.
+
+   The fun layer, all of it the viewer's own:
+     * OWCS TV (app/owcstv.js): the channel live, or an off-air screen
+       with the next series and its countdown;
+     * pick'em: a right call scores 100 minus the chance the model gave
+       the team picked (rounded to 5, at least 10), so an upset pays more.
+       The chance is kept from the moment of the pick;
+     * call the bracket: a pick carries its winner (and loser) into the
+       series it feeds, along the schedule's winTo / loseTo, so the
+       viewer can call every series down to the champion;
+     * bursts on a pick, and one toast only when it means something: a
+       call that came true, or the stream going live off screen.
    ===================================================================== */
 (function () {
   "use strict";
@@ -48,12 +60,16 @@
   /* ------------------------------------------------------------ store */
   const FOLLOW_KEY = "owcs.follow";
   const PICK_KEY = "owcs.picks";
+  const ODDS_KEY = "owcs.picks.odds";
+  const SEEN_KEY = "owcs.picks.seen";
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
   const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
   const follows = new Set(load(FOLLOW_KEY, []));
   const picks = load(PICK_KEY, {});
   const saveFollows = () => keep(FOLLOW_KEY, Array.from(follows));
-  const savePicks = () => keep(PICK_KEY, picks);
+  const odds = load(ODDS_KEY, {});
+  const seen = load(SEEN_KEY, {});
+  const savePicks = () => { keep(PICK_KEY, picks); keep(ODDS_KEY, odds); };
 
   /* ------------------------------------------------------------- data */
   const event = () => (S && (S.events || []).find((e) => e.id === EVENT_ID)) || null;
@@ -322,7 +338,7 @@
   const rankChip = (t) => {
     const r = rankOf(t);
     if (!r) return model ? '<span class="wf-rk wf-rk--none">Not rated yet</span>' : "";
-    return '<span class="wf-rk" title="Power rank: Elo from every map in the community spreadsheet">#' + r.rank + "</span>";
+    return '<span class="wf-rk" title="Power rank">#' + r.rank + "</span>";
   };
   const formRow = (t) => {
     const f = model && t && t.id ? model.form.get(t.id) : null;
@@ -339,39 +355,189 @@
       return (m.winTo ? '<span class="wf-route wf-route--win"><b>Win</b> → ' + esc(dest(m.winTo)) + "</span>" : "") +
         (m.loseTo ? '<span class="wf-route wf-route--lose"><b>Lose</b> → ' + esc(dest(m.loseTo)) + "</span>" : "");
     }
-    return '<span class="dim">Where the winner and loser go next is not published yet</span>';
+    return "";
   };
   const roundOf = (m) => (m.round && m.round !== "Results" && m.round !== "Match" ? m.round : "");
   const boText = (m) => (m.bestOf ? "Best of " + m.bestOf : "Format TBA");
 
-  function pickControl(m, big) {
+
+  /* ---------------------------------------------------------- results */
+  const winKeyOf = (m) => {
+    if (!isDone(m)) return null;
     const [a, b] = sides(m);
-    if (isDone(m)) return resultLine(m);
-    if (!a || !b) return '<p class="wf-who__wait small dim">Picks open when both teams are set</p>';
-    const mine = picks[m.id];
-    const btn = (t) => '<button type="button" class="wf-pick' + (mine && mine !== t.key ? " is-dim" : "") +
-      '" aria-pressed="' + (mine === t.key) + '" data-pick="' + esc(m.id) + '" data-team="' + esc(t.key) + '">' +
-      badge(t, "sm") + "<span>" + esc(t.name) + "</span></button>";
-    let verdict = "";
-    if (mine) {
-      const c = chance(m);
-      const mineIsA = mine === a.key;
-      const pm = c ? (mineIsA ? c.p : 1 - c.p) : null;
-      verdict = '<p class="wf-verdict' + (pm != null && pm < 0.5 ? " is-upset" : "") + '" aria-live="polite">' +
-        (pm == null ? "Your pick is saved in this browser." : pm < 0.5 ? "Upset call: you're backing the underdog." : "You picked the favourite.") +
-        " Tap it again to clear.</p>";
+    if (m.winner === "A" || m.winner === "a") return a && a.key;
+    if (m.winner === "B" || m.winner === "b") return b && b.key;
+    if (a && m.winner === a.id) return a.key;
+    if (b && m.winner === b.id) return b.key;
+    return null;
+  };
+
+  /* ---------------------------------------------------------- bracket
+     Each series' two sides as the viewer's own bracket has them: the
+     schedule's team where it names one, otherwise the winner (or loser)
+     of the unplayed series that feeds the slot, as the viewer called it.
+     Only a round the event holds once (Upper Final, Grand Final…) can be
+     followed this way; a slot fed by a round of four series stays open. */
+  let BR = new Map();
+  function buildBracket(list) {
+    const out = new Map();
+    const count = new Map();
+    list.forEach((m) => { if (m.round) count.set(m.round, (count.get(m.round) || 0) + 1); });
+    const resolve = (m) => {
+      if (out.has(m.id)) return out.get(m.id);
+      const r = { sides: sides(m), pred: [false, false], from: [null, null], feeds: [] };
+      out.set(m.id, r);
+      if (isDone(m) || (r.sides[0] && r.sides[1]) || count.get(m.round) !== 1) return r;
+      const feeders = list.filter((f) => f !== m && !isDone(f) && (f.winTo === m.round || f.loseTo === m.round)).sort(byTime);
+      const empty = [0, 1].filter((i) => !r.sides[i]);
+      if (feeders.length !== empty.length) return r;
+      feeders.forEach((f, n) => {
+        const i = empty[n];
+        const fr = resolve(f);
+        const win = f.winTo === m.round;
+        r.from[i] = (win ? "Winner, " : "Loser, ") + (f.round || "previous series");
+        r.feeds.push(f.id);
+        const pk = picks[f.id];
+        const chosen = fr.sides.find((x) => x && x.key === pk);
+        if (!chosen) return;
+        const s = win ? chosen : fr.sides.find((x) => x && x.key !== pk) || null;
+        if (s) { r.sides[i] = s; r.pred[i] = true; }
+      });
+      return r;
+    };
+    list.slice().sort(byTime).forEach(resolve);
+    return out;
+  }
+  const sidesNow = (m) => (BR.get(m.id) || { sides: sides(m) }).sides;
+
+  /* --------------------------------------------------------- pick'em */
+  function chanceOf(a, b, bestOf) {
+    if (!model || !a || !b || !a.id || !b.id) return null;
+    const p = model.pMap(a.id, b.id);
+    if (p == null) return null;
+    return bestOf ? model.series(p, bestOf) : p;
+  }
+  /* The chance the model gives the team picked in m, or null. */
+  const pickChance = (m, key) => {
+    const [a, b] = sidesNow(m);
+    const p = chanceOf(a, b, m.bestOf);
+    if (p == null || !a || !b) return null;
+    return key === a.key ? p : key === b.key ? 1 - p : null;
+  };
+  const worth = (p) => (p == null ? 50 : Math.max(10, Math.min(100, Math.round((100 * (1 - p)) / 5) * 5)));
+  const worthOf = (m, key) => worth(odds[m.id] != null && picks[m.id] === key ? odds[m.id] : pickChance(m, key));
+  const TITLES = [[0, "Rookie"], [40, "Analyst"], [100, "Caster"], [160, "Coach"], [240, "Oracle"]];
+  function tally(list) {
+    let pts = 0, right = 0, wrong = 0, streak = 0, best = 0;
+    list.filter((m) => isDone(m) && picks[m.id]).sort(byTime).forEach((m) => {
+      const w = winKeyOf(m);
+      if (!w) return;
+      if (picks[m.id] === w) { right += 1; pts += worthOf(m, w); streak += 1; best = Math.max(best, streak); }
+      else { wrong += 1; streak = 0; }
+    });
+    const open = list.filter((m) => !isDone(m));
+    const called = open.filter((m) => sidesNow(m).some((s) => s && s.key === picks[m.id])).length;
+    let ti = 0;
+    TITLES.forEach((t, i) => { if (pts >= t[0]) ti = i; });
+    return { pts: pts, right: right, wrong: wrong, streak: streak, best: best, open: open.length, called: called,
+      title: TITLES[ti][1], next: TITLES[ti + 1] || null, floor: TITLES[ti][0] };
+  }
+  const grandFinal = (list) => list.find((m) => m.winTo === "Champion") || null;
+
+  /* --------------------------------------------------------------- fx
+     Bursts in the team's colour on a pick, confetti on a call that came
+     true. Nothing moves under prefers-reduced-motion or Save-Data. */
+  const reduced = () => !!(window.OWCSMotion && window.OWCSMotion.reduced) ||
+    (() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+  const GOLD = "#f1c75b";
+  function burst(r, colors, n, spread) {
+    if (reduced() || !r || !document.body) return;
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const layer = document.createElement("div");
+    layer.className = "wf-fxl";
+    layer.setAttribute("aria-hidden", "true");
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2, d = spread * (0.35 + Math.random() * 0.65);
+      html += '<i class="' + (i % 3 ? "" : "is-dot") + '" style="left:' + x.toFixed(0) + "px;top:" + y.toFixed(0) + "px;--dx:" +
+        (Math.cos(ang) * d).toFixed(0) + "px;--dy:" + (Math.sin(ang) * d * 0.8 + spread * 0.35).toFixed(0) + "px;--r:" +
+        (Math.random() * 720 - 360).toFixed(0) + "deg;--c:" + colors[i % colors.length] + ";animation-delay:" + (Math.random() * 80).toFixed(0) + 'ms"></i>';
     }
+    layer.innerHTML = html;
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1500);
+  }
+  const confetti = (colors) => burst({ left: innerWidth / 2, top: innerHeight * 0.32, width: 0, height: 0 }, colors.concat([GOLD, "#e8eaee"]), 80,
+    Math.min(innerWidth * 0.48, 460));
+  let toastTimer = null, toastRun = null;
+  function toast(html, action) {
+    const t = host && host.querySelector(".wf-toast");
+    if (!t) return;
+    t.innerHTML = '<span class="wf-toast__msg">' + html + "</span>" +
+      (action ? '<button type="button" class="btn btn--sm btn--primary" data-toast>' + esc(action.label) + "</button>" : "") +
+      '<button type="button" class="wf-toast__x" data-toast-x aria-label="Dismiss">×</button>';
+    toastRun = action ? action.run : null;
+    t.hidden = false;
+    t.classList.remove("is-in");
+    void t.offsetWidth;
+    t.classList.add("is-in");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast() {
+    const t = host && host.querySelector(".wf-toast");
+    if (!t) return;
+    t.classList.remove("is-in");
+    setTimeout(() => { if (!t.classList.contains("is-in")) t.hidden = true; }, 260);
+  }
+  /* Count a number up to its new value. */
+  const shown = {};
+  function countTo(el, key, to) {
+    const from = shown[key] == null ? to : shown[key];
+    shown[key] = to;
+    if (!el) return;
+    if (from === to || reduced()) { el.textContent = to; return; }
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    el.closest(".wf-pe") && el.closest(".wf-pe").classList.add("is-bump");
+  }
+
+  /* ------------------------------------------------------------ picks */
+  function pickBtn(m, t, mine, opt) {
+    const p = pickChance(m, t.key);
+    const on = mine === t.key;
+    const pts = on ? worthOf(m, t.key) : worth(p);
+    const upset = p != null && p < 0.5;
+    return '<button type="button" class="wf-pick' + (mine && !on ? " is-dim" : "") + (opt && opt.pred ? " is-pred" : "") +
+      '" aria-pressed="' + on + '" data-pick="' + esc(m.id) + '" data-team="' + esc(t.key) + '"' +
+      (colorOf(t) ? ' style="--tc:' + colorOf(t) + '"' : "") + ">" + badge(t, "sm") +
+      '<span class="wf-pick__n">' + esc(t.name) + (opt && opt.pred ? '<small>your call</small>' : "") + "</span>" +
+      '<span class="wf-pts' + (upset ? " is-upset" : "") + '" title="' + (upset ? "Upset: " : "") + pts + ' points if right">+' + pts + "</span></button>";
+  }
+  function pickControl(m, big) {
+    if (isDone(m)) return resultLine(m);
+    const [a, b] = sidesNow(m);
+    if (!a || !b) return '<p class="wf-who__wait"><button type="button" class="btn btn--sm btn--ghost" data-goto="bracket">Call it in your bracket</button></p>';
+    const mine = picks[m.id];
+    const pr = BR.get(m.id) || { pred: [false, false] };
     return '<div class="wf-who"><div class="wf-who__row" role="group" aria-label="Who wins? ' + esc(a.name + " or " + b.name) + '">' +
-      '<span class="wf-who__q">' + (big ? "Who wins? Make your call" : "Who wins?") + "</span>" + btn(a) + btn(b) + "</div>" + verdict + "</div>";
+      '<span class="wf-who__q">' + (big ? "Who wins? Make your call" : "Who wins?") + "</span>" +
+      pickBtn(m, a, mine, { pred: pr.pred[0] }) + pickBtn(m, b, mine, { pred: pr.pred[1] }) + "</div></div>";
   }
   function resultLine(m) {
     const [a, b] = sides(m);
-    const score = m.scoreA != null && m.scoreB != null ? m.scoreA + "–" + m.scoreB : "";
-    const winKey = m.winner === "A" || m.winner === "a" ? a && a.key : m.winner === "B" || m.winner === "b" ? b && b.key
-      : (a && m.winner === a.id ? a.key : b && m.winner === b.id ? b.key : null);
+    const winKey = winKeyOf(m);
     const w = winKey ? (a && a.key === winKey ? a : b) : null;
+    const hi = Math.max(m.scoreA || 0, m.scoreB || 0), lo = Math.min(m.scoreA || 0, m.scoreB || 0);
+    const score = m.scoreA != null && m.scoreB != null ? hi + "–" + lo : "";
     const mine = picks[m.id];
-    const call = mine && winKey ? (mine === winKey ? '<span class="wf-call is-right">Your pick was right</span>' : '<span class="wf-call is-wrong">Your pick missed</span>') : "";
+    const call = mine && winKey ? (mine === winKey ? '<span class="wf-call is-right">Called it +' + worthOf(m, winKey) + "</span>"
+      : '<span class="wf-call is-wrong">Missed</span>') : "";
     return '<p class="wf-result">' + (w ? "<b>" + esc(w.name) + "</b> won" + (score ? " " + score : "") : "Result pending") + " " + call + "</p>";
   }
 
@@ -379,6 +545,8 @@
   let host = null;
   let day = null;
   let timer = null;
+  let just = null;          // the control just pressed: it pops once
+  let celebrated = false;
 
   function nextMatch(list, now) {
     // The most live series: of those on now, the one that started last.
@@ -388,9 +556,9 @@
   }
 
   function followBar(list) {
-    const seen = new Map();
-    list.forEach((m) => sides(m).forEach((t) => { if (t && !seen.has(t.key)) seen.set(t.key, t); }));
-    const teams = Array.from(seen.values()).sort((x, y) => {
+    const seen2 = new Map();
+    list.forEach((m) => sides(m).forEach((t) => { if (t && !seen2.has(t.key)) seen2.set(t.key, t); }));
+    const teams = Array.from(seen2.values()).sort((x, y) => {
       const rx = rankOf(x), ry = rankOf(y);
       return (rx ? rx.rank : 999) - (ry ? ry.rank : 999) || x.name.localeCompare(y.name);
     });
@@ -404,7 +572,7 @@
     if (!follows.size) return "";
     const nx = list.filter((m) => !isDone(m) && sides(m).some((t) => t && follows.has(t.key)))
       .filter((m) => startOf(m) == null || startOf(m) + lengthMs(m) > now).sort(byTime)[0];
-    if (!nx) return '<p class="wf-mine">Your teams have no series left to play here, or none is drawn yet.</p>';
+    if (!nx) return '<p class="wf-mine">No series left for your teams.</p>';
     const t = startOf(nx);
     return '<p class="wf-mine"><b>Your next series</b> <span>' + sides(nx).map((s) => esc(s ? s.name : "TBD")).join(" vs ") + "</span>" +
       '<span class="dim">' + (t != null ? esc((F_WD ? F_WD.format(new Date(t)) : "") + " " + fTime(t)) : "Date TBA") + "</span>" +
@@ -413,47 +581,48 @@
 
   function hero(m, now) {
     if (!m) {
-      return '<section class="wf-hero card"><p class="eyebrow">World Finals</p><h2 class="wf-hero__none">Every series with a time has been played</h2>' +
-        '<p class="dim">Results land on the Results tab as the spreadsheet records them.</p></section>';
+      return '<section class="wf-hero card"><h2 class="wf-hero__none">Every series with a time has been played</h2></section>';
     }
     const [a, b] = sides(m);
     const c = chance(m);
     const live = isLive(m, now);
     const t = startOf(m);
     const fav = c ? (c.p >= 0.5 ? "a" : "b") : null;
+    const mine = picks[m.id];
     const plate = (s, which) => {
       if (!s) return '<div class="wf-side wf-side--' + which + '">' + badge(null, "xl") + '<div><p class="wf-side__nm wf-side__nm--tbd">To be decided</p></div></div>';
       const r = rankOf(s);
-      return '<div class="wf-side wf-side--' + which + '">' + badge(s, "xl") + "<div>" +
+      return '<div class="wf-side wf-side--' + which + (mine === s.key ? " is-mine" : "") + '">' + badge(s, "xl") + "<div>" +
         '<p class="wf-side__nm">' + esc(s.name) + "</p>" +
         '<p class="wf-side__meta">' + (r ? '<span class="wf-bigrk">#' + r.rank + "<small>power rank</small></span>" : model ? '<span class="wf-rk wf-rk--none">Not rated yet</span>' : "") +
-        (fav === which ? '<span class="wf-fav">Favoured</span>' : "") + "</p>" +
+        (fav === which ? '<span class="wf-fav">Favoured</span>' : "") + (mine === s.key ? '<span class="wf-mypick">Your pick</span>' : "") + "</p>" +
         (formRow(s) ? '<p class="wf-side__meta">' + formRow(s) + '<span class="dim small">last 5</span></p>' : "") +
         (regionOf(s) ? '<p class="wf-side__meta dim small">' + esc(regionOf(s)) + "</p>" : "") + "</div></div>";
     };
     const ra = rankOf(a), rb = rankOf(b);
-    const odds = c ? '<div class="wf-odds"><div class="wf-odds__lab"><div>' + Math.round(c.p * 100) + "%<small>" + esc(a.name) + " win chance" +
-      (c.perMap ? " per map" : "") + "</small></div><div>" + (100 - Math.round(c.p * 100)) + "%<small>" + esc(b.name) + " win chance" +
-      (c.perMap ? " per map" : "") + '</small></div></div><div class="wf-tug" role="img" aria-label="' +
-      esc(a.name + " " + Math.round(c.p * 100) + "%, " + b.name + " " + (100 - Math.round(c.p * 100)) + "%") + '"><i class="wf-tug__a" style="width:' +
-      (c.p * 100).toFixed(1) + '%"></i><i class="wf-tug__b"></i></div></div>'
-      : a && b ? '<p class="wf-odds__none small dim">' + (modelState === "loading" || modelState === "idle" ? "Working out the odds…"
-        : modelState === "failed" ? "The power model could not load, so there are no odds."
-        : "No win chance: " + esc([a, b].filter((s) => !rankOf(s)).map((s) => s.name).join(" and ")) + " has no rated maps in the spreadsheet.") + "</p>" : "";
+    const pa = c ? Math.round(c.p * 100) : 0;
+    const odds2 = c ? '<div class="wf-odds"><div class="wf-odds__lab"><div>' + pa + "%<small>" + esc(a.name) + " win chance" +
+      (c.perMap ? " per map" : "") + "</small></div><div>" + (100 - pa) + "%<small>" + esc(b.name) + " win chance" +
+      (c.perMap ? " per map" : "") + '</small></div></div><div class="wf-tug' + (mine ? " is-picked" : "") + '" role="img" aria-label="' +
+      esc(a.name + " " + pa + "%, " + b.name + " " + (100 - pa) + "%") + '"><i class="wf-tug__a" style="width:' +
+      (c.p * 100).toFixed(1) + '%"></i><i class="wf-tug__b"></i>' +
+      (mine && a && b && (mine === a.key || mine === b.key) ? '<span class="wf-tug__me wf-tug__me--' + (mine === a.key ? "a" : "b") + '" aria-hidden="true">You</span>' : "") +
+      "</div></div>"
+      : a && b ? '<p class="wf-odds__none small dim">' + (modelState === "loading" || modelState === "idle" ? "Working out the odds…" : "No odds yet") + "</p>" : "";
     const watch = (m.streams || [])[0];
     const heroStyle = [colorOf(a) ? "--ca:" + colorOf(a) + ";--ta:" + colorOf(a) : "",
       colorOf(b) ? "--cb:" + colorOf(b) + ";--tb:" + colorOf(b) : ""].filter(Boolean).join(";");
-    return '<section class="wf-hero" aria-labelledby="wf-hero-h" data-hero-match="' + esc(m.id) + '"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
+    return '<section class="wf-hero' + (live ? " is-live" : "") + '" aria-labelledby="wf-hero-h" data-hero-match="' + esc(m.id) + '"' + (logoOf(a) ? ' data-logo-a="' + esc(logoOf(a)) + '"' : "") +
       (logoOf(b) ? ' data-logo-b="' + esc(logoOf(b)) + '"' : "") + (heroStyle ? ' style="' + heroStyle + '"' : "") + ">" +
       '<div class="wf-hero__tag"><span class="wf-pill' + (live ? " is-live" : "") + '"><i aria-hidden="true"></i>' + (live ? "Live now" : "Next up") + "</span>" +
       '<span id="wf-hero-h">World Finals' + (roundOf(m) ? " · " + esc(roundOf(m)) : "") + " · " + esc(event().location || "") + "</span></div>" +
       '<div class="wf-vs">' + plate(a, "a") + '<div class="wf-mid"><p class="wf-mid__v" aria-hidden="true">VS</p>' +
       '<div class="wf-clock" id="wf-clock" aria-live="off"></div>' +
       '<p class="wf-mid__when">' + (t != null ? esc((F_DAY ? F_DAY.format(new Date(t)) : "") + " · " + fTime(t) + " " + tz(t)) : "Time TBA") + "</p></div>" +
-      plate(b, "b") + "</div>" + odds +
+      plate(b, "b") + "</div>" + odds2 +
       '<dl class="wf-facts"><div><dt>Format</dt><dd>' + esc(boText(m)) + (m.bestOf ? "<small>first to " + Math.ceil(m.bestOf / 2) + " maps</small>" : "") + "</dd></div>" +
       "<div><dt>Power rank gap</dt><dd>" + (ra && rb ? (Math.abs(ra.rank - rb.rank) === 1 ? "1 place" : Math.abs(ra.rank - rb.rank) + " places") : "—") + "</dd></div>" +
-      '<div class="wf-facts__route"><dt>Next for each</dt><dd>' + routeText(m) + "</dd></div></dl>" +
+      (routeText(m) ? '<div class="wf-facts__route"><dt>Next for each</dt><dd>' + routeText(m) + "</dd></div>" : "") + "</dl>" +
       '<div class="wf-hero__cta">' + pickControl(m, true) + '<span class="wf-grow"></span>' +
       '<a class="btn btn--primary" href="' + esc(watch && watch.url ? watch.url : "https://www.twitch.tv/ow_esports") + '" rel="noopener">Watch on Twitch</a>' +
       (m.wiki ? '<a class="btn btn--ghost" href="' + esc(m.wiki) + '" rel="noopener">Bracket on Liquipedia</a>' : "") + "</div></section>";
@@ -464,16 +633,137 @@
     const c = chance(m);
     const t = startOf(m);
     const mine = [a, b].some((s) => s && follows.has(s.key));
-    const tm = (s, right, p) => s
-      ? '<div class="wf-tm' + (right ? " wf-tm--r" : "") + '">' + badge(s) + '<div class="wf-tm__n"><span class="wf-tm__name">' + esc(s.name) + "</span>" +
-        '<span class="wf-tm__meta">' + rankChip(s) + (p != null ? "<span>" + Math.round(p * 100) + "% to win" + (c.perMap ? " a map" : "") + "</span>" : "") + "</span></div></div>"
-      : '<div class="wf-tm wf-tm--tbd' + (right ? " wf-tm--r" : "") + '">' + badge(null) + '<div class="wf-tm__n"><span class="wf-tm__name">To be decided</span></div></div>';
-    return '<article class="wf-m' + (mine ? " is-mine" : "") + (isLive(m, now) ? " is-live" : "") + '" id="wf-' + esc(m.id) + '" data-match="' + esc(m.id) + '">' +
+    const done = isDone(m);
+    const wk = winKeyOf(m);
+    const pr = BR.get(m.id) || { sides: [a, b], pred: [false, false], from: [null, null] };
+    const tm = (s, i, right, p) => {
+      const pred = !s && pr.pred[i] ? pr.sides[i] : null;
+      if (s) {
+        return '<div class="wf-tm' + (right ? " wf-tm--r" : "") + (wk ? (wk === s.key ? " is-won" : " is-lost") : "") + '">' + badge(s) +
+          '<div class="wf-tm__n"><span class="wf-tm__name">' + esc(s.name) + "</span>" +
+          '<span class="wf-tm__meta">' + rankChip(s) + (p != null && !done ? "<span>" + Math.round(p * 100) + "% to win" + (c.perMap ? " a map" : "") + "</span>" : "") + "</span></div></div>";
+      }
+      return '<div class="wf-tm wf-tm--tbd' + (right ? " wf-tm--r" : "") + '">' + badge(null) + '<div class="wf-tm__n"><span class="wf-tm__name">To be decided</span>' +
+        (pred ? '<span class="wf-tm__meta"><span class="wf-tm__pred">Your call: ' + esc(pred.name) + "</span></span>"
+          : pr.from[i] ? '<span class="wf-tm__meta">' + esc(pr.from[i]) + "</span>" : "") + "</div></div>";
+    };
+    const mid = done && m.scoreA != null && m.scoreB != null
+      ? '<span class="wf-m__x wf-m__score" aria-label="' + m.scoreA + " to " + m.scoreB + '"><b' + (m.scoreA > m.scoreB ? ' class="is-hi"' : "") + ">" + m.scoreA +
+        "</b>–<b" + (m.scoreB > m.scoreA ? ' class="is-hi"' : "") + ">" + m.scoreB + "</b></span>"
+      : '<span class="wf-m__x" aria-hidden="true">VS</span>';
+    return '<article class="wf-m' + (mine ? " is-mine" : "") + (isLive(m, now) ? " is-live" : "") + (done ? " is-done" : "") + '" id="wf-' + esc(m.id) + '" data-match="' + esc(m.id) + '">' +
       (mine ? '<span class="wf-m__flag">Your team</span>' : "") +
       '<div class="wf-m__t">' + (t != null ? "<b>" + esc(fTime(t)) + "</b><small>" + esc(tz(t)) + "</small>" : "<b>TBA</b>") +
       "<small>" + esc(m.bestOf ? "Bo" + m.bestOf : "Format TBA") + "</small>" + (roundOf(m) ? '<small class="wf-m__round">' + esc(roundOf(m)) + "</small>" : "") + (isLive(m, now) ? '<span class="wf-pill is-live"><i aria-hidden="true"></i>Live</span>' : "") + "</div>" +
-      '<div class="wf-m__pair">' + tm(a, false, c ? c.p : null) + '<span class="wf-m__x" aria-hidden="true">VS</span>' + tm(b, true, c ? 1 - c.p : null) + "</div>" +
-      '<div class="wf-m__side">' + pickControl(m, false) + '<p class="wf-m__route small">' + routeText(m) + "</p></div></article>";
+      '<div class="wf-m__pair">' + tm(a, 0, false, c ? c.p : null) + mid + tm(b, 1, true, c ? 1 - c.p : null) + "</div>" +
+      '<div class="wf-m__side">' + pickControl(m, false) + (routeText(m) ? '<p class="wf-m__route small">' + routeText(m) + "</p>" : "") + "</div></article>";
+  }
+
+  /* The viewer's bracket: every unplayed series, in columns by how many
+     unplayed series come before it, then the champion. */
+  function bracket(list) {
+    const left = list.filter((m) => !isDone(m)).sort(byTime);
+    if (!left.length) return "";
+    const depth = new Map();
+    const dOf = (m) => {
+      if (depth.has(m.id)) return depth.get(m.id);
+      depth.set(m.id, 0);
+      const r = BR.get(m.id);
+      const feeds = r ? r.feeds.map((id) => left.find((x) => x.id === id)).filter(Boolean) : [];
+      const d = feeds.length ? 1 + Math.max.apply(null, feeds.map(dOf)) : 0;
+      depth.set(m.id, d);
+      return d;
+    };
+    left.forEach(dOf);
+    const cols = [];
+    left.forEach((m) => { const d = depth.get(m.id); (cols[d] = cols[d] || []).push(m); });
+    const node = (m) => {
+      const r = BR.get(m.id) || { sides: sides(m), pred: [false, false], from: [null, null] };
+      const mine = picks[m.id];
+      const both = r.sides[0] && r.sides[1];
+      const t = startOf(m);
+      const slot = (s, i) => {
+        if (!s) return '<div class="wf-bslot is-open"><span class="wf-lg wf-lg--sm wf-lg--tbd" aria-hidden="true"><b>?</b></span><span>' + esc(r.from[i] || "To be decided") + "</span></div>";
+        if (!both) return '<div class="wf-bslot is-wait">' + badge(s, "sm") + "<span>" + esc(s.name) + "</span></div>";
+        return pickBtn(m, s, mine, { pred: r.pred[i] }).replace('class="wf-pick', 'class="wf-pick wf-bslot');
+      };
+      return '<div class="wf-bn' + (mine && both && r.sides.some((s) => s.key === mine) ? " is-called" : "") + (m.winTo === "Champion" ? " is-gf" : "") +
+        '" id="wf-bn-' + esc(m.id) + '" role="group" aria-label="' + esc((roundOf(m) || "Series") + ": who wins?") + '">' +
+        '<p class="wf-bn__h"><b>' + esc(roundOf(m) || "Series") + "</b><span>" + (t != null ? esc((F_WD ? F_WD.format(new Date(t)) : "") + " " + fTime(t)) : "TBA") +
+        (m.bestOf ? " · Bo" + m.bestOf : "") + "</span></p>" + slot(r.sides[0], 0) + slot(r.sides[1], 1) + "</div>";
+    };
+    const gf = grandFinal(list);
+    const champKey = gf && picks[gf.id];
+    const champ = gf && (BR.get(gf.id) || { sides: [] }).sides.find((s) => s && s.key === champKey);
+    const trophy = '<svg class="wf-cup" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0V6Z" fill="currentColor"/>' +
+      '<path d="M14 9H7v4a8 8 0 0 0 8 8M34 9h7v4a8 8 0 0 1-8 8" fill="none" stroke="currentColor" stroke-width="3"/>' +
+      '<path d="M21 26h6v7h-6zM15 36h18v6H15z" fill="currentColor"/></svg>';
+    const champCol = '<div class="wf-bcol wf-bcol--champ"><div class="wf-champ' + (champ ? " is-set" : "") + '"' + (champ && colorOf(champ) ? ' style="--tc:' + colorOf(champ) + '"' : "") + ">" +
+      (champ ? badge(champ, "xl") : trophy) + '<p class="wf-champ__k">' + (champ ? "Your champion" : "Champion") + "</p>" +
+      '<p class="wf-champ__n">' + (champ ? esc(champ.name) : "?") + "</p></div></div>";
+    const T2 = tally(list);
+    return '<section class="wf-bk" id="wf-bracket" aria-labelledby="wf-bk-h"><div class="wf-bk__hd"><h3 id="wf-bk-h">Call the bracket</h3>' +
+      '<span class="wf-bk__n"><b>' + T2.called + "</b>/" + T2.open + "</span>" + '<span class="wf-grow"></span>' +
+      (Object.keys(picks).some((id) => list.some((m) => m.id === id)) ? '<button type="button" class="btn btn--sm btn--ghost" data-share>Share my picks</button>' : "") + "</div>" +
+      '<div class="wf-bk__row">' + cols.map((c) => '<div class="wf-bcol">' + c.map(node).join("") + "</div>").join('<span class="wf-bk__arrow" aria-hidden="true"></span>') +
+      '<span class="wf-bk__arrow" aria-hidden="true"></span>' + champCol + "</div></section>";
+  }
+
+  /* Pick'em, beside the TV. */
+  function rail(list) {
+    const T2 = tally(list);
+    const span = T2.next ? T2.next[0] - T2.floor : 1;
+    const prog = T2.next ? Math.max(4, Math.min(100, ((T2.pts - T2.floor) / span) * 100)) : 100;
+    const gf = grandFinal(list);
+    const champKey = gf && picks[gf.id];
+    const champ = gf && (BR.get(gf.id) || { sides: [] }).sides.find((s) => s && s.key === champKey);
+    return '<section class="wf-pe" aria-labelledby="wf-pe-h"><p class="wf-pe__k" id="wf-pe-h">Your pick\u2019em</p>' +
+      '<p class="wf-pe__pts"><b id="wf-pts">' + (shown.pts == null ? T2.pts : shown.pts) + "</b><span>pts</span></p>" +
+      '<p class="wf-pe__title"><span class="wf-rank">' + esc(T2.title) + "</span>" +
+      (T2.next ? '<span class="dim">' + (T2.next[0] - T2.pts) + " to " + esc(T2.next[1]) + "</span>" : "") + "</p>" +
+      '<div class="wf-pe__bar" aria-hidden="true"><i style="width:' + prog.toFixed(0) + '%"></i></div>' +
+      '<dl class="wf-pe__stats"><div><dt>Right</dt><dd class="is-right">' + T2.right + "</dd></div><div><dt>Missed</dt><dd>" + T2.wrong +
+      "</dd></div><div><dt>Streak</dt><dd" + (T2.streak >= 2 ? ' class="is-hot"' : "") + ">" + T2.streak + "</dd></div></dl>" +
+      (T2.open ? '<button type="button" class="wf-pe__go" data-goto="bracket"><span><b>' + T2.called + "</b> of " + T2.open + " called</span>" +
+        '<span class="wf-pe__ring" style="--p:' + (T2.open ? (T2.called / T2.open) * 100 : 0).toFixed(0) + '"></span></button>' : "") +
+      "</section>" +
+      (gf && !isDone(gf) ? '<button type="button" class="wf-pe-champ' + (champ ? " is-set" : "") + '" data-goto="' + esc("wf-bn-" + gf.id) + '"' +
+        (champ && colorOf(champ) ? ' style="--tc:' + colorOf(champ) + '"' : "") + ">" + (champ ? badge(champ, "sm") : '<span class="wf-lg wf-lg--sm wf-lg--tbd" aria-hidden="true"><b>?</b></span>') +
+        '<span><small>Your champion</small><b>' + (champ ? esc(champ.name) : "Pick the Grand Final") + "</b></span></button>" : "");
+  }
+
+  /* The off-air screen: the next series, its countdown, a calendar file. */
+  function offAir(st) {
+    const list = matchesOf(event());
+    const now = Date.now();
+    const nx = nextMatch(list, now);
+    const tv = P.owcsTV;
+    const ch = tv ? tv.channel() : "ow_esports";
+    const tw = "https://www.twitch.tv/" + encodeURIComponent(ch);
+    const live = nx && isLive(nx, now);
+    const [a, b] = nx ? sides(nx) : [null, null];
+    const k = st === "loading" ? "Tuning in" : st === "off" ? "TV off" : live ? "On now" : "Off air";
+    const acts = (st === "idle" ? '<button type="button" class="btn btn--primary" data-tv="start">Tune in</button>'
+      : st === "off" ? '<button type="button" class="btn btn--primary" data-tv="power">Turn TV on</button>'
+      : st === "failed" || live ? '<a class="btn btn--primary" href="' + tw + '" rel="noopener" target="_blank">Watch on Twitch</a>' : "") +
+      (nx && !live && startOf(nx) != null ? '<button type="button" class="btn btn--ghost" data-ics="' + esc(nx.id) + '">Add to calendar</button>' : "");
+    const style = [colorOf(a) ? "--ca:" + colorOf(a) : "", colorOf(b) ? "--cb:" + colorOf(b) : ""].filter(Boolean).join(";");
+    return '<div class="wf-air"' + (style ? ' style="' + style + '"' : "") + '><div class="wf-air__scan" aria-hidden="true"></div>' +
+      '<p class="wf-air__k"><span class="wf-air__dot' + (st === "loading" ? " is-tuning" : "") + '" aria-hidden="true"></span>' + k + "</p>" +
+      (nx ? '<div class="wf-air__m">' + badge(a, "lg") + '<span class="wf-air__vs">VS</span>' + badge(b, "lg") + "</div>" +
+        '<p class="wf-air__t">' + esc([a ? a.name : "TBD", b ? b.name : "TBD"].join(" vs ")) + "</p>" +
+        '<p class="wf-air__r">' + esc(["World Finals", roundOf(nx)].filter(Boolean).join(" · ")) + "</p>" +
+        (live ? "" : '<p class="wf-air__clock" id="wf-tvclock">' + esc(countdown(nx, now)) + "</p>")
+        : '<p class="wf-air__t">That\u2019s a wrap</p>') +
+      (acts ? '<div class="wf-air__acts">' + acts + "</div>" : "") + "</div>";
+  }
+  function countdown(m, now) {
+    const t = startOf(m);
+    if (t == null) return "Time TBA";
+    let s = Math.max(0, Math.floor((t - now) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const hms = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor((s % 3600) / 60)) + ":" + pad(s % 60);
+    return (d ? d + "d " : "") + hms;
   }
 
   function draw() {
@@ -481,6 +771,7 @@
     const ev = event();
     const list = matchesOf(ev);
     const now = Date.now();
+    BR = buildBracket(list);
     const nx = nextMatch(list, now);
     const groups = new Map();
     list.slice().sort(byTime).forEach((m) => { const k = dayKey(m); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); });
@@ -499,32 +790,140 @@
         "</b><span>" + (k === "tba" ? "" : esc(F_MD ? F_MD.format(dateOfKey(k)) : k) + " · ") + g.length + " series</span></button>";
     };
     const title = day === "tba" ? "Date not published yet" : (F_DAY ? F_DAY.format(dateOfKey(day)) : day);
-    host.innerHTML =
-      '<div class="wf">' +
-      '<div class="wf-head"><h2 class="visually-hidden">World Finals</h2></div>' +
-      followBar(list) + mineStrip(list, now) + hero(nx, now) +
+    const T2 = tally(list);
+    host.querySelector(".wf-rail").innerHTML = rail(list);
+    countTo(host.querySelector("#wf-pts"), "pts", T2.pts);
+    host.querySelector(".wf-dyn").innerHTML =
+      hero(nx, now) + bracket(list) + followBar(list) + mineStrip(list, now) +
       '<nav class="wf-days" aria-label="World Finals days">' + keys.map(dayBtn).join("") + "</nav>" +
       '<div class="wf-dayhead"><h3>' + esc(title) + '</h3><p class="small dim">Your picks: <b class="wf-count">' + made + "</b> of " + open.length + " open series</p></div>" +
-      '<div class="wf-list">' + groups.get(day).map((m) => card(m, now)).join("") + "</div>" +
-      "</div>";
+      '<div class="wf-list">' + groups.get(day).map((m) => card(m, now)).join("") + "</div>";
+    if (P.owcsTV) P.owcsTV.paint();
+    if (just) {
+      const el = host.querySelector(just);
+      if (el) el.classList.add("is-just");
+      just = null;
+    }
     tick();
+    celebrate(list);
+  }
+
+  /* A call that came true since the last visit: one toast, and confetti
+     when any was right. Shown once per series. */
+  function celebrate(list) {
+    if (celebrated) return;
+    const fresh = list.filter((m) => isDone(m) && picks[m.id] && winKeyOf(m) && !seen[m.id]);
+    if (!fresh.length) return;
+    celebrated = true;
+    fresh.forEach((m) => { seen[m.id] = 1; });
+    keep(SEEN_KEY, seen);
+    const right = fresh.filter((m) => picks[m.id] === winKeyOf(m));
+    if (!right.length) return;
+    const pts = right.reduce((n, m) => n + worthOf(m, winKeyOf(m)), 0);
+    const first = right[0];
+    const w = sides(first).find((s) => s && s.key === winKeyOf(first));
+    setTimeout(() => {
+      toast("<b>" + (right.length === 1 ? "You called it" : "You called " + right.length) + "</b> " +
+        (right.length === 1 && w ? esc(w.name) + " won · " : "") + '<span class="wf-pts">+' + pts + "</span>");
+      confetti(right.map((m) => colorOf(sides(m).find((s) => s && s.key === winKeyOf(m)))).filter(Boolean));
+    }, 700);
   }
 
   function tick() {
     if (!host) return;
-    const nx = nextMatch(matchesOf(event()), Date.now());
+    const list = matchesOf(event());
+    const now = Date.now();
+    const nx = nextMatch(list, now);
     /* The featured series changed (one went live, or ended): put the new
        one up at once, and the Live pills on the cards with it. */
-    const shown = host.querySelector(".wf-hero");
-    if (shown && (shown.dataset.heroMatch || "") !== (nx ? nx.id : "")) { draw(); return; }
+    const shownHero = host.querySelector(".wf-hero");
+    if (shownHero && (shownHero.dataset.heroMatch || "") !== (nx ? nx.id : "")) { draw(); return; }
+    const tvc = host.querySelector("#wf-tvclock");
+    if (tvc && nx) tvc.textContent = countdown(nx, now);
     const el = host.querySelector("#wf-clock");
     if (!el) return;
     if (!nx || startOf(nx) == null) { el.innerHTML = ""; return; }
-    let s = Math.max(0, Math.floor((startOf(nx) - Date.now()) / 1000));
+    let s = Math.max(0, Math.floor((startOf(nx) - now) / 1000));
+    if (shownHero) shownHero.classList.toggle("is-soon", s > 0 && s < 15 * 60);
     if (!s) { el.innerHTML = '<div><b>LIVE</b><span>on now</span></div>'; return; }
     const u = [[Math.floor(s / 86400), "days"], [Math.floor((s % 86400) / 3600), "hrs"], [Math.floor((s % 3600) / 60), "min"], [s % 60, "sec"]];
-    el.innerHTML = u.filter((x, i) => i || x[0]).map((x) => "<div><b>" + pad(x[0]) + "</b><span>" + x[1] + "</span></div>").join("");
+    el.innerHTML = u.filter((x, i) => i || x[0]).map((x) => '<div class="wf-clock__' + x[1] + '"><b>' + pad(x[0]) + "</b><span>" + x[1] + "</span></div>").join("");
     el.setAttribute("aria-label", "Starts in " + u.filter((x, i) => i || x[0]).slice(0, 3).map((x) => x[0] + " " + x[1]).join(" "));
+  }
+
+  /* -------------------------------------------------------- actions */
+  function pick(id, k, btn) {
+    const m = matchesOf(event()).find((x) => x.id === id);
+    if (!m) return;
+    if (picks[id] === k) { delete picks[id]; delete odds[id]; }
+    else {
+      picks[id] = k;
+      const p = pickChance(m, k);
+      if (p != null) odds[id] = p; else delete odds[id];
+      const t = sidesNow(m).find((s) => s && s.key === k);
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const isChamp = m.winTo === "Champion";
+        burst(r, [colorOf(t) || "#e8eaee", isChamp ? GOLD : "#e8eaee"], isChamp ? 40 : 18, isChamp ? 160 : 70);
+      }
+    }
+    /* A changed call can knock a later one out of the bracket: drop any
+       call for a series whose two sides no longer include it. */
+    let pruned = true;
+    while (pruned) {
+      pruned = false;
+      BR = buildBracket(matchesOf(event()));
+      matchesOf(event()).forEach((x) => {
+        if (isDone(x) || !picks[x.id]) return;
+        const sd = sidesNow(x);
+        if (sd[0] && sd[1] && !sd.some((s) => s.key === picks[x.id])) { delete picks[x.id]; delete odds[x.id]; pruned = true; }
+      });
+    }
+    savePicks();
+  }
+
+  function icsFile(m) {
+    const t = startOf(m);
+    if (t == null) return;
+    const [a, b] = sides(m);
+    const st = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const escI = (s) => String(s).replace(/[\;,]/g, "\\$&").replace(/\n/g, "\\n");
+    const url = ((m.streams || [])[0] || {}).url || "https://www.twitch.tv/ow_esports";
+    const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OWCS Comp Tracker//World Finals//EN", "BEGIN:VEVENT",
+      "UID:" + m.id + "@owcs-comp-tracker", "DTSTAMP:" + st(Date.now()), "DTSTART:" + st(t), "DTEND:" + st(t + lengthMs(m)),
+      "SUMMARY:" + escI((a ? a.name : "TBD") + " vs " + (b ? b.name : "TBD") + " · OWCS World Finals" + (roundOf(m) ? " " + roundOf(m) : "")),
+      "URL:" + url, "DESCRIPTION:" + escI(url), "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:Starting soon", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+    link.download = "owcs-" + (roundOf(m) || "series").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics";
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+  }
+
+  function share(btn) {
+    const list = matchesOf(event()).slice().sort(byTime);
+    BR = buildBracket(list);
+    const lines = list.filter((m) => picks[m.id]).map((m) => {
+      const s = sidesNow(m).concat(sides(m)).find((x) => x && x.key === picks[m.id]);
+      if (!s) return null;
+      const w = winKeyOf(m);
+      return (roundOf(m) || "Series") + ": " + s.name + (m.winTo === "Champion" ? " 🏆" : "") + (w ? (w === s.key ? " ✓" : " ✗") : "");
+    }).filter(Boolean);
+    const T2 = tally(list);
+    const url = location.origin + location.pathname + "?view=finals";
+    const text = "My OWCS World Finals calls" + (T2.right + T2.wrong ? " (" + T2.pts + " pts, " + T2.title + ")" : "") + "\n" + lines.join("\n");
+    const done = (ok) => {
+      if (!btn) return;
+      btn.textContent = ok ? "Copied" : "Could not copy";
+      setTimeout(() => { if (btn.isConnected) btn.textContent = "Share my picks"; }, 1800);
+    };
+    if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
+      navigator.share({ title: "My World Finals calls", text: text, url: url }).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + "\n" + url).then(() => done(true), () => done(false));
+    } else done(false);
   }
 
   function onClick(e) {
@@ -532,16 +931,35 @@
     const p = e.target.closest("[data-pick]");
     const d = e.target.closest("[data-day]");
     const j = e.target.closest("[data-jump]");
+    const g = e.target.closest("[data-goto]");
+    const ic = e.target.closest("[data-ics]");
+    if (e.target.closest("[data-toast]")) { const run = toastRun; hideToast(); if (run) run(); return; }
+    if (e.target.closest("[data-toast-x]")) { hideToast(); return; }
+    if (e.target.closest("[data-share]")) { share(e.target.closest("[data-share]")); return; }
+    if (ic) { const m = matchesOf(event()).find((x) => x.id === ic.dataset.ics); if (m) icsFile(m); return; }
+    if (g) {
+      const id = g.dataset.goto === "bracket" ? "wf-bracket" : g.dataset.goto;
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
+        el.classList.remove("is-flash"); void el.offsetWidth; el.classList.add("is-flash");
+        const first = el.querySelector("button");
+        if (first) first.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (f) {
       const k = f.dataset.followTeam;
       if (follows.has(k)) follows.delete(k); else follows.add(k);
       saveFollows();
-      redraw('[data-follow-team="' + cssEsc(k) + '"]');
+      just = '[data-follow-team="' + cssEsc(k) + '"]';
+      redraw(just);
     } else if (p) {
       const id = p.dataset.pick, k = p.dataset.team;
-      if (picks[id] === k) delete picks[id]; else picks[id] = k;
-      savePicks();
-      redraw('[data-pick="' + cssEsc(id) + '"][data-team="' + cssEsc(k) + '"]');
+      const inBracket = !!p.closest(".wf-bk");
+      pick(id, k, p);
+      just = (inBracket ? ".wf-bk " : "") + '[data-pick="' + cssEsc(id) + '"][data-team="' + cssEsc(k) + '"]';
+      redraw(just);
     } else if (d) {
       day = d.dataset.day;
       redraw('[data-day="' + cssEsc(day) + '"]');
@@ -564,6 +982,14 @@
     if (el) el.focus({ preventScroll: true });
   }
 
+  /* The Twitch channel of the series on now or next, from the schedule. */
+  function channelOf() {
+    const list = matchesOf(event());
+    const nx = nextMatch(list, Date.now()) || list.slice().sort(byTime).reverse()[0];
+    const tw = nx && (nx.streams || []).map((s) => (/twitch\.tv\/([A-Za-z0-9_]+)/.exec(s.url || "") || [])[1]).filter(Boolean)[0];
+    return tw || "ow_esports";
+  }
+
   function mount(el) {
     host = el;
     if (!event()) {
@@ -571,7 +997,23 @@
         : "<p>The World Finals are not in the schedule.</p>";
       return;
     }
+    host.innerHTML = '<div class="wf"><h2 class="visually-hidden">World Finals</h2>' +
+      '<section class="wf-stage" aria-label="OWCS TV"><div class="wf-tv"></div><aside class="wf-rail"></aside></section>' +
+      '<div class="wf-dyn"></div><div class="wf-toast" role="status" aria-live="polite" hidden></div></div>';
     host.addEventListener("click", onClick);
+    if (P.owcsTV) {
+      P.owcsTV.mount(host.querySelector(".wf-tv"), {
+        channel: channelOf,
+        offAir: offAir,
+        onLive: () => {
+          const tv = host.querySelector(".wf-tv");
+          const r = tv && tv.getBoundingClientRect();
+          if (r && (r.bottom < 0 || r.top > innerHeight)) {
+            toast("<b>Live now</b> on " + esc(P.owcsTV.channel()), { label: "Watch", run: () => tv.scrollIntoView({ block: "start" }) });
+          }
+        },
+      });
+    } else host.querySelector(".wf-tv").remove();
     draw();
     loadModel(draw);
     if (!timer) timer = setInterval(() => { if (host && !host.closest("[hidden]")) tick(); }, 1000);

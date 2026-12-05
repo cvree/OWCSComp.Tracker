@@ -10,24 +10,26 @@
    Default: the last 7 days. People open this site for what is winning
    now; a season average buries this week's meta under February's.
 
-   Four choices, nothing else
-     7 · 30                  the last N days, counted back from the newest
-                             map in view (the region's own newest map when
-                             a region is chosen, so a region that has not
-                             played this week is not simply empty)
+   On the bar: 24 hours · 7 days · 30 days · Custom (owner, 2026-12-05).
+   Custom opens a short menu of the other windows that matter, so dates
+   are rarely needed, with the date fields last:
+     1 · 2 · 3               the last 24 / 48 / 72 hours (whole match days)
+     7 · 14 · 30 · 60 · 90   the last N days
+                             All of these count back from the newest map in
+                             view (the region's own newest map when a region
+                             is chosen, so a region that has not played this
+                             week is not simply empty).
      patch                   since the newest balance patch
                              (assets/data/patches.v1.js), up to the newest
                              map; its "previous window" is the patch before
                              it, so the arrows show how the meta moved
+     prevpatch               the whole patch before that one
      custom                  any from / to, by date
-
-   No "whole season" and no per-stage presets: what people want is what is
-   winning now, so the choice is a recent window or their own dates.
 
    Region: a page can put a region menu in the bar (opt.regions), so the
    region sits beside the dates however far down the page someone is.
 
-   State: ?t=7 | ?t=30 | ?t=patch | ?t=custom&tf=…&tt=…
+   State: ?t=1 … ?t=90 | ?t=patch | ?t=prevpatch | ?t=custom&tf=…&tt=…
    The URL wins, so a shared link shows what its sender saw; otherwise the
    last range this browser chose is remembered (localStorage, a per-viewer
    convenience — a missing or blocked store simply means the default).
@@ -46,20 +48,25 @@
   if (!P) return;
   const esc = P.esc;
 
-  /* Four choices, nothing else: 7 days, 30 days, the current patch, or
-     your own dates. */
+  /* On the bar: 24 hours, 7 days, 30 days, Custom. Custom's menu
+     suggests the rest. */
   const DEFAULT = "7";
-  const HOURS = [];
-  const DAYS = ["7", "30"];
-  const QUICK = [["7", "7 days"], ["30", "30 days"]];
-  const quickList = () => QUICK.concat(latestPatch() ? [[PATCH, "Patch"]] : []).concat([["custom", "Custom"]]);
+  const HOURS = ["1", "2", "3"];
+  const DAYS = ["1", "2", "3", "7", "14", "30", "60", "90"];
+  const QUICK = [["1", "24 hours"], ["7", "7 days"], ["30", "30 days"]];
+  const quickList = () => QUICK.concat([["custom", "Custom"]]);
+  const PREV = "prevpatch";
+  /* Custom's suggestions, most useful first. */
+  const more = () => (latestPatch() ? [[PATCH, "This patch"]] : []).concat(patchList()[1] ? [[PREV, "Last patch"]] : [])
+    .concat([["2", "48 hours"], ["3", "72 hours"], ["14", "14 days"], ["60", "60 days"], ["90", "90 days"]]);
+  const inMore = (t) => more().some((x) => x[0] === t);
   const STORE = "owcs.range.v1";
   /* "Last 24 hours" for 1–3 days, "Last 30 days" otherwise. */
   const isHours = (t) => HOURS.indexOf(String(t)) >= 0;
   const PATCH = "patch";
-  const longLabel = (t) => (t === PATCH ? "Since patch day" :
+  const longLabel = (t) => (t === PATCH ? "Since patch day" : t === PREV ? "Last patch" :
     isHours(t) ? "Last " + Number(t) * 24 + " hours" : "Last " + t + " days");
-  const shortLabel = (t) => (t === PATCH ? "Patch" : isHours(t) ? Number(t) * 24 + " hours" : t + " days");
+  const shortLabel = (t) => (t === PATCH ? "Patch" : t === PREV ? "Last patch" : isHours(t) ? Number(t) * 24 + " hours" : t + " days");
 
   const DAY = 86400000;
   const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
@@ -128,6 +135,7 @@
     if (!v || !v.t) return null;
     if (DAYS.indexOf(String(v.t)) >= 0) return { t: String(v.t) };
     if (v.t === PATCH && latestPatch()) return { t: PATCH };
+    if (v.t === PREV && patchList()[1]) return { t: PREV };
     if (v.t === "custom" && valid(v.tf) && valid(v.tt) && v.tf <= v.tt) return { t: "custom", tf: v.tf, tt: v.tt };
     return null;
   }
@@ -160,6 +168,13 @@
         prev: before ? { from: before.from, to: pto, days: span(before.from, pto), patch: before }
           : { from: addDays(from, -n), to: pto, days: n } };
     }
+    if (t === PREV && patchList()[1]) {
+      const list = patchList(), p = list[1], before = list[2];
+      const to = addDays(list[0].from, -1), from = p.from, n = span(from, to);
+      return { key: t, from: from, to: to, days: n, patch: p, label: "Last patch · " + fmt(from) + " – " + fmt(to), short: "Last patch",
+        prev: before ? { from: before.from, to: addDays(from, -1), days: span(before.from, addDays(from, -1)), patch: before }
+          : { from: addDays(from, -n), to: addDays(from, -1), days: n } };
+    }
     if (t === "custom") {
       const n = span(state.tf, state.tt);
       return { key: t, from: state.tf, to: state.tt, days: n, label: fmt(state.tf) + " – " + fmt(state.tt), short: "Custom",
@@ -177,10 +192,11 @@
     const r = resolve(opt);
     if (DAYS.indexOf(r.key) >= 0) return longLabel(r.key).replace(/^Last/, "the last");
     if (r.key === PATCH) return "since the " + fmt(r.from) + " patch";
+    if (r.key === PREV) return "the " + fmt(r.from) + " patch";
     return r.label;
   };
   /* What the rising / falling arrows compare against, in words. */
-  const prevPhrase = () => (state.t === PATCH && latestPatch() ? "the previous patch" : "the previous window");
+  const prevPhrase = () => ((state.t === PATCH || state.t === PREV) && latestPatch() ? "the previous patch" : "the previous window");
 
   /* Options for app/compbook.js and app/tierstats.js. */
   const buildOpts = (opt) => { const r = resolve(opt); return { asOf: r.to, from: r.from || null }; };
@@ -203,25 +219,35 @@
   function controlHtml(host) {
     const r = resolve({ region: (host && host.dataset.region) || null });
     const sel = (v) => (state.t === v ? " selected" : "");
-    const patch = latestPatch();
-    const patchOpt = patch ? '<option value="' + PATCH + '"' + sel(PATCH) + ">Patch</option>" : "";
-    const quick = '<div class="seg trange__seg" role="group" aria-label="Time range">' + quickList().map((q) =>
-      '<button type="button" data-t="' + q[0] + '" aria-pressed="' + (state.t === q[0] ? "true" : "false") + '"' +
-      (q[0] === PATCH ? ' title="Every map since the ' + esc(fmt(patch.from)) + ' balance patch"' : "") + ">" +
-      esc(q[1]) + "</button>").join("") + "</div>";
-    const custom = '<span class="trange__custom"' + (state.t === "custom" ? "" : " hidden") + ">" +
+    const extra = state.t === "custom" || inMore(state.t);
+    const open = !!(host && host._open);
+    const quick = '<div class="seg trange__seg" role="group" aria-label="Time range">' + quickList().map((q) => {
+      if (q[0] !== "custom") {
+        return '<button type="button" data-t="' + q[0] + '" aria-pressed="' + (state.t === q[0]) + '">' + esc(q[1]) + "</button>";
+      }
+      /* Custom carries the window chosen from its menu: "Patch ▾". */
+      return '<button type="button" data-t-more aria-haspopup="true" aria-expanded="' + open + '" aria-pressed="' + extra + '">' +
+        esc(extra && state.t !== "custom" ? shortLabel(state.t) : "Custom") + ' <span class="trange__caret" aria-hidden="true">▾</span></button>';
+    }).join("") + "</div>";
+    const dates = '<span class="trange__dates">' +
       '<label><span class="visually-hidden">From</span><input class="input" type="date" data-tf value="' +
         esc(state.tf || r.from || minDate() || "") + '" min="' + esc(minDate() || "") + '" max="' + esc(maxDate() || "") + '"></label>' +
       '<span class="dim">to</span>' +
       '<label><span class="visually-hidden">To</span><input class="input" type="date" data-tt value="' +
         esc(state.tt || r.to || maxDate() || "") + '" min="' + esc(minDate() || "") + '" max="' + esc(maxDate() || "") + '"></label></span>';
+    const menu = '<div class="trange__pop" role="group" aria-label="More time ranges"' + (open ? "" : " hidden") + ">" +
+      '<div class="trange__sugg">' + more().map((x) => '<button type="button" class="trange__chip" data-t="' + x[0] + '" aria-pressed="' +
+        (state.t === x[0]) + '">' + esc(x[1]) + "</button>").join("") + "</div>" +
+      '<div class="trange__pick"><span class="trange__pick-k">Dates</span>' + dates + "</div></div>";
     /* On a phone the whole choice is one menu, so the pinned bar is one
-       row high: every window and custom dates. */
+       row high: every window, then dates. */
     const all = '<label class="trange__all"><span class="visually-hidden">Time range</span>' +
       '<select class="input" data-t-select>' +
-      DAYS.map((d) => '<option value="' + d + '"' + sel(d) + ">" + esc(shortLabel(d)) + "</option>").join("") + patchOpt +
-      '<option value="custom"' + sel("custom") + ">Custom</option>" +
+      QUICK.map((q) => '<option value="' + q[0] + '"' + sel(q[0]) + ">" + esc(q[1]) + "</option>").join("") +
+      '<optgroup label="More">' + more().map((x) => '<option value="' + x[0] + '"' + sel(x[0]) + ">" + esc(x[1]) + "</option>").join("") +
+      '<option value="custom"' + sel("custom") + ">Pick dates…</option></optgroup>" +
       "</select></label>";
+    const custom = '<span class="trange__custom"' + (state.t === "custom" ? "" : " hidden") + ">" + dates.replace(/data-tf /, "data-tf data-phone ").replace(/data-tt /, "data-tt data-phone ") + "</span>";
     /* The region menu, when the page asked for one (opt.regions). */
     const regs = host && host._regions;
     const cur = (host && host.dataset.region) || "";
@@ -229,7 +255,7 @@
       '<select class="input" data-t-region aria-label="Region">' + regs.map((x) => '<option value="' + esc(x[0]) + '"' +
         (String(x[0]) === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>").join("") + "</select></label>" : "";
     return '<div class="trange__in">' +
-      '<span class="trange__k" aria-hidden="true">◷</span>' + region + quick + all + custom +
+      '<span class="trange__k" aria-hidden="true">◷</span>' + region + '<span class="trange__q">' + quick + menu + "</span>" + all + custom +
       '<span class="trange__res" data-tr-res aria-live="polite"></span></div>';
   }
 
@@ -241,9 +267,7 @@
       /* The hour windows count back from the newest match, not from now
          (on a day with no matches "the last 24 hours" would be empty), so
          the bar says which day that is. */
-      const latestNote = isHours(r.key) ? ' <span class="dim" title="Counted back from the newest match' +
-        (host.dataset.region ? " in this region" : "") + ', not from right now.">(latest match day' +
-        (r.days > 1 ? "s" : "") + ")</span>" : "";
+      const latestNote = "";
       const patchNote = r.patch ? ' <span class="dim">(' + (r.patch.url ? '<a href="' + esc(r.patch.url) +
         '" target="_blank" rel="noopener">' + esc(r.patch.name || "patch") + "</a>" : esc(r.patch.name || "patch")) +
         (r.prev && r.prev.patch ? ", vs " + esc(r.prev.patch.name || "the patch before") : "") + ")</span>" : "";
@@ -276,14 +300,17 @@
     if (!el._wired) {
       el._wired = true;
       el.addEventListener("click", (e) => {
+        const m = e.target.closest && e.target.closest("[data-t-more]");
+        if (m) { toggleMenu(el, !el._open); return; }
         const b = e.target.closest && e.target.closest("[data-t]");
         if (!b) return;
-        if (b.dataset.t === "custom") {
-          if (state.t === "custom") return;
-          /* Custom opens on the window that was showing, ready to edit. */
-          const r = resolve({ region: el.dataset.region || null });
-          set({ t: "custom", tf: r.from || minDate(), tt: r.to || maxDate() });
-        } else set({ t: b.dataset.t });
+        el._open = false;
+        set({ t: b.dataset.t });
+        const again = el.querySelector(b.classList.contains("trange__chip") ? "[data-t-more]" : '[data-t="' + b.dataset.t + '"]');
+        if (again) again.focus({ preventScroll: true });
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && el._open) { toggleMenu(el, false); const m = el.querySelector("[data-t-more]"); if (m) m.focus(); }
       });
       el.addEventListener("change", (e) => {
         const t = e.target;
@@ -300,7 +327,8 @@
             set({ t: "custom", tf: r.from || minDate(), tt: r.to || maxDate() });
           } else set({ t: t.value });
         } else if (t.matches("[data-tf],[data-tt]")) {
-          let f = el.querySelector("[data-tf]").value, to = el.querySelector("[data-tt]").value;
+          const scope = t.closest(".trange__dates") || el;
+          let f = scope.querySelector("[data-tf]").value, to = scope.querySelector("[data-tt]").value;
           if (!valid(f) || !valid(to)) return;
           /* Moving one end past the other carries the other end along:
              a "from" after "to" means the window moves forward, so "to"
@@ -309,12 +337,31 @@
             if (t.matches("[data-tf]")) to = maxDate() && maxDate() >= f ? maxDate() : f;
             else f = addDays(to, -13) < (minDate() || to) ? (minDate() || to) : addDays(to, -13);
           }
+          el._open = state.t === "custom" || el._open;
           set({ t: "custom", tf: f, tt: to });
         }
       });
     }
     return el;
   }
+
+  /* Custom's menu: open under the button, closed by a choice, Escape or
+     a click anywhere else. */
+  function toggleMenu(el, open) {
+    el._open = !!open;
+    const pop = el.querySelector(".trange__pop"), btn = el.querySelector("[data-t-more]");
+    if (pop) pop.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", String(!!open));
+    if (open && pop) {
+      const first = pop.querySelector('[aria-pressed="true"]') || pop.querySelector("button");
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-trange]").forEach((el) => {
+      if (el._open && !el.querySelector(".trange__q").contains(e.target)) toggleMenu(el, false);
+    });
+  });
 
   /* A page can put a short note on the bar ("204 maps"). */
   function note(host, html) {
@@ -333,7 +380,7 @@
 
   /* For an empty or thin result: one tap to a wider window. */
   function widenHtml() {
-    const next = (state.t === "30" ? [] : ["30"]).concat(latestPatch() && state.t !== PATCH ? [PATCH] : []);
+    const next = (["30", "60", "90"].indexOf(state.t) >= 0 ? (state.t === "90" ? [] : ["90"]) : ["30"]).concat(latestPatch() && state.t !== PATCH ? [PATCH] : []);
     if (!next.length) return "";
     return '<span class="row trange__widen">' + next.map((t) => '<button type="button" class="btn btn--sm btn--ghost" data-t-widen="' +
       t + '">' + esc(t === PATCH ? "Since the patch" : longLabel(t)) + "</button>").join("") + "</span>";

@@ -1,5 +1,39 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, evening): World Finals tab made fun; Custom range suggests windows; hover hints cut
+
+**Matches → World Finals** (`app/matchday.js`, new `app/owcstv.js`, CSS after the `.wf-` block):
+
+* **OWCS TV** on top: Twitch's embed script (`player.twitch.tv/js/embed/v1.js`, no API key) for the
+  channel the schedule names for the next series (`ow_esports` today). Its ONLINE / OFFLINE events
+  switch between the player and an animated off-air screen (next series, both logos in their colours,
+  countdown, "Add to calendar" .ics with a 15-minute alarm). Tunes in by itself only on https (GitHub
+  Pages); on http/localhost a "Tune in" button does it, so the test server never calls Twitch. Chat,
+  Theatre and TV on/off toggles are kept in `owcs.tv`. A "Live" flash plays when the channel comes on.
+* **Pick'em** beside the TV: points per right call = 100 minus the model's chance for the team picked
+  (rounded to 5, at least 10), kept from the moment of the pick (`owcs.picks.odds`); titles Rookie →
+  Analyst (40) → Caster (100) → Coach (160) → Oracle (240); right / missed / streak; "N of M called".
+* **Call the bracket**: every unplayed series; a call carries its winner and loser along winTo / loseTo
+  into the next series (only for rounds the event holds once), down to "Your champion". Changing a
+  call drops later calls it knocked out. "Share my picks" copies a text summary.
+* Every pick button shows its points (+40, amber when an upset). Bursts in the team colour on a pick,
+  gold for the Grand Final. One toast, rarely: a call that came true since the last visit (with
+  confetti, once per series, `owcs.picks.seen`) or the channel going live while scrolled away.
+* Played series show their score in the middle, the winner marked W and the loser dimmed.
+* Cut: "Tap it again to clear", "Where the winner and loser go next is not published yet", the Elo
+  title on the rank chip, the spreadsheet wording on missing odds ("No odds yet").
+
+**Time range** (`app/timerange.js`): the bar is 24 hours · 7 days · 30 days · Custom. Custom opens a menu:
+This patch, Last patch (`?t=prevpatch`, the whole patch before), 48 h, 72 h, 14, 60, 90 days, then the
+two dates. The button then names the window ("90 days ▾"). The phone select lists the same. The
+"(latest match day)" note is gone. Default is still 7 days.
+
+**Hover hints**: the Meta hero cards' "Best with & against →" label is gone (owner: such corner hints are
+rare, only for something surprising). Published game cards lost "View match →" (the card is the link).
+
+Tests: two new scenarios (Custom suggestions; calling the bracket to a champion). 57/57 scenarios and
+60/60 page checks pass.
+
 ## UPDATE (2026-12-05, later) — no text about how the site works; Biggest drop only for a top-8 team
 
 The owner: remove every header, lede and note that explains the site, its sources or its method.

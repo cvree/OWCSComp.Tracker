@@ -447,7 +447,8 @@
       lineups +
       '<div class="game-card__foot">' +
         (foot.length ? '<div class="game-card__meta">' + foot.join(" · ") + "</div>" : "") +
-        '<span class="game-card__cta">' + P.esc(cta) + " <span aria-hidden=\"true\">→</span></span>" +
+        /* The card is the link: a published game needs no "View match →". */
+        (g.state === "published" ? "" : '<span class="game-card__cta">' + P.esc(cta) + " <span aria-hidden=\"true\">→</span></span>") +
       "</div>" +
       '<div class="game-card__state">' + P.stateChip(g.state) +
       (g.state === "published" && g.compCount

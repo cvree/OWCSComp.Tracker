@@ -253,6 +253,28 @@ scenario("home: the time range changes the numbers and survives a reload", async
   check(await t.page.locator("#hm-stier .tc, #hm-stier a, #hm-stier article").first().isVisible(), "the S tier is drawn");
 });
 
+scenario("home: Custom suggests windows, so dates are rarely needed", async (t) => {
+  await t.go("index.html");
+  const labels = await t.page.locator(".trange__seg button").first().locator("xpath=..").locator("button").allInnerTexts();
+  check(/24 hours/.test(labels[0]) && /7 days/.test(labels[1]) && /30 days/.test(labels[2]) && /Custom/.test(labels[3]),
+    "the bar reads 24 hours · 7 days · 30 days · Custom: " + labels.join(" · "));
+  const more = t.page.locator("[data-t-more]").first();
+  await more.click();
+  eq(await more.getAttribute("aria-expanded"), "true", "Custom opens its menu");
+  const chips = await t.page.locator(".trange__pop .trange__chip").allInnerTexts();
+  for (const want of ["48 hours", "72 hours", "90 days"]) check(chips.includes(want), "it suggests " + want + ": " + chips.join(", "));
+  check(await t.page.locator(".trange__pop input[type=date]").count() === 2, "and still offers dates");
+  await t.page.locator('.trange__pop [data-t="90"]').first().click();
+  await t.page.waitForTimeout(300);
+  check(/90 days/.test(await more.innerText()), "the Custom button now names the window");
+  eq(await more.getAttribute("aria-pressed"), "true", "and is pressed");
+  eq(await t.page.locator(".trange__pop").first().isVisible(), false, "the menu closes on a choice");
+  check(/[?&]t=90\b/.test(t.page.url()), "the address carries it: " + t.page.url());
+  await more.click();
+  await t.page.keyboard.press("Escape");
+  eq(await more.getAttribute("aria-expanded"), "false", "Escape closes the menu");
+});
+
 scenario("home: map search narrows the list and an unknown map gets an empty state", async (t) => {
   await t.go("index.html");
   const cards = () => t.page.locator("#hm-maps article").count();
@@ -1043,6 +1065,35 @@ scenario("world finals: a pick and a follow survive a reload; an unrated team ge
     const tsm = t.page.locator(".wf-m", { hasText: "TSM" }).first();
     if (await tsm.count()) check(!/% to win/.test(await tsm.innerText()), "a series with an unrated team shows no odds");
     await t.shot("finals-picked");
+  });
+
+/* Calling every unplayed series in the bracket, in order, carries each
+   winner (and loser) into the series it feeds and ends on a champion. */
+scenario("world finals: calling the bracket carries winners forward to a champion",
+  { clock: "2026-12-01T22:00:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const bk = t.page.locator(".wf-bk");
+    await bk.waitFor();
+    check(await t.page.locator(".wf-tv .wf-air").count() === 1, "the TV shows its off-air screen with nothing live");
+    const nodes = await bk.locator(".wf-bn").count();
+    check(nodes >= 1, "the bracket has the unplayed series (" + nodes + ")");
+    for (let i = 0; i < nodes; i++) {
+      const btn = bk.locator(".wf-bn").nth(i).locator("button.wf-pick").first();
+      if (!(await btn.count())) continue;
+      await btn.click();
+      await t.page.waitForTimeout(120);
+    }
+    const open = await bk.locator(".wf-bn").evaluateAll((els) => els.filter((e) => !e.querySelector('[aria-pressed="true"]')).length);
+    const gf = await t.page.evaluate(() => (window.OWCS_SCHEDULE.matches || []).some((m) => m.event === "international/world-finals" && m.winTo === "Champion" && m.state !== "done"));
+    if (gf && open === 0) {
+      eq(await bk.locator(".wf-champ.is-set").count(), 1, "the champion is set");
+      check(/your champion/i.test(await t.page.locator(".wf-rail").innerText()), "and named beside the TV");
+    }
+    check(/\d+\/\d+/.test(await bk.locator(".wf-bk__n").innerText()), "the bracket counts its calls");
+    await t.page.reload({ waitUntil: "load" });
+    await t.page.locator(".wf-bk").waitFor();
+    check(await t.page.locator('.wf-bk [aria-pressed="true"]').count() >= 1, "the calls survive a reload");
+    await t.shot("finals-bracket");
   });
 
 scenario("world finals: day tabs switch days and stay pinned while the list scrolls",
