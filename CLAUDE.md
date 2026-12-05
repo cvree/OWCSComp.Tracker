@@ -44,7 +44,8 @@ naming the upstream commit.
 ## The Meta page is approved: keep it as it is
 
 The owner likes the Meta page (`index.html`, the first nav entry) as it
-stood on 2026-12-05, commit 2977d5b, git tag `meta-page-approved`.
+stood on 2026-12-05, commit 2977d5b (restore its files with
+`git checkout 2977d5b -- index.html assets/js/app/page-home.js assets/js/app/page-maps.js`).
 Screenshots: `docs/screenshots/meta-page-approved.jpg` (desktop, full
 page) and `docs/screenshots/meta-page-approved-phone.jpg`.
 
