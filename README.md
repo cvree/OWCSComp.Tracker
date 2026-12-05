@@ -1,4 +1,4 @@
-# OWCS Comp Tracker
+# StatSparrow · OWCS Comp Tracker
 
 A $0, no-build system that turns an **OWCS broadcast VOD** into an auditable
 hero-composition timeline — automatic HUD calibration, live/replay frame

@@ -4,17 +4,17 @@
 
    Direction: professional esports broadcast tooling. Think a production
    control room and a sports analytics desk, not a gaming skin. Deep
-   neutral surfaces, hairline borders, a single warm accent, and colour
+   navy surfaces, hairline borders, a single electric-blue accent, and colour
    used only where it carries meaning. Hero portraits, team marks, maps
    and scores supply the personality; the UI stays out of their way.
 
    Rules this file holds itself to:
      * one border weight (1px), one radius scale, one shadow scale;
      * a component earns its class only if two screens use it;
-     * colour is information — lime = published, amber = needs a person,
+     * colour is information — blue = published, amber = needs a person,
        cyan = working, emerald = evidence, indigo = machine-detected,
        red = blocked. Anything decorative is a neutral grey;
-     * the lime accent is spent, not sprinkled. It marks a published
+     * the blue accent is spent, not sprinkled. It marks a published
        fact, the one primary action on a screen, and the brand mark —
        never a link, a hover, a winner, a rank, a data bar or a selected
        tab. A colour that marks everything marks nothing (docs/DESIGN.md);
@@ -35,43 +35,36 @@
 :root {
   /* Surfaces. Four steps, each a small but readable lift, so depth can
      be built from surface contrast instead of from shadows. */
-  --bg: #07080b;          /* page: the broadcast's black, a step deeper */
-  --bg-deep: #050609;     /* behind the page, header, footer wash */
-  --s1: #10131a;          /* card / panel */
-  --s2: #161a23;          /* raised / hover */
-  --s3: #1c212b;          /* active / selected / inset */
-  --well: #0b0d12;        /* sunken well, code, media, form fields */
+  --bg: #071a2d;          /* midnight navy, the brand's base */
+  --bg-deep: #051322;     /* behind the page, header, footer wash */
+  --s1: #101e30;          /* card / panel */
+  --s2: #17283c;          /* raised / hover */
+  --s3: #20334a;          /* active / selected / inset */
+  --well: #0a1727;        /* sunken well, code, media, form fields */
 
   /* Borders are hairlines. One weight everywhere; importance is carried
      by surface contrast and spacing, not by frame thickness. */
-  --line: #272b34;        /* ordinary edge */
-  --line-2: #333844;      /* control edge, hover */
-  --line-3: #454c59;      /* emphasis edge, focus-adjacent */
-  --bone: #e8eaee;        /* the rare light-on-dark inversion */
-  --ink: #0a0b0f;         /* text ON a saturated fill */
+  --line: #293b50;        /* ordinary edge */
+  --line-2: #38516a;      /* control edge, hover */
+  --line-3: #4c6984;      /* emphasis edge, focus-adjacent */
+  --bone: #f5f9fc;        /* the rare light-on-dark inversion */
+  --ink: #071a2d;         /* text ON a saturated fill */
 
   /* Text */
-  --tx: #f4f5f7;
-  --tx-2: #a2a8b3;
-  --tx-3: #828a96;        /* 5.3:1 on --s1, 4.7:1 on --s3: the quietest
+  --tx: #f5f9fc;
+  --tx-2: #b5c3d1;
+  --tx-3: #a1b0c0;        /* readable on even the lightest raised surface;
                              colour readable text may be set in */
 
   /* Signal colours. Rare enough that when one appears it means
      something. There is no decorative colour in this system. */
-  /* The accent: a classy lime. Light and restrained rather than neon —
-     oklch(0.88 0.15 122) — so it reads as considered at button size and
-     still carries at 6px in a chip. It replaced the warm OWCS gold
-     (#f3a72f) and keeps gold's job exactly: published / verified, the one
-     primary action, and the brand mark. 38° of hue from emerald, so
-     "published" is never read as "evidence". */
-  --accent: #c7e770;        /* 13.3:1 on --s1 */
-  --accent-hi: #d6f290;
-  --accent-ink: #0e1206;
-  --accent-line: rgba(199, 231, 112, .42);   /* the faint lime edge a card takes on hover */
-  --amber: #ef8448;       /* needs a human. Was #e8a33d — the same hue
-                             as the old gold accent to a fifth of a
-                             degree. Now oklch hue 48: 25° from red and
-                             lighter than it, 74° from the lime accent. */
+  /* StatSparrow: electric blue for published facts and the primary action.
+     Mint is reserved for the bird's visor; warm amber signals review. */
+  --accent: #218ffe;
+  --accent-hi: #75bbff;    /* high-contrast blue text on a blue wash */
+  --accent-ink: #071a2d;
+  --accent-line: rgba(33, 143, 254, .42);
+  --amber: #ffc47a;        /* needs a person */
   --cyan: #4cc6ea;        /* processing right now */
   --emerald: #35cf8d;     /* evidence, approved, proven */
   --indigo: #7f88c8;      /* machine-authored / detected, not yet human */
@@ -80,9 +73,9 @@
 
   /* Tinted washes — the only way a status colour is allowed to fill an
      area, and always under 15% so text keeps its contrast. */
-  --wash-accent: rgba(199, 231, 112, .10);
-  --amber-hi: #fdb48c;    /* amber as text on a wash — the same hue, lighter */
-  --wash-amber: rgba(239, 132, 72, .10);
+  --wash-accent: rgba(33, 143, 254, .10);
+  --amber-hi: #ffd7a4;    /* amber as text on a wash — the same hue, lighter */
+  --wash-amber: rgba(255, 196, 122, .10);
   --wash-cyan: rgba(76, 198, 234, .10);
   --wash-emerald: rgba(53, 207, 141, .10);
   --wash-indigo: rgba(127, 136, 200, .12);
@@ -98,8 +91,8 @@
   --bar: #b4bac5;                             /* a quantity, 9.5:1 on --s1 */
   /* The outline: bone. It draws every "this one" on the site — the
      keyboard focus ring, the chosen option, the current row, the
-     playhead. Neutral on purpose: the lime accent means "published",
-     so "where you are" must not be lime, and focus no longer borrows
+     playhead. Neutral on purpose: the blue accent means "published",
+     so "where you are" must not be blue, and focus no longer borrows
      cyan, which means "working". */
   --outline: var(--bone);
   --sel: var(--outline);                      /* chosen / current / focused row */
@@ -109,7 +102,7 @@
      their colours instead of borrowing evidence / published / needs-a-
      person. Ordinal data reads as one ramp; no step means a state. */
   --tier-s: var(--emerald);
-  --tier-a: #6cb8ff;   /* sky: one clear step below S's emerald, not a paler copy of it */
+  --tier-a: #a693ff;   /* violet: distinct from the brand blue and S emerald */
   --tier-b: #c9ced8;
   --tier-c: var(--amber-hi);
   --tier-d: #ff9ea1;
@@ -290,7 +283,7 @@ img { height: auto; }
   border-radius: var(--r-1);
 }
 
-::selection { background: rgba(199, 231, 112, .26); color: #fff; }
+::selection { background: rgba(33, 143, 254, .26); color: #fff; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
@@ -320,7 +313,7 @@ img { height: auto; }
 .hdr {
   position: sticky; top: 0; z-index: 60;
   height: var(--header-h);
-  background: rgba(9, 10, 13, .82);
+  background: rgba(5, 19, 34, .90);
   backdrop-filter: var(--glass);
   -webkit-backdrop-filter: var(--glass);
   border-bottom: 1px solid var(--line);
@@ -338,12 +331,8 @@ img { height: auto; }
   flex: 0 1 auto; min-width: 0;
 }
 .brand__mark {
-  /* The tile: the app-icon proportion (22.5% corners) and the favicon's
-     diagonal, --accent-hi to --accent. The slots inside are ink. */
-  flex: none; width: 28px; height: 28px; display: block;
-  border-radius: 22.5%;
-  background: linear-gradient(135deg, var(--accent-hi), var(--accent));
-  color: var(--accent-ink);
+  /* Nerd Visor has its own strong silhouette; no tile behind the bird. */
+  flex: none; width: 30px; height: 30px; display: block;
 }
 .brand__mark svg { display: block; }
 .brand__name {
@@ -351,13 +340,11 @@ img { height: auto; }
   min-width: 0;
 }
 .brand__word {
-  /* The wordmark: Saira Condensed caps, tracked open a touch so the
-     condensed letters do not clot at 16px. OWCS steps back a shade; the
-     product's own name carries the weight. */
-  font: 700 16px/1 var(--f-display); letter-spacing: .045em; text-transform: uppercase;
+  /* A compact signoff keeps the competition legible at any viewport. */
+  font: 700 17px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
-.brand__org { color: var(--tx-2); font-weight: 600; }
+.brand__org { color: var(--accent-hi); font-weight: 700; }
 /* The footer signs off with the same lockup, a size down. */
 .ftr .ftr__brand { display: flex; align-items: center; gap: var(--s-3); color: var(--tx); letter-spacing: normal; }
 .ftr__brand .brand__mark { width: 22px; height: 22px; box-shadow: none; }
@@ -596,11 +583,11 @@ main { display: block; padding-bottom: var(--s-8); }
 .eyebrow--grey   { --eyebrow-accent: var(--grey); }
 .eyebrow--indigo { --eyebrow-accent: var(--indigo); }
 
-/* The one phrase that carries a headline, in the lime accent — the
+/* The one phrase that carries a headline, in the blue accent — the
    page's single brand moment. Accent COLOUR, never a highlighter block
    behind the text. */
 .hl { color: var(--hl-accent, var(--accent-hi)); }
-/* .hl--gold is the pre-lime name; it draws the same lime phrase. */
+/* .hl--gold is the pre-blue name; it draws the same blue phrase. */
 .hl--gold { --hl-accent: var(--accent-hi); }
 .hl--cyan { --hl-accent: var(--cyan); }
 .hl--emerald { --hl-accent: var(--emerald); }
@@ -614,8 +601,8 @@ main { display: block; padding-bottom: var(--s-8); }
 section.band { padding: var(--s-6) 0; }
 section.band + section.band { padding-top: 0; }
 
-/* A section head reads like a broadcast lower-third: an angled lime slab,
-   the title in capitals, and a rule whose first stretch is lime. */
+/* A section head reads like a broadcast lower-third: an angled blue slab,
+   the title in capitals, and a rule whose first stretch is blue. */
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--s-4); margin-bottom: var(--s-4); flex-wrap: wrap;
@@ -794,8 +781,8 @@ a.card { text-decoration: none; color: inherit; display: block; }
   padding: var(--s-5);
   display: grid; gap: var(--s-3);
 }
-/* `*--gold` modifiers and data-accent="gold" are the pre-lime names,
-   kept so existing markup keeps working; they draw the lime accent. */
+/* `*--gold` modifiers and data-accent="gold" are the pre-blue names,
+   kept so existing markup keeps working; they draw the blue accent. */
 .slab--accent, .slab--gold { --slab-accent: var(--accent); }
 .slab--cyan { --slab-accent: var(--cyan); }
 .slab--amber { --slab-accent: var(--amber); }
@@ -2103,7 +2090,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 }
 /* The playhead is where you ARE, so it is drawn as a selection (bone).
    The swap marks it passes over are published facts, so they keep the
-   accent — on this timeline, lime is the swaps and nothing else. */
+   accent — on this timeline, blue is the swaps and nothing else. */
 .ms-head__tip {
   position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
   padding: 2px 7px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink);
@@ -2146,7 +2133,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 
 /* ------------------------------------------------------------------ *
    19e. Broadcast calendar — see app/archive.js
-   Indigo = found by a machine, nobody has read it; lime = published.
+   Indigo = found by a machine, nobody has read it; blue = published.
    The two meanings the system already gives those colours.
  * ------------------------------------------------------------------ */
 .arc { --cell: 14px; --gap: 3px; overflow: hidden; }
@@ -2488,7 +2475,7 @@ a.mi-team:hover .mi-team__name { text-decoration: underline; }
 .mf-maps { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); }
 .mf-map { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4) var(--s-4);
   border: 1px solid var(--line); border-radius: var(--r-4); background: var(--s1); min-width: 0; }
-.mf-map--comp { border-color: rgba(199, 231, 112, .32); }
+.mf-map--comp { border-color: rgba(33, 143, 254, .32); }
 .mf-map { transition: border-color var(--t-1) var(--ease); }
 .mf-map:hover, .mf-map:focus-within { border-color: var(--accent-line); }
 .mf-map__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
@@ -4284,7 +4271,7 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 /* ------------------------------------------------------------------ *
    Map reel (app/mapreel.js) — the latest maps, map by map, sideways.
    The winner of a map is bright (--win), the loser steps back; colour
-   comes from each team's own hue and each mode's hue, never the lime
+   comes from each team's own hue and each mode's hue, never the blue
    accent, which a spreadsheet observation has not earned.
  * ------------------------------------------------------------------ */
 .mr { position: relative; margin-top: var(--s-4); }
@@ -4725,7 +4712,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
    "World Finals" tab. Every team colour here (--tc on a badge, --ca and
    --cb on the Next-up card) is read from the team's own logo file by
    app/matchday.js; a logo with no colour leaves the neutral plate. No
-   rule spends the lime accent: a pick is "chosen", so it wears --sel,
+   rule spends the blue accent: a pick is "chosen", so it wears --sel,
    and "Favoured" is the bone inversion.
  * ------------------------------------------------------------------ */
 .wf { --wf-top: calc(var(--header-h, 60px) + 46px); }

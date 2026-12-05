@@ -57,7 +57,7 @@
   font: 700 .66rem var(--display); background: var(--line); color: var(--text);
 }
 .app-nav .navcount.hot { background: var(--st-bad); color: #fff; }
-.app-nav .navcount.warm { background: var(--amber); color: #0e1206; }
+.app-nav .navcount.warm { background: var(--amber); color: #071a2d; }
 .app-nav .navcount:empty, .app-nav .navcount[data-empty="1"] { display: none; }
 
 .app-main { padding: 22px 26px 60px; max-width: 1180px; }

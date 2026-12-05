@@ -392,7 +392,7 @@ def test_accessibility_and_motion() -> None:
 #: new thing is not published, primary or the brand, it wants --sel,
 #: --win, --bar or --link instead.
 ACCENT_ALLOWED = (
-    ":root", "body::before", "::selection", ".skip-link", ".brand__mark",
+    ":root", "body::before", "::selection", ".skip-link", ".brand__mark", ".brand__org",
     ".btn--primary", ".eyebrow--accent", ".spine--accent", ".slab--accent",
     '.chip[data-state="published"]', '.trust[data-trust="published"]',
     '.trust[data-trust="manual"]', '.stat[data-accent="gold"]',
@@ -401,7 +401,7 @@ ACCENT_ALLOWED = (
     ".arc-gold", '.arc-cell[data-published="true"]',      # published broadcasts
     ".mf-map--comp",                                      # a map with a published comp
     ".hl", ".hl--gold",                                   # the headline's one brand phrase
-    # the faint lime edge a card takes on hover (--accent-line)
+    # the faint blue edge a card takes on hover (--accent-line)
     ".card--hoverable:hover", ".card--hoverable:focus-within", ".press:hover",
     ".press:focus-visible", ".game-card:hover", ".game-card:focus-within",
     "a.hero:hover .hero__face", ".teamwall__team:hover", ".teamwall__team:focus-visible",
@@ -409,7 +409,7 @@ ACCENT_ALLOWED = (
     ".cb-pick:hover", ".cb-pick:focus-visible",
     ".pv-pov:hover .pv-pov__thumb", ".pv-pov:focus-visible .pv-pov__thumb",   # a player-POV tile on hover
     ".dl-team.is-active", ".dl-hero:hover:not([disabled])", ".dl-chip:hover",   # Draft Lab: the side you are picking for, hover
-    # Broadcast package (direction A): lime is the on-air slab that marks a
+    # Broadcast package (direction A): blue is the on-air slab that marks a
     # section, and the selected state. Nothing else.
     ".eyebrow::before", ".sec-head", ".sec-head h2::before", '[role="tab"][aria-selected="true"]',
 )
@@ -478,10 +478,10 @@ def test_design_rules() -> None:
         sel, body = " ".join(m.group(1).split()), m.group(2)
         if re.match(r"^\d+%$", sel):
             continue  # a keyframe step belongs to its animation
-        if re.search(r"var\(--(accent|accent-hi|accent-line|wash-accent)\)|199,\s*231,\s*112|214,\s*242,\s*144", body):
+        if re.search(r"var\(--(accent|accent-hi|accent-line|wash-accent)\)|33,\s*143,\s*254|117,\s*187,\s*255", body):
             if not any(part.strip().startswith(ACCENT_ALLOWED) for part in sel.split(",")):
                 spenders.append(sel)
-    check("the lime accent marks only published facts, the primary action, the brand, the headline phrase, card hover, section slabs and the selected tab"
+    check("the blue accent marks only published facts, the primary action, the brand, the headline phrase, card hover, section slabs and the selected tab"
           + (f" (also: {', '.join(spenders[:4])})" if spenders else ""), not spenders)
     js_gold = [f for f in os.listdir(os.path.join(ROOT, "assets/js/app"))
                if f.endswith(".js") and re.search(r'class="btn btn--sm btn--primary[^"]*" href="\' \+ esc\(vodAt',
