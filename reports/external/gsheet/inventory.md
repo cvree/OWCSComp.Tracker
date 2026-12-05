@@ -2,13 +2,13 @@
 
 - Source: https://docs.google.com/spreadsheets/d/1OaU5O7lVDZbked5FZAvgfR9MnJIdGhTdnIdu4DsL9PQ/edit?usp=sharing
 - Spreadsheet id: `1OaU5O7lVDZbked5FZAvgfR9MnJIdGhTdnIdu4DsL9PQ`
-- Snapshot: `7e9d146adcf3bb6b10ead49c2050a7482c42c3f7dadd3bf088de2ddfb0500321` imported 2026-12-04T21:13:20+00:00
+- Snapshot: `311c453164af0eb30c9b1b9413a6be0c62cebcf3410300644116520ab1309471` imported 2026-12-05T08:27:52+00:00
 - Parser gsheet-parser-2 · layout v2 · aliases v3
-- Tabs: 42 (24 recognised as data) · source rows: 10242
-- Workbook package: 54.4 MB zipped, 141.1 MB unzipped, 412 parts; embedded media: 236 files, 46.8 MB
+- Tabs: 42 (24 recognised as data) · source rows: 10287
+- Workbook package: 54.3 MB zipped, 141.2 MB unzipped, 412 parts; embedded media: 236 files, 46.7 MB
 - Largest parts: `xl/worksheets/sheet8.xml` 3.9 MB, `xl/worksheets/sheet7.xml` 3.9 MB, `xl/worksheets/sheet6.xml` 3.8 MB, `xl/drawings/drawing8.xml` 3.3 MB, `xl/drawings/drawing7.xml` 3.2 MB, `xl/drawings/drawing6.xml` 3.1 MB
 
-**Imported:** 644 matches · 2348 maps · 4623 hero bans · 38638 player-hero appearances · 8954 composition observations · 0 ignored rows · 443 unmapped values · 0 identical duplicates · 0 conflicting duplicates
+**Imported:** 646 matches · 2355 maps · 4637 hero bans · 38779 player-hero appearances · 8982 composition observations · 0 ignored rows · 443 unmapped values · 0 identical duplicates · 0 conflicting duplicates
 
 | # | tab | rows | purpose | header row | maps | bans | appearances | ignored |
 |---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@
 | 22 | Asia - Stage 3 | 281 | match_cards | — | 73 | 144 | 1188 | 0 |
 | 23 | Champions Clash Tokyo | 198 | match_cards | — | 48 | 92 | 783 | 0 |
 | 24 | Midseason Championship Paris | 393 | match_cards | — | 78 | 154 | 1450 | 0 |
-| 25 | World Finals Guangzhou | 210 | match_cards | — | 42 | 84 | 758 | 0 |
+| 25 | World Finals Guangzhou | 255 | match_cards | — | 49 | 98 | 899 | 0 |
 | 26 | Hero Index | 9 | reference | — | 0 | 0 | 0 | 0 |
 | 27 | Stage 1 Hero Bans | 100 | summary | — | 0 | 0 | 0 | 0 |
 | 28 | Stage 2 Hero Bans | 80 | summary | — | 0 | 0 | 0 | 0 |
@@ -58,8 +58,8 @@
 ## Match cards
 
 - Season year: 2026 (Landing Page!B1)
-- Hero pictures named by `Hero Index`: 54 heroes, 6 role icons
-- Cards: 645 found · 644 imported · 0 scheduled (no teams or no maps yet) · 0 incomplete (panels filled, map list empty) · 1 forfeited · 0 could not be read
+- Hero pictures named by `Hero Index`: 54 heroes, 9 role icons
+- Cards: 650 found · 646 imported · 2 scheduled (no teams or no maps yet) · 1 incomplete (panels filled, map list empty) · 1 forfeited · 0 could not be read
 - The sheet records no calendar dates and no map picks: neither is imported.
 
 ## Self-Check (`Self-Check`) — the sheet's own counts vs the importer's
@@ -91,7 +91,7 @@
 | Stage 3 | NA | North America - Stage 3 | 21 / 21 | 75 / 75 | agree |
 | Stage 3 | PAC | Pacific - Stage 3 | 19 / 19 | 72 / 72 | agree |
 | Stage 3 | ASIA | Asia - Stage 3 | 20 / 20 | 73 / 73 | agree |
-| Stage 3 | WF | World Finals Guangzhou | 14 / 14 | 42 / 42 | agree |
+| Stage 3 | WF | World Finals Guangzhou | 16 / 16 | 49 / 49 | agree |
 
 ## Landing Page — Credits / about text
 
@@ -165,7 +165,7 @@ Cards: 14 found · 14 imported · 0 scheduled · 0 incomplete · 0 forfeited · 
 Cards: 28 found · 28 imported · 0 scheduled · 0 incomplete · 0 forfeited · 0 could not be read · 28 matches
 
 ## World Finals Guangzhou — Match cards — one fixed-size card per series, heroes shown as pictures
-Cards: 14 found · 14 imported · 0 scheduled · 0 incomplete · 0 forfeited · 0 could not be read · 14 matches
+Cards: 19 found · 16 imported · 2 scheduled · 1 incomplete · 0 forfeited · 0 could not be read · 16 matches
 
 ## Hero Index — Reference tab (hero / map pictures, rosters, self-check) — read as a lookup, not imported
 
@@ -204,7 +204,7 @@ Cards: 14 found · 14 imported · 0 scheduled · 0 incomplete · 0 forfeited · 
 ## Unmapped values
 
 - **hero**: “picture:4451f92648” ×1 (EMEA - Stage 3!AG472)
-- **player**: “knife” ×235 (Korea - Stage 1!R51, Korea - Stage 1!AI51), “Proper” ×235 (Korea - Stage 1!O51, Korea - Stage 1!AF51), “shu” ×235 (Korea - Stage 1!Y51, Korea - Stage 1!AP51), “Viol2t” ×235 (Korea - Stage 1!AB51, Korea - Stage 1!AS51), “Ch0r0ng” ×234 (Pre-Season Bootcamp!Y107, Pre-Season Bootcamp!AP107), “HeeSang” ×223 (Pre-Season Bootcamp!O107, Pre-Season Bootcamp!AF107), “Proud” ×213 (Pre-Season Bootcamp!O77, Pre-Season Bootcamp!AF77), “skewed” ×213 (Pre-Season Bootcamp!Y77, Pre-Season Bootcamp!AP77), “Zest” ×213 (Pre-Season Bootcamp!R77, Pre-Season Bootcamp!AI77), “Bliss” ×212 (Pre-Season Bootcamp!AB77, Pre-Season Bootcamp!AS77), “Vigilante” ×212 (Pre-Season Bootcamp!AB107, Pre-Season Bootcamp!AS107), “STALK3R” ×198 (Korea - Stage 1!R29, Korea - Stage 1!AI29), “ChiYo” ×190 (Pre-Season Bootcamp!AB51, Pre-Season Bootcamp!AS51), “Fielder” ×190 (Pre-Season Bootcamp!Y51, Pre-Season Bootcamp!AP51), “BERNAR” ×181 (Korea - Stage 1!V51, Korea - Stage 1!AM51), “MER1T” ×173 (Pre-Season Bootcamp!O51, Pre-Season Bootcamp!AF51), “Lengsa” ×162 (Pre-Season Bootcamp!AB103, Pre-Season Bootcamp!AS103), “DONGHAK” ×160 (Pre-Season Bootcamp!V77, Pre-Season Bootcamp!V181), “Ezhan” ×159 (China - Stage 1!O29, China - Stage 1!AF29), “Recall” ×159 (China - Stage 1!Y29, China - Stage 1!AP29), “Leave” ×157 (Pre-Season Bootcamp!R133, Pre-Season Bootcamp!AI133), “LeeSooMin” ×157 (Pre-Season Bootcamp!Y133, Pre-Season Bootcamp!AP133), “MAKA” ×157 (Pre-Season Bootcamp!AB133, Pre-Season Bootcamp!AS133), “Shy” ×157 (Pre-Season Bootcamp!O133, Pre-Season Bootcamp!AF133), “KSG” ×143 (Pre-Season Bootcamp!V29, Pre-Season Bootcamp!AM29)
+- **player**: “knife” ×238 (Korea - Stage 1!R51, Korea - Stage 1!AI51), “Proper” ×238 (Korea - Stage 1!O51, Korea - Stage 1!AF51), “shu” ×238 (Korea - Stage 1!Y51, Korea - Stage 1!AP51), “Viol2t” ×238 (Korea - Stage 1!AB51, Korea - Stage 1!AS51), “Ch0r0ng” ×237 (Pre-Season Bootcamp!Y107, Pre-Season Bootcamp!AP107), “HeeSang” ×226 (Pre-Season Bootcamp!O107, Pre-Season Bootcamp!AF107), “Proud” ×217 (Pre-Season Bootcamp!O77, Pre-Season Bootcamp!AF77), “skewed” ×217 (Pre-Season Bootcamp!Y77, Pre-Season Bootcamp!AP77), “Zest” ×217 (Pre-Season Bootcamp!R77, Pre-Season Bootcamp!AI77), “Bliss” ×216 (Pre-Season Bootcamp!AB77, Pre-Season Bootcamp!AS77), “Vigilante” ×215 (Pre-Season Bootcamp!AB107, Pre-Season Bootcamp!AS107), “STALK3R” ×201 (Korea - Stage 1!R29, Korea - Stage 1!AI29), “ChiYo” ×190 (Pre-Season Bootcamp!AB51, Pre-Season Bootcamp!AS51), “Fielder” ×190 (Pre-Season Bootcamp!Y51, Pre-Season Bootcamp!AP51), “BERNAR” ×184 (Korea - Stage 1!V51, Korea - Stage 1!AM51), “MER1T” ×173 (Pre-Season Bootcamp!O51, Pre-Season Bootcamp!AF51), “DONGHAK” ×164 (Pre-Season Bootcamp!V77, Pre-Season Bootcamp!V181), “Lengsa” ×162 (Pre-Season Bootcamp!AB103, Pre-Season Bootcamp!AS103), “Leave” ×161 (Pre-Season Bootcamp!R133, Pre-Season Bootcamp!AI133), “LeeSooMin” ×161 (Pre-Season Bootcamp!Y133, Pre-Season Bootcamp!AP133), “MAKA” ×161 (Pre-Season Bootcamp!AB133, Pre-Season Bootcamp!AS133), “Shy” ×161 (Pre-Season Bootcamp!O133, Pre-Season Bootcamp!AF133), “Ezhan” ×159 (China - Stage 1!O29, China - Stage 1!AF29), “Recall” ×159 (China - Stage 1!Y29, China - Stage 1!AP29), “KSG” ×143 (Pre-Season Bootcamp!V29, Pre-Season Bootcamp!AM29)
 - **team**: “All Gamers” ×43 (Pre-Season Bootcamp!J85, China - Stage 1!C33), “ENTER FORCE.36” ×33 (Japan - Stage 1!C33, Japan - Stage 1!J215), “Cheeseburger” ×32 (Korea - Stage 1!C7, Korea - Stage 1!C111), “Please Not Hero Ban” ×28 (Japan - Stage 1!C7, Japan - Stage 1!C111), “99DIVINE” ×25 (Japan - Stage 1!J85, Japan - Stage 1!J189), “Poker Face” ×25 (Korea - Stage 1!J7, Korea - Stage 1!C163), “HUNENG Gaming” ×23 (China - Stage 2!J7, China - Stage 2!J163), “RØDE ZANSIDE GAMING” ×23 (Korea - Stage 2!J7, Korea - Stage 2!C137), “Solus Victorem” ×22 (China - Stage 1!J85, China - Stage 1!J137), “Lazuli” ×21 (Japan - Stage 1!C85, Japan - Stage 1!J163), “MURASH GAMING” ×21 (Japan - Stage 2!C7, Japan - Stage 2!C137), “The Gatos Guapos” ×21 (Pacific - Stage 1!J33, Pacific - Stage 1!J85), “O2 Blast” ×20 (Korea - Stage 2!C7, Korea - Stage 2!J163), “Disguised” ×16 (Pre-Season Bootcamp!C7, North America - Stage 1!J7), “LuneX Gaming” ×14 (North America - Stage 1!J33, North America - Stage 1!C111), “REVATI” ×14 (Japan - Stage 2!J7, Japan - Stage 2!C241), “Uwinks” ×14 (Japan - Stage 2!J33, Japan - Stage 2!J111), “1234” ×13 (EMEA - Stage 2!J59, EMEA - Stage 2!J163), “OU Gaming” ×12 (China - Stage 3!J7, China - Stage 3!C111), “RØDE ONSIDE GAMING” ×12 (Korea - Stage 1!J59, Korea - Stage 1!C189), “The Kafe” ×12 (North America - Stage 2!J59, North America - Stage 2!J85), “ZAN Esports” ×11 (Korea - Stage 1!C59, Korea - Stage 1!C137), “Four Angry Men” ×10 (China - Stage 2!J33, China - Stage 2!C137), “Naive Piggy” ×10 (China - Stage 1!J59, China - Stage 1!J111), “SEIJI ESPORTS” ×10 (Korea - Stage 3!C59, Korea - Stage 3!J163)
 - **winner**: “TOKYO TA1YOs Wins!” ×9 (Japan - Stage 1!X458, Japan - Stage 1!AO458), “Elemntal Wins!” ×3 (Pacific - Stage 2!X328, Pacific - Stage 2!AO328), “Spacesation Gaming Wins!” ×3 (Midseason Championship Paris!AO458, Midseason Championship Paris!BF458)
 
@@ -238,4 +238,5 @@ Twitter | Discord
 - [warning] CARD_LABEL_REPEATED: tab 'Korea - Stage 2' has more than one card labelled ['Week 6 | Day 1 | Game 1']
 - [warning] CARD_LABEL_REPEATED: tab 'Korea - Stage 3' has more than one card labelled ['Week 6 | Day 1 | Game 1']
 - [warning] CARD_LABEL_REPEATED: tab 'China - Stage 3' has more than one card labelled ['Week 4 | Day 2 | Game 1', 'Week 4 | Day 2 | Game 2', 'Week 5 | Day 1 | Game 1', 'Week 5 | Day 1 | Game 2', 'Week 5 | Day 1 | Game 3']
+- [warning] CARD_INCOMPLETE: 'World Finals Guangzhou' Day 4 | Game 3 (row 419): 1 map panel(s) filled in but the card's map list is empty — not imported until the editors finish the card
 - [warning] SELF_CHECK_MISMATCH: Self-Check Stage 1 CC: the sheet counts 13 matches / 48 maps, the importer parsed 14 / 48 from 'Champions Clash Tokyo'
