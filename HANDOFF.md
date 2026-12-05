@@ -1,5 +1,17 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, night): pick-rate floor on tiers; no mirror matchups
+
+**Pick floor** (owner): teams pick what is good, so pick rate alone now carries a hero (or comp) to the top of A.
+`grade()` in `app/tierstats.js` takes score = max(the usual 50/50 pick + win score, `pick.floor` x 100 x
+sqrt(pick share / top pick share in role)), with `pick.floor` 0.70 in config/tier_weights.json (S starts at 72).
+Before, a 10-point-under-50% adjusted win zeroed the win half, so 24 h Junker Queen at 37% pick sat in B; now she
+is #1 in A, Hazard and Zarya (rarer, winning) stay S. Nobody reaches S on pick rate alone, so the Meta page's S
+tier does not change. Test: `PickFloor` in pipeline/test_tier_stats.py.
+
+**Mirrors**: `heroTables` in `app/lab.js` skips the hero itself on the enemy side (a mirror is always even), so the
+hero dialog no longer shows "Junker Queen 10–10" under Best against. Test in pipeline/test_lab.py.
+
 ## UPDATE (2026-12-05, late night): team rosters on Matches
 
 **Click a team badge on Matches** (World Finals cards and the big Next-up badges, and every Schedule row) and a

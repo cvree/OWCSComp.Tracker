@@ -80,7 +80,8 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
   const ht = L.heroTables(T, top.heroes[0], { from });
   const teams = Object.keys(T.teams);
   const v = L.versus(T, teams[0], teams[1], {});
-  console.log(JSON.stringify({ comps: d.completions.length, pool: d.pool, tops: top.heroes, slotRoles: d.open,
+  const jq = L.heroTables(T, "jq", { min: 1, top: 99 });
+  console.log(JSON.stringify({ mirror: jq.bestAgainst.concat(jq.hardestAgainst).some((r) => r.id === "jq"), comps: d.completions.length, pool: d.pool, tops: top.heroes, slotRoles: d.open,
     htMaps: ht.maps, finite: [ht.bestWith, ht.hardestAgainst].every((rows) => rows.every((r) => isFinite(r.win))),
     vOk: v.pMap == null || (v.pMap > 0 && v.pMap < 1) }));
 });
@@ -163,6 +164,8 @@ class RealExport(unittest.TestCase):
         self.assertGreater(g["htMaps"], 10)
         self.assertTrue(g["finite"])
         self.assertTrue(g["vOk"])
+        # a hero never shows up as its own matchup: a mirror is always even
+        self.assertFalse(g["mirror"])
 
 
 class HeroCatalogue(unittest.TestCase):

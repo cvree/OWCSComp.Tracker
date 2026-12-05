@@ -337,6 +337,32 @@ S.standing(rows, W);
 process.stdout.write(JSON.stringify(rows.slice().sort(S.byStanding).map((r) => r.id)));
 """
 
+PICK_FLOOR = r"""
+const S = require(process.argv[1]);
+const W = { pick: { weight: 0.5, floor: 0.70 }, win: { weight: 0.5, span: 0.10 },
+  tiers: [{ id: "S", min: 72 }, { id: "A", min: 58 }, { id: "B", min: 44 }, { id: "C", min: 30 }, { id: "D", min: -1000 }] };
+/* "staple" is the most-picked hero but loses; "hot" is rarer and wins big. */
+const rows = [
+  { id: "staple", picks: 12, pickShare: 0.37, adjWin: 0.37 },
+  { id: "hot", picks: 4, pickShare: 0.13, adjWin: 0.61 },
+  { id: "rare", picks: 2, pickShare: 0.06, adjWin: 0.40 },
+];
+S.grade(rows, W, 1.5);
+process.stdout.write(JSON.stringify(Object.fromEntries(rows.map((r) => [r.id, [r.tier, Math.round(r.score)]]))));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class PickFloor(unittest.TestCase):
+    """Teams pick what is good: a big pick rate alone reaches the top of A
+    (owner, 2026-12-05). Winning above that is what makes S."""
+
+    def test_most_picked_hero_reaches_a_on_a_losing_record(self):
+        g = run_node(PICK_FLOOR, {})
+        self.assertEqual(g["staple"], ["A", 70])
+        self.assertEqual(g["hot"][0], "S")
+        self.assertIn(g["rare"][0], ("C", "D"))
+
 
 @unittest.skipUnless(NODE, "node is not installed")
 class Standing(unittest.TestCase):
