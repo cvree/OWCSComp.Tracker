@@ -2892,22 +2892,32 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-window b, .hm-window__k { color: var(--tx); font-weight: 700; }
 
 .hm-roles { display: grid; gap: var(--s-5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hm-role__hd { font: 700 15px/1.2 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-2);
-  margin: 0 0 var(--s-3); }
+.hm-role__hd { display: flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--f-display); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--tx); margin: 0 0 var(--s-3); padding-bottom: 10px; border-bottom: 2px solid hsl(var(--role-h, 220) 70% 55% / .55); }
+.hm-role__hd > span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-1);
+  background: hsl(var(--role-h, 220) 70% 50% / .18); color: hsl(var(--role-h, 220) 80% 72%); font-size: 13px; }
 .hm-role__s { display: grid; gap: var(--s-3); }
 .hm-role__k { font: 600 11px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx-3);
   margin: var(--s-4) 0 var(--s-2); }
 .hm-role__a { display: grid; gap: 4px; }
+
+/* S-tier hero cards: full-bleed art, the role's #1 bigger, a glass stat
+   strip, and a light that follows the pointer (bindTilt in page-home.js). */
 .hm-hero {
-  --role-h: 30; position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-4);
+  --role-h: 30; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%; --lift: 0px;
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-4);
   text-decoration: none; color: var(--tx); isolation: isolate;
   background: radial-gradient(120% 100% at 80% 0%, hsl(var(--role-h) 70% 35% / .55), transparent 60%), var(--s2);
   border: 1px solid hsl(var(--role-h) 60% 50% / .35);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 18px 40px -18px hsl(var(--role-h) 80% 50% / .55);
-  transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform .18s var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2) var(--ease);
+  animation: hm-rise .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 55ms);
 }
-.hm-hero:hover, .hm-hero:focus-visible { transform: translateY(-3px);
-  box-shadow: 0 0 0 1px hsl(var(--role-h) 70% 60% / .7), 0 24px 48px -16px hsl(var(--role-h) 80% 55% / .75); }
+.hm-hero--lead { aspect-ratio: 4 / 3; }
+.hm-hero:hover, .hm-hero:focus-visible { --lift: -4px; border-color: hsl(var(--role-h) 75% 62% / .85);
+  box-shadow: 0 0 0 1px hsl(var(--role-h) 70% 60% / .7), 0 28px 56px -18px hsl(var(--role-h) 85% 55% / .8); }
+@keyframes hm-rise { from { opacity: 0; transform: perspective(900px) translateY(14px) scale(.98); } }
 /* No official art yet: a big role-tinted monogram fills the card
    instead of leaving an empty gradient where a hero should be. */
 .hm-hero__mono {
@@ -2915,26 +2925,53 @@ table.tbl.tbl--fit { min-width: 0; }
   font: 700 clamp(64px, 9vw, 120px)/1 var(--f-display); letter-spacing: .02em;
   color: hsl(var(--role-h, 220) 55% 70% / .22); pointer-events: none;
 }
-.hm-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
-  transition: transform var(--t-3, .4s) var(--ease); }
-.hm-hero:hover .hm-hero__art { transform: scale(1.05); }
-.hm-hero__shade { position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, transparent 30%, rgba(8, 9, 12, .55) 60%, rgba(8, 9, 12, .95)); }
-.hm-hero__tier { position: absolute; top: 10px; left: 12px; font: 800 30px/1 var(--f-display);
-  color: var(--emerald); text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .7); }
-.hm-hero[data-tier="A"] .hm-hero__tier { color: #7ee2b4; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
-.hm-hero__trend { position: absolute; top: 12px; right: 12px; }
-.hm-hero__body { position: absolute; left: 14px; right: 14px; bottom: 12px; display: grid; gap: 4px; }
-.hm-hero__name { font: 700 24px/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; }
-.hm-hero__stats { display: flex; flex-wrap: wrap; gap: 4px var(--s-4); font-size: 12.5px; color: var(--tx-2); }
-.hm-hero__stats b { color: var(--tx); font: 700 15px/1 var(--f-mono); }
+.hm-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; z-index: -3;
+  transition: transform .6s var(--ease), filter var(--t-2) var(--ease); filter: saturate(.92); }
+.hm-hero:hover .hm-hero__art, .hm-hero:focus-visible .hm-hero__art { transform: scale(1.07); filter: saturate(1.08); }
+.hm-hero__shade { position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(8, 9, 12, .35) 0%, transparent 22%, transparent 42%, rgba(8, 9, 12, .7) 68%, rgba(8, 9, 12, .97)),
+    linear-gradient(90deg, hsl(var(--role-h) 80% 30% / .35), transparent 55%); }
+.hm-hero__sheen { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(60% 70% at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 70%);
+  transition: opacity var(--t-2) var(--ease); }
+.hm-hero:hover .hm-hero__sheen { opacity: 1; }
+.hm-hero__top { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; }
+.hm-hero__tier { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-2);
+  font: 800 24px/1 var(--f-display); color: #06120c; background: var(--emerald);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .35), 0 0 22px -2px var(--emerald); }
+.hm-hero[data-tier="A"] .hm-hero__tier { background: #7ee2b4; box-shadow: 0 0 0 2px rgba(0, 0, 0, .35); }
+.hm-hero__rank { font: 700 13px/1 var(--f-mono); color: var(--tx); padding: 5px 7px; border-radius: var(--r-pill);
+  background: rgba(8, 9, 12, .6); backdrop-filter: blur(6px); }
+.hm-hero__trend { position: absolute; top: 14px; right: 12px; }
+.hm-hero__trend .trend { display: inline-block; padding: 5px 8px; font-size: 12px; background: rgba(8, 9, 12, .72); backdrop-filter: blur(6px); }
+.hm-hero__body { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 8px; }
+.hm-hero__name { font: 800 26px/.95 var(--f-display); letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+.hm-hero--lead .hm-hero__name { font-size: clamp(30px, 2.8vw, 40px); }
+.hm-hero__stats { display: flex; width: fit-content; max-width: 100%; border-radius: var(--r-2); overflow: hidden;
+  background: rgba(10, 12, 16, .55); border: 1px solid rgba(255, 255, 255, .08); backdrop-filter: blur(8px); }
+.hm-stat { display: grid; gap: 3px; padding: 6px 12px; }
+.hm-stat + .hm-stat { border-left: 1px solid rgba(255, 255, 255, .08); }
+.hm-stat b { font: 700 16px/1 var(--f-mono); color: var(--tx); }
+.hm-stat i { font: 600 9.5px/1 var(--f-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--tx-3); }
+.hm-hero--lead .hm-stat b { font-size: 19px; }
+.hm-hero__go { position: absolute; right: 0; bottom: 4px; font: 600 12.5px/1 var(--f-body); color: var(--tx); padding: 7px 11px;
+  border-radius: var(--r-pill); background: hsl(var(--role-h) 70% 45% / .85);
+  opacity: 0; transform: translateX(-6px); transition: opacity var(--t-2) var(--ease), transform var(--t-2) var(--ease); }
+.hm-hero:hover .hm-hero__go, .hm-hero:focus-visible .hm-hero__go { opacity: 1; transform: none; }
 .hm-mini { display: grid; grid-template-columns: 32px 1fr auto auto; gap: var(--s-3); align-items: center;
   padding: 6px 10px; border-radius: var(--r-2); background: var(--s1); border: 1px solid var(--line);
-  text-decoration: none; color: var(--tx-2); font-size: 13px; }
-.hm-mini:hover { border-color: var(--line-2); color: var(--tx); }
+  text-decoration: none; color: var(--tx-2); font-size: 13px;
+  transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease), transform var(--t-1) var(--ease); }
+.hm-mini:hover, .hm-mini:focus-visible { border-color: hsl(var(--role-h, 220) 60% 55% / .6); background: hsl(var(--role-h, 220) 40% 20% / .35);
+  color: var(--tx); transform: translateX(3px); }
 .hm-mini img, .hm-mini .hero-mono { width: 32px; height: 32px; border-radius: var(--r-1); }
 .hm-mini__name { font-weight: 600; color: var(--tx); }
 .hm-mini__v { font: 600 12.5px/1 var(--f-mono); }
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero { animation: none; transform: none; transition: none; }
+  .hm-hero:hover .hm-hero__art { transform: none; }
+  .hm-mini:hover { transform: none; }
+}
 
 .hm-bans { display: grid; gap: var(--s-6, 32px); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
 .hm-banlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -2953,7 +2990,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-ban__bar span { display: block; height: 100%; border-radius: inherit;
   background: linear-gradient(90deg, #b8434a, #ff7b7f); box-shadow: 0 0 12px rgba(255, 110, 115, .45); }
 .hm-ban__rate { font: 800 18px/1 var(--f-mono); color: var(--tx); text-align: right; }
-.hm-rule { color: var(--tx-2); margin: 0 0 var(--s-4); }
+.hm-banside__k { margin-top: 0; }
 .hm-banroles { display: grid; gap: var(--s-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hm-banrole { padding: var(--s-3); border-radius: var(--r-3); background: var(--s1); border: 1px solid var(--line); }
 .hm-banrole__hd { font: 700 12.5px/1.3 var(--f-body); color: var(--tx); margin: 0 0 var(--s-2); }
@@ -3208,7 +3245,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 
 @media (max-width: 1100px) {
   .hm-roles { grid-template-columns: 1fr; }
-  .hm-role__s { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .hm-role__s { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .hm-bans { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -3737,7 +3774,8 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .more-btn { margin-top: var(--s-3); }
 .hm-maps .more-btn, #hm-maps > .more-btn { display: flex; margin: var(--s-4) auto 0; }
 .jump__k { white-space: nowrap; }
-@media (max-width: 880px) { .hm-hero { min-height: 150px; aspect-ratio: auto; } }
+@media (max-width: 1100px) { .hm-hero { min-height: 190px; } .hm-hero--lead { aspect-ratio: 16 / 9; } }
+@media (max-width: 880px) { .hm-hero { min-height: 170px; aspect-ratio: auto; } .hm-hero--lead { min-height: 240px; } }
 @media (max-width: 720px) { .tr-tier[data-tier="A"] .tr-card__valw { display: none; } }
 
 /* ------------------------------------------------------------------ *

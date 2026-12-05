@@ -113,8 +113,8 @@
     if (link && ch.url && !link.firstChild) {
       link.outerHTML = '<a class="sec-link" href="' + esc(ch.url) + '" target="_blank" rel="noopener">All on YouTube →</a>';
       const lede = document.getElementById("pov-lede");
-      if (lede) lede.innerHTML = "Every player’s own view of the latest OWCS series, from " +
-        '<a href="' + esc(ch.url) + '" target="_blank" rel="noopener">' + esc(ch.name || "ObsSojourn") + "</a>, an OWCS observer.";
+      if (lede) lede.innerHTML = "From " +
+        '<a href="' + esc(ch.url) + '" target="_blank" rel="noopener">' + esc(ch.name || "ObsSojourn") + "</a>.";
     }
     if (!all.length) {
       host.innerHTML = P.empty("◇", "No player POVs yet",

@@ -97,36 +97,63 @@
   function renderSTier() {
     const rows = cur.heroTiers("*");
     const before = new Map(prev ? prev.heroTiers("*").map((r) => [r.id, r.pickShare]) : []);
-    const card = (r) => {
+    /* One card per S-tier hero. The role's #1 gets the big card; each
+       card leans toward the pointer (see bindTilt) and rises in on load. */
+    const card = (r, i, all, k) => {
       const art = P.heroCard(r.id) || P.heroArtwork(r.id);
       const h = P.hero(r.id);
-      return '<a class="hm-hero" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) + '" href="' +
-        "hero.html?id=" + encodeURIComponent(r.id) + '" data-hero="' + esc(r.id) + '" title="' + esc(h.name) +
-        ': every map it was played on">' +
+      const stat = (v, k2, tip) => '<span class="hm-stat"' + (tip ? ' title="' + esc(tip) + '"' : "") + "><b>" + v + "</b><i>" + k2 + "</i></span>";
+      return '<a class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
+        ";--i:" + (k * 3 + i) + '" href="hero.html?id=' + encodeURIComponent(r.id) + '" aria-label="' +
+        esc(h.name + ", " + r.tier + " tier: " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
         (art ? '<img class="hm-hero__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">'
           : '<span class="hm-hero__mono" aria-hidden="true">' + esc(P.heroInitials(h)) + "</span>") +
-        '<span class="hm-hero__shade"></span>' +
-        '<span class="hm-hero__tier">' + esc(r.tier) + "</span>" +
+        '<span class="hm-hero__shade" aria-hidden="true"></span><span class="hm-hero__sheen" aria-hidden="true"></span>' +
+        '<span class="hm-hero__top" aria-hidden="true"><span class="hm-hero__tier">' + esc(r.tier) + "</span>" +
+          '<span class="hm-hero__rank">#' + (i + 1) + "</span></span>" +
         (prev ? '<span class="hm-hero__trend">' + trendChip(r.pickShare, before.get(r.id)) + "</span>" : "") +
-        '<span class="hm-hero__body"><span class="hm-hero__name">' + esc(h.name) + "</span>" +
-        '<span class="hm-hero__stats"><span><b>' + pct(r.pickShare) + "</b> pick</span><span><b>" + pct(r.adjWin, 1) +
-        "</b> adj. win</span>" + (r.banShare >= 0.03 ? "<span><b>" + pct(r.banShare) + "</b> ban</span>" : "") + "</span></span></a>";
+        '<span class="hm-hero__body" aria-hidden="true"><span class="hm-hero__name">' + esc(h.name) + "</span>" +
+        '<span class="hm-hero__stats">' + stat(pct(r.pickShare), "pick") +
+          stat(pct(r.adjWin, 1), "win", "Win rate, weighted for how strong the opponent was") +
+          (r.banShare >= 0.03 ? stat(pct(r.banShare), "ban") : "") + "</span>" +
+        '<span class="hm-hero__go">Every map →</span></span></a>';
     };
     const mini = (r) => '<a class="hm-mini" href="' + esc(tiersHref("role=" + encodeURIComponent(r.role))) + '" title="' +
-      esc(P.hero(r.id).name + " — " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " adj. win") + '">' +
+      esc(P.hero(r.id).name + ": " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
       P.heroFace(P.hero(r.id), 32) + '<span class="hm-mini__name">' + esc(P.hero(r.id).name) + "</span>" +
       '<span class="hm-mini__v">' + pct(r.pickShare) + "</span>" + (prev ? trendChip(r.pickShare, before.get(r.id)) : "") + "</a>";
-    const cols = U.ROLE_ORDER.map((role) => {
+    const cols = U.ROLE_ORDER.map((role, k) => {
       const list = rows.filter((r) => r.role === role && !r.lowSample).sort((a, b) => b.score - a.score);
       let top = list.filter((r) => r.tier === "S");
       if (!top.length) top = list.slice(0, 1);
       const next = list.filter((r) => top.indexOf(r) < 0 && (r.tier === "A" || r.tier === "S")).slice(0, 5);
-      return '<div class="hm-role"><h3 class="hm-role__hd"><span aria-hidden="true">' + ROLE_ICON[role] + "</span> " + esc(role) + "</h3>" +
-        '<div class="hm-role__s">' + top.slice(0, 3).map(card).join("") + "</div>" +
+      return '<div class="hm-role" style="--role-h:' + P.roleHue(role) + '"><h3 class="hm-role__hd"><span aria-hidden="true">' + ROLE_ICON[role] + "</span> " + esc(role) + "</h3>" +
+        '<div class="hm-role__s">' + top.slice(0, 3).map((r, i, a) => card(r, i, a, k)).join("") + "</div>" +
         (next.length ? '<p class="hm-role__k">Also strong</p><div class="hm-role__a">' + next.map(mini).join("") + "</div>" : "") +
         "</div>";
     }).join("");
     P.mount("hm-stier", '<div class="hm-roles">' + cols + "</div>");
+  }
+
+  /* The hero cards lean a few degrees toward the pointer and catch a
+     light where it sits. Mouse and pen only; off for reduced motion. */
+  function bindTilt(host) {
+    const ok = window.matchMedia && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+    if (!host || !ok || !ok.matches) return;
+    let on = null;
+    const reset = (el) => { if (el) ["--rx", "--ry", "--mx", "--my"].forEach((v) => el.style.removeProperty(v)); };
+    host.addEventListener("pointermove", (e) => {
+      const el = e.target.closest(".hm-hero");
+      if (el !== on) { reset(on); on = el; }
+      if (!el || e.pointerType === "touch") return;
+      const b = el.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      el.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+      el.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+      el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    });
+    host.addEventListener("pointerleave", () => { reset(on); on = null; });
   }
 
   /* ------------------------------------------------------------ bans */
@@ -149,7 +176,7 @@
       const h = P.hero(r.id);
       const tipBody = '<strong class="tip__title">' + esc(h.name) + " — banned on " + pct(r.rate) + " of maps</strong>" +
         '<span class="tip__line">Teams that banned it won <b>' + pct(r.afterWin) + "</b> of those maps (" +
-        pct(r.afterAdj, 1) + " weighed for opponent strength and stakes).</span>" +
+        pct(r.afterAdj, 1) + " weighted for opponent).</span>" +
         (r.teams.length ? '<span class="tip__line">Banned most by ' + r.teams.slice(0, 3).map((t) => esc(U.teamName(t[0])) + " (" + t[1] + ")").join(", ") + "</span>" : "");
       return '<li class="hm-ban">' + U.tip(
         '<span class="hm-ban__rank">' + (i + 1) + "</span>" +
@@ -162,7 +189,7 @@
       const x = bp.byRole[role];
       if (!x) return "";
       return '<div class="hm-banrole"><p class="hm-banrole__hd"><span aria-hidden="true">' + ROLE_ICON[role] + "</span> " + esc(role) +
-        ' ban <span class="dim">· ' + pct(x.share) + " of bans</span></p>" +
+        ' <span class="dim">· ' + pct(x.share) + "</span></p>" +
         x.top.map((r) => '<p class="hm-banrole__row">' + P.heroFace(P.hero(r.id), 28) + "<span>" + esc(P.hero(r.id).name) +
           "</span><b>" + pct(r.rate) + "</b></p>").join("") + "</div>";
     };
@@ -173,10 +200,9 @@
         state.allBans + '">' + (state.allBans ? "Show top " + BANS_SHOWN + " only" : "Show top " + all10.length) + "</button>" : "") +
       "</div>" +
       '<div class="hm-banside">' +
-      '<p class="small hm-rule"><b>How bans work:</b> each team bans one hero per map, and the two teams can\'t ban the same role. ' +
-      "So every map loses heroes from two different roles. Here is the usual pick in each:</p>" +
+      '<p class="hm-role__k hm-banside__k">Top ban by role</p>' +
       '<div class="hm-banroles">' + U.ROLE_ORDER.map(roleCard).join("") + "</div>" +
-      (bp.pairs.length ? '<p class="hm-role__k u-mt-4">Most common ban pairs</p><div class="hm-pairs">' +
+      (bp.pairs.length ? '<p class="hm-role__k u-mt-4">Banned together</p><div class="hm-pairs">' +
         bp.pairs.slice(0, 4).map((p) => '<span class="hm-pair">' + U.faces(U.byRole(p.heroes), 26) + "<b>" + p.n + "×</b></span>").join("") + "</div>" : "") +
       '<p class="u-mt-4"><a class="sec-link" href="' + esc(tiersHref("tab=bans")) + '">Bans for every map →</a></p>' +
       "</div></div>");
@@ -277,14 +303,14 @@
       return '<article class="hm-play"' + (upset ? " data-upset" : "") + (SV ? " data-open" : "") + ">" +
         (SV ? '<button type="button" class="hm-play__open" data-series="' + w.match + '" data-focus="' + esc(w.mapId) + '"' +
           ' aria-label="' + esc("Open the series" + (who ? ": " + who : "")) + '"></button>' : "") +
-        '<div class="hm-play__tag">' + (upset ? '<span class="hm-upset">Upset</span> <span>won as a ' + pct(w.e) + " underdog</span>"
+        '<div class="hm-play__tag">' + (upset ? '<span class="hm-upset">Upset</span> <span>' + pct(w.e) + " to win</span>"
           : "<span>" + pct(w.e) + " to win</span>") + '<span class="hm-play__ev">' + esc(U.matchLabel(m)) + "</span></div>" +
         '<p class="hm-play__who"><b>' + esc(U.teamName(w.team)) + "</b> beat " + esc(U.teamName(w.opp)) + " on " +
         (w.mapId ? '<a href="map.html?ext=' + encodeURIComponent(w.mapId) + '">' + esc(U.mapName(w.map)) + "</a>" : esc(U.mapName(w.map))) +
         ' <span class="dim">· ' + esc(U.fmtDate(m && m.d)) + "</span></p>" +
-        '<div class="hm-play__comps"><span class="hm-play__k">Ran</span>' + U.faces(U.byRole(w.heroes), 34) +
+        '<div class="hm-play__comps">' + U.faces(U.byRole(w.heroes), 34) +
         (w.oppComp ? '<span class="hm-play__k">vs</span>' + U.faces(U.byRole(w.oppComp), 26) : "") + "</div>" +
-        '<div class="hm-play__foot"><p class="hm-play__v" title="Event weight × bracket weight × (1 − chance to win)">Win value <b>' + U.signed(w.v, 2) + "</b></p>" +
+        '<div class="hm-play__foot"><span></span>' +
         (SV ? '<span class="hm-play__series" aria-hidden="true">' + verdict + " <b>" + score + "</b>" +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' : "") +
         "</div></article>";
@@ -312,6 +338,7 @@
     TR.mount("hm-range", { region: state.region || null });
     TR.onChange(update);
     update();
+    bindTilt(document.getElementById("hm-stier"));
     document.getElementById("hm-bans").addEventListener("click", (e) => {
       if (!e.target.closest("[data-more-bans]")) return;
       state.allBans = !state.allBans;
