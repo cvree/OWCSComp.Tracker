@@ -9,5 +9,132 @@
     "X account or it is named after their handle with at least 100 followers.",
     "To drop a wrong one, delete its entry; to add one, give the page that proves it."
   ],
-  "people": {}
+  "people": {
+    "admiral": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/admiralraptr"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @admiralraptr"
+    },
+    "azent": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/ow_azent"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; channel named after their handle, 119 followers"
+    },
+    "d4ijin": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/d4ijin_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; channel named after their handle, 148 followers"
+    },
+    "dox-kim-jun-seo": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/owdox"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; channel named after their handle, 506 followers"
+    },
+    "dumbbell": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/ow_dumbbell"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @ow_dumbbell"
+    },
+    "euclideuc": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/euclideuc"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @euclideuc"
+    },
+    "f1nally": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/f1nally_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @f1nally_ow"
+    },
+    "farmer": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/farmer_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @farmer_ow"
+    },
+    "fearful": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/fearful0405"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @fearful0405"
+    },
+    "gachapin": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/gachapin_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @gachapin_ow"
+    },
+    "grapes": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/grapes_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @grapes_ow"
+    },
+    "jae": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/jae_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; channel named after their handle, 357 followers"
+    },
+    "jamorant": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/rakimow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; same name as their X account @rakimow"
+    },
+    "jesperswag": {
+      "links": [
+        [
+          "twitch",
+          "https://www.twitch.tv/jesperswag_ow"
+        ]
+      ],
+      "source": "decapi.me/twitch (2026-12-05): last category Overwatch; channel named after their handle, 903 followers"
+    }
+  }
 }
