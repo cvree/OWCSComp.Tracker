@@ -154,6 +154,20 @@ jobs:
           OWCS_REQUIRE_CHROME: "1"
         run: node tests/browser/run.mjs
 
+      # Design lint (Impeccable, Apache-2.0, .claude/skills/impeccable).
+      # Advisory only: it annotates the run and never fails it. Scans the
+      # public pages and the site stylesheet, not reports or operator tools.
+      - name: Design lint (advisory)
+        if: always()
+        continue-on-error: true
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          npx -y impeccable@4.13.2 detect --github --no-advisory \
+            index.html meta.html teams.html team.html series.html stats.html \
+            tiers.html hero.html map.html versus.html draft.html guide.html \
+            assets/css/owcs.css || true
+
       - name: Report
         if: always()
         run: |

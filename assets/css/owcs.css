@@ -137,7 +137,9 @@
      a light top edge give the panels a surface instead of a flat fill. */
   --cut: 14px;
   --r-panel: var(--r-3);
-  --scan: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px);
+  /* Was a scanline texture; panels are flat now. Kept as a no-op layer so
+     every `background: var(--scan), …` still parses. */
+  --scan: linear-gradient(transparent, transparent);
   --edge-hi: inset 0 1px 0 rgba(255, 255, 255, .045);
 
   /* One border weight. The tokens survive for the handful of places
@@ -230,8 +232,6 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 3px),
-    radial-gradient(1200px 640px at 50% -22%, rgba(199, 231, 112, .05), transparent 62%),
     linear-gradient(180deg, var(--bg-deep), var(--bg) 24%);
 }
 body > :not(dialog) { position: relative; z-index: 1; }
@@ -344,7 +344,6 @@ img { height: auto; }
   border-radius: 22.5%;
   background: linear-gradient(135deg, var(--accent-hi), var(--accent));
   color: var(--accent-ink);
-  box-shadow: 0 0 0 1px rgba(214, 242, 144, .18), 0 2px 10px -4px rgba(199, 231, 112, .45);
 }
 .brand__mark svg { display: block; }
 .brand__name {
@@ -789,6 +788,7 @@ a.card { text-decoration: none; color: inherit; display: block; }
   background: var(--s2);
   color: var(--tx);
   border: 1px solid var(--line);
+  /* impeccable-disable-next-line side-tab -- the on-air slab is the section marker of the broadcast package (docs/DESIGN.md) */
   border-left: 3px solid var(--slab-accent, var(--line-3));
   border-radius: var(--r-3);
   padding: var(--s-5);
@@ -972,12 +972,13 @@ a.stat:hover .stat__cta { color: var(--tx); }
 .stat[data-accent="indigo"]  .stat__v { color: #b3bbe8; }
 /* A tile only takes an accent edge when its number is non-zero — a
    zero blocker count should look calm, not alarming. */
-.stat[data-alert="1"] { border-left: 3px solid var(--line-3); }
-.stat[data-alert="1"][data-accent="amber"] { border-left-color: var(--amber); }
-.stat[data-alert="1"][data-accent="red"]   { border-left-color: var(--red); }
-.stat[data-alert="1"][data-accent="cyan"]  { border-left-color: var(--cyan); }
-.stat[data-alert="1"][data-accent="gold"]  { border-left-color: var(--accent); }
-.stat[data-alert="1"][data-accent="indigo"] { border-left-color: var(--indigo); }
+/* An alerting stat takes its colour on the whole edge, not a bar down one side. */
+.stat[data-alert="1"] { border-color: var(--line-3); }
+.stat[data-alert="1"][data-accent="amber"] { border-color: var(--amber); }
+.stat[data-alert="1"][data-accent="red"]   { border-color: var(--red); }
+.stat[data-alert="1"][data-accent="cyan"]  { border-color: var(--cyan); }
+.stat[data-alert="1"][data-accent="gold"]  { border-color: var(--accent); }
+.stat[data-alert="1"][data-accent="indigo"] { border-color: var(--indigo); }
 
 /* ------------------------------------------------------------------ *
    9. Forms
@@ -1153,6 +1154,7 @@ a.team:hover .team__name { text-decoration: underline; }
 }
 .hero__face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero__face .hero-mono { width: 100%; height: 100%; min-width: 0; border: 0; }
+/* impeccable-disable-next-line side-tab -- the role colour under a portrait is data (Tank, Damage, Support), not decoration */
 .hero__face::after {
   content: ""; position: absolute; inset: auto 0 0 0; height: 3px;
   background: var(--role-damage); opacity: .95;
@@ -1576,8 +1578,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
   display: grid; grid-template-columns: auto 1fr; gap: var(--s-3);
   align-items: start;
   padding: var(--s-4); border-radius: var(--r-3);
-  border: 1px solid var(--line); background: var(--s1);
-  border-left: 3px solid var(--line-3);
+  border: 1px solid var(--line-2); background: var(--s2);
   font-size: 13.5px; color: var(--tx-2);
 }
 .note__ic { width: 18px; height: 18px; color: var(--tx-3); flex: 0 0 auto; margin-top: 1px; border-radius: var(--r-1); }
@@ -1629,8 +1630,8 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
   padding: var(--s-3) var(--s-4); box-shadow: var(--sh-3);
   font-size: 13.5px; color: var(--tx);
 }
-.toast[data-kind="ok"] { border-left: 3px solid var(--emerald); }
-.toast[data-kind="error"] { border-left: 3px solid var(--red); }
+.toast[data-kind="ok"] { border-color: var(--emerald); }
+.toast[data-kind="error"] { border-color: var(--red); }
 
 /* ------------------------------------------------------------------ *
    18. Diagnostics disclosure — where the engineering detail hides
@@ -1705,8 +1706,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
    ever executed by the page.
  * ------------------------------------------------------------------ */
 .guide {
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--cyan);
+  border: 1px solid color-mix(in srgb, var(--cyan) 45%, var(--line));
   border-radius: var(--r-3);
   background: var(--s1);
   overflow: hidden;
@@ -1762,7 +1762,6 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 .cmdline {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s-2);
   background: var(--well); border: 1px solid var(--line);
-  border-left: 3px solid var(--line-3);
   border-radius: var(--r-2);
   padding: 10px var(--s-3);
 }
@@ -1786,10 +1785,9 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 
 /* Human gate — a decision only a person may make. Important, not loud. */
 .gate {
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 55%, var(--line));
   border-radius: var(--r-3);
-  background: var(--s1);
+  background: linear-gradient(var(--wash-amber), var(--wash-amber)), var(--s1);
   padding: var(--s-4); display: grid; gap: var(--s-3);
 }
 .gate__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1983,11 +1981,11 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 .lb-learned__hero.is-ask { color: var(--amber); }
 /* role lock: a name whose role does not fit its slot */
 .lb-slot--warn { border-color: var(--amber) !important; box-shadow: 0 0 0 1px var(--amber) inset; }
-.lb-card__warn { margin: 0 var(--s-4) var(--s-3); padding: var(--s-2) var(--s-3); border-left: 3px solid var(--amber);
+.lb-card__warn { margin: 0 var(--s-4) var(--s-3); padding: var(--s-2) var(--s-3); border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
   background: var(--wash-amber); color: var(--amber); border-radius: 4px; }
 .picker__divider { grid-column: 1 / -1; margin: var(--s-3) 0 var(--s-1); text-transform: uppercase; letter-spacing: .08em; }
 /* the double-check: heroes measured at 90% or less */
-.lb-review { margin-top: var(--s-5); border-left: 3px solid var(--amber); }
+.lb-review { margin-top: var(--s-5); border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
 .lb-review__list { display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
 .lb-review > .dim { padding: 0 var(--s-5) var(--s-4); }
 .lb-review__hero { display: grid; gap: var(--s-3) var(--s-5); align-items: center;
@@ -2076,6 +2074,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 .ms-seg {
   position: absolute; top: 2px; bottom: 2px; overflow: hidden;
   display: flex; align-items: center; gap: 6px; padding: 0 8px 0 2px;
+  /* impeccable-disable-next-line side-tab -- the edge marks where a hero segment starts on the map timeline */
   border-radius: var(--r-2); border-left: 2px solid var(--grey);
   background: color-mix(in srgb, var(--grey) 16%, var(--s1));
 }
@@ -2089,9 +2088,8 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
   position: absolute; top: 50%; z-index: 2; width: 14px; height: 14px; padding: 0;
   transform: translate(-50%, -50%) rotate(45deg); border: 2px solid var(--bg);
   border-radius: 3px; background: var(--accent); cursor: pointer;
-  box-shadow: 0 0 14px rgba(199, 231, 112, .55);
 }
-.ms-mark:hover, .ms-mark:focus-visible { background: var(--accent-hi); outline: none; box-shadow: 0 0 20px rgba(214, 242, 144, .8); }
+.ms-mark:hover, .ms-mark:focus-visible { background: var(--accent-hi); outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--sel); }
 .ms-mark--swap { z-index: 3; }
 .ms-mark--rejected {
   display: none; width: 10px; height: 10px; background: transparent;
@@ -2177,7 +2175,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 .arc-cell[data-level="2"] { background: color-mix(in srgb, var(--indigo) 52%, var(--s2)); }
 .arc-cell[data-level="3"] { background: color-mix(in srgb, var(--indigo) 76%, var(--s2)); }
 .arc-cell[data-level="4"] { background: var(--indigo); }
-.arc-cell[data-published="true"] { background: var(--accent); box-shadow: 0 0 10px rgba(199, 231, 112, .55); }
+.arc-cell[data-published="true"] { background: var(--accent); }
 a.arc-cell:hover, a.arc-cell:focus-visible { outline: 2px solid var(--tx); }
 .arc-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .arc-key .arc-cell { display: inline-block; }
@@ -2923,7 +2921,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-hero__shade { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, transparent 30%, rgba(8, 9, 12, .55) 60%, rgba(8, 9, 12, .95)); }
 .hm-hero__tier { position: absolute; top: 10px; left: 12px; font: 800 30px/1 var(--f-display);
-  color: var(--emerald); text-shadow: 0 0 18px rgba(53, 207, 141, .65), 0 2px 0 rgba(0, 0, 0, .6); }
+  color: var(--emerald); text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .7); }
 .hm-hero[data-tier="A"] .hm-hero__tier { color: #7ee2b4; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
 .hm-hero__trend { position: absolute; top: 12px; right: 12px; }
 .hm-hero__body { position: absolute; left: 14px; right: 14px; bottom: 12px; display: grid; gap: 4px; }
@@ -3088,7 +3086,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .sv__maps { list-style: none; margin: 0; padding: var(--s-3) var(--s-4) var(--s-4); display: grid; gap: var(--s-2); counter-reset: none; }
 .sv-map { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3);
   border-radius: var(--r-3); background: var(--s2); border: 1px solid transparent; }
-.sv-map[data-focus] { border-color: var(--line-3); box-shadow: inset 3px 0 0 var(--bone); }
+.sv-map[data-focus] { border-color: var(--sel); background: var(--wash-sel); }
 .sv-map__art { position: relative; align-self: stretch; min-height: 64px; border-radius: var(--r-2); background: var(--s3) center / cover no-repeat; }
 .sv-map__art::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(135deg, rgba(10, 11, 15, .75), rgba(10, 11, 15, .1) 60%); }
@@ -4013,7 +4011,7 @@ a.bx:hover, a.bx:focus-visible { border-color: var(--line-3); background: var(--
   align-items: center; padding: var(--s-3) var(--s-4); color: inherit; text-decoration: none; }
 .ml-row:hover, .ml-row:focus-visible { background: var(--s2); }
 .ml-row:hover .ml-go { color: var(--tx); transform: translateX(2px); }
-.ml-row.is-here { background: var(--s3); box-shadow: inset 3px 0 0 var(--tx); }
+.ml-row.is-here { background: var(--wash-sel); box-shadow: inset 0 0 0 1px var(--sel); }
 .ml-when { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .ml-when__d { color: var(--tx); font-weight: 600; }
 .ml-when__t { font-family: var(--f-mono); font-size: 12px; color: var(--tx-2); }
@@ -4296,7 +4294,6 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mr-side.is-win {
   border-color: hsl(var(--th) 55% 60% / .75);
   background: linear-gradient(100deg, hsl(var(--th) 60% 30% / .5), hsl(var(--th) 50% 18% / .25) 70%), rgba(6, 7, 10, .5);
-  box-shadow: inset 3px 0 0 var(--win), 0 0 24px -8px hsl(var(--th) 70% 50% / .6);
 }
 /* The loser's name and heroes step back; its bans keep their colour. */
 .mr-side.is-loss .mr-side__top, .mr-side.is-loss .mr-comp { opacity: .62; filter: saturate(.25);
@@ -4333,6 +4330,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 }
 .mr-hero__face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mr-hero__face .hero-mono { width: 100%; height: 100%; min-width: 0; border: 0; }
+/* impeccable-disable-next-line side-tab -- role colour under a portrait, as .hero__face */
 .mr-hero__face::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--role-damage); }
 .mr-hero[data-role="Tank"] .mr-hero__face::after { background: var(--role-tank); }
 .mr-hero[data-role="Support"] .mr-hero__face::after { background: var(--role-support); }
@@ -4636,7 +4634,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-star { color: var(--tx-3); }
 .wf-fchip[aria-pressed="true"] .wf-star { color: var(--tx); }
 .wf-mine { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; margin: var(--s-2) 0 var(--s-4);
-  padding: var(--s-3) var(--s-4); border: 1px solid var(--line-2); border-left: 3px solid var(--sel); border-radius: var(--r-3); background: var(--wash-sel); font-size: 14px; }
+  padding: var(--s-3) var(--s-4); border: 1px solid var(--sel); border-radius: var(--r-3); background: var(--wash-sel); font-size: 14px; }
 .wf-mine .btn { margin-left: auto; }
 
 .wf-hero { position: relative; overflow: hidden; margin-top: var(--s-3); padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--r-4);
@@ -4726,7 +4724,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   margin-bottom: var(--s-3); padding: var(--s-5) var(--s-6); border: 1px solid var(--line); border-radius: var(--r-4); background: var(--s1);
   scroll-margin-top: calc(var(--wf-top) + 90px); }
 .wf-m.is-mine { border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel); }
-.wf-m.is-live { border-left: 3px solid var(--red); }
+.wf-m.is-live { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
 .wf-m__flag { position: absolute; top: -9px; left: var(--s-6); padding: 1px 8px; border-radius: var(--r-pill); background: var(--bone); color: var(--ink); font: 700 11px/1.4 var(--f-body); }
 .wf-m__t { display: grid; gap: 2px; justify-items: start; align-self: center; }
 .wf-m__t b { font: 800 26px/1 var(--f-display); white-space: nowrap; }
@@ -4868,9 +4866,10 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-3);
   transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease);
 }
+/* The player's colour is a small dot by the rank, not a bar down the row. */
 .pr-row::before {
-  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0;
-  background: hsl(var(--hue) 65% 58%); opacity: .9;
+  content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: hsl(var(--hue) 65% 58%);
 }
 .pr-row:hover { border-color: var(--line-2); background: var(--s2); }
 .pr-row.is-open { border-color: hsl(var(--hue) 55% 55% / .7); }
@@ -5133,8 +5132,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .tc-grid--flat { gap: var(--s-4); }
 
 .tc-card { --tier: var(--tier-b); position: relative; display: grid; gap: var(--s-4); padding: var(--s-4) var(--s-4) var(--s-3);
-  border-radius: var(--r-4); background:
-    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tier) 16%, transparent), transparent 60%), var(--s2);
+  border-radius: var(--r-4); background: var(--s2);
   border: 1px solid color-mix(in srgb, var(--tier) 35%, var(--line));
   animation: tc-in var(--t-3) var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms);
   transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2) var(--ease), opacity var(--t-2) var(--ease), filter var(--t-2) var(--ease); }
@@ -5155,6 +5153,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .tc-hero__face { position: relative; display: block; width: 100%; aspect-ratio: 1; line-height: 0; border-radius: var(--r-3); overflow: hidden;
   background: var(--well); border: 2px solid var(--line-2); transition: transform var(--t-2) var(--ease), border-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease); }
 .tc-hero__face img, .tc-hero__face .hero-mono { width: 100% !important; height: 100% !important; object-fit: cover; display: grid; }
+/* impeccable-disable-next-line side-tab -- role colour under a portrait, as .hero__face */
 .tc-hero__face::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--rc, var(--grey)); }
 .tc-hero[data-role="Tank"] { --rc: var(--role-tank); }
 .tc-hero[data-role="Damage"] { --rc: var(--role-damage); }
@@ -5180,7 +5179,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .tc-pips { display: flex; flex-wrap: wrap; gap: 3px; }
 .tc-pips--none { font-size: 12px; color: var(--tx-3); }
 .tc-pip { display: block; width: 12px; height: 12px; border-radius: 3px; }
-.tc-pip[data-r="w"] { background: var(--emerald); box-shadow: 0 0 8px rgba(53, 207, 141, .35); }
+.tc-pip[data-r="w"] { background: var(--emerald); }
 .tc-pip[data-r="l"] { background: var(--s3); border: 1px solid #ff9ea1; box-sizing: border-box; }
 .tc-split { display: flex; height: 12px; border-radius: var(--r-pill); overflow: hidden; gap: 2px; }
 .tc-split__w { background: var(--emerald); } .tc-split__l { background: var(--red); opacity: .55; }
@@ -5401,3 +5400,4 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .bn-col__hd img, .bn-poster__after img, .bn-slot--none img { filter: brightness(0) invert(1); }
 .bn-slot--none .bn-slot__face { background: transparent; box-shadow: none; border: 2px dashed var(--line-2); box-sizing: border-box; }
 .bn-slot--none .bn-slot__name { color: var(--tx-3); font-weight: 500; }
+

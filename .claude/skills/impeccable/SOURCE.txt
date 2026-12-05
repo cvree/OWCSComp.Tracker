@@ -1,0 +1,2 @@
+Copied from https://github.com/pbakaus/impeccable at commit fd00b34ef636a3b69b82e500b18370664dc9274e
+(.claude/skills/impeccable). Apache-2.0, see LICENSE and NOTICE.md. Unmodified.
