@@ -49,9 +49,9 @@ stood on 2026-12-05, commit 2977d5b (restore its files with
 Screenshots: `docs/screenshots/meta-page-approved.jpg` (desktop, full
 page) and `docs/screenshots/meta-page-approved-phone.jpg`.
 
-From top to bottom it is: the "What's winning right now" head (no intro
-paragraph); the pinned time range (7 days, 30 days, Patch, Custom) with
-the region buttons; Jump to; S tier right now (big hero art cards by
+From top to bottom it is: the pinned time range (7 days, 30 days, Patch,
+Custom, with the dates) and the region buttons, nothing above them; S
+tier right now (big hero art cards by
 role, "Also strong" lists); Most banned; Best comp per
 map (two map cards a row, with map search and mode filter); Upsets and
 big wins; Player POVs.
@@ -64,6 +64,8 @@ if the Meta page would look different.
 
 On 2026-12-05 the owner had the intro paragraph, the "▲▼ compare with"
 note, the "New here?" welcome strip and the "How to read the cards"
-legend cut as wasted text. Do not bring them back. The screenshots
+legend cut as wasted text, then the eyebrow and big "What's winning
+right now" heading (kept only as a visually hidden h1), Jump to and the
+"Pro data" badge. Do not bring them back. The screenshots
 predate that cut. Its own code is `index.html`,
 `assets/js/app/page-home.js` and `assets/js/app/page-maps.js`.

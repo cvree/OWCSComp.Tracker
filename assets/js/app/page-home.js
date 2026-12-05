@@ -70,7 +70,7 @@
     const seg = (key, opts) => '<div class="seg" role="group" aria-label="Region">' +
       opts.map((o) => '<button type="button" data-' + key + '="' + esc(o[0]) + '" aria-pressed="' +
         (state[key] === o[0] ? "true" : "false") + '">' + esc(o[1]) + "</button>").join("") + "</div>";
-    P.mount("hm-controls", seg("region", REGIONS) + U.sourceBadge());
+    P.mount("hm-controls", seg("region", REGIONS));
   }
 
   function renderWindowLine() {
