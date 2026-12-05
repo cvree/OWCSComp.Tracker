@@ -383,13 +383,18 @@
     const pw = (W.pick || {}).weight != null ? W.pick.weight : 0.5;
     const ww = (W.win || {}).weight != null ? W.win.weight : 0.5;
     const span = (W.win || {}).span || 0.10;
+    /* Pick floor: teams pick what is good, so pick rate alone can carry a
+       row up to floor x 100 (0.70: the top of A) however its maps went.
+       Winning on top of a big pick rate is what makes S. */
+    const pf = (W.pick || {}).floor || 0;
     const bands = (W.tiers || []).slice().sort((a, b) => b.min - a.min);
     const eligible = rows.filter((r) => r.picks >= minPicks);
     const maxPick = eligible.reduce((m, r) => Math.max(m, r.pickShare), 0) || 1;
     rows.forEach((r) => {
       const winPart = (clamp((r.adjWin - 0.5) / span, -1, 1) + 1) / 2;
       r.winPart = winPart;
-      r.score = 100 * (pw * Math.sqrt(Math.min(1, r.pickShare / maxPick)) + ww * winPart);
+      const pickPart = Math.sqrt(Math.min(1, r.pickShare / maxPick));
+      r.score = 100 * Math.max(pw * pickPart + ww * winPart, pf * pickPart);
       r.lowSample = r.picks < minPicks;
       r.tier = r.lowSample ? null : ((bands.find((b) => r.score >= b.min) || bands[bands.length - 1] || {}).id || null);
     });

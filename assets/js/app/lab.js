@@ -93,7 +93,8 @@
     all.forEach((s) => {
       add(base, s.res);
       s.heroes.forEach((h) => { if (h !== hero) { if (!withM.has(h)) withM.set(h, tally()); add(withM.get(h), s.res); } });
-      s.oppHeroes.forEach((h) => { if (!vsM.has(h)) vsM.set(h, tally()); add(vsM.get(h), s.res); });
+      /* a mirror is always an even record: no signal, so leave it out */
+      s.oppHeroes.forEach((h) => { if (h === hero) return; if (!vsM.has(h)) vsM.set(h, tally()); add(vsM.get(h), s.res); });
     });
     const rows = (m) => Array.from(m.entries()).map((e) => finish(e[0], e[1])).filter((r) => r.w + r.l >= min);
     const w = rows(withM), v = rows(vsM);
