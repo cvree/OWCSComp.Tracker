@@ -2935,6 +2935,16 @@ table.tbl.tbl--fit { min-width: 0; }
   background: radial-gradient(60% 70% at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 70%);
   transition: opacity var(--t-2) var(--ease); }
 .hm-hero:hover .hm-hero__sheen { opacity: 1; }
+/* The overall #1 hero: a pink champion glow on hover. */
+.hm-hero--champ { --champ: 320 100% 66%; }
+.hm-hero--champ:hover, .hm-hero--champ:focus-visible { border-color: hsl(var(--champ) / .95);
+  box-shadow: 0 0 0 2px hsl(var(--champ) / .85), 0 0 34px 2px hsl(var(--champ) / .55), 0 30px 60px -18px hsl(var(--champ) / .8); }
+.hm-hero--champ::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(90% 80% at 50% 100%, hsl(var(--champ) / .42), transparent 70%),
+    linear-gradient(180deg, hsl(var(--champ) / .18), transparent 45%);
+  mix-blend-mode: screen; transition: opacity var(--t-2) var(--ease); }
+.hm-hero--champ:hover::after, .hm-hero--champ:focus-visible::after { opacity: 1; }
+.hm-hero--champ:hover .hm-hero__rank, .hm-hero--champ:focus-visible .hm-hero__rank { background: hsl(var(--champ)); color: #1a0613; }
 .hm-hero__top { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; }
 .hm-hero__tier { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-2);
   font: 800 24px/1 var(--f-display); color: #06120c; background: var(--emerald);
@@ -3027,7 +3037,8 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .hm-map__mode .mode-icon { width: 18px; height: 18px; }
 .hm-map__count { grid-column: 2; grid-row: 2; font: 600 13px/1 var(--f-mono); color: var(--tx-2);
   padding: 6px 10px; border-radius: var(--r-pill); background: rgba(8, 10, 14, .7); }
-.hm-map__body { display: grid; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-5); }
+.hm-map__body { display: grid; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-5); cursor: pointer; }
+.hm-map:hover .hm-map__banner h3 { text-decoration: underline; text-underline-offset: 4px; }
 .hm-map__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
 .hm-map__k { display: grid; gap: 3px; font: 600 12.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
 .hm-map__note { font: 500 11px/1.2 var(--f-body, inherit); letter-spacing: 0; text-transform: none; color: var(--tx-3); opacity: .8; }
@@ -3192,7 +3203,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .mv-role h4 { margin: 0; font: 600 12.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
 .mv-role__rest { margin: 0; }
 .mv-hero, .mv-ban { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; }
-.mv-ban { grid-template-columns: auto minmax(0, 1fr) auto; }
+.mv-ban { grid-template-columns: auto minmax(0, 1fr); }
 .mv-hero__face img, .mv-hero__face .hero-mono { width: 32px; height: 32px; border-radius: var(--r-2); display: block; }
 .mv-hero__name, .mv-ban__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
 .mv-hero__n { font: 600 13px/1 var(--f-mono); color: var(--tx); white-space: nowrap; }
@@ -3560,7 +3571,8 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
   font: 600 12px/1.2 var(--f-body); position: relative; transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease); }
 .dl-slot:hover { border-color: var(--line-3); background: var(--s2); }
 .dl-slot.is-filled { border-style: solid; border-color: var(--line-2); background: var(--s2); color: var(--tx); }
-.dl-slot__role { font-size: 20px; color: var(--tx-3); }
+.dl-slot__role { font-size: 20px; line-height: 0; color: var(--tx-3); }
+.role-icon { flex: none; vertical-align: -0.14em; }
 .dl-slot__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dl-slot__x { position: absolute; top: 4px; right: 6px; color: var(--tx-3); font-size: 14px; opacity: 0; transition: opacity var(--t-1) var(--ease); }
 .dl-slot.is-filled:hover .dl-slot__x, .dl-ban.is-filled:hover .dl-slot__x { opacity: 1; }

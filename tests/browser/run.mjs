@@ -245,7 +245,7 @@ scenario("home: the time range changes the numbers and survives a reload", async
   const after = await count();
   check(before !== after, "the range summary changes between 7 and 30 days");
   eq(await t.page.locator('button[data-t="30"]').first().getAttribute("aria-pressed"), "true", "30 days is pressed");
-  const n = (s) => Number((/([\d,]+)\s*pro maps/.exec(s) || [])[1].replace(/,/g, ""));
+  const n = (s) => Number((/([\d,]+)\s*maps/.exec(s) || [])[1].replace(/,/g, ""));
   check(n(after) > n(before), "30 days covers more maps than 7 (" + n(before) + " → " + n(after) + ")");
   await t.page.reload({ waitUntil: "load" });
   await t.page.waitForTimeout(300);

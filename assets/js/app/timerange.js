@@ -254,8 +254,7 @@
       const quietNote = last && maxDate() && last < addDays(maxDate(), -2) ? ' <span class="trange__quiet" title="Relative windows count back from this region\'s newest map. The newest map overall is ' +
         esc(fmt(maxDate())) + '.">· no games in this region since ' + esc(fmt(last)) + "</span>" : "";
       res.innerHTML = (r.from && r.from !== r.to ? esc(fmt(r.from)) + " – " : "") + esc(fmt(r.to)) + latestNote + patchNote + quietNote +
-        (host._note ? ' · <span class="trange__note">' + host._note + "</span>" : "") +
-        ' <span class="dim" title="The spreadsheet records no dates; each match is dated from the official schedule by its stage, week and day.">· est. dates</span>';
+        (host._note ? ' · <span class="trange__note">' + host._note + "</span>" : "");
     }
   }
 

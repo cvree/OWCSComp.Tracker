@@ -304,11 +304,18 @@
     return src ? '<img class="mode-icon" src="' + esc(src) + '" alt="" title="' + esc(mode) +
       '" width="' + px + '" height="' + px + '" loading="lazy" decoding="async">' : "";
   };
+  /* Role marks, drawn in the game's own shapes: a shield for Tank, three
+     rounds for Damage, a cross for Support. They take currentColor. */
+  const ROLE_PATH = {
+    Tank: "M4.6 2.5h14.8c.6 0 1.1.5 1.1 1.1V11c0 5.4-3.7 9-8.5 10.9C7.2 20 3.5 16.4 3.5 11V3.6c0-.6.5-1.1 1.1-1.1Z",
+    Damage: "M2.6 9Q2.6 4.2 5.2 2.5Q7.8 4.2 7.8 9V17H2.6ZM2.6 18.6h5.2V21.5H2.6ZM9.4 9Q9.4 4.2 12 2.5Q14.6 4.2 14.6 9V17H9.4ZM9.4 18.6h5.2V21.5H9.4ZM16.2 9Q16.2 4.2 18.8 2.5Q21.4 4.2 21.4 9V17H16.2ZM16.2 18.6h5.2V21.5H16.2Z",
+    Support: "M8.6 2.5h6.8v6.1h6.1v6.8h-6.1v6.1H8.6v-6.1H2.5V8.6h6.1Z"
+  };
   P.roleIcon = (role, px) => {
-    const src = P.sheetIcon("roles", role);
+    const d = ROLE_PATH[role];
     px = px || 16;
-    return src ? '<img class="role-icon" src="' + esc(src) + '" alt="" title="' + esc(role) +
-      '" width="' + px + '" height="' + px + '" loading="lazy" decoding="async">' : "";
+    return d ? '<svg class="role-icon" viewBox="0 0 24 24" width="' + px + '" height="' + px +
+      '" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>' : "";
   };
 
   /* ------------------------------------------------------- hero artwork */

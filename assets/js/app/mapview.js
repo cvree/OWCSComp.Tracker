@@ -98,9 +98,7 @@
     const bp = res.banProfile(key);
     if (!bp || !bp.rows.length) return "";
     const ban = (r) => '<li class="mv-ban">' + '<span class="hm-mban">' + P.heroFace(P.hero(r.id), 36) + "<b>" + pct(r.rate) + "</b></span>" +
-      '<span class="mv-ban__name">' + esc(P.hero(r.id).name) + "</span>" +
-      '<span class="small dim" title="How the team that banned it did on those maps">' +
-        (r.decided ? "banner won " + pct(r.afterWin) : "") + "</span></li>";
+      '<span class="mv-ban__name">' + esc(P.hero(r.id).name) + "</span></li>";
     const cols = U.ROLE_ORDER.map((role) => {
       const x = bp.byRole[role];
       return '<div class="mv-role"><h4>' + esc(role) + (x ? ' <span class="dim">' + pct(x.share) + "</span>" : "") + "</h4>" +
@@ -108,7 +106,7 @@
     }).join("");
     const pairs = bp.pairs.length ? '<p class="mv-pairs small"><span class="dim">Usual ban pairs:</span> ' + bp.pairs.slice(0, 3).map((p) =>
       '<span class="mv-pair">' + U.faces(U.byRole(p.heroes), 24) + " <b>" + pct(p.rate) + "</b></span>").join("") + "</p>" : "";
-    return section("Bans", '<div class="mv-roles">' + cols + "</div>" + pairs, bp.banned + " of " + bp.maps + " maps had bans");
+    return section("Bans", '<div class="mv-roles">' + cols + "</div>" + pairs, bp.maps + " map" + (bp.maps === 1 ? "" : "s"));
   }
 
   function gamesSection(list, all) {

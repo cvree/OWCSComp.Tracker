@@ -435,7 +435,7 @@
             (x.decided ? pct(x.adjWin, 1) : "—") + '</td><td class="num">' + pct(x.banShare) + '</td><td class="num">' + arrow(x) + "</td></tr>";
         }).join("") + "</tbody></table></section>";
     };
-    host.innerHTML = '<p class="cb-summary">Every hero in <b>' + n(B.maps) + "</b> pro maps · " +
+    host.innerHTML = '<p class="cb-summary">Every hero in <b>' + n(B.maps) + "</b> maps · " +
       esc(TR.phrase({ region: state.cr || null })) + (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
       ".</p>" +
       (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps — a small sample moves a lot." + TR.widenHtml() + "</p>" : "") +
@@ -617,7 +617,7 @@
       [["played", "Most played"], ["trend", "Trending"], ["az", "A–Z"]].map((o) =>
         '<button type="button" data-msort="' + o[0] + '" aria-pressed="' + (mapView.sort === o[0] ? "true" : "false") + '">' + o[1] + "</button>").join("") +
       "</div>" + (mapView.mode ? '<button type="button" class="tc-clear" data-mode="">' + esc(mapView.mode) + " only · show all ✕</button>" : "") + "</div>";
-    host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> pro maps on <b>" + played.length + "</b> of the " + rows.length +
+    host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> maps on <b>" + played.length + "</b> of the " + rows.length +
       " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
       (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
       ".</p>" +

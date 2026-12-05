@@ -113,7 +113,7 @@
       (missingMap ? '<p class="small u-mt-2" role="status">' + esc(mapName(missingMap)) +
         " wasn't played in this range (it may have been out of the map pool), so all maps are shown. " +
         "Widen the time range to see it.</p>" + TR.widenHtml() : ""));
-    TR.note("tr-range", "<b>" + n + "</b> pro map" + (n === 1 ? "" : "s"));
+    TR.note("tr-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s"));
   }
 
   function renderMaps() {
@@ -429,7 +429,7 @@
           '<span class="bn-poster__place">#' + (i + 1) + " most banned</span>" +
           '<span class="bn-poster__name">' + esc(h.name) + "</span>" +
           '<span class="bn-poster__rate"><b>' + pct(r.rate) + '</b> of maps</span>' +
-          '<span class="bn-poster__after">' + roleIcon(h.role, 14) + esc(h.role || "") + " · the banning team won " + pct(r.afterWin) + "</span>" +
+          '<span class="bn-poster__after">' + roleIcon(h.role, 14) + esc(h.role || "") + "</span>" +
         "</span></a>";
     };
     const split = '<div class="bn-split" role="img" aria-label="' + esc(ROLE_ORDER.map((role) => role + " " + pct((bp.byRole[role] || {}).share || 0)).join(", ") + " of bans") + '">' +

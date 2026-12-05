@@ -25,7 +25,7 @@
 
   const ROLE_ORDER = ["Tank", "Damage", "Support"];
   const SLOTS = ["Tank", "Damage", "Damage", "Support", "Support"];
-  const ROLE_ICON = { Tank: "⛨", Damage: "✦", Support: "✚" };
+  const ROLE_ICON = { Tank: P.roleIcon("Tank", 14), Damage: P.roleIcon("Damage", 14), Support: P.roleIcon("Support", 14) };
   const roles = {};
   P.heroes().forEach((h) => { roles[h.id] = h.role; });
 
@@ -121,7 +121,7 @@
         ? '<button type="button" class="dl-slot is-filled" data-remove="' + key + ":" + esc(id) + '" title="Remove ' + esc(heroName(id)) + '">' +
             face(id, 44) + '<span class="dl-slot__name">' + esc(heroName(id)) + '</span><span class="dl-slot__x" aria-hidden="true">×</span></button>'
         : '<button type="button" class="dl-slot" data-mode="' + key + '" data-role="' + role + '">' +
-            '<span class="dl-slot__role" aria-hidden="true">' + ROLE_ICON[role] + '</span><span class="dl-slot__name dim">' + role + "</span></button>";
+            '<span class="dl-slot__role" aria-hidden="true">' + P.roleIcon(role, 20) + '</span><span class="dl-slot__name dim">' + role + "</span></button>";
     }).join("");
     const ban = state[banKey];
     const banEl = ban
@@ -184,7 +184,7 @@
       ? '<p class="dl-note">Only a few line-ups on ' + esc(mapName) + " in " + esc(range) + ", so these use <b>every map</b>. " +
         "Widen the time range to stay on " + esc(mapName) + "." + TR.widenHtml() + "</p>"
       : '<p class="dl-note">' + plural(res.pool, "pro line-up") + " on " + esc(mapName) + " in " + esc(range) + ".</p>";
-    TR.note("dl-range", "<b>" + res.poolMaps + "</b> pro maps");
+    TR.note("dl-range", "<b>" + res.poolMaps + "</b> maps");
 
     const done = state.us.length >= 5;
     const finished = res.completions.length

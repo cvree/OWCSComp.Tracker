@@ -28,7 +28,7 @@
   const TR = P.timeRange;
   const REGIONS = [["", "All regions"], ["na", "NA"], ["emea", "EMEA"], ["korea", "Korea"], ["china", "China"],
     ["japan", "Japan"], ["pacific", "Pacific"]];
-  const ROLE_ICON = { Tank: "⛨", Damage: "✦", Support: "✚" };
+  const ROLE_ICON = { Tank: P.roleIcon("Tank", 15), Damage: P.roleIcon("Damage", 15), Support: P.roleIcon("Support", 15) };
 
   const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", mapQ: "", mode: "", allMaps: false, allBans: false };
   const BANS_SHOWN = 5;
@@ -76,11 +76,11 @@
   function renderWindowLine() {
     const B = cur.bucket("*");
     const n = B ? B.maps : 0;
-    TR.note("hm-range", "<b>" + n + "</b> pro map" + (n === 1 ? "" : "s") +
+    TR.note("hm-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s") +
       (state.region ? " · " + esc((REGIONS.find((r) => r[0] === state.region) || [])[1]) : ""));
     /* A short window in a quiet region can be thin; say so, and offer
        the wider window in one tap rather than leaving a sparse page. */
-    P.mount("hm-window", !n ? "No pro maps in this window." + TR.widenHtml()
+    P.mount("hm-window", !n ? "No maps in this window." + TR.widenHtml()
       : (n < 20 ? '<span class="dim">Only ' + n + " maps in this window — tiers on a small sample move a lot.</span>" + TR.widenHtml() : ""));
   }
 
@@ -97,13 +97,16 @@
   function renderSTier() {
     const rows = cur.heroTiers("*");
     const before = new Map(prev ? prev.heroTiers("*").map((r) => [r.id, r.pickShare]) : []);
+    /* The single strongest hero across all three roles: its card glows
+       pink on hover. */
+    const champ = (rows.filter((r) => r.tier === "S" && !r.lowSample).sort(S.byStanding)[0] || {}).id;
     /* One card per S-tier hero. The role's #1 gets the big card; each
        card leans toward the pointer (see bindTilt) and rises in on load. */
     const card = (r, i, all, k) => {
       const art = P.heroCard(r.id) || P.heroArtwork(r.id);
       const h = P.hero(r.id);
       const stat = (v, k2, tip) => '<span class="hm-stat"' + (tip ? ' title="' + esc(tip) + '"' : "") + "><b>" + v + "</b><i>" + k2 + "</i></span>";
-      return '<a class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
+      return '<a class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + (r.id === champ ? " hm-hero--champ" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
         ";--i:" + (k * 3 + i) + '" href="hero.html?id=' + encodeURIComponent(r.id) + '" aria-label="' +
         esc(h.name + ", " + r.tier + " tier: " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
         (art ? '<img class="hm-hero__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">'
@@ -190,7 +193,7 @@
     const roleCard = (role) => {
       const x = bp.byRole[role];
       if (!x) return "";
-      return '<div class="hm-banrole"><p class="hm-banrole__hd"><span aria-hidden="true">' + ROLE_ICON[role] + "</span> " + esc(role) +
+      return '<div class="hm-banrole"><p class="hm-banrole__hd"><span aria-hidden="true">' + P.roleIcon(role, 13) + "</span> " + esc(role) +
         ' <span class="dim">· ' + pct(x.share) + "</span></p>" +
         x.top.map((r) => '<p class="hm-banrole__row">' + P.heroFace(P.hero(r.id), 28) + "<span>" + esc(P.hero(r.id).name) +
           "</span><b>" + pct(r.rate) + "</b></p>").join("") + "</div>";
@@ -370,8 +373,11 @@
        a hero to another screen (owner's call, 2026-12-05). */
     if (P.heroView) P.heroView.attach(mapOpts, document.getElementById("main"));
     if (P.mapView) P.mapView.attach(mapOpts);
+    /* The whole card opens the map, not just its banner; the banner
+       stays the one button for the keyboard. */
     document.getElementById("hm-maps").addEventListener("click", (e) => {
-      const mb = e.target.closest("[data-map]");
+      const card = e.target.closest(".hm-map");
+      const mb = e.target.closest("[data-map]") || (card && card.querySelector("[data-map]"));
       if (mb && P.mapView) { P.mapView.open(mb.dataset.map, Object.assign({ from: mb }, mapOpts())); return; }
       if (!e.target.closest("[data-more-maps]")) return;
       state.allMaps = !state.allMaps;
