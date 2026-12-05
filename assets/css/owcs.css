@@ -2,22 +2,25 @@
    OWCS Comp Tracker — owcs.css
    ONE design system for the whole product.
 
-   Direction: professional esports broadcast tooling. Think a production
-   control room and a sports analytics desk, not a gaming skin. Deep
-   neutral surfaces, hairline borders, a single warm accent, and colour
-   used only where it carries meaning. Hero portraits, team marks, maps
-   and scores supply the personality; the UI stays out of their way.
+   Direction: professional esports broadcast tooling, in a strong
+   brand colour. Electric lead blue (#218FFE) defines the site: it fills
+   each page's opening and the map exploration, and marks the brand and
+   focal elements. Midnight navy carries the chrome, the dark cards and
+   the details; ice white is the statistics canvas; mint marks what is
+   selected and S tier; warm amber is rare, kept for live and a featured
+   moment. Hero portraits, team marks and maps supply the rest.
 
    Rules this file holds itself to:
      * one border weight (1px), one radius scale, one shadow scale;
      * a component earns its class only if two screens use it;
-     * colour is information — lime = published, amber = needs a person,
-       cyan = working, emerald = evidence, indigo = machine-detected,
-       red = blocked. Anything decorative is a neutral grey;
-     * the lime accent is spent, not sprinkled. It marks a published
-       fact, the one primary action on a screen, and the brand mark —
-       never a link, a hover, a winner, a rank, a data bar or a selected
-       tab. A colour that marks everything marks nothing (docs/DESIGN.md);
+     * colour is information — blue = brand, focal, published; mint =
+       selected, S tier; amber (--live) = live, featured; orange (--amber)
+       = needs a person; cyan = working; emerald = evidence; indigo =
+       machine-detected; red = blocked;
+     * on lead blue, small text is navy; white is for large headings only;
+     * the --accent token is spent, not sprinkled: a published fact, the
+       one primary action on a screen, the brand mark and section slabs.
+       Large blue areas are zones (--blue), not the accent;
      * status is never colour alone: every state keeps a glyph or word;
      * motion is orientation and feedback, never ambient movement;
      * every interactive thing has a visible :focus-visible ring;
@@ -33,83 +36,94 @@
    1. Tokens
  * ------------------------------------------------------------------ */
 :root {
-  /* Surfaces. Four steps, each a small but readable lift, so depth can
-     be built from surface contrast instead of from shadows. */
-  --bg: #07080b;          /* page: the broadcast's black, a step deeper */
-  --bg-deep: #050609;     /* behind the page, header, footer wash */
-  --s1: #10131a;          /* card / panel */
-  --s2: #161a23;          /* raised / hover */
-  --s3: #1c212b;          /* active / selected / inset */
-  --well: #0b0d12;        /* sunken well, code, media, form fields */
+  /* The palette (owner, 2026-12-05). Five colours carry the brand:
+       lead blue   #218FFE  large feature sections and focal elements
+       navy        #071A2D  navigation, dark cards, buttons, text on blue
+       mint        #2EE8BD  selected states, S tier, key data signals
+       amber       #FFC47A  rare: live, and a featured moment
+       ice white   #F5F9FC  the statistics canvas and breathing room
+     A page reads blue opening → ice statistics → blue maps → navy
+     details (.zone--blue, .zone--ice, .zone--navy). On blue, small text
+     is navy (5.4:1); white is for large headings only (3.1:1). */
+  --blue: #218FFE;
+  --navy: #071A2D;
+  --mint: #2EE8BD;
+  --live: #FFC47A;
+  --ice: #F5F9FC;
+  --on-blue: #071A2D;            /* every small thing set on lead blue */
+  --blue-line: rgba(7, 26, 45, .28);   /* a rule on lead blue */
+
+  /* Surfaces. Navy in four steps, each a small but readable lift, so
+     depth comes from surface contrast instead of from shadows. */
+  --bg: #071A2D;          /* midnight navy: the details, the chrome */
+  --bg-deep: #051424;     /* header, footer */
+  --s1: #0C2340;          /* card / panel */
+  --s2: #112B4C;          /* raised / hover */
+  --s3: #173457;          /* active / selected / inset */
+  --well: #06162A;        /* sunken well, code, media, form fields */
 
   /* Borders are hairlines. One weight everywhere; importance is carried
      by surface contrast and spacing, not by frame thickness. */
-  --line: #272b34;        /* ordinary edge */
-  --line-2: #333844;      /* control edge, hover */
-  --line-3: #454c59;      /* emphasis edge, focus-adjacent */
-  --bone: #e8eaee;        /* the rare light-on-dark inversion */
-  --ink: #0a0b0f;         /* text ON a saturated fill */
+  --line: #1D3A5C;        /* ordinary edge */
+  --line-2: #284B72;      /* control edge, hover */
+  --line-3: #3A6290;      /* emphasis edge, focus-adjacent */
+  --bone: #F5F9FC;        /* the rare light-on-dark inversion: ice */
+  --ink: #071A2D;         /* text ON a saturated fill: navy */
 
   /* Text */
-  --tx: #f4f5f7;
-  --tx-2: #a2a8b3;
-  --tx-3: #828a96;        /* 5.3:1 on --s1, 4.7:1 on --s3: the quietest
-                             colour readable text may be set in */
+  --tx: #F5F9FC;
+  --tx-2: #B9CBDD;
+  --tx-3: #93ABC4;        /* 5.3:1 on --s3: the quietest colour readable
+                             text may be set in */
 
-  /* Signal colours. Rare enough that when one appears it means
-     something. There is no decorative colour in this system. */
-  /* The accent: a classy lime. Light and restrained rather than neon —
-     oklch(0.88 0.15 122) — so it reads as considered at button size and
-     still carries at 6px in a chip. It replaced the warm OWCS gold
-     (#f3a72f) and keeps gold's job exactly: published / verified, the one
-     primary action, and the brand mark. 38° of hue from emerald, so
-     "published" is never read as "evidence". */
-  --accent: #c7e770;        /* 13.3:1 on --s1 */
-  --accent-hi: #d6f290;
-  --accent-ink: #0e1206;
-  --accent-line: rgba(199, 231, 112, .42);   /* the faint lime edge a card takes on hover */
-  --amber: #ef8448;       /* needs a human. Was #e8a33d — the same hue
-                             as the old gold accent to a fifth of a
-                             degree. Now oklch hue 48: 25° from red and
-                             lighter than it, 74° from the lime accent. */
+  /* The accent is lead blue: the brand mark, the one primary action,
+     section slabs, a published fact, the faint edge on hover. As text on
+     navy it steps up to --accent-hi (7.6:1 on a card). */
+  --accent: #218FFE;        /* 4.8:1 on --s1 */
+  --accent-hi: #70B9FF;
+  --accent-ink: #071A2D;
+  --accent-line: rgba(33, 143, 254, .6);   /* the blue edge a card takes on hover */
+  --amber: #ef8448;       /* needs a human (operator pages). Orange, so
+                             it is never the brand's rare amber (--live). */
   --cyan: #4cc6ea;        /* processing right now */
   --emerald: #35cf8d;     /* evidence, approved, proven */
-  --indigo: #7f88c8;      /* machine-authored / detected, not yet human */
+  --indigo: #9aa6ff;      /* machine-authored / detected, not yet human */
   --red: #e5484d;         /* blocked / failed */
   --grey: #8a93a4;        /* queued / inert */
 
   /* Tinted washes — the only way a status colour is allowed to fill an
      area, and always under 15% so text keeps its contrast. */
-  --wash-accent: rgba(199, 231, 112, .10);
+  --wash-accent: rgba(33, 143, 254, .14);
   --amber-hi: #fdb48c;    /* amber as text on a wash — the same hue, lighter */
   --wash-amber: rgba(239, 132, 72, .10);
   --wash-cyan: rgba(76, 198, 234, .10);
   --wash-emerald: rgba(53, 207, 141, .10);
-  --wash-indigo: rgba(127, 136, 200, .12);
-  --wash-red: rgba(229, 72, 77, .10);
+  --wash-indigo: rgba(154, 166, 255, .12);
+  --wash-red: rgba(229, 72, 77, .12);
   --wash-grey: rgba(138, 147, 164, .10);
+  --wash-mint: rgba(46, 232, 189, .14);
+  --wash-live: rgba(255, 196, 122, .14);
 
-  /* Neutral jobs that used to borrow the accent. Each is light-on-dark and
-     carries no state, so it can appear any number of times on a page
-     without spending the signal. */
+  /* Neutral jobs that used to borrow the accent. Each carries no state,
+     so it can appear any number of times on a page. */
   --link: var(--tx);                          /* links read by underline */
-  --link-line: rgba(244, 245, 247, .30);
+  --link-line: rgba(245, 249, 252, .30);
   --win: var(--bone);                         /* a result, not a status */
-  --bar: #b4bac5;                             /* a quantity, 9.5:1 on --s1 */
-  /* The outline: bone. It draws every "this one" on the site — the
+  --bar: #4FA6FF;                             /* a quantity: lead blue, 6.2:1 on --s1 */
+  /* The outline is mint. It draws every "this one" on the site: the
      keyboard focus ring, the chosen option, the current row, the
-     playhead. Neutral on purpose: the lime accent means "published",
-     so "where you are" must not be lime, and focus no longer borrows
-     cyan, which means "working". */
-  --outline: var(--bone);
+     playhead. Mint is the selected state, kept off lead blue so "where
+     you are" is never read as the brand or a published fact. Zones swap
+     it where mint would not show: navy on blue, deep blue on ice. */
+  --outline: var(--mint);
   --sel: var(--outline);                      /* chosen / current / focused row */
-  --wash-sel: rgba(232, 234, 238, .08);
+  --sel-ink: var(--ink);                      /* text on a mint fill */
+  --wash-sel: rgba(46, 232, 189, .12);
 
-  /* Tier ramp — diverging around a neutral B, so the five letters own
-     their colours instead of borrowing evidence / published / needs-a-
-     person. Ordinal data reads as one ramp; no step means a state. */
-  --tier-s: var(--emerald);
-  --tier-a: #6cb8ff;   /* sky: one clear step below S's emerald, not a paler copy of it */
+  /* Tier ramp. S is mint, A is the lead blue's light step, B neutral,
+     then warm for C and D. Ordinal data reads as one ramp. */
+  --tier-s: var(--mint);
+  --tier-a: #7DB9FF;
   --tier-b: #c9ced8;
   --tier-c: var(--amber-hi);
   --tier-d: #ff9ea1;
@@ -171,12 +185,12 @@
    notch, hairlines become visible edges, and nothing else changes. */
 @media (prefers-contrast: more) {
   :root {
-    --tx-2: #c9ced8;
-    --tx-3: #aab1bd;
-    --line: #3d4350;
-    --line-2: #535a69;
-    --line-3: #6b7383;
-    --link-line: rgba(244, 245, 247, .7);
+    --tx-2: #D3E0EC;
+    --tx-3: #B9CBDD;
+    --line: #3A5A80;
+    --line-2: #4D6F96;
+    --line-3: #6587AE;
+    --link-line: rgba(245, 249, 252, .7);
   }
 }
 
@@ -195,7 +209,7 @@ html {
    locking html below stopped body's overflow reaching the viewport, the
    page's scroller changed, and the page jumped to the top behind the
    dialog. */
-html { scrollbar-gutter: stable; overflow-x: hidden; }
+html { scrollbar-gutter: stable; overflow-x: hidden; background: var(--bg-deep); }
 
 /* Anything modal locks the page behind it: the series dialog, search,
    the lightbox, the map reel. Wheel, touch and keys reach only the
@@ -290,12 +304,12 @@ img { height: auto; }
   border-radius: var(--r-1);
 }
 
-::selection { background: rgba(199, 231, 112, .26); color: #fff; }
+::selection { background: rgba(33, 143, 254, .4); color: #fff; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
 ::-webkit-scrollbar-thumb { background: var(--s3); border-radius: var(--r-pill); border: 2px solid var(--bg-deep); }
-::-webkit-scrollbar-thumb:hover { background: #2a303c; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-3); }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0;
@@ -320,7 +334,7 @@ img { height: auto; }
 .hdr {
   position: sticky; top: 0; z-index: 60;
   height: var(--header-h);
-  background: rgba(9, 10, 13, .82);
+  background: rgba(5, 20, 36, .94);
   backdrop-filter: var(--glass);
   -webkit-backdrop-filter: var(--glass);
   border-bottom: 1px solid var(--line);
@@ -378,7 +392,7 @@ img { height: auto; }
   transition: color var(--t-1) var(--ease), background var(--t-1) var(--ease);
 }
 .nav a:hover { color: var(--tx); background: var(--s2); }
-.nav a[aria-current="page"] { color: var(--tx); background: var(--s3); }
+.nav a[aria-current="page"] { color: var(--tx); background: var(--s3); box-shadow: inset 0 -2px 0 var(--sel); }
 .nav .pip {
   min-width: 17px; height: 17px; padding: 0 5px;
   display: inline-grid; place-items: center;
@@ -481,7 +495,7 @@ img { height: auto; }
    quietly, and without moving. Every value is read from the export. */
 .dataline {
   border-bottom: 1px solid var(--line);
-  background: rgba(6, 7, 10, .6);
+  background: rgba(4, 14, 26, .6);
 }
 .dataline__in {
   width: min(100% - 2 * var(--s-5), var(--shell-wide)); margin-inline: auto;
@@ -499,14 +513,14 @@ img { height: auto; }
 .dataline__item[data-tone="ok"] .dataline__dot { background: var(--emerald); }
 .dataline__item[data-tone="warn"] .dataline__dot { background: var(--amber); }
 .dataline__item[data-tone="warn"] b { color: var(--amber); }
-.dataline__item[data-tone="live"] .dataline__dot { background: var(--cyan); }
-.dataline a { color: var(--tx-2); text-decoration-color: rgba(162, 168, 179, .3); }
+.dataline__item[data-tone="live"] .dataline__dot { background: var(--live); }
+.dataline a { color: var(--tx-2); text-decoration-color: rgba(185, 203, 221, .3); }
 .dataline a:hover { color: var(--tx); }
 
 .ftr {
   margin-top: var(--s-9);
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, transparent, rgba(6, 7, 10, .8));
+  background: var(--bg-deep);
   padding: var(--s-7) 0 var(--s-6);
 }
 /* auto-fit alone, with no fixed first column: an explicit `minmax(260px,…)`
@@ -596,11 +610,11 @@ main { display: block; padding-bottom: var(--s-8); }
 .eyebrow--grey   { --eyebrow-accent: var(--grey); }
 .eyebrow--indigo { --eyebrow-accent: var(--indigo); }
 
-/* The one phrase that carries a headline, in the lime accent — the
+/* The one phrase that carries a headline, in the accent — the
    page's single brand moment. Accent COLOUR, never a highlighter block
    behind the text. */
 .hl { color: var(--hl-accent, var(--accent-hi)); }
-/* .hl--gold is the pre-lime name; it draws the same lime phrase. */
+/* .hl--gold is an older name; it draws the same accent phrase. */
 .hl--gold { --hl-accent: var(--accent-hi); }
 .hl--cyan { --hl-accent: var(--cyan); }
 .hl--emerald { --hl-accent: var(--emerald); }
@@ -614,8 +628,99 @@ main { display: block; padding-bottom: var(--s-8); }
 section.band { padding: var(--s-6) 0; }
 section.band + section.band { padding-top: 0; }
 
-/* A section head reads like a broadcast lower-third: an angled lime slab,
-   the title in capitals, and a rule whose first stretch is lime. */
+/* ------------------------------------------------------------------ *
+   Zones: the colour rhythm of a page. Blue opening, ice statistics,
+   blue maps, navy details. A zone paints the full width of the window
+   behind its section without changing the section's markup or width
+   (the paint is a pseudo-element; html already clips sideways overflow).
+ * ------------------------------------------------------------------ */
+.zone { position: relative; isolation: isolate; background: var(--zone-bg); }
+.zone::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 calc(50% - 50vw); background: var(--zone-bg);
+}
+section.band.zone, section.band.zone + section.band.zone { padding: var(--s-7) 0; }
+.zone--navy { --zone-bg: var(--bg); }
+
+/* Lead blue. Cards keep their navy; only what sits straight on the blue
+   changes: small text and rules go navy (5.4:1), large headings go white
+   (3.1:1, large text only). The focus ring turns ice, which shows on the
+   blue and on a navy card alike. */
+.zone--blue { --zone-bg: var(--blue); --outline: var(--ice); color: var(--on-blue); }
+.zone--blue > .sec-head, .page-head.zone--blue {
+  border-image: none; border-bottom-color: var(--blue-line);
+}
+.zone--blue > .sec-head h2 {
+  color: var(--ice); font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 800;
+}
+.zone--blue > .sec-head h2::before { background: var(--navy); }
+.zone--blue > .sec-head .sec-link { color: var(--on-blue); font-weight: 700; }
+.zone--blue > .sec-head .sec-link:hover { color: var(--on-blue); text-decoration: underline; text-underline-offset: 3px; }
+.zone--blue .dim, .zone--blue > p { color: var(--on-blue); }
+
+/* Ice white: the statistics canvas. The navy tokens are swapped for a
+   light set inside it, so every card and table drawn with tokens turns
+   light on its own. Navy text runs 14.8:1 and up; the quietest ink is
+   5.5:1 on the darkest light surface. */
+.zone--ice {
+  --zone-bg: var(--ice);
+  --bg: #F5F9FC; --bg-deep: #EAF2F9;
+  --s1: #FFFFFF; --s2: #EEF4FA; --s3: #E3EDF6; --well: #EAF1F8;
+  --line: #D3DFEB; --line-2: #BACCDE; --line-3: #8FA8C2;
+  --tx: #071A2D; --tx-2: #2B4763; --tx-3: #45607D;
+  --bone: #071A2D; --link: #071A2D; --link-line: rgba(7, 26, 45, .35); --win: #071A2D;
+  --accent-hi: #0B63C2; --bar: #218FFE;
+  --outline: #0A6FD6;                       /* focus ring: 4.7:1 on ice */
+  --emerald: #0E7C5F; --red: #B23137; --amber-hi: #9A5B00; --cyan: #0B6F8C;
+  --tier-a: #0B63C2; --tier-b: #45607D; --tier-c: #9A5B00; --tier-d: #B23137;
+  --wash-sel: rgba(46, 232, 189, .15); --wash-grey: rgba(69, 96, 125, .10);
+  --wash-emerald: rgba(14, 124, 95, .10); --wash-red: rgba(178, 49, 55, .09);
+  --edge-hi: none;
+  color: var(--tx);
+}
+.zone--ice > .sec-head { border-image: linear-gradient(90deg, var(--blue) 0 72px, var(--line) 72px) 1; }
+.zone--ice .card, .zone--ice .table-wrap { box-shadow: 0 1px 2px rgba(7, 26, 45, .06); }
+
+/* A page that opens on blue: the window behind the header is lead blue
+   until the first zone of another colour takes over. The footer stays
+   navy and meets the last zone with no gap. */
+body.opens-blue { background: var(--blue); }
+body.opens-blue::before { background: var(--blue); }
+body.opens-blue main { padding-bottom: 0; }
+body.opens-blue .ftr { margin-top: 0; }
+body.opens-blue main > .zone:last-child { padding-bottom: var(--s-8); }
+/* The opening keeps the spacing it had under the time range. */
+body.opens-blue main > section.zone:first-of-type { padding-top: var(--s-6); }
+
+/* Every other page opens on blue too: its title block (.page-head, and
+   the breadcrumbs above it) is a blue zone, and the page continues on
+   navy. Inside it the inks turn navy, the title stays large and white,
+   and a highlighted phrase in the title turns navy. Buttons are navy. */
+.page-head, main > #crumbs:has(+ #head .page-head) {
+  position: relative; isolation: isolate; color: var(--on-blue);
+  --zone-bg: var(--blue); --outline: var(--ice);
+  --tx: var(--on-blue); --tx-2: var(--on-blue); --tx-3: var(--on-blue);
+  --link: var(--on-blue); --link-line: rgba(7, 26, 45, .45);
+  --accent-hi: var(--on-blue); --line: var(--blue-line); --line-2: rgba(7, 26, 45, .45);
+}
+.page-head::before, main > #crumbs:has(+ #head .page-head)::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 calc(50% - 50vw); background: var(--zone-bg);
+}
+main > .page-head:first-child { margin-top: 0; }
+main > #crumbs:has(+ #head .page-head) { margin: 0; padding-top: var(--s-5); }
+main > #crumbs:has(+ #head .page-head) .breadcrumbs { margin-bottom: 0; }
+.page-head { padding-bottom: var(--s-6); }
+.page-head h1 { color: var(--ice); }
+.page-head h1 .hl { color: var(--on-blue); }
+.page-head .eyebrow { --eyebrow-accent: var(--navy); }
+.page-head .btn, .zone--blue .btn { --btn-bg: var(--navy); --btn-fg: var(--ice); --btn-line: transparent; }
+.page-head .btn:hover, .zone--blue .btn:hover { --btn-bg: var(--s2); }
+.page-head .lede { font-weight: 500; }
+.page-head code { background: rgba(245, 249, 252, .3); border-color: var(--blue-line); color: var(--on-blue); }
+
+/* A section head reads like a broadcast lower-third: an angled accent slab,
+   the title in capitals, and a rule whose first stretch is the accent. */
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--s-4); margin-bottom: var(--s-4); flex-wrap: wrap;
@@ -794,8 +899,8 @@ a.card { text-decoration: none; color: inherit; display: block; }
   padding: var(--s-5);
   display: grid; gap: var(--s-3);
 }
-/* `*--gold` modifiers and data-accent="gold" are the pre-lime names,
-   kept so existing markup keeps working; they draw the lime accent. */
+/* `*--gold` modifiers and data-accent="gold" are older names,
+   kept so existing markup keeps working; they draw the accent. */
 .slab--accent, .slab--gold { --slab-accent: var(--accent); }
 .slab--cyan { --slab-accent: var(--cyan); }
 .slab--amber { --slab-accent: var(--amber); }
@@ -1039,7 +1144,7 @@ select {
   width: 16px; height: 16px; border-radius: 50%; background: var(--tx-3);
   transition: transform var(--t-2) var(--ease), background var(--t-2) var(--ease);
 }
-.switch input:checked + .switch__track { background: rgba(232, 234, 238, .22); border-color: var(--line-3); }
+.switch input:checked + .switch__track { background: rgba(245, 249, 252, .22); border-color: var(--line-3); }
 .switch input:checked + .switch__track::after { transform: translateX(16px); background: var(--outline); }
 .switch input:focus-visible + .switch__track { outline: 2px solid var(--outline); outline-offset: 2px; }
 
@@ -1059,7 +1164,8 @@ select {
 .seg button:hover, .seg a:hover { color: var(--tx); }
 .seg button[aria-pressed="true"], .seg button[aria-selected="true"],
 .seg [aria-pressed="true"], .seg [aria-selected="true"] {
-  background: var(--s3); color: var(--tx);
+  background: var(--sel); color: var(--sel-ink); font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(7, 26, 45, .25);
 }
 .seg .count { font-family: var(--f-mono); font-size: 11px; opacity: .7; margin-left: 5px; }
 
@@ -1079,7 +1185,7 @@ select {
   transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
 }
 [role="tab"]:hover { color: var(--tx); }
-[role="tab"][aria-selected="true"] { color: var(--tx); border-bottom-color: var(--accent); }
+[role="tab"][aria-selected="true"] { color: var(--tx); border-bottom-color: var(--sel); }
 
 /* ------------------------------------------------------------------ *
    11. Tables
@@ -1437,8 +1543,8 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 }
 .tl__round {
   position: absolute; top: 0; bottom: 0;
-  background: var(--wash-indigo); border-left: 1px solid rgba(127, 136, 200, .45);
-  border-right: 1px solid rgba(127, 136, 200, .45);
+  background: var(--wash-indigo); border-left: 1px solid rgba(154, 166, 255, .45);
+  border-right: 1px solid rgba(154, 166, 255, .45);
 }
 .tl__round i {
   position: absolute; left: 5px; bottom: 3px; font-style: normal;
@@ -1453,7 +1559,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 .tl__flag {
   position: absolute; top: 4px; left: 4px; white-space: nowrap;
   font: 500 10px/1 var(--f-mono); letter-spacing: .02em;
-  color: var(--emerald); background: rgba(4, 5, 8, .82);
+  color: var(--emerald); background: rgba(3, 12, 22, .82);
   padding: 2px 4px; border-radius: 3px;
   max-width: 132px; overflow: hidden; text-overflow: ellipsis;
 }
@@ -1465,7 +1571,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 }
 .tl__key { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; margin: 0; }
 .tl__key span { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.tl__key-round { background: var(--wash-indigo); border: 1px solid rgba(127, 136, 200, .45); }
+.tl__key-round { background: var(--wash-indigo); border: 1px solid rgba(154, 166, 255, .45); }
 .tl__key-read { background: var(--emerald); }
 .tl__key-swap { background: var(--accent); }
 
@@ -1493,7 +1599,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
 .lightbox {
   position: fixed; inset: 0; z-index: 120;
   display: grid; place-items: center; padding: clamp(8px, 2.5vw, 28px);
-  background: rgba(4, 5, 8, .88);
+  background: rgba(3, 12, 22, .88);
   backdrop-filter: blur(6px);
 }
 .lightbox[hidden] { display: none; }
@@ -1597,7 +1703,7 @@ html.motion-on a.hero:hover .hero__face { transform: translateY(-2px); }
   display: grid; gap: var(--s-3); justify-items: center; text-align: center;
   padding: var(--s-7) var(--s-5);
   border: 1px dashed var(--line-2); border-radius: var(--r-3);
-  background: rgba(17, 19, 25, .5);
+  background: rgba(12, 35, 64, .5);
   color: var(--tx-3);
 }
 .empty__glyph { font-size: 24px; opacity: .45; }
@@ -2045,8 +2151,8 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
   100% { transform: scale(1); }
 }
 @keyframes ms-ring {
-  0% { box-shadow: 0 0 0 0 rgba(232, 234, 238, .6); }
-  100% { box-shadow: 0 0 0 14px rgba(232, 234, 238, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(245, 249, 252, .6); }
+  100% { box-shadow: 0 0 0 14px rgba(245, 249, 252, 0); }
 }
 
 .ms-river {
@@ -2103,7 +2209,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 }
 /* The playhead is where you ARE, so it is drawn as a selection (bone).
    The swap marks it passes over are published facts, so they keep the
-   accent — on this timeline, lime is the swaps and nothing else. */
+   accent — on this timeline, the accent is the swaps and nothing else. */
 .ms-head__tip {
   position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
   padding: 2px 7px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink);
@@ -2146,7 +2252,7 @@ a.ch__key:hover .ch__name { color: var(--tx); text-decoration: underline; }
 
 /* ------------------------------------------------------------------ *
    19e. Broadcast calendar — see app/archive.js
-   Indigo = found by a machine, nobody has read it; lime = published.
+   Indigo = found by a machine, nobody has read it; blue = published.
    The two meanings the system already gives those colours.
  * ------------------------------------------------------------------ */
 .arc { --cell: 14px; --gap: 3px; overflow: hidden; }
@@ -2185,7 +2291,7 @@ a.arc-cell:hover, a.arc-cell:focus-visible { outline: 2px solid var(--tx); }
  * ------------------------------------------------------------------ */
 .palette { position: fixed; inset: 0; z-index: 140; display: grid; place-items: start center; padding-top: 12vh; }
 .palette[hidden] { display: none; }
-.palette__scrim { position: absolute; inset: 0; background: rgba(4, 5, 8, .78); backdrop-filter: blur(4px); }
+.palette__scrim { position: absolute; inset: 0; background: rgba(3, 12, 22, .78); backdrop-filter: blur(4px); }
 .palette__box {
   position: relative; width: min(94vw, 620px);
   background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r-4);
@@ -2488,7 +2594,7 @@ a.mi-team:hover .mi-team__name { text-decoration: underline; }
 .mf-maps { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); }
 .mf-map { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4) var(--s-4);
   border: 1px solid var(--line); border-radius: var(--r-4); background: var(--s1); min-width: 0; }
-.mf-map--comp { border-color: rgba(199, 231, 112, .32); }
+.mf-map--comp { border-color: rgba(33, 143, 254, .32); }
 .mf-map { transition: border-color var(--t-1) var(--ease); }
 .mf-map:hover, .mf-map:focus-within { border-color: var(--accent-line); }
 .mf-map__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
@@ -2765,7 +2871,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .tr-card__art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--t-3) var(--ease); }
 .tr-card:hover .tr-card__art img { transform: scale(1.05); }
 .tr-card__art::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(9, 10, 13, .85)); }
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 20, 36, .85)); }
 .tr-card__mono { position: absolute; inset: 0; display: grid; place-items: center;
   font: 800 64px/1 var(--f-display); color: hsl(var(--role-h) 55% 70% / .35); }
 .tr-tier[data-tier="S"] .tr-card, .tr-tier[data-tier="A"] .tr-card { grid-template-rows: auto 1fr; }
@@ -2831,7 +2937,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .tr-badge { display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: var(--r-1);
   font: 700 13px/1 var(--f-display); background: var(--s3); color: var(--tx); }
 .tr-badge[data-tier="S"] { background: var(--wash-emerald); color: var(--tier-s); }
-.tr-badge[data-tier="A"] { background: rgba(108, 184, 255, .12); color: var(--tier-a); }
+.tr-badge[data-tier="A"] { background: rgba(125, 185, 255, .12); color: var(--tier-a); }
 .tr-badge[data-tier="B"] { background: var(--wash-grey); color: var(--tier-b); }
 .tr-badge[data-tier="C"] { background: var(--wash-amber); color: var(--tier-c); }
 .tr-badge[data-tier="D"] { background: var(--wash-red); color: var(--tier-d); }
@@ -2937,7 +3043,7 @@ table.tbl.tbl--fit { min-width: 0; }
   transition: transform .6s var(--ease), filter var(--t-2) var(--ease); filter: saturate(.92); }
 .hm-hero:hover .hm-hero__art, .hm-hero:focus-visible .hm-hero__art { transform: scale(1.07); filter: saturate(1.08); }
 .hm-hero__shade { position: absolute; inset: 0; z-index: -2;
-  background: linear-gradient(180deg, rgba(8, 9, 12, .35) 0%, transparent 22%, transparent 42%, rgba(8, 9, 12, .7) 68%, rgba(8, 9, 12, .97)),
+  background: linear-gradient(180deg, rgba(4, 16, 30, .35) 0%, transparent 22%, transparent 42%, rgba(4, 16, 30, .7) 68%, rgba(4, 16, 30, .97)),
     linear-gradient(90deg, hsl(var(--role-h) 80% 30% / .35), transparent 55%); }
 .hm-hero__sheen { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; mix-blend-mode: soft-light;
   background: radial-gradient(60% 70% at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 70%);
@@ -2955,18 +3061,18 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-hero--champ:hover .hm-hero__wash, .hm-hero--champ:focus-visible .hm-hero__wash { opacity: 1; }
 .hm-hero__top { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; }
 .hm-hero__tier { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-2);
-  font: 800 24px/1 var(--f-display); color: #06120c; background: var(--emerald);
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, .35), 0 0 22px -2px var(--emerald); }
-.hm-hero[data-tier="A"] .hm-hero__tier { background: #7ee2b4; box-shadow: 0 0 0 2px rgba(0, 0, 0, .35); }
+  font: 800 24px/1 var(--f-display); color: var(--navy); background: var(--tier-s);
+  box-shadow: 0 0 0 2px rgba(3, 12, 22, .4), 0 0 22px -2px var(--tier-s); }
+.hm-hero[data-tier="A"] .hm-hero__tier { background: var(--tier-a); box-shadow: 0 0 0 2px rgba(0, 0, 0, .35); }
 .hm-hero__rank { font: 700 13px/1 var(--f-mono); color: var(--tx); padding: 5px 7px; border-radius: var(--r-pill);
-  background: rgba(8, 9, 12, .6); backdrop-filter: blur(6px); }
+  background: rgba(4, 16, 30, .6); backdrop-filter: blur(6px); }
 .hm-hero__trend { position: absolute; top: 14px; right: 12px; }
-.hm-hero__trend .trend { display: inline-block; padding: 5px 8px; font-size: 12px; background: rgba(8, 9, 12, .72); backdrop-filter: blur(6px); }
+.hm-hero__trend .trend { display: inline-block; padding: 5px 8px; font-size: 12px; background: rgba(4, 16, 30, .72); backdrop-filter: blur(6px); }
 .hm-hero__body { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 8px; }
 .hm-hero__name { font: 800 26px/.95 var(--f-display); letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
 .hm-hero--lead .hm-hero__name { font-size: clamp(30px, 2.8vw, 40px); }
 .hm-hero__stats { display: flex; width: fit-content; max-width: 100%; border-radius: var(--r-2); overflow: hidden;
-  background: rgba(10, 12, 16, .55); border: 1px solid rgba(255, 255, 255, .08); backdrop-filter: blur(8px); }
+  background: rgba(6, 20, 37, .55); border: 1px solid rgba(255, 255, 255, .08); backdrop-filter: blur(8px); }
 .hm-stat { display: grid; gap: 3px; padding: 6px 12px; }
 .hm-stat + .hm-stat { border-left: 1px solid rgba(255, 255, 255, .08); }
 .hm-stat b { font: 700 16px/1 var(--f-mono); color: var(--tx); }
@@ -3002,7 +3108,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-ban__role { font-size: 11.5px; color: var(--tx-3); }
 .hm-ban__bar { height: 10px; border-radius: var(--r-pill); background: var(--well, rgba(255, 255, 255, .04)); overflow: hidden; }
 .hm-ban__bar span { display: block; height: 100%; border-radius: inherit;
-  background: linear-gradient(90deg, #b8434a, #ff7b7f); box-shadow: 0 0 12px rgba(255, 110, 115, .45); }
+  background: linear-gradient(90deg, #0B63C2, var(--blue)); box-shadow: 0 0 10px rgba(33, 143, 254, .35); }
 .hm-ban__rate { font: 800 18px/1 var(--f-mono); color: var(--tx); text-align: right; }
 .hm-banside__k { margin-top: 0; }
 .hm-banroles { display: grid; gap: var(--s-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3028,7 +3134,7 @@ table.tbl.tbl--fit { min-width: 0; }
   background: var(--s2) center / cover no-repeat; }
 /* The darkening sits on top of the inline map picture, under the text. */
 .hm-map__banner::before, .cb-mapcard__hd::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 10, 14, .05) 0%, rgba(8, 10, 14, .5) 55%, rgba(8, 10, 14, .94) 100%); }
+  background: linear-gradient(180deg, rgba(4, 16, 30, .05) 0%, rgba(4, 16, 30, .5) 55%, rgba(4, 16, 30, .94) 100%); }
 .hm-map__banner h3 { grid-column: 1; margin: 0; font: 700 clamp(26px, 2.4vw, 34px)/1 var(--f-display); text-transform: uppercase;
   letter-spacing: .02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 .hm-map__banner:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
@@ -3040,7 +3146,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
   letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 .hm-map__mode .mode-icon { width: 18px; height: 18px; }
 .hm-map__count { grid-column: 2; grid-row: 2; font: 600 13px/1 var(--f-mono); color: var(--tx-2);
-  padding: 6px 10px; border-radius: var(--r-pill); background: rgba(8, 10, 14, .7); }
+  padding: 6px 10px; border-radius: var(--r-pill); background: rgba(4, 16, 30, .7); }
 .hm-map__body { display: grid; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-5); cursor: pointer; }
 .hm-map:hover .hm-map__banner h3 { text-decoration: underline; text-underline-offset: 4px; }
 .hm-map__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
@@ -3048,7 +3154,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .hm-map__note { font: 500 11px/1.2 var(--f-body, inherit); letter-spacing: 0; text-transform: none; color: var(--tx-3); opacity: .8; }
 .hm-map__n { font: 600 15px/1.2 var(--f-mono); color: var(--tx-2); white-space: nowrap; text-align: right; }
 .hm-map__n b { display: block; font-size: 20px; color: var(--tx); }
-.hm-map__k--win { color: var(--emerald); }
+.hm-map__k--win { color: var(--mint); }
 .hm-map .faces { gap: 6px; }
 .hm-map .faces__one { border-radius: var(--r-2); }
 .hm-mbans { display: inline-flex; flex-wrap: wrap; gap: var(--s-4); }
@@ -3066,12 +3172,12 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .hm-plays { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
 .hm-play { position: relative; display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-4);
   background: var(--s1); border: 1px solid var(--line); overflow: hidden; }
-.hm-play[data-upset] { border-color: var(--line-3);
-  background: linear-gradient(135deg, rgba(232, 234, 238, .07), transparent 55%), var(--s1); }
+.hm-play[data-upset] { border-color: rgba(255, 196, 122, .45);
+  background: linear-gradient(135deg, var(--wash-live), transparent 55%), var(--s1); }
 .hm-play__tag { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: 12.5px; color: var(--tx-2); }
 .hm-play__ev { margin-left: auto; font: 500 11.5px/1.3 var(--f-mono); color: var(--tx-3); }
 .hm-upset { font: 800 12px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
-  background: var(--bone); padding: 5px 9px; border-radius: var(--r-1); }
+  background: var(--live); padding: 5px 9px; border-radius: var(--r-1); }
 .hm-play__who { margin: 0; font-size: 15px; color: var(--tx-2); }
 .hm-play__who b { color: var(--tx); }
 .hm-play__comps { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
@@ -3092,6 +3198,27 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
   transition: color .15s ease; }
 .hm-play__series b { font: 700 13px/1 var(--f-mono); color: var(--tx); }
 .hm-play__series svg { transition: transform .15s ease; }
+
+/* The Meta page on its zones. Blue opening and blue maps: the role heads,
+   "Also strong" and the window line sit straight on the blue, so they go
+   navy; the cards keep their navy. Ice statistics: the delta chips take
+   the light inks. Two navy zones in a row share one gap. */
+body.opens-blue main > .hm-window, body.opens-blue main > .hm-window b,
+body.opens-blue main > .hm-window .hm-window__k { color: var(--on-blue); }
+.zone--blue .hm-role__hd { color: var(--on-blue); border-bottom-color: var(--navy); font-size: 16px; }
+.zone--blue .hm-role__hd > span { background: var(--navy); color: hsl(var(--role-h, 220) 85% 72%); }
+.zone--blue .hm-role__k { color: var(--on-blue); font-weight: 700; }
+.zone--blue .hm-hero { border-color: rgba(7, 26, 45, .55);
+  box-shadow: 0 0 0 1px rgba(7, 26, 45, .25), 0 22px 44px -20px rgba(3, 12, 22, .75); }
+.zone--blue .hm-mini { background: var(--navy); border-color: rgba(7, 26, 45, .6); }
+.zone--blue .hm-mini:hover, .zone--blue .hm-mini:focus-visible { background: var(--s2); border-color: var(--ice); }
+.zone--blue .hm-map { border-color: rgba(7, 26, 45, .5); box-shadow: 0 24px 48px -28px rgba(3, 12, 22, .8); }
+.zone--blue .hm-map:hover { border-color: var(--ice); }
+.zone--blue .hm-mapbar .seg, .zone--blue .hm-mapbar .input { background: var(--navy); border-color: rgba(7, 26, 45, .6); }
+.zone--ice .trend[data-dir="down"] { color: var(--red); }
+.zone--ice .trend[data-dir="new"] { color: var(--navy); background: var(--wash-sel); }
+.zone--ice .hm-ban .tip--row:hover { border-color: var(--blue); }
+.zone--navy + .zone--navy { padding-top: 0; }
 .hm-play[data-open]:hover .hm-play__series { color: var(--tx-2); }
 .hm-play[data-open]:hover .hm-play__series svg { transform: translateX(2px); }
 
@@ -3101,7 +3228,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .sv { padding: 0; border: 0; background: none; color: var(--tx); max-width: none; max-height: none;
   width: 100%; height: 100%; display: none; place-items: center; overflow: hidden; }
 .sv[open] { display: grid; }
-.sv::backdrop { background: rgba(5, 6, 9, .72); backdrop-filter: blur(3px); }
+.sv::backdrop { background: rgba(3, 12, 22, .72); backdrop-filter: blur(3px); }
 .sv__box { position: relative; width: min(720px, calc(100% - 32px)); max-height: min(88vh, 900px); overflow: auto;
   overscroll-behavior: contain; background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r-4);
   box-shadow: 0 24px 80px rgba(0, 0, 0, .55); scrollbar-width: thin; outline: none; }
@@ -3111,7 +3238,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 @keyframes sv-fade { from { opacity: 0; } }
 
 .sv__head { position: sticky; top: 0; z-index: 2; display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-4);
-  background: linear-gradient(var(--s1) 85%, rgba(16, 19, 26, .92)); border-bottom: 1px solid var(--line); }
+  background: linear-gradient(var(--s1) 85%, rgba(12, 35, 64, .92)); border-bottom: 1px solid var(--line); }
 .sv__ev { margin: 0; padding-right: 40px; font: 500 12px/1.4 var(--f-mono); color: var(--tx-3); }
 .sv__x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px;
   border: 0; border-radius: 50%; background: transparent; color: var(--tx-2); cursor: pointer; }
@@ -3141,7 +3268,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .sv-map[data-focus] { border-color: var(--sel); background: var(--wash-sel); }
 .sv-map__art { position: relative; align-self: stretch; min-height: 64px; border-radius: var(--r-2); background: var(--s3) center / cover no-repeat; }
 .sv-map__art::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(135deg, rgba(10, 11, 15, .75), rgba(10, 11, 15, .1) 60%); }
+  background: linear-gradient(135deg, rgba(6, 20, 37, .75), rgba(6, 20, 37, .1) 60%); }
 .sv-map__art span { position: absolute; z-index: 1; top: 6px; left: 8px; font: 800 20px/1 var(--f-display); color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .sv-map__body { display: grid; gap: 6px; min-width: 0; }
@@ -3173,10 +3300,10 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .mv__head { position: relative; display: grid; gap: 6px; padding: var(--s-6, 32px) var(--s-5) var(--s-4); min-height: 150px;
   align-content: end; background: var(--s2) center / cover no-repeat; isolation: isolate; border-bottom: 1px solid var(--line); }
 .mv__head::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 10, 14, .1) 0%, rgba(8, 10, 14, .6) 55%, rgba(16, 19, 26, .98) 100%); }
+  background: linear-gradient(180deg, rgba(4, 16, 30, .1) 0%, rgba(4, 16, 30, .6) 55%, rgba(12, 35, 64, .98) 100%); }
 .mv__bar { position: sticky; top: 0; z-index: 3; height: 0; }
-.mv__x { background: rgba(8, 10, 14, .7); color: var(--tx); }
-.mv__x:hover { background: rgba(8, 10, 14, .9); }
+.mv__x { background: rgba(4, 16, 30, .7); color: var(--tx); }
+.mv__x:hover { background: rgba(4, 16, 30, .9); }
 .mv__title { margin: 0; font: 700 clamp(30px, 4.4vw, 44px)/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 .mv__sub { margin: 0; font: 500 13px/1.4 var(--f-mono); color: var(--tx-2); }
@@ -3225,13 +3352,13 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .mv-game__open:hover { text-decoration-color: currentColor; }
 /* ---- the hero dialog (app/heroview.js): reuses the .sv / .mv shell */
 .hv__head { background-position: 50% 22%; min-height: 200px; }
-.hv__head::before { background: linear-gradient(180deg, rgba(8, 10, 14, .05) 0%, rgba(8, 10, 14, .55) 50%, rgba(16, 19, 26, .98) 100%),
+.hv__head::before { background: linear-gradient(180deg, rgba(4, 16, 30, .05) 0%, rgba(4, 16, 30, .55) 50%, rgba(12, 35, 64, .98) 100%),
   linear-gradient(90deg, hsl(var(--role-h, 210) 70% 30% / .35), transparent 60%); }
 .hv__role { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1 var(--f-mono); letter-spacing: .06em;
   text-transform: uppercase; color: var(--tx-2); }
 .hv__stats { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .hv-stat { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 9px; border-radius: var(--r-2);
-  background: rgba(8, 10, 14, .62); border: 1px solid rgba(255, 255, 255, .08); }
+  background: rgba(4, 16, 30, .62); border: 1px solid rgba(255, 255, 255, .08); }
 .hv-stat b { font: 700 16px/1 var(--f-mono); color: var(--tx); }
 .hv-stat i { font: 500 10.5px/1 var(--f-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--tx-3); }
 .hv__base { margin: 0; font-size: 14px; color: var(--tx-2); }
@@ -3524,7 +3651,7 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .trange--sticky { position: sticky; top: var(--header-h); z-index: 40; }
 .trange__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3);
   padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-3);
-  background: rgba(17, 19, 25, .92); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
+  background: rgba(12, 35, 64, .92); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
 .trange__k { color: var(--tx-3); font-size: 15px; line-height: 1; }
 .trange__seg { padding: 2px; }
 .trange__seg button { padding: 5px var(--s-3); }
@@ -3883,9 +4010,9 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 }
 .sx-live {
   display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: var(--r-pill);
-  font: 700 11px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase; color: #ff9ea1; background: var(--wash-red);
+  font: 700 11px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase; color: var(--live); background: var(--wash-live);
 }
-.sx-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.sx-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
 
 /* Spotlight: the next match day at a glance. */
 .sx-spot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-6); padding: var(--s-6); background: var(--s2); }
@@ -4107,7 +4234,7 @@ a.bx:hover, a.bx:focus-visible { border-color: var(--line-3); background: var(--
 .bx-name { font: 600 14px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bx-score { font: 700 14px/1 var(--f-mono); text-align: right; color: var(--tx-2); font-variant-numeric: tabular-nums; }
 .bx-team.is-win .bx-name, .bx-team.is-win .bx-score { color: var(--win); font-weight: 700; }
-.bx-team.is-win { background: rgba(232, 234, 238, .04); }
+.bx-team.is-win { background: rgba(245, 249, 252, .04); }
 .bx-team.is-loss .bx-name { color: var(--tx-2); }
 .bx-team.is-tbd .bx-name { color: var(--tx-3); font-style: italic; font-weight: 500; }
 .bx-team.is-lit { background: var(--wash-sel); }
@@ -4284,7 +4411,8 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 /* ------------------------------------------------------------------ *
    Map reel (app/mapreel.js) — the latest maps, map by map, sideways.
    The winner of a map is bright (--win), the loser steps back; colour
-   comes from each team's own hue and each mode's hue, never the lime
+   comes from each team's own hue and each mode's hue, never the
+   accent
    accent, which a spreadsheet observation has not earned.
  * ------------------------------------------------------------------ */
 .mr { position: relative; margin-top: var(--s-4); }
@@ -4419,12 +4547,12 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 
 .mr-side {
   --th: 220; position: relative; margin: 0 var(--s-3); padding: var(--s-3);
-  border-radius: var(--r-3); border: 1px solid var(--line); background: rgba(6, 7, 10, .55);
+  border-radius: var(--r-3); border: 1px solid var(--line); background: rgba(4, 14, 26, .55);
   transition: opacity var(--t-2) var(--ease), filter var(--t-2) var(--ease), background var(--t-2) var(--ease);
 }
 .mr-side.is-win {
   border-color: hsl(var(--th) 55% 60% / .75);
-  background: linear-gradient(100deg, hsl(var(--th) 60% 30% / .5), hsl(var(--th) 50% 18% / .25) 70%), rgba(6, 7, 10, .5);
+  background: linear-gradient(100deg, hsl(var(--th) 60% 30% / .5), hsl(var(--th) 50% 18% / .25) 70%), rgba(4, 14, 26, .5);
 }
 /* The loser's name and heroes step back; its bans keep their colour. */
 .mr-side.is-loss .mr-side__top, .mr-side.is-loss .mr-comp { opacity: .62; filter: saturate(.25);
@@ -4446,7 +4574,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   flex: 0 0 auto; font: 800 11px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase;
   padding: 5px 9px; border-radius: var(--r-pill); color: var(--tx-3); border: 1px solid var(--line-2);
 }
-.mr-res--win { color: var(--ink); background: var(--win); border-color: var(--win); box-shadow: 0 0 14px -2px rgba(232, 234, 238, .55); }
+.mr-res--win { color: var(--ink); background: var(--win); border-color: var(--win); box-shadow: 0 0 14px -2px rgba(245, 249, 252, .55); }
 .mr-res--loss { color: var(--tx-3); }
 
 .mr-comp { display: flex; gap: 6px; margin-top: var(--s-3); }
@@ -4467,7 +4595,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mr-hero[data-role="Support"] .mr-hero__face::after { background: var(--role-support); }
 .mr-hero__name { font-size: 10.5px; line-height: 1.1; max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mr-hero:hover .mr-hero__face { transform: translateY(-3px) scale(1.06); box-shadow: 0 0 0 2px var(--bone), 0 8px 18px -6px rgba(0, 0, 0, .8); }
-.mr-hero[aria-pressed="true"] .mr-hero__face { box-shadow: 0 0 0 2px var(--bone), 0 0 16px rgba(232, 234, 238, .45); }
+.mr-hero[aria-pressed="true"] .mr-hero__face { box-shadow: 0 0 0 2px var(--bone), 0 0 16px rgba(245, 249, 252, .45); }
 .mr-hero[aria-pressed="true"] .mr-hero__name { color: var(--tx); font-weight: 700; }
 .mr-side.is-win .mr-hero__name { color: var(--tx); }
 .mr-nocomp { margin: var(--s-3) 0 0; font-size: 12.5px; color: var(--tx-3); }
@@ -4530,7 +4658,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   margin-left: auto; margin-right: var(--s-2); font: 800 10.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase;
   padding: 5px 8px; border-radius: var(--r-pill); color: var(--ink); background: var(--bone);
 }
-.mr-card.is-current { border-color: var(--bone); box-shadow: 0 0 0 1px var(--bone), 0 16px 40px -18px rgba(232, 234, 238, .45); }
+.mr-card.is-current { border-color: var(--bone); box-shadow: 0 0 0 1px var(--bone), 0 16px 40px -18px rgba(245, 249, 252, .45); }
 .mr-onmap { margin-top: var(--s-7); }
 
 /* Bans: a row above each team's heroes. Soft colour at rest, so a reel
@@ -4584,7 +4712,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 /* ------------------------------------------------ the vertical view */
 .mrv {
   position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
-  background: rgba(6, 7, 10, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: rgba(4, 14, 26, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   animation: mrv-in var(--t-3) var(--ease);
 }
 @keyframes mrv-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -4639,7 +4767,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mr-card--wide .mr-hero, .mr-card--wide .mr-hero__face { width: 60px; }
 .mr-card--wide .mr-hero__face { height: 60px; }
 .mr-card--wide .mr-hero__name { max-width: 60px; font-size: 11px; }
-.mr-card.is-focus { border-color: var(--bone); box-shadow: 0 0 0 1px var(--bone), 0 18px 44px -20px rgba(232, 234, 238, .5); }
+.mr-card.is-focus { border-color: var(--bone); box-shadow: 0 0 0 1px var(--bone), 0 18px 44px -20px rgba(245, 249, 252, .5); }
 @media (max-width: 900px) {
   .mr-card--wide { grid-template-columns: 1fr; grid-template-areas: "head" "a" "vs" "b" "foot"; grid-template-rows: none; padding: 0 0 var(--s-2); }
   .mr-card--wide .mr-card__art { width: 100%; height: 150px;
@@ -4725,7 +4853,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
    "World Finals" tab. Every team colour here (--tc on a badge, --ca and
    --cb on the Next-up card) is read from the team's own logo file by
    app/matchday.js; a logo with no colour leaves the neutral plate. No
-   rule spends the lime accent: a pick is "chosen", so it wears --sel,
+   rule spends the accent: a pick is "chosen", so it wears --sel,
    and "Favoured" is the bone inversion.
  * ------------------------------------------------------------------ */
 .wf { --wf-top: calc(var(--header-h, 60px) + 46px); }
@@ -4775,8 +4903,8 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-hero__tag { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; font-size: 13px; color: var(--tx-2); }
 .wf-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--bone); color: var(--ink); font: 700 12px/1.5 var(--f-body); }
 .wf-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.wf-pill.is-live { background: var(--wash-red); color: #ff9ea1; box-shadow: inset 0 0 0 1px rgba(229, 72, 77, .5); }
-.wf-pill.is-live i { background: var(--red); }
+.wf-pill.is-live { background: var(--wash-live); color: var(--live); box-shadow: inset 0 0 0 1px rgba(255, 196, 122, .55); }
+.wf-pill.is-live i { background: var(--live); }
 .wf-vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, auto) minmax(0, 1fr); align-items: center; gap: clamp(12px, 3vw, 40px); margin: var(--s-5) 0; }
 .wf-side { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); }
 .wf-side--b { flex-direction: row-reverse; text-align: right; }
@@ -4813,7 +4941,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-odds__none { margin: 0; }
 .wf-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 1px; margin: var(--s-5) 0 0; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--r-3); background: var(--line); }
-.wf-facts > div { padding: 10px 12px; background: rgba(9, 10, 13, .72); }
+.wf-facts > div { padding: 10px 12px; background: rgba(5, 20, 36, .72); }
 .wf-facts dt { font-size: 12px; color: var(--tx-2); }
 .wf-facts dd { margin: 2px 0 0; font: 800 20px/1.1 var(--f-display); }
 .wf-facts dd small { display: block; font: 500 12px var(--f-body); color: var(--tx-2); }
@@ -4840,7 +4968,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-call.is-wrong { color: #ff9ea1; }
 
 .wf-days { position: sticky; top: var(--wf-top); z-index: 4; display: flex; gap: 6px; overflow-x: auto; margin-top: var(--s-5); padding: var(--s-3) 0;
-  border-bottom: 1px solid var(--line); background: rgba(9, 10, 13, .94); backdrop-filter: blur(8px); }
+  border-bottom: 1px solid var(--line); background: rgba(5, 20, 36, .94); backdrop-filter: blur(8px); }
 .wf-day { flex: 1 0 112px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r-3); background: var(--s1); color: var(--tx); text-align: left; cursor: pointer; }
 .wf-day:hover { background: var(--s2); }
 .wf-day b { display: block; font: 800 20px/1.05 var(--f-display); text-transform: uppercase; }
@@ -4855,7 +4983,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   margin-bottom: var(--s-3); padding: var(--s-5) var(--s-6); border: 1px solid var(--line); border-radius: var(--r-4); background: var(--s1);
   scroll-margin-top: calc(var(--wf-top) + 90px); }
 .wf-m.is-mine { border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel); }
-.wf-m.is-live { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.wf-m.is-live { border-color: var(--live); box-shadow: inset 0 0 0 1px var(--live); }
 .wf-m__flag { position: absolute; top: -9px; left: var(--s-6); padding: 1px 8px; border-radius: var(--r-pill); background: var(--bone); color: var(--ink); font: 700 11px/1.4 var(--f-body); }
 .wf-m__t { display: grid; gap: 2px; justify-items: start; align-self: center; }
 .wf-m__t b { font: 800 26px/1 var(--f-display); white-space: nowrap; }
@@ -4917,7 +5045,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
    OWCS TV with its off-air screen, pick'em beside it, the viewer's own
    bracket, and the bursts. Colour comes from the teams' logos (--tc,
    --ca, --cb); gold is the champion's, as on the power rankings. */
-.wf { --gold: #f1c75b; }
+.wf { --gold: var(--live); }
 .wf-lg--lg { --s: 64px; }
 /* The match stage: team | OWCS TV | team, the viewer's rank in the
    top-right corner, their pick'em along the bottom (owner, 2026-12-05). */
@@ -4942,7 +5070,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 /* Pick'em ranks, Bronze to Champion. */
 [data-rank="bronze"] { --rk: #d08f5f; }
 [data-rank="silver"] { --rk: #c7cfda; }
-[data-rank="gold"] { --rk: #f1c75b; }
+[data-rank="gold"] { --rk: var(--live); }
 [data-rank="platinum"] { --rk: #8fe3d6; }
 [data-rank="diamond"] { --rk: #8db8ff; }
 [data-rank="master"] { --rk: #c39bff; }
@@ -4950,7 +5078,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 [data-rank="champion"] { --rk: #f08bd6; }
 .wf-myrank { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; margin-left: auto;
   border: 1px solid color-mix(in srgb, var(--rk, var(--gold)) 45%, transparent); border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--rk, var(--gold)) 10%, rgba(9, 10, 13, .7)); }
+  background: color-mix(in srgb, var(--rk, var(--gold)) 10%, rgba(5, 20, 36, .7)); }
 .wf-myrank__ic { display: grid; width: 32px; height: 32px; color: var(--rk, var(--gold)); }
 .wf-myrank__ic svg { width: 100%; height: 100%; }
 .wf-myrank__t { display: grid; line-height: 1.1; }
@@ -4970,8 +5098,8 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-tv__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: 8px 10px 8px 14px; border-top: 1px solid var(--line); background: var(--s1); }
 .wf-tv__status { display: inline-flex; align-items: center; gap: 7px; font: 800 15px/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2); }
 .wf-tv__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--grey); }
-.wf-tv__status.is-live { color: #ff9ea1; }
-.wf-tv__status.is-live i { background: var(--red); animation: wf-beat 1.6s var(--ease) infinite; }
+.wf-tv__status.is-live { color: var(--live); }
+.wf-tv__status.is-live i { background: var(--live); animation: wf-beat 1.6s var(--ease) infinite; }
 .wf-tv__ch { font: 500 13px/1 var(--f-mono); color: var(--tx-2); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .wf-tv__ch b { color: var(--tx); font-weight: 600; }
 .wf-tv__ch:hover b { text-decoration: underline; text-underline-offset: 3px; }
@@ -5018,7 +5146,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 /* pick'em */
 .wf-pe { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5);
   padding: var(--s-4) var(--s-5); border: 1px solid var(--line); border-radius: var(--r-4);
-  background: radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--rk, var(--gold)) 10%, transparent), transparent 60%), rgba(9, 10, 13, .72); }
+  background: radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--rk, var(--gold)) 10%, transparent), transparent 60%), rgba(5, 20, 36, .72); }
 .wf-pe p { margin: 0; }
 .wf-pe__score { flex: 0 0 auto; }
 .wf-pe__climb { flex: 1 1 180px; min-width: 160px; }
@@ -5030,7 +5158,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-pe__pts b { font: 800 clamp(2.2rem, 3.6vw, 3rem)/.9 var(--f-display); font-variant-numeric: tabular-nums; color: var(--gold); }
 .wf-pe__pts span { font: 700 14px var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-2); }
 .wf-pe.is-bump .wf-pe__pts b { animation: wf-bump .6s var(--ease); }
-@keyframes wf-bump { 30% { transform: scale(1.18); text-shadow: 0 0 24px rgba(241, 199, 91, .6); } }
+@keyframes wf-bump { 30% { transform: scale(1.18); text-shadow: 0 0 24px rgba(255, 196, 122, .6); } }
 .wf-pe__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 12.5px; }
 .wf-rank { padding: 2px 9px; border-radius: var(--r-pill); background: var(--gold); color: var(--ink); font: 800 13px/1.4 var(--f-display); letter-spacing: .06em; text-transform: uppercase; }
 .wf-pe__bar { height: 6px; margin-top: var(--s-2); border-radius: 3px; background: var(--line); overflow: hidden; }
@@ -5066,7 +5194,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-pick[aria-pressed="true"] { border: 2px solid var(--tc); background: color-mix(in srgb, var(--tc) 18%, transparent);
   box-shadow: 0 0 22px color-mix(in srgb, var(--tc) 30%, transparent); }
 .wf-pick[aria-pressed="true"]::after { background: var(--tc); color: var(--ink); }
-.wf-pts { padding: 1px 6px; border-radius: var(--r-2); background: rgba(241, 199, 91, .12); color: var(--gold); font: 700 11.5px/1.5 var(--f-mono); white-space: nowrap; }
+.wf-pts { padding: 1px 6px; border-radius: var(--r-2); background: rgba(255, 196, 122, .12); color: var(--gold); font: 700 11.5px/1.5 var(--f-mono); white-space: nowrap; }
 .wf-pts.is-upset { background: var(--wash-amber); color: var(--amber-hi); }
 .wf-pick.is-just { animation: wf-pop .45s var(--ease); }
 .wf-fchip.is-just .wf-star { display: inline-block; animation: wf-pop .45s var(--ease); }
@@ -5083,7 +5211,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-tug__me--a { left: 6px; }
 .wf-tug__me--b { right: 6px; }
 .wf-hero.is-soon { animation: wf-glow 2.4s ease-in-out infinite; }
-.wf-hero.is-live { border-color: rgba(229, 72, 77, .55); }
+.wf-hero.is-live { border-color: rgba(255, 196, 122, .6); }
 @keyframes wf-glow { 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ca) 60%, transparent), 0 0 40px color-mix(in srgb, var(--cb) 30%, transparent); } }
 .wf-hero.is-soon .wf-clock div { border-color: rgba(229, 72, 77, .5); }
 
@@ -5092,7 +5220,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-bkdlg .wf-bk { margin: 0; padding: 0; border: 0; background: none; }
 .wf-bkdlg .wf-bk__hd { padding-right: 48px; }
 .wf-bk { margin-top: var(--s-6); padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-4);
-  background: linear-gradient(180deg, rgba(241, 199, 91, .05), transparent 40%), var(--s1); scroll-margin-top: calc(var(--wf-top) + 20px); }
+  background: linear-gradient(180deg, rgba(255, 196, 122, .05), transparent 40%), var(--s1); scroll-margin-top: calc(var(--wf-top) + 20px); }
 .wf-bk__hd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
 .wf-bk__hd h3 { font: 800 clamp(1.4rem, 3vw, 2rem)/1 var(--f-display); text-transform: uppercase; margin: 0; }
 .wf-bk__n { font: 700 13px/1 var(--f-mono); color: var(--tx-2); padding: 4px 8px; border: 1px solid var(--line-2); border-radius: var(--r-pill); }
@@ -5104,9 +5232,9 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-bn { display: grid; gap: 6px; padding: var(--s-3); border: 1px solid var(--line-2); border-radius: var(--r-3); background: var(--well);
   transition: border-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease); }
 .wf-bn.is-called { border-color: color-mix(in srgb, var(--gold) 45%, var(--line-2)); }
-.wf-bn.is-gf { box-shadow: 0 0 0 1px rgba(241, 199, 91, .25); }
+.wf-bn.is-gf { box-shadow: 0 0 0 1px rgba(255, 196, 122, .25); }
 .wf-bn.is-flash, .wf-bk.is-flash { animation: wf-ping 1s var(--ease); }
-@keyframes wf-ping { 30% { box-shadow: 0 0 0 3px rgba(241, 199, 91, .55); } }
+@keyframes wf-ping { 30% { box-shadow: 0 0 0 3px rgba(255, 196, 122, .55); } }
 .wf-bn__h { display: flex; justify-content: space-between; gap: var(--s-2); margin: 0 0 2px; font-size: 12px; color: var(--tx-2); }
 .wf-bn__h b { font: 800 14px/1.2 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--tx); }
 .wf-bslot { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 46px; padding: 6px 10px 6px 6px; border-radius: var(--r-3); font-size: 14px; }
@@ -5123,10 +5251,10 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-cup { width: 56px; height: 56px; color: var(--line-3); }
 .wf-champ__k { font: 800 12px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
 .wf-champ__n { font: 800 22px/1.05 var(--f-display); text-transform: uppercase; color: var(--tx-2); }
-.wf-champ.is-set { position: relative; overflow: hidden; border: 1px solid rgba(241, 199, 91, .6);
+.wf-champ.is-set { position: relative; overflow: hidden; border: 1px solid rgba(255, 196, 122, .6);
   background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--tc) 30%, transparent), transparent 70%), var(--s1); color: var(--gold); }
 .wf-champ.is-set .wf-champ__n { color: var(--tx); }
-.wf-champ.is-set .wf-lg { --s: 84px; box-shadow: 0 0 0 3px var(--gold), 0 0 36px rgba(241, 199, 91, .45); }
+.wf-champ.is-set .wf-lg { --s: 84px; box-shadow: 0 0 0 3px var(--gold), 0 0 36px rgba(255, 196, 122, .45); }
 .wf-champ.is-set::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; transform: rotate(20deg);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .18), transparent); animation: wf-shine 3.2s var(--ease) infinite; }
 @keyframes wf-shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
@@ -5149,7 +5277,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-fxl i.is-dot { width: 7px; height: 7px; border-radius: 50%; }
 @keyframes wf-fly { 0% { transform: translate(0, 0) rotate(0) scale(.6); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity: 0; } }
 .wf-toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 999; display: flex; align-items: center; gap: var(--s-3);
-  max-width: min(92vw, 520px); padding: 8px 8px 8px 16px; border: 1px solid rgba(241, 199, 91, .5); border-radius: var(--r-4);
+  max-width: min(92vw, 520px); padding: 8px 8px 8px 16px; border: 1px solid rgba(255, 196, 122, .5); border-radius: var(--r-4);
   background: var(--s2); box-shadow: 0 16px 40px rgba(0, 0, 0, .55); font-size: 14px;
   transform: translate(-50%, 140%); opacity: 0; transition: transform .35s var(--ease), opacity .35s var(--ease); }
 .wf-toast[hidden] { display: none; }
@@ -5194,7 +5322,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
    predictor. Team colour comes in as --hue; medals are the only other
    colour the board adds.
  * ------------------------------------------------------------------ */
-.pr { --gold: #f1c75b; --silver: #c9ced8; --bronze: #d99a6c; }
+.pr { --gold: var(--live); --silver: #c9ced8; --bronze: #d99a6c; }
 .pr-head { align-items: flex-end; }
 .pr-head .eyebrow { margin-bottom: var(--s-2); }
 .pr-title { font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; letter-spacing: .01em; }
@@ -5626,7 +5754,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .bn-poster:hover .bn-poster__art img { transform: scale(1.06); filter: saturate(.9); }
 .bn-poster__face { display: grid; place-items: center; height: 100%; }
 .bn-poster::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 10, 14, 0) 25%, rgba(8, 10, 14, .75) 62%, rgba(8, 10, 14, .97) 100%),
+  background: linear-gradient(180deg, rgba(4, 16, 30, 0) 25%, rgba(4, 16, 30, .75) 62%, rgba(4, 16, 30, .97) 100%),
     linear-gradient(135deg, rgba(229, 72, 77, .28), transparent 50%); }
 .bn-stamp { position: absolute; top: 18px; right: -40px; transform: rotate(16deg); padding: 6px 48px; font: 800 18px/1 var(--f-display);
   letter-spacing: .2em; text-transform: uppercase; color: #fff; background: var(--red); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
@@ -5677,7 +5805,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .bn-map:hover, .bn-map:focus-visible { transform: translateY(-3px); border-color: rgba(229, 72, 77, .6); box-shadow: 0 18px 40px -22px rgba(229, 72, 77, .7); }
 .bn-map__hd { position: relative; isolation: isolate; display: flex; align-items: end; justify-content: space-between; gap: var(--s-2); min-height: 92px;
   padding: var(--s-3) var(--s-4); background: var(--s2) center / cover no-repeat; }
-.bn-map__hd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 10, 14, .1), rgba(8, 10, 14, .9)); }
+.bn-map__hd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 16, 30, .1), rgba(4, 16, 30, .9)); }
 .bn-map__name { font: 800 24px/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
 .bn-map__n { font: 600 11px/1 var(--f-mono); color: var(--tx-2); white-space: nowrap; }
 .bn-map__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding: var(--s-3); }
@@ -5726,9 +5854,9 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mp-strip__seg { position: relative; isolation: isolate; min-width: 18px; display: flex; flex-direction: column; justify-content: end; padding: 8px 10px; gap: 2px;
   background: var(--s2) center / cover no-repeat; text-decoration: none; color: var(--tx); overflow: hidden;
   transition: flex-grow var(--t-3) var(--ease), filter var(--t-2) var(--ease), opacity var(--t-2) var(--ease); }
-.mp-strip__seg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 10, 14, .15), rgba(8, 10, 14, .88));
+.mp-strip__seg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 16, 30, .15), rgba(4, 16, 30, .88));
   transition: background var(--t-2) var(--ease); }
-.mp-strip__seg:hover::before { background: linear-gradient(180deg, rgba(8, 10, 14, 0), rgba(8, 10, 14, .7)); }
+.mp-strip__seg:hover::before { background: linear-gradient(180deg, rgba(4, 16, 30, 0), rgba(4, 16, 30, .7)); }
 .mp-strip__seg:hover { filter: saturate(1.3); }
 .mp-strip__seg.is-out { opacity: .25; filter: grayscale(1); }
 .mp-strip__name { font: 700 14px/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
@@ -5745,7 +5873,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mp-card__hd { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto; align-content: end; gap: 6px 10px; min-height: 150px;
   padding: var(--s-4) var(--s-5); background: var(--s2) center / cover no-repeat; color: var(--tx); text-decoration: none; overflow: hidden; }
 .mp-card--top .mp-card__hd { min-height: 190px; }
-.mp-card__hd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 10, 14, .05) 0%, rgba(8, 10, 14, .5) 55%, rgba(8, 10, 14, .95) 100%);
+.mp-card__hd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 16, 30, .05) 0%, rgba(4, 16, 30, .5) 55%, rgba(4, 16, 30, .95) 100%);
   transition: opacity var(--t-2) var(--ease); }
 .mp-card__hd { background-size: 100%; transition: background-size var(--t-3) var(--ease); }
 .mp-card:hover .mp-card__hd { background-size: 108%; }
@@ -5795,7 +5923,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mp-idle__map { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: var(--r-3); overflow: hidden;
   background: var(--s2) center / cover no-repeat; color: var(--tx-2); text-decoration: none; font: 700 13px/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em;
   filter: grayscale(1); opacity: .7; transition: filter var(--t-2) var(--ease), opacity var(--t-2) var(--ease); }
-.mp-idle__map::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 10, 14, .72); }
+.mp-idle__map::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(4, 16, 30, .72); }
 .mp-idle__map:hover { filter: none; opacity: 1; color: var(--tx); }
 @media (max-width: 640px) {
   .mp-strip { height: 64px; }
@@ -5886,7 +6014,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .rv .rv__box { width: min(640px, calc(100% - 32px)); }
 .rv__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--s-4);
   padding: var(--s-5) 56px var(--s-4) var(--s-5); border-bottom: 1px solid var(--line);
-  background: linear-gradient(var(--s1) 85%, rgba(16, 19, 26, .92)); }
+  background: linear-gradient(var(--s1) 85%, rgba(12, 35, 64, .92)); }
 .rv__mark { flex: 0 0 56px; width: 56px; height: 56px; display: grid; place-items: center; }
 .rv__mark img, .rv__mark svg { width: 100%; height: 100%; object-fit: contain; }
 .rv__ttl { min-width: 0; display: grid; gap: 4px; }

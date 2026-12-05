@@ -30,9 +30,9 @@ listed at the end.
 | Test | What the mark does |
 | --- | --- |
 | **Recognisable at 16 px** | Five solid squares, no lines, no text. A drawn outline (a ring joining the slots) blurred into a smudge at 16 px and was dropped. |
-| **Silhouette** | A filled lime tile, not a dark one. The dark-tile versions disappeared on dark browser tabs; the lime tile holds on light and dark. |
-| **One colour** | Works as lime on dark, ink on light, or any single colour (`mark-lime.svg`, `mark-ink.svg`). The gradient is a finish, never load-bearing. |
-| **Built from the system** | Lime is `--accent-hi` to `--accent`, the slots are `--accent-ink`. The brand is the one place the accent is spent besides published facts (docs/DESIGN.md, rule 1). |
+| **Silhouette** | A filled lead-blue tile (lime until 2026-12-05), not a dark one. The dark-tile versions disappeared on dark browser tabs; a bright tile holds on light and dark. |
+| **One colour** | Works as blue on dark, navy on light, or any single colour (`mark-lime.svg`, `mark-ink.svg`). The gradient is a finish, never load-bearing. |
+| **Built from the system** | The tile is `--accent-hi` to `--accent` (lead blue), the slots are `--accent-ink` (navy). The brand is the one place the accent is spent besides published facts (docs/DESIGN.md, rule 1). |
 | **Optical, not only geometric, centre** | The slot group is centred in the tile and then lifted 0.3 units: a shape centred exactly looks low. |
 | **Even rhythm** | On a regular pentagon every neighbouring pair of slots is the same distance apart (10.8 units), so all the gaps match. |
 | **Symmetry survives pixels** | At 16, 24 and 32 px every slot edge snaps to a whole pixel, and the five are snapped as a mirrored set. A 3 px slot cannot centre on a 16 px canvas, so the whole mark moves half a pixel rather than the top slot alone sitting off-centre. A symmetry error reads far worse than a half-pixel shift. |
@@ -43,9 +43,10 @@ listed at the end.
 On a 32-unit grid (`desktop/build_icon.py` holds the numbers):
 
 - **Tile:** 32 × 32, corner radius 7.2 (22.5%, the app-icon proportion).
-  Diagonal gradient `#d6f290` → `#c7e770`.
+  Diagonal gradient `#70B9FF` → `#218FFE` (lead blue, since 2026-12-05;
+  lime `#d6f290` → `#c7e770` before).
 - **Slots:** 6.6 square, corner radius 1.8 (27%, the hero tiles' rounding).
-  Ink `#0e1206`.
+  Midnight navy `#071A2D` (ink `#0e1206` before).
 - **Layout:** slot centres on a regular pentagon of circumradius 9.2, centred at
   (16, 16.58). Vertices at −90° (the tank, top), −18° / 198° (damage) and
   54° / 126° (support).
@@ -69,7 +70,7 @@ the name on wide screens only.
 | --- | --- |
 | `assets/img/favicon.svg` | the browser tab, every page |
 | `assets/img/brand/mark.svg` | the tile, anywhere an `<img>` is wanted |
-| `assets/img/brand/mark-lime.svg` | slots only, lime, for dark grounds |
+| `assets/img/brand/mark-lime.svg` | slots only, lead blue, for dark grounds (the name is from the lime era) |
 | `assets/img/brand/mark-ink.svg` | slots only, ink, for light grounds |
 | `assets/img/brand/apple-touch-icon.png` | iOS / Android home screen (180 px, full bleed) |
 | `desktop/assets/owcs.ico` | installer and executable, 16 to 256 px |

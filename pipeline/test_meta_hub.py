@@ -102,15 +102,15 @@ def main() -> None:
           and "--sh-1: 0 1px 2px" in css)
     check("elevation is restrained and blurred, not stacked blocks",
           "0 8px 30px" in css and "rgba(0, 0, 0, .28)" in css)
-    check("surfaces are the broadcast dark palette: deep ground, panels that lift off it",
+    check("surfaces are midnight navy: deep ground, panels that lift off it",
           all(f"{c};" in css for c in
-              ["--bg: #07080b", "--s1: #10131a", "--s2: #161a23",
-               "--s3: #1c212b", "--line: #272b34"]))
+              ["--bg: #071A2D", "--s1: #0C2340", "--s2: #112B4C",
+               "--s3: #173457", "--line: #1D3A5C"]))
     check("panels take the crest cut where the browser can draw it, a plain round where not",
           "--cut: 14px" in css and "--r-panel: var(--r-3)" in css
           and "@supports (corner-shape: bevel)" in css and "corner-shape: bevel round bevel round" in css)
-    check("the product accent is the classy lime",
-          "--accent: #c7e770" in css)
+    check("the product accent is lead blue",
+          "--accent: #218FFE" in css)
     check("the signal colours kept their meanings",
           all(f"--{c}:" in css for c in
               ["accent", "amber", "cyan", "emerald", "indigo", "red", "grey"]))

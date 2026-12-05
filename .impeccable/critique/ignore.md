@@ -17,3 +17,17 @@ given. Everything else it flags is a real finding.
 - **hero-eyebrow-chip**: the small tracked-caps line above each page title
   is the broadcast-package label with its lime slab, part of the brand
   (docs/DESIGN.md). One per page, never a second chip.
+- **low-contrast "#f5f9fc on #218ffe" on index.html and the page heads**:
+  the white text on lead blue is the large section titles (1.6rem and up,
+  800 weight) and the h1, which pass WCAG's 3:1 large-text floor at 3.1:1;
+  the linter applies 4.5:1 because it cannot resolve the `clamp()` size.
+  One instance is the visually hidden h1, which is never drawn. Small
+  text on blue is navy (5.4:1). Measured in `test_design_rules`.
+- **cramped-padding on the zone sections (`section.band.zone`)**: a zone
+  paints the full window width with a pseudo-element; its own background
+  colour is the same blue, ice or navy, set so static tools read the
+  right background. The content's inset is the page shell's gutter, not
+  the section's padding.
+- **dark-glow (#2ee8bd) on the S-tier badge**: the mint glow is the S
+  tier's mark (docs/DESIGN.md rule 0), the same deliberate glow the
+  emerald badge had before.

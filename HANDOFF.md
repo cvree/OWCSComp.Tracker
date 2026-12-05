@@ -1,5 +1,27 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, latest): the site is built around electric blue
+
+**Owner's request.** Five colours, each with one job (docs/DESIGN.md rule 0): lead blue `#218FFE` (feature
+sections, focal elements, the brand), midnight navy `#071A2D` (navigation, dark cards, buttons, small text on blue),
+mint `#2EE8BD` (selected states, S-tier badges, key signals), amber `#FFC47A` (`--live`: live indicators and the
+Upset tag, nothing else), ice white `#F5F9FC` (the statistics canvas). Status and role colours keep their meanings.
+
+**Rhythm.** Meta page: blue opening (range + S tier) → ice Most banned → blue Best comp per map → navy Upsets/POVs.
+`.zone` / `.zone--blue|ice|navy` on `section.band` paint full-bleed behind a section (a pseudo-element; markup and
+widths unchanged). `.zone--ice` swaps the navy tokens for a light set, so token-drawn components turn light inside it.
+`body.opens-blue` keeps the area under the header blue. Every other page opens on blue: `.page-head` (and breadcrumbs
+just above it) is a blue zone with navy inks and a large white h1; the rest stays navy. On blue: small text navy (5.4:1),
+white only for large headings (3.1:1), focus ring ice, buttons navy.
+
+**Tokens** (`:root` in owcs.css): surfaces are navy steps; `--accent` is lead blue; `--outline`/`--sel` are mint;
+`--tier-s` mint, `--tier-a` light blue; `--bar` blue. Brand marks regenerated with `desktop/build_icon.py`.
+
+**Checks.** `test_design_rules` now measures the palette and the zones' contrast; `test_meta_hub` and `test_brand`
+follow the new tokens. Rendered-text audit (every visible text node against its real background) found nothing under
+AA on the public pages and admin pages checked. Browser suite 58/58. The Impeccable lint's three new items are
+recorded in `.impeccable/critique/ignore.md`. `test_meta_hub`'s "no perpetual animation" failure predates this.
+
 ## UPDATE (2026-12-05, night): pick-rate floor on tiers; no mirror matchups
 
 **Pick floor** (owner): teams pick what is good, so pick rate alone now carries a hero (or comp) to the top of A.

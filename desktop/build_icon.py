@@ -3,7 +3,7 @@
 build_icon.py — the brand mark, drawn once, written everywhere.
 
 THE MARK: five portrait slots on the corners of a regular pentagon, ink on
-a lime tile. Five slots are a team's five heroes; the pentagon's order from
+a lead-blue tile (lime until 2026-12-05). Five slots are a team's five heroes; the pentagon's order from
 the top (one, two, two) is the 1-2-2 lineup the site reads in its own role
 order, Tank, Damage, Support. The pentagon itself is never drawn: the eye
 closes it (Gestalt closure), so the mark stays five simple shapes and still
@@ -12,9 +12,9 @@ reads as one unit, the comp.
 Construction (on a 32-unit grid; docs/BRAND.md has the reasoning):
 
   tile    32 x 32, corner radius 7.2 (22.5%, the app-icon proportion);
-          lime, --accent-hi at the top left to --accent at the bottom right
+          lead blue, --accent-hi at the top left to --accent at the bottom right
   slots   6.6 square, corner radius 1.8 (27%, the hero tiles' rounding);
-          ink, --accent-ink
+          navy, --accent-ink
   layout  slot centres on a regular pentagon of circumradius 9.2 centred
           at (16, 16.58): the slot group is centred, then lifted 0.3 so it
           sits on the optical centre, not the geometric one. Neighbouring
@@ -25,7 +25,7 @@ One generator, every surface, so they can never drift apart:
 
   assets/img/favicon.svg                 the browser tab, every page
   assets/img/brand/mark.svg              the tile, for anywhere an <img> is wanted
-  assets/img/brand/mark-lime.svg         slots only, lime, for dark grounds
+  assets/img/brand/mark-lime.svg         slots only, lead blue, for dark grounds (name kept from the lime era)
   assets/img/brand/mark-ink.svg          slots only, ink, for light grounds
   assets/img/brand/apple-touch-icon.png  180 x 180, full bleed (iOS rounds it)
   desktop/assets/owcs.ico                installer, executable (16 … 256)
@@ -50,9 +50,9 @@ import sys
 SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 # The site's own tokens (assets/css/owcs.css).
-ACCENT_HI = (0xD6, 0xF2, 0x90)   # --accent-hi, tile top left
-ACCENT = (0xC7, 0xE7, 0x70)      # --accent, tile bottom right
-INK = (0x0E, 0x12, 0x06)         # --accent-ink, the slots
+ACCENT_HI = (0x70, 0xB9, 0xFF)   # --accent-hi, tile top left
+ACCENT = (0x21, 0x8F, 0xFE)      # --accent (lead blue), tile bottom right
+INK = (0x07, 0x1A, 0x2D)         # --accent-ink (midnight navy), the slots
 TRANSPARENT = (0, 0, 0, 0)
 
 GRID = 32.0

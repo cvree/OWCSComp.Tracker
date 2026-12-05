@@ -79,7 +79,17 @@ Its hero cards carry no "Best with & against →" hover label (owner,
 something surprising or strongly positive. Users figure the site out.
 
 Do not change its layout, sections, order or card designs unless the
-owner asks for it by name. Data refreshes, bug fixes and site-wide
+owner asks for it by name.
+
+Its colours changed on 2026-12-05, at the owner's request: the site is
+built around electric blue #218FFE (docs/DESIGN.md rule 0). The Meta
+page reads blue opening (time range, S tier) → ice-white Most banned →
+blue Best comp per map → navy Upsets and POVs, from `zone zone--blue`,
+`zone--ice` and `zone--navy` on its sections and `class="opens-blue"` on
+its body. Layout, sections, order and cards did not change. The colour
+references are `docs/screenshots/meta-page-blue.jpg` and
+`meta-page-blue-phone.jpg`; the `-approved` ones still show the layout.
+Restoring index.html from 2977d5b drops the zone classes: put them back. Data refreshes, bug fixes and site-wide
 changes (shared CSS in `assets/css/owcs.css`, `core.js`, `tierui.js`)
 are fine, but compare against the screenshots before pushing, and say so
 if the Meta page would look different.

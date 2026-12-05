@@ -27,14 +27,61 @@ wrong change.
 
 | Budget | Spent on |
 | --- | --- |
-| One accent colour | A classy lime: a published fact, the one primary action, the brand mark, the headline's phrase, a faint edge on hover |
+| One brand colour | Lead blue `#218FFE`: each page's opening, the map exploration, the brand mark, the one primary action, a published fact, section slabs (rule 0) |
+| One selected colour | Mint `#2EE8BD`: the chosen option, the tab you are on, focus, S tier |
+| One rare colour | Amber `#FFC47A`: something live, or a featured moment (an upset). Never a status. |
 | One light source | The faint wash behind the header. Static. It never moves. |
 | One transition language | Content rises once as it arrives, and can never withhold itself |
 | A few micro-interactions | Button lift, the map story's playhead, a hero's ring when it swaps in |
 
 ## The rules
 
+### 0. The palette and the page's rhythm (owner, 2026-12-05)
+
+The owner asked for the site to be built around electric blue. Five
+colours, each with one job:
+
+| Colour | Token | Job |
+| --- | --- | --- |
+| Lead blue `#218FFE` | `--blue`, `--accent` | Large feature sections and focal elements: the page opening, the map exploration, the brand mark, section slabs, data bars. |
+| Midnight navy `#071A2D` | `--navy`, `--bg`, `--ink`, `--on-blue` | Navigation, dark cards, buttons, and every small piece of text set on blue. |
+| Electric mint `#2EE8BD` | `--mint`, `--outline`/`--sel`, `--tier-s` | Selected states (segmented controls, tabs, the current nav item, focus), S-tier badges, key data signals ("Winning most"). |
+| Warm amber `#FFC47A` | `--live` | Rare: live indicators (Matches) and featured moments (the Upset tag, a champion). Kept apart from the operator's orange `--amber`, "needs a person", by 24° of hue. |
+| Ice white `#F5F9FC` | `--ice`, `--tx` | The statistics canvas, and the light text on navy. |
+
+The status colours (cyan working, emerald evidence, indigo detected, red
+blocked, orange needs a person) and the role colours stay: they are
+information, not brand.
+
+**The rhythm.** A page reads blue opening → ice statistics → blue maps →
+navy details. On the Meta page: the time range and S tier sit on blue,
+Most banned on ice, Best comp per map on blue, Upsets and Player POVs on
+navy. Every other page opens on blue (its `.page-head` and breadcrumbs)
+and continues on navy. The classes are `zone zone--blue`,
+`zone zone--ice` and `zone zone--navy` on a `section.band`; a zone
+paints the full window width behind the section without changing its
+markup or width. `body.opens-blue` makes the area under the header blue
+until the first other zone. The ice zone swaps the navy tokens for a
+light set, so anything drawn with tokens turns light inside it.
+
+**Contrast, measured** (`test_design_rules`):
+
+- Navy on blue is 5.4:1, so every small thing on blue is navy.
+- White on blue is 3.1:1, which passes only for large text, so white on
+  blue is for large headings only (section titles from 1.6rem, h1).
+- On ice, navy text is 14.8:1 and up; the quietest ink (`#45607D`) is
+  5.5:1 on the darkest light surface; the focus ring (`#0A6FD6`) 4.7:1.
+- On navy, the quietest text (`#93ABC4`) is 5.3:1 on the most raised card.
+- Mint on blue is only 2.1:1, so on blue the focus ring turns ice and a
+  selected thing keeps its navy card behind it.
+
+The rules below were written for the lime accent. Their discipline
+holds unchanged for the blue `--accent`: read "lime" as "the accent".
+
 ### 1. The accent is a classy lime, and it is spent, not sprinkled
+
+*Superseded in colour by rule 0 (2026-12-05): the accent is lead blue now
+and the outline is mint. The discipline stands.*
 
 *From Bellwether:* "Gold appears once. It is the early sign. If it
 starts marking buttons and links it stops meaning anything, and the icon

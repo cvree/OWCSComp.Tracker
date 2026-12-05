@@ -87,7 +87,7 @@ class Brand(unittest.TestCase):
     def test_small_icons_are_mirror_images(self):
         for size in (16, 24, 32):
             px = self.g.render(size)
-            ink = [[1 if (p[3] and p[0] < 90) else 0 for p in row] for row in px]
+            ink = [[1 if (p[3] and max(p[:3]) < 90) else 0 for p in row] for row in px]   # the dark slots, not the tile
             cols = [x for row in ink for x, v in enumerate(row) if v]
             axis = (min(cols) + max(cols)) / 2
             for row in ink:
