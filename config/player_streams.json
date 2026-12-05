@@ -1,0 +1,12 @@
+{
+  "_readme": [
+    "Stream channels found by hand for OWCS players and staff whose Liquipedia page",
+    "lists none (or who have no page). pipeline/liquipedia_rosters.py merges these into",
+    "assets/data/rosters.v1.js; a channel Liquipedia lists for the same platform wins.",
+    "Keys are the roster's person ids (the Liquipedia page name, lower-case, dashes).",
+    "Each entry names the page that shows the channel belongs to that person (`source`):",
+    "the player's or team's own post, an official profile, or the channel's own about page.",
+    "Never add a channel on a name match alone."
+  ],
+  "people": {}
+}

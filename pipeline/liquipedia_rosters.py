@@ -353,6 +353,17 @@ def fetch(cfg: dict, old: dict | None) -> dict:
 
 
 # -------------------------------------------------------------- build
+STREAMS_FILE = os.path.join(ROOT, "config", "player_streams.json")
+
+
+def load_streams() -> dict:
+    try:
+        with open(STREAMS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def load_teams():
     """The schedule's team resolver, so a roster lands on the same ids."""
     import schedule_build as SB
@@ -415,11 +426,23 @@ def build(raw: dict, cfg: dict) -> dict:
             rec["local"] = info["local"]
         if info.get("country"):
             rec["country"] = info["country"]
-            rec["cc"] = COUNTRY.get(info["country"])
+            c = info["country"]
+            rec["cc"] = COUNTRY.get(c) or (FLAG.get(c.lower(), c.lower()) if re.fullmatch(r"[A-Za-z]{2,3}", c) else None)
         if info.get("links"):
             rec["links"] = [[ln["kind"], ln["url"]] for ln in info["links"]]
         rec["wiki"] = "https://liquipedia.net/overwatch/" + urllib.parse.quote((info.get("page") or page).replace(" ", "_"), safe="/:()")
         people[pid] = {k: v for k, v in rec.items() if v}
+
+    # Channels found by hand for people whose Liquipedia page has none
+    # (config/player_streams.json, each with the page that shows it).
+    # Liquipedia's own link for a platform wins over a hand-found one.
+    for pid, extra in sorted((load_streams().get("people") or {}).items()):
+        rec = people.setdefault(pid, {})
+        have = {ln[0] for ln in rec.get("links") or []}
+        add = [[k, u] for k, u in extra.get("links") or [] if k not in have and u.startswith("https://")]
+        if add:
+            order = {k: i for i, (_, k, _) in enumerate(LINKS)}
+            rec["links"] = sorted((rec.get("links") or []) + add, key=lambda ln: order.get(ln[0], 99))
 
     # A team Liquipedia fills from match data that we could not read
     # (import=true and no rendered page yet) borrows its players from the
@@ -454,7 +477,8 @@ def build(raw: dict, cfg: dict) -> dict:
             roster = []
             for p in people_here:
                 r = p.get("role") or ""
-                row = {"h": p["handle"], "p": pid_of.get(p["page"])}
+                pid = pid_of.get(p["page"]) or (_slug(p["page"]) if _slug(p["page"]) in people else None)
+                row = {"h": p["handle"], "p": pid}
                 if p.get("staff") or (r and r not in ROLE):
                     row["staff"] = r.title() if r else "Staff"
                 else:
@@ -465,7 +489,7 @@ def build(raw: dict, cfg: dict) -> dict:
                     row["dnp"] = 1
                 if p.get("former"):
                     row["former"] = 1
-                if p.get("flag") and not (pid_of.get(p["page"]) in people and people[pid_of[p["page"]]].get("cc")):
+                if p.get("flag") and not (pid in people and people[pid].get("cc")):
                     f = FLAG.get(p["flag"], p["flag"])
                     if re.fullmatch(r"[a-z]{2}", f):
                         row["flag"] = f
