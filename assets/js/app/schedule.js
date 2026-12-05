@@ -422,9 +422,7 @@
 
       html += '<section class="u-mt-7" aria-labelledby="sx-agenda"><div class="sec-head"><h2 id="sx-agenda">Day by day</h2>' +
         '<span class="row">' + (ahead.length ? '<button type="button" class="btn btn--sm btn--ghost" data-ics-all="ahead" data-name="OWCS upcoming">' +
-          "+ Add all " + ahead.length + " to calendar</button>" : "") + "</span></div>" +
-        '<p class="dim small sx-tznote">Times are in your time zone' + (ZONE ? " (<b>" + esc(ZONE.replace(/_/g, " ")) + "</b>)" : "") +
-        ". A series whose start time is not announced yet shows <b>TBA</b> — its day comes from the published schedule.</p>";
+          "+ Add all " + ahead.length + " to calendar</button>" : "") + "</span></div>";
       if (live.length) {
         html += '<div class="sx-day sx-day--live"><div class="sx-day__head"><h3>Live now</h3></div><ul class="sx-list">' +
           live.map((m) => rowHtml(m)).join("") + "</ul></div>";
@@ -496,13 +494,11 @@
         : timed ? '<p class="sx-spot__count">' + "First series " +
         '<b data-countdown="' + esc(timed.startsAt) + '">' + esc(countdown(timed.startsAt)) +
         "</b> · " + esc(fTime(new Date(timed.startsAt))) + " " + esc(tzShort(new Date(timed.startsAt))) + "</p>"
-        : '<p class="dim small">Start times are not announced yet; the days are from the published schedule.</p>') +
+        : '<p class="dim small">Start times TBA</p>') +
       '<ul class="sx-spot__facts">' +
       (e.location ? "<li><b>Where</b>" + esc(e.location) + "</li>" : "") +
       "<li><b>Series</b>" + plural(ms.length, "series") + " · " + esc(rounds.slice(0, 4).join(", ")) + "</li>" +
-      (e.format ? "<li><b>Format</b>" + esc(e.format) + "</li>" : "") +
-      "<li><b>Teams</b>" + (known.length ? known.length + " decided" + (ms.some((m) => !teamKey(m, "A") || !teamKey(m, "B")) ? ", the rest decided by the bracket" : "")
-        : "Set by the bracket — the slots fill in as the editors and Liquipedia list them") + "</li></ul>" +
+      "<li><b>Teams</b>" + (known.length ? known.length + " decided" : "TBD") + "</li></ul>" +
       '<div class="row u-mt-4"><a class="btn btn--primary" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) +
       '">See the bracket</a>' + (pending ? "" : '<button type="button" class="btn btn--ghost" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) +
       '">+ Add to calendar</button>') + "</div></div>" + table + "</section>";
@@ -551,9 +547,7 @@
     return '<section class="u-mt-7" aria-labelledby="sx-recent"><div class="sec-head"><h2 id="sx-recent">Latest results</h2>' +
       '<a class="sec-link" href="series.html?view=results">Every result →</a></div>' +
       days.map((d) => '<div class="sx-day">' + dayHead(d) + '<ul class="sx-list">' +
-        list.filter((m) => m.date === d).map((m) => rowHtml(m)).join("") + "</ul></div>").join("") +
-      '<p class="dim small">Results from the community spreadsheet. Dates of played series are placed from the stage\'s ' +
-      "published weeks, so a day can be off by one where a week's days are not published.</p></section>";
+        list.filter((m) => m.date === d).map((m) => rowHtml(m)).join("") + "</ul></div>").join("") + "</section>";
   }
 
   function sourcesNote() {
@@ -694,8 +688,7 @@
           '<a class="sm-comps" href="' + compsHref(iw[0], iw[1]) + '">' + esc(evName(c.intl)) + " comps →</a></div>" : "") +
         "</li>";
     }).join("");
-    return '<section class="sm card" aria-labelledby="sm-h"><div class="sm__hd"><h2 id="sm-h">The road to the World Finals</h2>' +
-      '<p class="dim small">Three regional stages, each closed by an international event. Tap a stage for its bracket, or its comps link for what teams ran.</p></div>' +
+    return '<section class="sm card" aria-labelledby="sm-h"><div class="sm__hd"><h2 id="sm-h">The road to the World Finals</h2></div>' +
       '<div class="sm__scroll" data-lenis-prevent><ol class="sm__road">' + ch + "</ol></div></section>";
   }
 
@@ -725,8 +718,7 @@
           '"><span>' + esc(STAGE_NAME[e.stage] || evName(e)) + "</span></a>").join("") + "</div></div>").join("") +
       (todayX ? '<span class="sx-tl__today" style="left:calc(var(--lab) + (100% - var(--lab)) * ' + parseFloat(todayX) / 100 + ')"><span>Today</span></span>' : "") +
       "</div></div>" +
-      '<p class="sx-tl__key dim small"><span data-k="done"></span>Finished <span data-k="live"></span>On now <span data-k="next"></span>Coming up' +
-      " · " + y + " season · tap an event for its bracket</p></section>";
+      '<p class="sx-tl__key dim small"><span data-k="done"></span>Finished <span data-k="live"></span>On now <span data-k="next"></span>Coming up</p></section>';
   }
 
   /* ================================================== BRACKETS */
@@ -787,8 +779,6 @@
           (!p.done ? ' <span class="count">' + p.matches.filter((id) => isOpen(M.get(id))).length + " to play</span>" : "") + "</button>").join("") + "</div>";
       }
       html += '<div class="u-mt-5">' + phaseHtml(e, pick) + "</div>";
-      html += '<p class="dim small u-mt-5">Hover a team to follow its path. Played series open their full match card; ' +
-        "a slot reads TBD until its teams are decided.</p>";
       host.innerHTML = html;
     };
     host.addEventListener("change", (ev) => {

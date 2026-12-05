@@ -44,13 +44,7 @@
   const BASE_VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"], ["results", "Results"]];
   function renderList() {
     set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Matches" }]));
-    const sched = P.sched && P.sched.data;
-    const next = sched ? P.sched.next() : [];
-    const live = sched ? (sched.events || []).filter((e) => P.sched.eventStatus(e) === "live").length : 0;
-    set("head", '<div class="page-head page-head--tight">' +
-      "<h1>Matches</h1>" +
-      (next.length || live ? '<p class="small u-mt-3 dim">' + (live ? "<b>" + plural(live, "event") + " on now</b> · " : "") +
-        (next.length ? plural(next.length, "dated series") + " ahead" : "") + "</p>" : "") + "</div>");
+    set("head", '<div class="page-head page-head--tight"><h1>Matches</h1></div>');
     const legacy = ["stage", "event", "source", "team", "q"].some((k) => P.qs(k));
     /* The World Finals match centre (app/matchday.js) gets its own tab
        while the event has series left to play, and leads the page from
@@ -111,9 +105,7 @@
     if (!row) {
       set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Matches", href: "series.html" },
         { label: "Not found" }]));
-      set("head", '<div class="page-head"><h1>That series is not in the spreadsheet import</h1>' +
-        '<p class="lede">The link points at a series id the current import does not have. Ids are keyed on ' +
-        "the sheet's own content, so a corrected team name in the sheet gives a series a new id.</p>" +
+      set("head", '<div class="page-head"><h1>Series not found</h1>' +
         '<div class="row u-mt-5"><a class="btn btn--primary" href="series.html">Every series</a></div></div>');
       return;
     }
@@ -128,9 +120,8 @@
       encodeURIComponent(tid || "") + '" style="text-decoration:none;color:inherit">' + P.anyTeamPlate(tid, { size: "lg" }) +
       (win ? '<span class="chip" data-state="evidence"><span class="dot"></span>won the series</span>' : "") + "</a>";
     const meta = [row.event, row.stageRaw, row.label, row.format].filter(Boolean)
-      .filter((v, i, a) => a.indexOf(v) === i).map(esc).join(" · ");
-    set("head", '<div class="page-head page-head--tight"><p class="eyebrow">' + P.srcBadge("sheet") +
-      " Series from the community spreadsheet</p>" +
+      .filter((v, i, a) => a.indexOf(v) === i && !a.some((w) => w !== v && w.indexOf(v) >= 0)).map(esc).join(" · ");
+    set("head", '<div class="page-head page-head--tight">' +
       '<h1 class="visually-hidden">' + esc(nameA) + " vs " + esc(nameB) + "</h1>" +
       '<div class="map-hd__teams u-mt-4">' + side(row.teamA, winA) +
       '<span class="map-hd__vs">' + P.scorePlate(row.scoreA, row.scoreB, winA ? "a" : winB ? "b" : null) + "</span>" +
@@ -139,16 +130,12 @@
       (P.sched && P.sched.eventOfSeries(row.id) ? '<p class="small u-mt-3"><a href="series.html?view=brackets&amp;event=' +
         encodeURIComponent(P.sched.eventOfSeries(row.id).id) + '">See it in the ' + esc(P.sched.eventOfSeries(row.id).name) +
         " bracket →</a></p>" : "") +
-      (row.complete === false ? P.note("info", "Series not complete in the sheet",
-        "<p>The card's series score does not reach a winner for its format yet. Maps listed so far are shown.</p>") : "") +
-      '<p class="dim small u-mt-3">The spreadsheet records no date and no map picks for this series, so neither is ' +
-      "shown. Player of the match, as the sheet lists it: <b>" + esc(row.potm || "not recorded") + "</b>." +
-      (row.src ? " Source: <code>" + esc(row.src.sheet + (row.src.row ? " row " + row.src.row : "")) + "</code>." : "") +
-      "</p></div>");
+      (row.potm ? '<p class="dim small u-mt-3">Player of the match: <b>' + esc(row.potm) + "</b></p>" : "") +
+      "</div>");
 
     set("body", '<div class="u-mt-3">' + P.extProvenanceLine() + "</div>" +
       '<div class="stack u-mt-4">' + (row.maps || []).map((m) =>
-        '<div class="card" id="map-' + esc(m.id) + '"><p class="dim small">Map ' + esc(m.n) + " · loading the sheet’s listing…</p></div>").join("") +
+        '<div class="card" id="map-' + esc(m.id) + '"><p class="dim small">Map ' + esc(m.n) + "</p></div>").join("") +
       "</div>");
 
     Promise.all((row.maps || []).map((m) => P.loadExtDetail(m.id).then((d) => [m.id, d]))).then((pairs) => {
@@ -163,32 +150,29 @@
       }
       (row.flags || []).forEach((f) => { if (f !== "series-score-disagrees-with-map-winners") warn.push(flagText(f)); });
       set("body", '<div class="u-mt-3">' + P.extProvenanceLine() + "</div>" +
-        (warn.length ? P.note("warn", "The spreadsheet disagrees with itself here", "<ul>" +
+        (warn.length && P.isAdmin() ? P.note("warn", "The spreadsheet disagrees with itself here", "<ul>" +
           warn.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>") : "") +
-        '<div class="stack u-mt-4">' + card.maps.map((m) => mapCard(m, card)).join("") + "</div>" +
-        '<p class="dim small u-mt-5">Heroes are listed as the spreadsheet’s editors recorded them, up to three per player ' +
-        "per map. <b>#1, #2, #3 is the sheet’s list order, not the order they were played</b>, and a listing says nothing " +
-        "about how long a hero was on the field. Unresolved spellings are shown struck through and never counted.</p>");
+        '<div class="stack u-mt-4">' + card.maps.map((m) => mapCard(m, card)).join("") + "</div>");
     });
   }
 
   function banList(list) {
-    if (!list.length) return '<span class="dim small">none recorded</span>';
+    if (!list.length) return '<span class="dim small">—</span>';
     return list.map((b) => '<span class="scout-chip">' + P.extHero(b, { size: "xs", link: !!b.hero }) +
       (b.hero ? '<span class="small">' + esc(P.hero(b.hero).name) + "</span>" : "") + "</span>").join(" ");
   }
 
   function playerTable(players, teamId) {
-    if (!players.length) return '<p class="dim small">The sheet lists no players for this team on this map.</p>';
-    return '<div class="table-wrap"><table class="tbl tbl--compact"><thead><tr><th>Player</th><th>Role</th>' +
-      "<th>Listed heroes <span class=\"dim\">(sheet’s list order)</span></th></tr></thead><tbody>" +
+    if (!players.length) return '<p class="dim small">—</p>';
+    return '<div class="table-wrap"><table class="tbl tbl--compact"><thead><tr><th>Player</th><th><span class="visually-hidden">Role</span></th>' +
+      "<th>Heroes</th></tr></thead><tbody>" +
       players.map((p) => "<tr><td>" + esc(p.playerRaw || p.player || "—") +
         (p.playerMapped ? "" : '<small class="unmapped-mark" title="Not in the tracker’s player registry"> · unmapped</small>') +
-        '</td><td class="small">' + esc(p.role || "—") + '</td><td><span class="u-flex u-center u-gap-2" style="flex-wrap:wrap">' +
-        (p.heroes.length ? p.heroes.map((h) => '<span class="scout-chip" title="Listed #' + esc(h.n) + ' by the sheet">' +
-          '<span class="mono small dim">#' + esc(h.n) + "</span>" + P.extHero(h, { size: "xs", link: !!h.hero }) +
+        '</td><td class="small">' + (P.roleIcon(p.role, 16) ? '<span class="xs-role" data-role="' + esc(p.role) + '" title="' + esc(p.role) + '">' +
+          P.roleIcon(p.role, 16) + '<span class="visually-hidden">' + esc(p.role) + "</span></span>" : esc(p.role || "—")) + '</td><td><span class="u-flex u-center u-gap-2" style="flex-wrap:wrap">' +
+        (p.heroes.length ? p.heroes.map((h) => '<span class="scout-chip">' + P.extHero(h, { size: "xs", link: !!h.hero }) +
           (h.hero ? '<span class="small">' + esc(P.hero(h.hero).name) + "</span>" : "") + "</span>").join("")
-          : '<span class="dim small">no hero listed</span>') + "</span></td></tr>").join("") + "</tbody></table></div>" +
+          : '<span class="dim small">—</span>') + "</span></td></tr>").join("") + "</tbody></table></div>" +
       '<span class="visually-hidden">' + esc(P.anyTeamName(teamId)) + "</span>";
   }
 
@@ -198,9 +182,9 @@
     if (m.winnerSide === "draw") return "<b>Draw</b>" + (score ? " · " + esc(score) : "");
     if (m.winnerSide === "a" || m.winnerSide === "b") {
       return "<b>" + esc(P.anyTeamName(m.winnerSide === "a" ? a : b)) + "</b> won" +
-        (score ? ' · map score <span class="mono">' + esc(score) + "</span>" : "");
+        (score ? ' · <span class="mono">' + esc(score) + "</span>" : "");
     }
-    return '<span class="dim">No winner recorded</span>' + (score ? " · " + esc(score) : "");
+    return score ? esc(score) : "";
   }
 
   /* The VOD reading of a linked map, timed, beside the sheet's listing. */
@@ -227,7 +211,7 @@
       '<div><p class="label">' + P.extTeamLink(card.teamA) + "</p>" + playerTable(m.players.a, card.teamA) + "</div>" +
       '<div><p class="label">' + P.extTeamLink(card.teamB) + "</p>" + playerTable(m.players.b, card.teamB) + "</div></div>";
     let recon = "";
-    if (rec && rec.vodMapId) {
+    if (rec && rec.vodMapId && P.isAdmin()) {
       recon = '<div class="u-mt-5"><div class="sec-head" style="margin:0"><h4 style="margin:0">Both sources</h4>' +
         P.reconBadge(rec.status) + "</div>" + P.extReconTable(rec) +
         '<div class="scout-grid u-mt-4"><div class="card"><h4>' + P.srcBadge("sheet") + " Listed by the spreadsheet</h4>" +
@@ -235,7 +219,7 @@
           '<div class="row">' + Array.from(new Set(m.players[s].reduce((acc, p) => acc.concat(p.heroes.filter((h) => h.hero)
             .map((h) => h.hero)), []))).map((h) => P.heroTile(h, { size: "xs", link: true })).join("") + "</div>").join("") +
         '<p class="dim small u-mt-3">Appearances only, no time.</p></div>' + vodSide(rec) + "</div></div>";
-    } else if (rec && rec.status === "needs_review") {
+    } else if (rec && rec.status === "needs_review" && P.isAdmin()) {
       recon = P.note("info", "A VOD map might be this one — not linked", "<p>The importer found a candidate but could not " +
         "link it safely. A person decides on the Source health page; until then the two stay separate.</p><ul class=\"small\">" +
         (rec.candidates || []).map((c) => '<li><a href="map.html?id=' + encodeURIComponent(c.vodMapId) + '">' + esc(c.vodMapId) +
@@ -248,11 +232,10 @@
       "</h3><span class=\"row\">" + P.srcBadge("sheet") + (m.recStatus !== "unmatched" ? " " + P.reconBadge(m.recStatus) : "") +
       '<a class="btn btn--sm btn--ghost" href="' + scout + '">Scout this map →</a></span></div>' +
       '<p class="u-mt-3">' + result(m, card) + "</p>" +
-      (flags.length ? '<ul class="dim small">' + flags.map((f) => "<li>" + esc(flagText(f)) + "</li>").join("") + "</ul>" : "") +
-      (m.loaded ? '<div class="ban-row u-mt-4"><div class="ban-row__team"><span class="label">Ban listed under ' +
-        esc(P.anyTeamName(card.teamA)) + "</span>" + banList(m.bans.a) + '</div><div class="ban-row__team"><span class="label">' +
-        "Ban listed under " + esc(P.anyTeamName(card.teamB)) + "</span>" + banList(m.bans.b) + "</div></div>" + sheetSide
-        : '<p class="dim small u-mt-3">The per-player listing for this map could not be loaded.</p>') +
+      (flags.length && P.isAdmin() ? '<ul class="dim small">' + flags.map((f) => "<li>" + esc(flagText(f)) + "</li>").join("") + "</ul>" : "") +
+      (m.loaded ? '<div class="ban-row u-mt-4"><div class="ban-row__team"><span class="label">' +
+        esc(P.anyTeamName(card.teamA)) + " ban</span>" + banList(m.bans.a) + '</div><div class="ban-row__team"><span class="label">' +
+        esc(P.anyTeamName(card.teamB)) + " ban</span>" + banList(m.bans.b) + "</div></div>" + sheetSide : "") +
       recon + "</article>";
   }
 })();

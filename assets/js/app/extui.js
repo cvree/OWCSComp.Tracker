@@ -140,6 +140,8 @@
   };
 
   /* --------------------------------------------------- series list */
+  const teamIcon = (id) => (P.team(id) ? P.teamMark(id, 16) : "") ||
+    P.teamCrest({ id: id, name: P.anyTeamName(id), code: P.teamCode ? P.teamCode(P.anyTeamName(id)) : "" });
   function mapChip(m, row) {
     const name = P.extMapName(m.map, m.raw);
     const won = m.w === "a" ? row.teamA : m.w === "b" ? row.teamB : null;
@@ -149,12 +151,12 @@
     return '<a class="chip chip--outline xs-map" data-w="' + esc(m.w || "none") + '" href="map.html?ext=' +
       encodeURIComponent(m.id) + '" title="' + esc("Map " + m.n + ": " + name + " — " + res + rec) + '">' +
       '<span class="mono">' + esc(m.n) + "</span> " + esc(name) +
-      (m.w === "a" ? " ◂" : m.w === "b" ? " ▸" : m.w === "draw" ? " =" : "") +
-      (m.rec ? ' <span class="dot" data-rec="' + esc(m.rec) + '"></span>' : "") + "</a>";
+      /* The map's winner, by logo: no key to learn. */
+      (won ? '<span class="xs-map__w">' + teamIcon(won) + "</span>" : m.w === "draw" ? ' <span class="dim">=</span>' : "") +
+      (m.rec && P.isAdmin() ? ' <span class="dot" data-rec="' + esc(m.rec) + '"></span>' : "") + "</a>";
   }
 
   P.extSeriesRow = (row) => {
-    const t = E.seriesTally(row);
     const winA = row.winner && row.winner === row.teamA, winB = row.winner && row.winner === row.teamB;
     const linked = E.isLinked(row), review = E.needsReview(row);
     return "<tr>" +
@@ -162,12 +164,10 @@
       "</a>" + (row.format ? '<div class="dim">' + esc(row.format) + "</div>" : "") + "</td>" +
       '<td><div class="xs-teams">' + P.extTeamLink(row.teamA, { win: winA }) +
       '<span class="xs-score mono">' + P.scorePlate(row.scoreA, row.scoreB, winA ? "a" : winB ? "b" : null) + "</span>" +
-      P.extTeamLink(row.teamB, { win: winB }) + "</div>" +
-      (row.complete === false ? '<div class="dim small">series not complete in the sheet</div>' : "") + "</td>" +
-      '<td><div class="xs-maps">' + (row.maps || []).map((m) => mapChip(m, row)).join("") + "</div>" +
-      (t.draw ? '<span class="dim small">' + plural(t.draw, "draw") + "</span>" : "") + "</td>" +
-      "<td>" + P.srcBadge("sheet") + (linked ? " " + P.reconBadge((row.maps.find((m) => E.isLinked({ maps: [m] })) || {}).rec) : "") +
-      (review ? " " + P.reconBadge("needs_review") : "") + "</td></tr>";
+      P.extTeamLink(row.teamB, { win: winB }) + "</div></td>" +
+      '<td><div class="xs-maps">' + (row.maps || []).map((m) => mapChip(m, row)).join("") + "</div></td>" +
+      (P.isAdmin() ? "<td>" + P.srcBadge("sheet") + (linked ? " " + P.reconBadge((row.maps.find((m) => E.isLinked({ maps: [m] })) || {}).rec) : "") +
+        (review ? " " + P.reconBadge("needs_review") : "") + "</td>" : "") + "</tr>";
   };
 
   P.extSeriesListHtml = (rows, opt) => {
@@ -182,13 +182,12 @@
       shown += list.length;
       return '<section class="u-mt-5"><h3 class="u-flex u-center u-gap-3" style="font-size:1rem;flex-wrap:wrap">' +
         "<span>" + esc(g.stageRaw || (P.extStageName(g.stage) + " · " + P.extRegionName(g.region))) + "</span>" +
-        '<span class="dim small" style="font-weight:400">' + esc(g.event || "") + " · " + plural(g.rows.length, "series") +
+        '<span class="dim small" style="font-weight:400">' + plural(g.rows.length, "series") +
         "</span></h3>" +
         '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact xs-table"><thead><tr><th>Game</th><th>Teams</th>' +
-        "<th>Maps <span class=\"dim\">(◂ left team won · ▸ right team won · = draw)</span></th><th>Source</th></tr></thead><tbody>" +
+        "<th>Maps</th>" + (P.isAdmin() ? "<th>Source</th>" : "") + "</tr></thead><tbody>" +
         list.map(P.extSeriesRow).join("") + "</tbody></table></div></section>";
-    }).join("") + (limit && rows.length > shown
-      ? '<p class="dim small u-mt-4">Showing the first ' + shown + " of " + rows.length + ".</p>" : "");
+    }).join("");
   };
 
   /* A filterable list, its state in the URL (prefix keeps two lists on one
@@ -239,12 +238,12 @@
       if (opt.newestFirst) rows = groupsNewestFirst(rows);
       const maps = rows.reduce((n, r) => n + (r.maps || []).length, 0);
       host.querySelector('[data-role="count"]').textContent = plural(rows.length, "series") + " · " +
-        plural(maps, "map") + (rows.length !== rs.series.length ? " (of " + rs.series.length + " series)" : "");
+        plural(maps, "map");
       host.querySelector('[data-role="list"]').innerHTML = P.extSeriesListHtml(rows, { limit: shown });
       const more = host.querySelector('[data-role="more"]');
       const left = shown ? rows.length - shown : 0;
       more.innerHTML = opt.page && left > 0 ? '<button type="button" class="btn btn--ghost" data-more>Show ' +
-        Math.min(opt.page, left) + " more · " + left + " left</button>" : "";
+        Math.min(opt.page, left) + " more</button>" : "";
     };
     host.addEventListener("click", (e) => {
       if (!e.target.closest || !e.target.closest("[data-more]")) return;
@@ -282,7 +281,7 @@
         " maps with listings.</p></div>";
     }
     const lane = (rows, name) => '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact tbl--fit"><thead><tr><th>' + esc(name) +
-      '</th><th class="num">Listed on</th><th class="num">Appearance rate</th><th class="num">Banned on</th>' +
+      '</th><th class="num">Played on</th><th class="num">Pick rate</th><th class="num">Banned on</th>' +
       '<th class="num">Ban rate</th></tr></thead><tbody>' +
       rows.filter((r) => r.maps || r.banDenominator).map((r) => "<tr><td>" +
         esc(name === "Region" ? P.extRegionName(r.key === "none" ? null : r.key) : P.extStageName(r.key === "none" ? null : r.key)) +
@@ -291,9 +290,9 @@
         pct(r.banRate) + "</td></tr>").join("") + "</tbody></table></div>";
     return '<div class="card"><h3>Whole season</h3>' +
       '<div class="grid grid--4 u-mt-4">' +
-      stat("Listed on", fmtN(a.listedMaps), "of " + fmtN(a.maps) + " maps with hero listings") +
-      stat("Appearance rate", pct(a.rate), "maps where any player is listed on it") +
-      stat("Banned on", fmtN(a.banMaps), "of " + fmtN(a.banDenominator) + " maps with a ban recorded") +
+      stat("Played on", fmtN(a.listedMaps), "of " + fmtN(a.maps) + " maps") +
+      stat("Pick rate", pct(a.rate), "") +
+      stat("Banned on", fmtN(a.banMaps), "of " + fmtN(a.banDenominator) + " maps") +
       stat("Ban rate", pct(a.banRate), fmtN(a.bans) + " ban" + (a.bans === 1 ? "" : "s") + " in all") +
       "</div>" +
       '<div class="scout-grid u-mt-4"><div>' + lane(h.region, "Region") + "</div><div>" + lane(h.stage, "Stage") + "</div></div>" +
@@ -325,16 +324,16 @@
         r.series.played + " documented" + (r.series.undecided ? ", " + r.series.undecided + " without a result" : ""), badge) +
       stat("Maps", rec(m), m.played + " played" + (m.undecided ? ", " + m.undecided + " without a winner" : "") +
         (m.disputed ? ", " + m.disputed + " disputed by the VOD reading (excluded)" : ""), badge) +
-      stat("Map win share", pct(r.winShare), "of " + plural(r.decided, "decided map") + " (draws count as not won)", badge) +
+      stat("Map win share", pct(r.winShare), "of " + plural(r.decided, "map"), badge) +
       stat("Regions · stages", esc(r.regions.map((x) => P.extRegionName(x)).join(", ") || "—"),
         r.stages.map((x) => P.extStageName(x)).join(", ") || "—", badge) +
       "</div>" +
         '<div class="card"><h3>Maps <span class="dim small">won–lost(–drawn)</span></h3><div class="table-wrap">' +
           '<table class="tbl tbl--compact tbl--fit"><thead><tr><th>Map</th><th class="num">Played</th><th class="num">Record</th>' +
-          "<th>Observed win share</th></tr></thead><tbody>" + mapRows + "</tbody></table></div></div>" +
+          "<th>Win %</th></tr></thead><tbody>" + mapRows + "</tbody></table></div></div>" +
       '<div class="lane-grid">' +
         '<div class="card"><h3>Modes</h3><div class="table-wrap"><table class="tbl tbl--compact tbl--fit"><thead><tr><th>Mode</th>' +
-          '<th class="num">Played</th><th class="num">Record</th><th>Observed win share</th></tr></thead><tbody>' + modeRows +
+          '<th class="num">Played</th><th class="num">Record</th><th>Win %</th></tr></thead><tbody>' + modeRows +
           "</tbody></table></div></div>" +
         '<div class="card"><h3>Most-played heroes</h3>' +
           '<div class="table-wrap"><table class="tbl tbl--compact tbl--fit"><thead><tr><th>Hero</th><th class="num">Maps listed</th>' +
@@ -343,8 +342,8 @@
             esc(P.hero(x.hero).name) + '</span></td><td class="num">' + x.maps + '</td><td class="num">' + pct(x.rate) +
             "</td></tr>").join("") + "</tbody></table></div></div>" +
         '<div class="card"><h3>Bans</h3>' +
-          '<p class="label">Listed under this team</p>' + chips(r.bansBy, "count") +
-          '<p class="label u-mt-4">Listed under its opponents</p>' + chips(r.bansAgainst, "count") +
+          '<p class="label">By this team</p>' + chips(r.bansBy, "count") +
+          '<p class="label u-mt-4">By opponents</p>' + chips(r.bansAgainst, "count") +
           "</div>" +
       "</div></div>";
   };
@@ -471,22 +470,18 @@
         note: pct(ban ? r.banRate : r.rate) + " of maps", href: "hero.html?id=" + encodeURIComponent(h.id),
         mark: '<span class="hero__face">' + P.heroFace(h, 26) + "</span>" };
     }), { byRole: true,
-      title: (ban ? "Maps banned on" : "Maps listed on") + " — spreadsheet, " + sliceName(slice) +
+      title: (ban ? "Maps banned on" : "Maps played on") + " — " + sliceName(slice) +
         (rows.length > top.length ? " (top " + top.length + " of " + rows.length + ")" : ""),
-      caption: ban
-        ? "Out of " + fmtN(t.banMaps) + " maps with a ban recorded. Spreadsheet imported; counts, not time."
-        : "Out of " + fmtN(t.maps) + " maps with hero listings. A listing is an appearance (the hero was played on the " +
-          "map), not playtime. Spreadsheet imported." }) : "";
+      caption: "Out of " + fmtN(ban ? t.banMaps : t.maps) + " maps" }) : "";
     const table = '<div class="table-wrap u-mt-4"><table class="tbl tbl--compact"><thead><tr><th>Hero</th><th>Role</th>' +
-      '<th class="num">Listed on</th><th class="num">Appearance rate</th><th class="num">Banned on</th>' +
+      '<th class="num">Played on</th><th class="num">Pick rate</th><th class="num">Banned on</th>' +
       '<th class="num">Ban rate</th></tr></thead><tbody>' + rows.map((r) => {
         const h = P.hero(r.hero);
         return '<tr><td><span class="u-flex u-center u-gap-3">' + P.heroTile(h.id, { size: "xs", link: true }) +
           '<a href="hero.html?id=' + encodeURIComponent(h.id) + '">' + esc(h.name) + "</a></span></td><td>" +
           esc(h.role || "—") + '</td><td class="num">' + r.listedMaps + '</td><td class="num">' + pct(r.rate) +
           '</td><td class="num">' + r.banMaps + '</td><td class="num">' + pct(r.banRate) + "</td></tr>";
-      }).join("") + "</tbody><caption>" + P.sampleNote(t.maps) + " with listings · " + P.sampleNote(t.banMaps) +
-      " with a ban recorded · " + esc(sliceName(slice)) + "</caption></table></div>";
+      }).join("") + "</tbody><caption>" + esc(sliceName(slice)) + "</caption></table></div>";
     return (chart ? '<div class="u-mt-4">' + chart + "</div>" : P.empty("◇", "Nothing listed in this slice", "")) +
       P.diag("Every hero in this slice (" + rows.length + ")", table);
   };

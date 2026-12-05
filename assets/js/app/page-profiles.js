@@ -162,8 +162,8 @@
         "<span>" + esc(x.name) + "</span></a><b>" + r.w + "–" + r.l + '</b><span class="dim small">' + pct(r.win) + "</span></li>";
     };
     const col = (title, sub, rows) => '<section class="cb-box"><h3>' + esc(title) + "</h3>" +
-      '<p class="dim small">' + sub + "</p>" + (rows.length ? '<ul class="pair-list">' + rows.map(row).join("") + "</ul>"
-        : '<p class="dim small">Not enough maps together yet.</p>') + "</section>";
+      (rows.length ? '<ul class="pair-list">' + rows.map(row).join("") + "</ul>"
+        : '<p class="dim small">—</p>') + "</section>";
     return '<p class="cb-summary">' + esc(h.name) + "'s team: <b>" + t.base.w + "–" + t.base.l + "</b> over " + t.maps +
       " map" + (t.maps === 1 ? "" : "s") + ".</p>" +
       '<div class="cb-grid cb-grid--heroes u-mt-3">' +
@@ -192,7 +192,7 @@
         /* Latest ten; the rest are one tap away on Matches. */
         const latest = rows.slice().reverse();
         out.push('<section class="band" id="series"><div class="sec-head"><h2>Matches</h2>' +
-          '<span class="dim small">' + rows.length + " in the spreadsheet · latest first</span>" +
+          '<span class="dim small">' + rows.length + " · latest first</span>" +
           '<a class="sec-link" href="series.html?team=' + encodeURIComponent(id) + '">' +
           (rows.length > 10 ? "All " + rows.length + " →" : "Filter them →") + "</a></div>" +
           P.extSeriesListHtml(latest, { limit: 10 }) + "</section>");
@@ -269,14 +269,13 @@
         " The maps below are real; who played them under this name is what is unconfirmed.</p>") + "</div>" : "") +
       '<p class="lede u-mt-4">' +
       (run
-        ? "What they run, how it goes, who they have played — and every broadcast map, ready to watch."
+        ? ""
         : pool
-          ? "Seen playing " + pool.poolSize + " different hero(es) across " + pool.appearances +
-            " map(s) with comps read."
+          ? pool.poolSize + " hero" + (pool.poolSize === 1 ? "" : "es") + " · " + pool.appearances +
+            " map" + (pool.appearances === 1 ? "" : "s")
           : seen.length
-            ? "On " + seen.length + " indexed map" + (seen.length === 1 ? "" : "s") +
-              " — every one a click from playing."
-            : "No map of this team has been indexed or read yet.") + "</p>" + teamTools(t.id) + "</div>");
+            ? seen.length + " map" + (seen.length === 1 ? "" : "s")
+            : "") + "</p>" + teamTools(t.id) + "</div>");
 
     const parts = [];
     const tmaps = teamMapsSection(t.id);
@@ -288,7 +287,7 @@
       const n = feed.reduce((a, g) => a + g.maps.length, 0);
       feedParts.push('<section class="band" id="maps"><div class="sec-head"><h2>Broadcast maps</h2>' +
         '<span class="dim small">' + n + " map" + (n === 1 ? "" : "s") +
-        " · both comps where read · ▶ opens the VOD at the map</span></div>" +
+        "</span></div>" +
         P.mapFeed.html(feed) + "</section>");
     } else if (seen.length) {
       feedParts.push('<section class="band" id="maps"><div class="sec-head"><h2>Every map, ready to watch</h2>' +
@@ -387,10 +386,9 @@
     const bookLede = (b) => {
       const when = P.timeRange ? P.timeRange.phrase() : "this season";
       return b && b.coveredMaps
-        ? "In " + b.coveredMaps.toLocaleString("en-US") + " pro line-ups in " + esc(when) + " — " +
-          pct(b.coveredMaps / Math.max(1, b.teamMaps)) + " of every full line-up in that time, across " +
-          b.distinct + " different comps."
-        : "Not in any full pro line-up in " + esc(when) + ".";
+        ? b.coveredMaps.toLocaleString("en-US") + " line-ups · " +
+          pct(b.coveredMaps / Math.max(1, b.teamMaps)) + " of all · " + b.distinct + " comps"
+        : "Not played in " + esc(when) + ".";
     };
     const book = bookIn();
     const run = compsPart({ hero: h.id }, "Comps with " + h.name,

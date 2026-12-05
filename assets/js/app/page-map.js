@@ -95,7 +95,7 @@
         '<div class="map-hd__teams">' + side(entry.teamA, entry.winner && entry.winner === entry.teamA) +
           '<span class="map-hd__vs">vs</span>' + side(entry.teamB, entry.winner && entry.winner === entry.teamB) +
         "</div>" +
-        (entry.winnerConflict ? P.note("warn", "The sources disagree on who won this map",
+        (entry.winnerConflict && P.isAdmin() ? P.note("warn", "The sources disagree on who won this map",
           "<p>Both claims are listed under <a href=\"#recon\">Sources compared</a>. The map is left out of every win count.</p>") : "") +
         '<div class="row u-mt-4">' + watch + "</div>" +
       "</div>");
@@ -103,8 +103,9 @@
     const parts = [P.extIsFixture() ? P.extProvenanceLine() : "", matchSection(), compsSection(), reelSection(),
       /* With the match and comps above, the source-by-source facts table
          only earns its place when a broadcast reading can disagree. */
-      log && !entry.vod ? "" : factsSection(), seriesSection(), vodSection(), sheetSection()];
-    if (entry.sheet) parts.push(reconSection());
+      log && !entry.vod ? "" : factsSection(), seriesSection(), entry.vod || P.isAdmin() ? vodSection() : "",
+      P.isAdmin() ? sheetSection() : ""];
+    if (entry.sheet && P.isAdmin()) parts.push(reconSection());
     document.getElementById("body").innerHTML = parts.filter(Boolean).join("");
   }
 
@@ -118,8 +119,6 @@
     return '<section class="band mr-onmap" id="on-this-map" aria-labelledby="h-on-map"><div class="sec-head">' +
       '<h2 id="h-on-map">Every recent game on ' + esc(name) + "</h2>" + P.srcBadge("sheet") +
       '<a class="sec-link" href="teams.html#latest-maps">Every map →</a></div>' +
-      '<p class="dim small">Newest first: both teams’ heroes, the bans and who won, with this map marked. ' +
-      "Scroll sideways; tap a team or a hero to follow it, or the map’s name to see every map.</p>" +
       P.mapReel.html() + "</section>";
   }
 
@@ -140,15 +139,14 @@
     return '<section class="band" aria-labelledby="h-match"><div class="sec-head"><h2 id="h-match">The match</h2>' +
       '<a class="sec-link" href="' + esc(L.seriesHref(log)) + '">Whole series →</a></div>' +
       '<dl class="mp-match card">' +
-        row("When", esc(w.date) + (w.time ? ' <span class="mono small">' + esc(w.time) + "</span>" : "") +
-          '<div class="dim small">' + esc(w.time ? "series start, in your time zone" : w.est ? "estimated day" : "time not listed") + "</div>") +
+        row("When", esc(w.date) + (w.time ? ' <span class="mono small">' + esc(w.time) + "</span>" : "")) +
         row("Event", esc(L.eventLabel(log)) + (m.lbl ? '<div class="dim small">' + esc(m.lbl) + "</div>" : "")) +
         row("Series", esc(L.teamName(log.teamA)) + ' <b class="mono">' + sc[0] + "–" + sc[1] + "</b> " + esc(L.teamName(log.teamB)) +
           (seriesWinner ? '<div class="dim small">' + esc(L.teamName(seriesWinner)) + " won the series</div>" : "")) +
         row("This map", "Map " + esc(log.n || "?") + " of " + all.length + " · " + esc(L.mapName(log)) +
           (log.mode ? " (" + esc(log.mode) + ")" : "") + (s.scoreRaw ? '<div class="dim small">' + esc(s.scoreRaw) + "</div>" : "")) +
-        row("Map winner", winner ? esc(L.teamName(winner)) : '<span class="dim">not recorded</span>') +
-        row("Map pick", s.pickedBy ? esc(L.teamName(s.pickedBy)) : s.pickNote ? "“" + esc(s.pickNote) + "”" : '<span class="dim">not recorded</span>') +
+        (winner ? row("Map winner", esc(L.teamName(winner))) : "") +
+        (s.pickedBy ? row("Map pick", esc(L.teamName(s.pickedBy))) : "") +
       "</dl></section>";
   }
 
@@ -175,17 +173,15 @@
           : x.won === false ? '<span class="chip chip--outline">Lost</span>' : "") + "</div>" +
         (comp.length ? '<div class="mp-comp__heroes">' + comp.map((h) => named(h, 52)).join("") + "</div>"
           : '<p class="dim small u-mt-3">' + (x.heroes.length ? "No full five-hero comp listed." : "No heroes listed.") + "</p>") +
-        (extra.length ? '<div class="mp-comp__more"><p class="label">Also played <span class="dim small">(swaps — listed after a player’s first hero)</span></p>' +
+        (extra.length ? '<div class="mp-comp__more"><p class="label">Also played</p>' +
           '<div class="row">' + extra.map((h) => named(h, 36)).join("") + "</div></div>" : "") +
         '<div class="mp-comp__more"><p class="label">Banned</p>' + (x.bans.length
           ? '<div class="row">' + x.bans.map((h) => named(h, 36)).join("") + "</div>"
-          : '<p class="dim small">No ban recorded.</p>') + "</div></div>";
+          : '<p class="dim small">—</p>') + "</div></div>";
     };
     return '<section class="band" aria-labelledby="h-comps"><div class="sec-head"><h2 id="h-comps">Comps &amp; bans</h2>' +
       P.srcBadge("sheet") + "</div>" +
-      '<div class="mp-comps">' + card("a") + card("b") + "</div>" +
-      '<p class="dim small u-mt-3">The comp is the five heroes the players are listed with first; the sheet lists heroes, it does not time them. ' +
-      'Every player’s full listing is under <a href="#h-sheet">Spreadsheet record</a>.</p></section>';
+      '<div class="mp-comps">' + card("a") + card("b") + "</div></section>";
   }
 
   /* Every map of the series, this one marked, with previous / next. */

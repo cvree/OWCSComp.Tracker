@@ -53,7 +53,9 @@
     partial: "partial" };
 
   /* <span class="trust" data-trust=…>VOD verified</span> — the one badge. */
-  P.srcBadge = (kind, text) =>
+  /* Fans never see where a number came from (owner, 2026-12-05): the
+     badge is an admin's tool, and draws nothing for anyone else. */
+  P.srcBadge = (kind, text) => !P.isAdmin() ? "" :
     '<span class="trust src-badge" data-src="' + esc(kind) + '" data-trust="' +
     esc(TRUST[kind] || "detected") + '" title="' + esc(SAY[kind] || "") + '">' +
     esc(text || LABELS[kind] || kind) + "</span>";
@@ -182,6 +184,7 @@
 
   /* Honest small-sample wording, used everywhere a rate is shown. */
   P.sampleNote = (n, unit) => {
+    if (!P.isAdmin()) return "";
     unit = unit || "map";
     if (!n) return '<span class="sample sample--none">no sample</span>';
     const word = n + " " + unit + (n === 1 ? "" : "s");
@@ -195,6 +198,7 @@
 
   /* One line that says what the external dataset is and how fresh it is. */
   P.extProvenanceLine = () => {
+    if (!P.isAdmin()) return "";
     if (!XS) return P.note("info", "Spreadsheet data not loaded", "<p>This page could not load " +
       "the imported spreadsheet dataset.</p>");
     const snap = XS.snapshot;

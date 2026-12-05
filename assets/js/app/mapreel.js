@@ -400,7 +400,7 @@
       active.innerHTML = '<span class="mr-count"><b>' + maps.toLocaleString("en-US") + "</b> map" + (maps === 1 ? "" : "s") +
         " · <b>" + list.length.toLocaleString("en-US") + "</b> series" +
         (newest ? " · newest " + esc(P.fmtDate(newest + "T12:00:00")) : "") + "</span>" + chips.join("") +
-        (!chips.length ? '<span class="mr-hint">Tap a team or a hero on any map to follow it.</span>' : "");
+        "";
       from.textContent = newest ? "Newest · " + P.fmtDate(newest + "T12:00:00") : "";
       to.textContent = oldest ? P.fmtDate(oldest + "T12:00:00") + " · Oldest" : "";
     };

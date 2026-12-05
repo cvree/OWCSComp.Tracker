@@ -34,6 +34,12 @@ no dates", Elo explanations, "About these numbers"). Show the data and
 short labels only. Pipeline detail is for admins (`P.isAdmin()`).
 "Biggest drop" on the rankings shows only for a top-8 team.
 
+Source labels are admin-only too (owner, 2026-12-05): `P.srcBadge`,
+`P.reconBadge`, `P.extProvenanceLine` and `P.sampleNote` draw nothing
+unless `P.isAdmin()`, and no public table has a Source column. Never use
+a source badge as the only text of a label. Say "N maps", never "N pro
+maps".
+
 ## Other project skills
 
 Each is vendored in `.claude/skills/` with its licence and a SOURCE.txt

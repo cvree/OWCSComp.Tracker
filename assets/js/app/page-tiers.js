@@ -239,7 +239,6 @@
           '<span class="tr-tier__count">' + list.length + " hero" + (list.length === 1 ? "" : "es") + "</span>" +
         "</header>" +
         '<div class="tr-tier__main">' +
-          '<p class="tr-tier__blurb">' + esc(t.blurb || "") + "</p>" +
           '<ol class="tr-roster">' + list.map((r, i) => heroCard(r, t.id, i)).join("") + "</ol>" +
           '<details class="tr-tier__more"><summary>See the numbers</summary>' +
             '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact tr-tbl">' + HERO_HEAD + "<tbody>" +
@@ -372,9 +371,7 @@
 
     P.mount("p-comps",
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + B.teamMaps + " team-maps · " + ok.length + " tiered comps</span></h2>" +
-      '<p class="small dim">A comp is the five heroes a team\'s players were listed with first, where all five are known. ' +
-      "A comp needs " + esc(String(W.compMinMaps)) + " runs to get a tier, and tiers are cut across every comp on the map. " +
-      "Tap a hero to see only the comps with it.</p>" + bar + body);
+      bar + body);
 
     const el = document.getElementById("p-comps");
     if (el && !el.dataset.bound) {
@@ -469,7 +466,6 @@
           '<span class="bn-slot__name">' + esc(h.name) + '</span><span class="bn-slot__pct">' + pct(r.rate) + "</span></span>";
       };
       byMap = '<h3 class="bn-h u-mt-7">The usual bans on every map</h3>' +
-        '<p class="small dim">The most-banned hero in each role, and how often it goes. Tap a map for its full ban list.</p>' +
         '<div class="bn-maps u-mt-4">' + R.maps.map((B) => {
           const art = P.mapArt ? P.mapArt(B.map) : null;
           return '<button type="button" class="bn-map" data-map="' + esc(B.map) + '">' +
@@ -480,7 +476,7 @@
         }).join("") + "</div>";
     }
     const pairs = bp.pairs.length ? '<h3 class="bn-h u-mt-7">Banned together</h3>' +
-      '<p class="small dim">The two bans that land on the same map most often.</p><div class="bn-pairs u-mt-4">' +
+      '<div class="bn-pairs u-mt-4">' +
       bp.pairs.map((p2) => {
         const hs = P.tierUI.byRole(p2.heroes);
         return '<span class="bn-pair" title="' + esc(hs.map((h) => P.hero(h).name).join(" + ")) + '">' +
@@ -489,8 +485,6 @@
       }).join("") + "</div>" : "";
     P.mount("p-bans",
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + bp.maps + " maps · " + bp.total + " bans</span></h2>" +
-      '<p class="small hm-rule"><b>How bans work:</b> each team bans one hero per map and the two teams can\'t ban the same role, ' +
-      "so a map loses heroes from two different roles. \"Won\" is how the team that banned it did.</p>" +
       '<div class="bn-posters u-mt-5">' + top3.map(poster).join("") + "</div>" +
       '<h3 class="bn-h u-mt-6">Which role gets banned</h3>' + split +
       '<div class="bn-cols u-mt-5">' + cols + "</div>" + byMap + pairs);

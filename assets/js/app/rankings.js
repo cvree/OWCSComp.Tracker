@@ -454,7 +454,7 @@
         '" role="img" aria-label="' + esc(A.name + " " + pct(o.win) + ", " + B.name + " " + pct(1 - o.win)) + '">' +
         '<span class="pr-vs__fa"><b>' + pct(o.win) + "</b></span><span class=\"pr-vs__fb\"><b>" + pct(1 - o.win) + "</b></span></div>" +
         '<p class="pr-vs__verdict" aria-live="polite"><b>' + verdict + "</b> " +
-        esc(A.name) + " win a single map " + pct(p) + " of the time; over a Bo" + state.bo + " that becomes " + pct(o.win) + ".</p>" +
+        esc(A.name) + " " + pct(p) + " per map · " + pct(o.win) + " Bo" + state.bo + "</p>" +
         '<div class="pr-vs__grid"><div><p class="pr-ctl-label">Likeliest scores</p><ol class="pr-scores">' +
         o.lines.slice(0, 4).map((l) => '<li><span class="pr-scores__s">' + l.a + "–" + l.b + '</span><span class="pr-scores__bar" style="--p:' +
           (l.p * 100).toFixed(1) + '%;--h:' + hue(l.a > l.b ? A.team : B.team) + '"></span><span class="pr-scores__p">' + pct(l.p) + "</span></li>").join("") +

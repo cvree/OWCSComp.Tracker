@@ -925,7 +925,8 @@ scenario("matches: following a team persists for this browser", async (t) => {
 
 scenario("matches: times are shown in the viewer's zone and say which", { timezone: "America/Los_Angeles", clock: "2026-11-07T08:00:00Z" }, async (t) => {
   await t.go("series.html");
-  check(/America\/Los Angeles/.test(await t.page.locator(".sx-tznote").innerText()), "the page names the zone");
+  /* No "times are in your time zone" note (owner, 2026-12-05): each time
+     carries the zone's abbreviation, checked below. */
   const m = await t.page.evaluate(() => window.OWCS_SCHEDULE.matches.filter((x) => x.startsAt && x.state !== "done")
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0]);
   check(m, "there is a timed, unplayed series to check");
@@ -1078,7 +1079,7 @@ scenario("hero page: opens from the tier list with the hero's name and numbers",
   check((await t.page.locator("main").innerText()).trim().length > 20, "an unknown hero id is explained, not blank");
 });
 
-scenario("map page: a spreadsheet map opens with both teams and its source label", async (t) => {
+scenario("map page: a spreadsheet map opens with both teams and no source label", async (t) => {
   await t.go("series.html?view=results");
   await t.page.locator('#view-results a[href*="series.html?id="]').first().click();
   await t.page.waitForLoadState("load");
@@ -1088,7 +1089,7 @@ scenario("map page: a spreadsheet map opens with both teams and its source label
   await t.go(await link.getAttribute("href"));
   await t.page.waitForTimeout(600);
   const text = await t.page.locator("main").innerText();
-  check(/spreadsheet/i.test(text), "the map page says where its facts came from");
+  check(!/spreadsheet/i.test(text), "fans are not told where the facts came from (owner, 2026-12-05)");
   check(text.length > 300, "and has content");
   await t.shot("map");
 });

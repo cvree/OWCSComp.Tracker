@@ -81,7 +81,7 @@
     /* A short window in a quiet region can be thin; say so, and offer
        the wider window in one tap rather than leaving a sparse page. */
     P.mount("hm-window", !n ? "No maps in this window." + TR.widenHtml()
-      : (n < 20 ? '<span class="dim">Only ' + n + " maps in this window — tiers on a small sample move a lot.</span>" + TR.widenHtml() : ""));
+      : (n < 20 ? '<span class="dim">Only ' + n + " maps.</span>" + TR.widenHtml() : ""));
   }
 
   /* ---------------------------------------------------------- S tier */
@@ -339,7 +339,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!T || !T.maps || !T.maps.length) { P.mount("hm-stier", P.empty("◇", "No pro data yet", "")); return; }
+    if (!T || !T.maps || !T.maps.length) { P.mount("hm-stier", P.empty("◇", "No data yet", "")); return; }
     TR.mount("hm-range", { region: state.region || null });
     TR.onChange(update);
     update();

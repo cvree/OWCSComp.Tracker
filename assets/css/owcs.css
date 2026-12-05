@@ -2659,6 +2659,9 @@ html.is-admin .admin-only { display: block; }
 .xs-map { font-size: 12px; padding: 2px 8px; text-decoration: none; color: var(--tx-2); white-space: nowrap; }
 .xs-map:hover { color: var(--tx); border-color: var(--line-3); }
 .xs-map[data-w="draw"] { border-style: dashed; }
+.xs-map { display: inline-flex; align-items: center; gap: 5px; }
+.xs-map__w { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; }
+.xs-map__w img, .xs-map__w svg { width: 16px; height: 16px; object-fit: contain; }
 .xs-map[data-w="none"] { opacity: .7; }
 .xs-map .dot[data-rec] { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 .xs-map .dot[data-rec="matched"] { background: var(--green, #1da875); }
@@ -3573,6 +3576,10 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .dl-slot.is-filled { border-style: solid; border-color: var(--line-2); background: var(--s2); color: var(--tx); }
 .dl-slot__role { font-size: 20px; line-height: 0; color: var(--tx-3); }
 .role-icon { flex: none; vertical-align: -0.14em; }
+.xs-role { display: inline-grid; place-items: center; color: var(--tx-2); }
+.xs-role[data-role="Tank"] { color: var(--role-tank, #5aa9ff); }
+.xs-role[data-role="Damage"] { color: var(--role-damage, #ff6b6b); }
+.xs-role[data-role="Support"] { color: var(--role-support, #6be3a2); }
 .dl-slot__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dl-slot__x { position: absolute; top: 4px; right: 6px; color: var(--tx-3); font-size: 14px; opacity: 0; transition: opacity var(--t-1) var(--ease); }
 .dl-slot.is-filled:hover .dl-slot__x, .dl-ban.is-filled:hover .dl-slot__x { opacity: 1; }

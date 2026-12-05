@@ -410,7 +410,7 @@
     const before = new Map(prev ? prev.heroTiers("*").map((x) => [x.id, x.pickShare]) : []);
     const B = cur.bucket("*");
     if (!B || !B.maps) {
-      host.innerHTML = P.empty("◇", "No pro maps in this time range", "Widen it to see heroes.") + TR.widenHtml();
+      host.innerHTML = P.empty("◇", "No maps in this time range", "") + TR.widenHtml();
       return;
     }
     const rows = cur.heroTiers("*");
@@ -435,10 +435,7 @@
             (x.decided ? pct(x.adjWin, 1) : "—") + '</td><td class="num">' + pct(x.banShare) + '</td><td class="num">' + arrow(x) + "</td></tr>";
         }).join("") + "</tbody></table></section>";
     };
-    host.innerHTML = '<p class="cb-summary">Every hero in <b>' + n(B.maps) + "</b> maps · " +
-      esc(TR.phrase({ region: state.cr || null })) + (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      ".</p>" +
-      (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps — a small sample moves a lot." + TR.widenHtml() + "</p>" : "") +
+    host.innerHTML = (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps." + TR.widenHtml() + "</p>" : "") +
       '<div class="cb-grid cb-grid--heroes u-mt-4">' + ["Tank", "Damage", "Support"].map(table).join("") + "</div>";
   }
 
@@ -517,7 +514,7 @@
     }).sort((a, b) => b.n - a.n || a.mode.localeCompare(b.mode) || a.name.localeCompare(b.name));
     const played = rows.filter((x) => x.n);
     if (!cur.total) {
-      host.innerHTML = P.empty("◇", "No pro maps in this time range", "Widen it to see every map.") + (TR ? TR.widenHtml() : "");
+      host.innerHTML = P.empty("◇", "No maps in this time range", "") + (TR ? TR.widenHtml() : "");
       return;
     }
     /* Modes: maps played and how many of the mode's maps saw play. */
@@ -617,11 +614,7 @@
       [["played", "Most played"], ["trend", "Trending"], ["az", "A–Z"]].map((o) =>
         '<button type="button" data-msort="' + o[0] + '" aria-pressed="' + (mapView.sort === o[0] ? "true" : "false") + '">' + o[1] + "</button>").join("") +
       "</div>" + (mapView.mode ? '<button type="button" class="tc-clear" data-mode="">' + esc(mapView.mode) + " only · show all ✕</button>" : "") + "</div>";
-    host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> maps on <b>" + played.length + "</b> of the " + rows.length +
-      " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
-      (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      ".</p>" +
-      modeTiles + strip + bar +
+    host.innerHTML = modeTiles + strip + bar +
       (list.length ? '<div class="mp-grid">' + list.map(card).join("") + "</div>"
         : P.empty("◇", "No " + esc(mapView.mode) + " map was played in this range", "Pick another mode or widen the range.")) +
       (idle.length ? '<div class="mp-idle"><span class="mp-idle__k">Not played in this range</span>' + idle.map((x) => {

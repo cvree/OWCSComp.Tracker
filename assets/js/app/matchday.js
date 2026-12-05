@@ -506,7 +506,7 @@
       '<nav class="wf-days" aria-label="World Finals days">' + keys.map(dayBtn).join("") + "</nav>" +
       '<div class="wf-dayhead"><h3>' + esc(title) + '</h3><p class="small dim">Your picks: <b class="wf-count">' + made + "</b> of " + open.length + " open series</p></div>" +
       '<div class="wf-list">' + groups.get(day).map((m) => card(m, now)).join("") + "</div>" +
-      '<p class="wf-foot small dim">Times are in your time zone' + (ZONE ? " (" + esc(ZONE) + ")" : "") + ".</p></div>";
+      "</div>";
     tick();
   }
 

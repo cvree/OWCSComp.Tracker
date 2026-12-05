@@ -64,8 +64,7 @@
     /* Whole-season counts by stage and region: undated, so they cannot
        follow the time range; kept, closed, for anyone who wants them. */
     host.insertAdjacentHTML("beforeend", '<details class="about-data card u-mt-6"><summary>' +
-      '<span class="about-data__title">Whole-season appearances and bans</span>' +
-      '<span class="dim small">by stage and region, ignoring the time range</span></summary>' +
+      '<span class="about-data__title">Whole-season appearances and bans</span></summary>' +
       '<div class="about-data__body"><div class="u-mt-4" id="sheet-heroes"></div></div></details>');
     P.mountExtHeroesBlock("sheet-heroes");
   }
@@ -365,18 +364,17 @@
       return;
     }
     host.innerHTML =
-      '<p class="dim small u-mt-5">What each team has actually been seen playing. ' +
-      '<a href="teams.html">Full team directory →</a></p>' +
+      '<p class="small u-mt-5"><a class="sec-link" href="teams.html">All teams →</a></p>' +
       '<div class="stack u-mt-4">' + pools.map((p) => {
         const rec = records[p.teamId];
         return '<div class="card rv"><div class="u-flex u-between u-center u-gap-4 u-wrap">' +
           P.teamPlate(p.teamId, { link: true, size: "lg" }) +
-          '<span class="chip chip--outline">' + p.poolSize + " hero(es) across " +
-          p.appearances + " approved map(s)</span></div>" +
+          '<span class="chip chip--outline">' + p.poolSize + " hero" + (p.poolSize === 1 ? "" : "es") + " · " +
+          p.appearances + " map" + (p.appearances === 1 ? "" : "s") + "</span></div>" +
           '<div class="comp u-mt-4">' + p.heroes.map((h) =>
             P.heroTile(h.hero, { size: "sm", link: true })).join("") + "</div>" +
           (rec && rec.maps.length
-            ? '<p class="dim small u-mt-4">Map record: ' + rec.maps.map((m) =>
+            ? '<p class="dim small u-mt-4">' + rec.maps.map((m) =>
               esc(P.mapInfo(m.map).name) + " " + m.wins + "–" + m.losses).join(" · ") + "</p>"
             : "") + "</div>";
       }).join("") + "</div>";
@@ -385,7 +383,7 @@
   /* ------------------------------------------------------------ swaps */
   function renderSwaps() {
     const confirmed = ((D && D.heroSwaps) || []).filter((s) => s.status === "confirmed");
-    const rejected = (D && D.rejectedSwaps) || [];
+    const rejected = P.isAdmin() ? (D && D.rejectedSwaps) || [] : [];
     const host = document.getElementById("p-swaps");
     if (!confirmed.length && !rejected.length) {
       host.innerHTML = P.empty("◇", "No swap evidence yet",
@@ -399,18 +397,15 @@
       '</span><span class="diff__arrow">→</span>' + P.heroTile(s.toHero, { size: "sm" }) + "</span>" +
       '<span class="dim small">' + esc(P.fmtClock(s.offset)) + " · slot " + esc(s.slot) + "</span>" +
       '<span class="spacer"></span>' +
-      (s.confidence != null ? P.confMeter(s.confidence) : "") +
+      (s.confidence != null && P.isAdmin() ? P.confMeter(s.confidence) : "") +
       '<a class="btn btn--sm btn--quiet" href="game.html?id=' + encodeURIComponent(s.matchId) +
       '">Open game</a></div>' +
       (!ok && s.reason ? '<p class="dim small u-mt-3">' + esc(s.reason) + "</p>" : "") +
       "</div>";
 
     host.innerHTML =
-      '<p class="dim small u-mt-5">Both halves of the record. A swap only counts once a ' +
-      "person has confirmed it; the rejected candidates stay visible because hiding them " +
-      "would make the detector look more certain than it is.</p>" +
       (confirmed.length
-        ? '<h2 class="u-mt-6" style="font-size:1.1rem">Confirmed swaps (' + confirmed.length +
+        ? '<h2 class="u-mt-6" style="font-size:1.1rem">Swaps (' + confirmed.length +
           ')</h2><div class="stack u-mt-4">' + confirmed.map((s) => row(s, true)).join("") + "</div>"
         : "") +
       (rejected.length

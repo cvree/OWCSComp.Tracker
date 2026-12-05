@@ -103,7 +103,7 @@
         '<option value="">Any team</option>' + teams.map((t) => '<option value="' + esc(t.id) + '"' + (state.opp === t.id ? " selected" : "") + ">" +
           esc(t.name) + "</option>").join("") + "</select></label>" +
       '<div class="dl-actions">' +
-        '<button type="button" class="btn btn--sm btn--ghost" data-act="surprise" title="Fill your line-up with one of the best pro comps here">🎲 Surprise me</button>' +
+        '<button type="button" class="btn btn--sm btn--ghost" data-act="surprise" title="Fill your line-up with one of the best comps here">🎲 Surprise me</button>' +
         '<button type="button" class="btn btn--sm btn--ghost" data-act="copy">Copy link</button>' +
         '<button type="button" class="btn btn--sm btn--quiet" data-act="reset">Reset</button>' +
       "</div></div>";
@@ -183,13 +183,13 @@
     const scope = res.where === "all-fallback"
       ? '<p class="dl-note">Only a few line-ups on ' + esc(mapName) + " in " + esc(range) + ", so these use <b>every map</b>. " +
         "Widen the time range to stay on " + esc(mapName) + "." + TR.widenHtml() + "</p>"
-      : '<p class="dl-note">' + plural(res.pool, "pro line-up") + " on " + esc(mapName) + " in " + esc(range) + ".</p>";
+      : '<p class="dl-note">' + plural(res.pool, "line-up") + " on " + esc(mapName) + " in " + esc(range) + ".</p>";
     TR.note("dl-range", "<b>" + res.poolMaps + "</b> maps");
 
     const done = state.us.length >= 5;
     const finished = res.completions.length
       ? '<ol class="dl-comps">' + res.completions.map((c) => compCard(c)).join("") + "</ol>"
-      : P.empty("◇", "No pro comp has every hero you picked", "Remove a hero, change a ban, or widen the time range.") + TR.widenHtml();
+      : P.empty("◇", "No comp has every hero you picked", "") + TR.widenHtml();
 
     const slots = res.open.length && !done ? res.open.map((role) => {
       const s = res.slots[role];
@@ -213,11 +213,8 @@
 
     document.getElementById("dl-out").innerHTML = scope +
       '<div class="dl-outgrid">' +
-      (slots ? '<section class="dl-box"><h3>Fill the next slot</h3><p class="dim small">The best record with every hero you have so far. ' +
-        "Tap one to add it.</p>" + slots + "</section>" : "") +
-      '<section class="dl-box dl-box--wide"><h3>' + (state.us.length ? "Pro comps with your picks" : "The best pro comps here") + "</h3>" +
-        '<p class="dim small">Finished five-hero comps' + (state.us.length ? " containing every hero you picked" : "") +
-        (state.b1 || state.b2 ? ", without the banned heroes" : "") + ". Ranked by record, pulled toward 50% on small samples.</p>" +
+      (slots ? '<section class="dl-box"><h3>Fill the next slot</h3>' + slots + "</section>" : "") +
+      '<section class="dl-box dl-box--wide"><h3>' + (state.us.length ? "Comps with your picks" : "Best comps here") + "</h3>" +
         finished + "</section>" +
       answers +
       '<section class="dl-box"><h3>Bans to consider</h3><p class="dim small">Tap one to make it your ban.</p>' +
@@ -235,7 +232,7 @@
 
   /* ----------------------------------------------------------- wiring */
   document.addEventListener("DOMContentLoaded", () => {
-    if (!T.maps || !T.maps.length) { P.mount("dl-out", P.empty("◇", "No pro data yet", "")); return; }
+    if (!T.maps || !T.maps.length) { P.mount("dl-out", P.empty("◇", "No data yet", "")); return; }
     TR.mount("dl-range");
     TR.onChange(() => renderOut());
     renderSetup();

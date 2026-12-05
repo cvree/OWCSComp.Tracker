@@ -105,8 +105,7 @@
       "</section>";
 
     const maps = v.maps.filter((m) => m.a.n || m.b.n);
-    const mapTable = '<section class="dl-box dl-box--wide"><h3>Map by map</h3><p class="dim small">Each team\'s record on the map in ' +
-      esc(range) + ", and the model's chance there for " + esc(nameA) + ".</p>" +
+    const mapTable = '<section class="dl-box dl-box--wide"><h3>Map by map</h3>' +
       (maps.length ? '<div class="table-wrap vs-maps-wrap"><table class="tbl tbl--compact cb-tbl vs-maps"><thead><tr><th>Map</th><th class="num">' + esc(nameA) + "</th><th class=\"num\">" +
         esc(nameB) + '</th><th>Chance for ' + esc(nameA) + "</th></tr></thead><tbody>" + maps.map((m) =>
           "<tr><td>" + esc(P.mapInfo(m.map).name || m.map) + (m.mode ? ' <span class="dim small">' + esc(m.mode) + "</span>" : "") + "</td>" +
@@ -123,7 +122,7 @@
     const form = '<section class="dl-box"><h3>Form</h3><p class="dim small">Last ten maps, newest first.</p>' +
       '<p class="cb-sub">' + esc(nameA) + "</p>" + pips(A) + '<p class="cb-sub cb-sub--gap">' + esc(nameB) + "</p>" + pips(B) + "</section>";
 
-    const meet = '<section class="dl-box"><h3>Past meetings</h3><p class="dim small">Every series between them this season, whatever the range.</p>' +
+    const meet = '<section class="dl-box"><h3>Past meetings</h3>' +
       (v.meetings.length ? '<ol class="vs-meet">' + v.meetings.map((m) => '<li><a href="series.html?id=' + encodeURIComponent(m.series) + '">' +
         '<b class="' + (m.a > m.b ? "vs-won" : "") + '">' + m.a + "</b>–<b class=\"" + (m.b > m.a ? "vs-won" : "") + '">' + m.b + "</b></a>" +
         '<span class="small">' + esc(U.matchLabel(m)) + '</span><span class="dim small">' + esc(U.fmtDate(m.d)) + "</span></li>").join("") + "</ol>"
@@ -155,7 +154,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!T.maps || !T.maps.length || !teams.length) { P.mount("vs-out", P.empty("◇", "No pro data yet", "")); return; }
+    if (!T.maps || !T.maps.length || !teams.length) { P.mount("vs-out", P.empty("◇", "No data yet", "")); return; }
     TR.mount("vs-range");
     TR.onChange(render);
     update();
