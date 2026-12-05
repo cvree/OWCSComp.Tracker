@@ -4,9 +4,10 @@
     "lists none (or who have no page). pipeline/liquipedia_rosters.py merges these into",
     "assets/data/rosters.v1.js; a channel Liquipedia lists for the same platform wins.",
     "Keys are the roster's person ids (the Liquipedia page name, lower-case, dashes).",
-    "Each entry names the page that shows the channel belongs to that person (`source`):",
-    "the player's or team's own post, an official profile, or the channel's own about page.",
-    "Never add a channel on a name match alone."
+    "`source` says why the channel is theirs. A Twitch channel checked through decapi.me",
+    "is kept only when its last category is Overwatch and either its name is the player's",
+    "X account or it is named after their handle with at least 100 followers.",
+    "To drop a wrong one, delete its entry; to add one, give the page that proves it."
   ],
   "people": {}
 }
