@@ -580,7 +580,7 @@
     const state = { region: P.qs("region") || "" };
     const render = () => {
       const evs = (S.events || []).filter((e) => !state.region || e.region === state.region);
-      let html = filterBar(state) + timeline(evs);
+      let html = filterBar(state) + (state.region ? "" : seasonMap(S.events || [])) + timeline(evs);
       const months = new Map();
       evs.forEach((e) => {
         const a = (e.window || [])[0];
@@ -634,6 +634,69 @@
       (e.counts.scheduled ? '<button type="button" class="btn btn--sm btn--quiet" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) + '">+ Calendar</button>' : "") +
       "</div>" + (e.source ? '<p class="dim small u-mt-3">Dates: ' + esc(e.source) + "</p>" : "") +
       '<div class="sx-evrow__days u-mt-4"></div></div></details>';
+  }
+
+  /* The season map: the shape of the year rather than its calendar.
+     Each regional stage feeds into the international event that closes
+     it (Stage 1 -> Champions Clash, Stage 2 -> Midseason, Stage 3 ->
+     World Finals). Every node opens its bracket; each stage and each
+     international event links to the comps played in its dates. Drawn as
+     plain HTML so it reflows and every node is a real link. */
+  const COMP_REGIONS = ["na", "emea", "korea", "japan", "china", "pacific"];
+  const compsHref = (a, b, region) => "stats.html?tab=comps&amp;t=custom&amp;tf=" + encodeURIComponent(a) +
+    "&amp;tt=" + encodeURIComponent(b) + (region && COMP_REGIONS.indexOf(region) >= 0 ? "&amp;cr=" + encodeURIComponent(region) : "");
+  function seasonMap(all) {
+    const dated = all.filter((e) => (e.window || [])[0]);
+    const intl = dated.filter((e) => e.region === "international")
+      .sort((x, y) => x.window[0].localeCompare(y.window[0]));
+    const stages = ["stage-1", "stage-2", "stage-3"];
+    if (intl.length < 1) return "";
+    const chapters = stages.map((st, i) => {
+      const regs = dated.filter((e) => e.stage === st && e.region !== "international")
+        .sort((x, y) => REGION_ORDER.indexOf(x.region) - REGION_ORDER.indexOf(y.region));
+      return { stage: st, regs: regs, intl: intl[i] || null };
+    }).filter((c) => c.regs.length || c.intl);
+    if (!chapters.length) return "";
+    /* "You are here": the event on now, else the next one to start. */
+    const order = dated.slice().sort((x, y) => x.window[0].localeCompare(y.window[0]));
+    const here = order.find((e) => evStatus(e) === "live") || order.find((e) => evStatus(e) === "next") || null;
+    const hereId = here ? here.id : null;
+    const status = (e) => evStatus(e);
+    const stateLine = (e) => {
+      const st = status(e);
+      if (e.champion) return champHtml(e);
+      if (st === "live") return '<span class="sm-st sm-st--live">On now</span>';
+      if (st === "awaiting") return '<span class="sm-st">Awaiting results</span>';
+      return '<span class="sm-st">' + esc(range(e.window[0], e.window[1])) + "</span>";
+    };
+    const pin = (e) => (e.id === hereId ? '<span class="sm-here">You are here</span>' : "");
+    const node = (e) => '<li><a class="sm-node" data-status="' + status(e) + '"' + (e.id === hereId ? ' aria-current="step"' : "") +
+      ' href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '" title="' + esc(evName(e) + " · " + range(e.window[0], e.window[1])) + '">' +
+      '<span class="sm-node__reg">' + esc(regionName(e.region)) + "</span>" + stateLine(e) + pin(e) + "</a></li>";
+    const ch = chapters.map((c, i) => {
+      const starts = c.regs.map((e) => e.window[0]).sort(), ends = c.regs.map((e) => e.window[1] || e.window[0]).sort();
+      const a = starts[0], b = ends[ends.length - 1];
+      const done = c.intl ? status(c.intl) === "done" : c.regs.every((e) => status(e) === "done");
+      const now = (c.intl && c.intl.id === hereId) || c.regs.some((e) => e.id === hereId);
+      const iw = c.intl ? c.intl.window : null;
+      return '<li class="sm-ch' + (now ? " is-now" : "") + (done ? " is-done" : "") + '">' +
+        (c.regs.length ? '<div class="sm-ch__stage"><div class="sm-ch__hd"><h3>' + esc(STAGE_NAME[c.stage] || c.stage) + "</h3>" +
+          (a ? '<span class="dim small">' + esc(range(a, b)) + "</span>" : "") + "</div>" +
+          '<ul class="sm-ch__regs">' + c.regs.map(node).join("") + "</ul>" +
+          (a ? '<a class="sm-comps" href="' + compsHref(a, b) + '">' + esc(STAGE_NAME[c.stage] || "Stage") + " comps →</a>" : "") + "</div>" +
+          '<span class="sm-fan" aria-hidden="true"></span>' : "") +
+        (c.intl ? '<div class="sm-ch__intl"><a class="sm-intl" data-status="' + status(c.intl) + '"' + (c.intl.id === hereId ? ' aria-current="step"' : "") +
+          ' href="series.html?view=' + (c.intl.id === "international/world-finals" ? "finals" : "brackets&amp;event=" + encodeURIComponent(c.intl.id)) + '">' +
+          '<span class="sm-intl__k">' + (i === chapters.length - 1 ? "Season finale" : "International") + "</span>" +
+          "<b>" + esc(evName(c.intl)) + "</b>" +
+          '<span class="dim small">' + esc([c.intl.city || c.intl.location, range(iw[0], iw[1])].filter(Boolean).join(" · ")) + "</span>" +
+          stateLine(c.intl) + pin(c.intl) + "</a>" +
+          '<a class="sm-comps" href="' + compsHref(iw[0], iw[1]) + '">' + esc(evName(c.intl)) + " comps →</a></div>" : "") +
+        "</li>";
+    }).join("");
+    return '<section class="sm card" aria-labelledby="sm-h"><div class="sm__hd"><h2 id="sm-h">The road to the World Finals</h2>' +
+      '<p class="dim small">Three regional stages, each closed by an international event. Tap a stage for its bracket, or its comps link for what teams ran.</p></div>' +
+      '<div class="sm__scroll" data-lenis-prevent><ol class="sm__road">' + ch + "</ol></div></section>";
   }
 
   /* The season at a glance: one lane per region, one bar per event. */

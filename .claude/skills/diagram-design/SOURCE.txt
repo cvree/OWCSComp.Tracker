@@ -1,0 +1,4 @@
+Copied from https://github.com/cathrynlavery/diagram-design at commit 8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
+(skills/diagram-design). MIT, see LICENSE and THIRD_PARTY_LICENSES.md.
+Unmodified, except that the ~250 assets/example-*.html gallery pages are left out to keep
+the repo small; they are in the upstream repo and at https://cathrynlavery.github.io/diagram-design/.

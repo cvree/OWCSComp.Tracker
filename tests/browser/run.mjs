@@ -795,6 +795,28 @@ scenario("draft: picking heroes fills slots and reset empties them", async (t) =
 });
 
 /* ============================================================== MATCHES */
+scenario("matches: the season map joins each stage to its international event and marks where we are",
+  { clock: "2026-12-04T06:00:00Z" }, async (t) => {
+    await t.go("series.html?view=schedule");
+    const map = t.page.locator("#view-schedule .sm");
+    await map.waitFor();
+    const chapters = map.locator(".sm-ch");
+    eq(await chapters.count(), 3, "three chapters: Stage 1, 2 and 3");
+    const intl = await map.locator(".sm-intl b").allInnerTexts();
+    check(/clash/i.test(intl[0]) && /midseason/i.test(intl[1]) && /world finals/i.test(intl[2]),
+      "each stage closes with its international event: " + intl.join(" · "));
+    check((await map.locator(".sm-node").count()) >= 15, "every regional stage is a node");
+    eq(await map.locator('[aria-current="step"]').count(), 1, "exactly one node says where the season is now");
+    check(/world finals/i.test(await map.locator('[aria-current="step"]').innerText()), "and during the World Finals it is the World Finals");
+    const href = await map.locator(".sm-comps").first().getAttribute("href");
+    check(/stats\.html\?tab=comps&t=custom&tf=\d{4}-\d\d-\d\d&tt=\d{4}-\d\d-\d\d/.test(href), "a stage links to its comps by date: " + href);
+    await t.page.locator(".sm-comps").first().click();
+    await t.page.waitForURL(/stats\.html/);
+    check(/distinct comps/.test(await t.page.locator("#p-comps").innerText()), "and the link opens the comp list for those dates");
+    await t.go("series.html?view=schedule&region=na");
+    eq(await t.page.locator("#view-schedule .sm").count(), 0, "with one region chosen, the map steps aside for that region's list");
+  });
+
 scenario("matches: a day that has passed is never 'next up'; it reads as a pending result", async (t) => {
   await t.go("series.html");
   const spot = t.page.locator(".sx-spot");
