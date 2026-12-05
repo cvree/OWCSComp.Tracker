@@ -510,11 +510,14 @@
       const p = prev && prev.maps.get(id);
       const pShare = prev && prev.total ? (p ? p.n : 0) / prev.total : null;
       const comp = Array.from(x.comps.values()).sort((a, b) => b.n - a.n || b.w - a.w)[0] || null;
-      const ban = Array.from(x.bans.entries()).sort((a, b) => b[1] - a[1])[0] || null;
+      /* The three most-banned heroes, most first; ties go by hero name so
+         the order holds still between refreshes. */
+      const bans = Array.from(x.bans.entries())
+        .sort((a, b) => b[1] - a[1] || heroName(a[0]).localeCompare(heroName(b[0]))).slice(0, 3);
       const best = Array.from(x.teams.values()).filter((t) => t.w + t.l >= 3)
         .sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l) || b.w - a.w)[0] || null;
       return Object.assign({}, x, { name: info.name || id, mode: x.mode || info.mode || "", share: share,
-        delta: pShare == null ? null : share - pShare, comp: comp, ban: ban, best: best });
+        delta: pShare == null ? null : share - pShare, comp: comp, bans: bans, best: best });
     }).sort((a, b) => b.n - a.n || a.mode.localeCompare(b.mode) || a.name.localeCompare(b.name));
     const played = rows.filter((x) => x.n);
     if (!cur.total) {
@@ -560,7 +563,8 @@
       "<td>" + (x.comp ? '<a class="cb-map-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
         facesPlain(x.comp.heroes, 32) + '<span class="dim small">×' + x.comp.n + "</span></a>"
         : x.n ? '<span class="dim small">no full line-up</span>' : '<span class="dim small">Not played in this range</span>') + "</td>" +
-      "<td>" + (x.ban ? '<span class="cb-map-ban">' + face(x.ban[0], 32) + '<span class="small">' + pct(x.ban[1] / x.n) + "</span></span>"
+      "<td>" + (x.bans.length ? '<span class="cb-map-bans">' + x.bans.map((b) =>
+        '<span class="cb-map-ban">' + face(b[0], 32) + '<span class="small">' + pct(b[1] / x.n) + "</span></span>").join("") + "</span>"
         : '<span class="dim small">—</span>') + "</td>" +
       "<td>" + (x.best ? teamLink(x.best.id) + ' <span class="dim small">' + wl(x.best.w, x.best.l) + "</span>" : '<span class="dim small">—</span>') + "</td>" +
       '<td class="small">' + (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>"
@@ -601,8 +605,10 @@
             (x.comp ? '<a class="mp-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
               facesPlain(x.comp.heroes, big ? 50 : 42) + '<span class="mp-comp__n">×' + x.comp.n + "</span></a>"
               : '<span class="dim small">No full line-up recorded</span>') + "</div>" +
-          '<div class="mp-fact"><span class="mp-fact__k">Top ban</span>' +
-            (x.ban ? '<span class="mp-ban">' + face(x.ban[0], 42) + "<b>" + pct(x.ban[1] / x.n) + "</b></span>" : '<span class="dim small">—</span>') + "</div>" +
+          '<div class="mp-fact mp-fact--bans"><span class="mp-fact__k">Top bans</span>' +
+            (x.bans.length ? '<ol class="mp-bans" aria-label="Most banned first">' + x.bans.map((b) =>
+              '<li class="mp-ban">' + face(b[0], 40) + "<b>" + pct(b[1] / x.n) + "</b></li>").join("") + "</ol>"
+              : '<span class="dim small">No bans recorded</span>') + "</div>" +
           '<div class="mp-fact"><span class="mp-fact__k">Best record</span>' +
             (x.best ? '<span class="mp-best">' + teamLink(x.best.id) + "<b>" + wl(x.best.w, x.best.l) + "</b></span>" : '<span class="dim small">Nobody 3+ maps</span>') + "</div>" +
         "</div>" +
@@ -632,7 +638,7 @@
         '<span class="dim small">all ' + rows.length + " maps, sortable by eye</span></summary><div class=\"about-data__body\">" +
       '<div class="table-wrap u-mt-4"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
       '<th>Map</th><th>Mode</th><th class="num">Played</th><th>Share</th><th class="num" aria-label="Change in share">±</th>' +
-      "<th>Most-run comp</th><th>Top ban</th><th>Best record</th><th>Last played</th></tr></thead><tbody>" +
+      "<th>Most-run comp</th><th>Top bans</th><th>Best record</th><th>Last played</th></tr></thead><tbody>" +
       rows.map(row).join("") + "</tbody></table></div></div></details>";
     if (!host.dataset.bound) {
       host.dataset.bound = "1";

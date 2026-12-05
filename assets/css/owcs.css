@@ -5045,6 +5045,7 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .cb-share__v { font: 500 12.5px/1 var(--f-mono); color: var(--tx-2); vertical-align: middle; }
 .cb-map-comp { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; text-decoration: none; }
 .cb-map-comp:hover .cb-faces { outline: 1px solid var(--line-3); outline-offset: 2px; border-radius: 4px; }
+.cb-map-bans { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .cb-map-ban { display: inline-flex; align-items: center; gap: 6px; }
 /* A narrow table cell must not squeeze the ban face under a 24px target. */
 .cb-map-ban .cb-face { flex: none; }
@@ -5369,6 +5370,8 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .mp-comp .cb-face[data-role="Damage"]::after { background: var(--role-damage); }
 .mp-comp .cb-face[data-role="Support"]::after { background: var(--role-support); }
 .mp-comp__n { font: 800 20px/1 var(--f-display); color: var(--tx-2); }
+.mp-fact--bans { grid-column: 1 / -1; }
+.mp-bans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); gap: var(--s-4); }
 .mp-ban { display: inline-flex; align-items: center; gap: 8px; }
 .mp-ban .cb-face { position: relative; overflow: hidden; border-radius: var(--r-2); }
 .mp-ban .cb-face::after { content: ""; position: absolute; inset: 0; pointer-events: none;
