@@ -32,25 +32,23 @@
       '<div class="card" style="padding:var(--s-5)"><h3>The mark</h3>' +
         '<div class="row u-mt-3" style="gap:var(--s-3);align-items:end">' +
           img("assets/img/brand/mark.svg", 96) + img("assets/img/brand/mark.svg", 32) +
-          img("assets/img/brand/mark.svg", 16) + "</div>" +
-        '<p class="small dim u-mt-3">Five portrait slots on the corners of a pentagon: a team\'s five heroes in the ' +
-        "1-2-2 lineup, read top down in the site's role order, Tank, Damage, Support. The pentagon is never drawn; " +
-        "the eye closes it, so the mark stays five shapes and still reads as one comp.</p></div>" +
+          img("assets/img/favicon.svg", 16) + "</div>" +
+        '<p class="small dim u-mt-3">Nerd Visor: a sharp blue sparrow with a square mint analysis visor. ' +
+        "At 16 px the wing dots disappear, leaving a recognizable crown, beak and visor.</p></div>" +
       '<div class="card" style="padding:var(--s-5)"><h3>On any ground</h3>' +
         '<div class="row u-mt-3" style="gap:var(--s-3);align-items:end">' +
-          img("assets/img/brand/mark-lime.svg", 56, "var(--bg-deep)") +
-          img("assets/img/brand/mark-ink.svg", 56, "#f4f5f7") +
+          img("assets/img/brand/mark-blue.svg", 56, "var(--bg-deep)") +
+          img("assets/img/brand/mark-ice.svg", 56, "#071A2D") +
           img("assets/img/brand/apple-touch-icon.png", 56) + "</div>" +
-        '<p class="small dim u-mt-3">Lime slots on a dark ground, ink slots on a light one, and the full-bleed ' +
-        "home-screen icon. One colour is enough: the mark never depends on the gradient.</p></div>" +
+        '<p class="small dim u-mt-3">Blue and ice-white stamps for single-colour use, alongside the navy ' +
+        "home-screen tile. The sparrow silhouette carries the mark without its detail colours.</p></div>" +
       '<div class="card" style="padding:var(--s-5)"><h3>Construction</h3>' +
         '<ul class="small dim u-mt-3" style="margin:0;padding-left:1.1em;display:grid;gap:4px">' +
-          "<li>32-unit grid; tile corners 22.5%, the app-icon proportion</li>" +
-          "<li>Slots 6.6 square, corners 27%, the rounding of the hero tiles</li>" +
-          "<li>Slot centres on a pentagon of radius 9.2: every neighbour 10.8 apart, one rhythm</li>" +
-          "<li>Centred, then lifted 0.3 to the optical centre</li>" +
-          "<li>At 16, 24 and 32 px every edge snaps to a whole pixel, mirrored about one axis</li>" +
-          "<li>Lockup: mark, then <b>OWCS</b> a shade back and <b>COMP TRACKER</b> in Saira Condensed caps</li>" +
+          "<li>64-unit bird silhouette with an angular beak and cropped crown</li>" +
+          "<li>Square mint visor and three wing data points at larger sizes</li>" +
+          "<li>At 16 and 32 px the wing data points disappear</li>" +
+          "<li>Electric blue bird on midnight navy; ice white text</li>" +
+          "<li>Lockup: blue <b>STAT</b> and ice-white <b>SPARROW</b> in Saira Condensed caps</li>" +
         "</ul></div>" +
     "</div>");
 
@@ -63,9 +61,9 @@
     ["Restraint is the product's credibility",
      "This tool claims its data has been checked by a person. A screen that shouts reads like a fan site; a screen that is quiet reads like an instrument."],
     ["Colour must encode something",
-     "State, role, provenance, evidence. Lime is published, amber needs a human, cyan is working, emerald is evidence, indigo is machine-detected, red is blocked. Colour that encodes nothing is grey."],
+     "State, role, provenance, evidence. Blue is published, amber needs a human, cyan is working, emerald is evidence, indigo is machine-detected, red is blocked. Colour that encodes nothing is grey."],
     ["The accent is spent, not sprinkled",
-     "The lime accent marks a published fact, the one primary action on a screen, the brand mark, the headline's one phrase and a faint edge on a hovered card. Never a link, a hover, a winner, a rank, a data bar or a selected tab — those have neutral tokens of their own. A colour that marks everything marks nothing."],
+     "The blue accent marks a published fact, the one primary action on a screen, the brand mark, the headline's one phrase and a faint edge on a hovered card. Links, winners, ranks, bars and selected tabs have neutral tokens of their own."],
     ["Nothing is smaller than the thumb",
      "On a touch screen every target is at least 44px in both directions. Controls that can grow, grow; links whose ink must stay small take the tap on an invisible 44px box. Measured in a real browser at phone width, not assumed."],
     ["Say it once",
@@ -92,7 +90,7 @@
   set("#sg-colour",
     "<h3>Signal colours — meanings unchanged</h3>" +
     '<div class="grid grid--3 u-mt-3">' +
-      sw("--accent", "the classy lime — published, verified, the one primary action, the brand, the headline phrase, a faint edge on hover.") +
+      sw("--accent", "electric blue — published, verified, the one primary action, the brand, the headline phrase, a faint edge on hover.") +
       sw("--amber", "needs a human. Its own hue: it used to be the same colour as the old gold accent") +
       sw("--cyan", "working right now") +
       sw("--emerald", "evidence, proven") +
