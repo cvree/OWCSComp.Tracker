@@ -5868,3 +5868,77 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   .sm-ch + .sm-ch::before { right: auto; left: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .sm-node, .sm-intl { transition: none; } }
+
+/* ---------------------------------------------------------------- *
+   Team roster dialog (app/rosterview.js): a team's badge on Matches
+   opens who played the event, by role, with their stream channels.
+   Each platform keeps its own colour on the icon only.
+ * ---------------------------------------------------------------- */
+.rv-btn { all: unset; display: inline-grid; place-items: center; flex: 0 0 auto; cursor: pointer; border-radius: 14px;
+  transition: transform .16s cubic-bezier(.2, .8, .2, 1), filter .16s ease; }
+.rv-btn:hover { transform: translateY(-1px) scale(1.05); filter: brightness(1.12); }
+.rv-btn:active { transform: scale(.97); }
+.rv-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+.sx-team__rv { border-radius: var(--r-1); }
+.sx-row__teams > :first-child .sx-team__rv { order: 2; }
+@media (prefers-reduced-motion: reduce) { .rv-btn { transition: none; } .rv-btn:hover { transform: none; } }
+
+.rv .rv__box { width: min(640px, calc(100% - 32px)); }
+.rv__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--s-4);
+  padding: var(--s-5) 56px var(--s-4) var(--s-5); border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--s1) 85%, rgba(16, 19, 26, .92)); }
+.rv__mark { flex: 0 0 56px; width: 56px; height: 56px; display: grid; place-items: center; }
+.rv__mark img, .rv__mark svg { width: 100%; height: 100%; object-fit: contain; }
+.rv__ttl { min-width: 0; display: grid; gap: 4px; }
+.rv__ev { margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--tx-3); text-transform: uppercase; letter-spacing: .06em; }
+.rv__ttl h2 { margin: 0; font: 800 clamp(22px, 4vw, 30px)/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere; }
+.rv__facts { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px var(--s-4); font-size: 13px; color: var(--tx-2); }
+.rv__facts b { font-family: var(--f-mono); color: var(--tx); }
+.rv__body { padding: var(--s-2) var(--s-5) var(--s-4); display: grid; gap: var(--s-4); }
+.rv-g__h { margin: var(--s-3) 0 var(--s-2); display: flex; align-items: center; gap: var(--s-2);
+  font: 700 12px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--tx-3); }
+.rv-g__n { font: 500 11px/1 var(--f-mono); letter-spacing: 0; color: var(--tx-3); padding: 3px 6px; border-radius: var(--r-pill); background: var(--s3); }
+.rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rv-p { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
+  padding: 10px var(--s-3); border: 1px solid var(--line); border-radius: var(--r-3); background: var(--s2); }
+.rv[open] .rv-p { animation: rv-up .28s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+@keyframes rv-up { from { opacity: 0; transform: translateY(6px); } }
+.rv-p.is-dnp { background: transparent; border-style: dashed; }
+.rv-p.is-dnp .rv-p__h { color: var(--tx-2); }
+.rv-p__flag { font-size: 18px; line-height: 1; text-align: center; }
+.rv-p__id { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-2); }
+.rv-p__h { font: 700 17px/1.2 var(--f-display); color: var(--tx); text-decoration: none; letter-spacing: .01em; }
+a.rv-p__h:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rv-p__nm { font-size: 12.5px; color: var(--tx-3); overflow-wrap: anywhere; }
+.rv-p__role { flex-basis: 100%; font-size: 12px; color: var(--tx-2); }
+.rv-p__tags { display: inline-flex; gap: 4px; }
+.rv-p__tags i { font: 600 10.5px/1 var(--f-mono); font-style: normal; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--tx-2); padding: 3px 6px; border: 1px solid var(--line-2); border-radius: var(--r-pill); }
+.rv-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 290px; }
+.rv-link { --pc: var(--tx-2); display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px 5px 7px; border-radius: var(--r-pill);
+  font: 600 12px/1 var(--f-body, inherit); color: var(--tx); text-decoration: none; background: var(--s3); border: 1px solid var(--line-2);
+  transition: border-color .14s ease, background .14s ease; }
+.rv-link svg { color: var(--pc); flex: none; }
+.rv-link:hover { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 14%, var(--s3)); }
+.rv-link:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+.rv-link:not(.is-live) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rv-link:not(.is-live) { padding: 5px 7px; }
+.rv-link--twitch { --pc: #a970ff; }
+.rv-link--chzzk { --pc: #00e09a; }
+.rv-link--soop { --pc: #5b8cff; }
+.rv-link--bilibili { --pc: #fb7299; }
+.rv-link--douyu { --pc: #ff8a1f; }
+.rv-link--huya { --pc: #ffb21a; }
+.rv-link--kick { --pc: #53fc18; }
+.rv-link--youtube { --pc: #ff3d55; }
+.rv-link--x { --pc: var(--tx); }
+.rv__foot { display: flex; justify-content: flex-end; padding: 0 var(--s-5) var(--s-5); }
+@media (max-width: 560px) {
+  .rv__head { padding: var(--s-4) 52px var(--s-3) var(--s-4); gap: var(--s-3); }
+  .rv__mark { flex-basis: 44px; width: 44px; height: 44px; }
+  .rv__body { padding: var(--s-2) var(--s-4) var(--s-4); }
+  .rv-p { grid-template-columns: 22px minmax(0, 1fr); }
+  .rv-links { grid-column: 2; justify-content: flex-start; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rv[open] .rv-p { animation: none; } }
+.rv__admin { margin: 0; padding: 0 var(--s-5) var(--s-3); }

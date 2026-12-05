@@ -1103,6 +1103,41 @@ scenario("world finals: calling the bracket carries winners forward to a champio
     await t.shot("finals-bracket");
   });
 
+/* A team's badge opens who played the event: players by role, staff,
+   and each person's stream channels, from rosters.v1.js. */
+scenario("world finals: a team badge opens its event roster with players, coaches and streams",
+  { clock: "2026-12-05T20:00:00Z" }, async (t) => {
+    await t.go("series.html?view=finals");
+    const btn = t.page.locator(".wf-list .wf-m [data-roster]").first();
+    await btn.waitFor();
+    const team = await btn.getAttribute("data-roster");
+    const want = await t.page.evaluate((id) => window.OWCS_ROSTERS.events["international/world-finals"][id], team);
+    check(!!want, "the badge's team has a World Finals roster (" + team + ")");
+    await btn.click();
+    const dlg = t.page.locator("dialog.rv[open]");
+    await dlg.waitFor();
+    check(/world finals/i.test(await dlg.locator(".rv__ev").innerText()), "the dialog names the event");
+    const players = want.roster.filter((r) => !r.staff).length, staff = want.roster.filter((r) => r.staff).length;
+    eq(await dlg.locator(".rv-p").count(), players + staff, "every player and staff member is listed");
+    for (const r of want.roster) check((await dlg.innerText()).includes(r.h), r.h + " is listed");
+    if (staff) check(/coaches and staff/i.test(await dlg.innerText()), "the staff have their own group");
+    const links = await dlg.locator("a.rv-link").evaluateAll((as) => as.map((a) => a.href));
+    check(links.every((h) => /^https:\/\//.test(h)), "every channel link is https");
+    await t.shot("roster");
+    await t.page.keyboard.press("Escape");
+    eq(await t.page.locator("dialog.rv[open]").count(), 0, "Escape closes it");
+    check(await t.page.evaluate(() => document.activeElement && document.activeElement.hasAttribute("data-roster")),
+      "focus goes back to the badge");
+    eq(await t.page.locator(".wf-pick[aria-pressed=\"true\"]").count(), 0, "opening a roster does not make a pick");
+    /* The same dialog from the Schedule tab, for any event. */
+    await t.go("series.html?view=schedule");
+    const row = t.page.locator("#view-schedule .sx-row [data-roster]").first();
+    await row.waitFor();
+    await row.click();
+    await t.page.locator("dialog.rv[open] .rv-p").first().waitFor();
+    check(await t.page.locator("dialog.rv[open] .rv-p").count() >= 5, "a schedule row's badge opens a roster too");
+  });
+
 scenario("world finals: day tabs switch days and stay pinned while the list scrolls",
   { clock: "2026-12-01T22:00:00Z" }, async (t) => {
     await t.go("series.html?view=finals");

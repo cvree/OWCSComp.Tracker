@@ -335,6 +335,8 @@
       '<img src="' + esc(url) + '" alt=""' + (size === "xl" ? "" : ' loading="lazy"') + ' decoding="async" data-px="48" data-fallback="' +
       esc(code(t)) + '"></span>';
   }
+  /* A team's badge opens its roster for this event (app/rosterview.js). */
+  const rosterBtn = (t, html) => (t && t.id && P.rosterView ? P.rosterView.button(t.id, EVENT_ID, html, t.name) : html);
   const rankChip = (t) => {
     const r = rankOf(t);
     if (!r) return model ? '<span class="wf-rk wf-rk--none">Not rated yet</span>' : "";
@@ -602,7 +604,7 @@
     const plate = (s2, which) => {
       if (!s2) return '<div class="wf-side wf-side--' + which + '">' + badge(null, "xl") + '<div><p class="wf-side__nm wf-side__nm--tbd">To be decided</p></div></div>';
       const r = rankOf(s2);
-      return '<div class="wf-side wf-side--' + which + (mine === s2.key ? " is-mine" : "") + '">' + badge(s2, "xl") + "<div>" +
+      return '<div class="wf-side wf-side--' + which + (mine === s2.key ? " is-mine" : "") + '">' + rosterBtn(s2, badge(s2, "xl")) + "<div>" +
         '<p class="wf-side__nm">' + esc(s2.name) + "</p>" +
         '<p class="wf-side__meta">' + (r ? '<span class="wf-bigrk">#' + r.rank + "<small>power rank</small></span>" : model ? '<span class="wf-rk wf-rk--none">Not rated yet</span>' : "") + "</p>" +
         ((fav === which || mine === s2.key) ? '<p class="wf-side__meta">' + (fav === which ? '<span class="wf-fav">Favoured</span>' : "") +
@@ -650,7 +652,7 @@
     const tm = (s, i, right, p) => {
       const pred = !s && pr.pred[i] ? pr.sides[i] : null;
       if (s) {
-        return '<div class="wf-tm' + (right ? " wf-tm--r" : "") + (wk ? (wk === s.key ? " is-won" : " is-lost") : "") + '">' + badge(s) +
+        return '<div class="wf-tm' + (right ? " wf-tm--r" : "") + (wk ? (wk === s.key ? " is-won" : " is-lost") : "") + '">' + rosterBtn(s, badge(s)) +
           '<div class="wf-tm__n"><span class="wf-tm__name">' + esc(s.name) + "</span>" +
           '<span class="wf-tm__meta">' + rankChip(s) + (p != null && !done ? "<span>" + Math.round(p * 100) + "% to win" + (c.perMap ? " a map" : "") + "</span>" : "") + "</span></div></div>";
       }

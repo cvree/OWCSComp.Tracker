@@ -219,7 +219,9 @@
       const k = teamKey(m, s);
       return '<span class="sx-team' + (win ? " is-win" : "") + (nm ? "" : " is-tbd") + (done && !win && m.winner ? " is-loss" : "") +
         '"' + (k ? ' data-team="' + esc(k) + '"' : "") + ">" +
-        '<span class="sx-team__mark">' + mark(m, s, 28) + "</span>" +
+        (m["team" + s] && P.rosterView
+          ? P.rosterView.button(m["team" + s], m.event, '<span class="sx-team__mark">' + mark(m, s, 28) + "</span>", nm, "sx-team__rv")
+          : '<span class="sx-team__mark">' + mark(m, s, 28) + "</span>") +
         '<span class="sx-team__name">' + esc(nm || "TBD") + "</span>" +
         (opt.follow !== false && nm ? followBtn(k, nm) : "") + "</span>";
     };

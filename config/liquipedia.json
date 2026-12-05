@@ -23,7 +23,14 @@
     "'Asia' with no regional word is the Asia championship. A page that maps to",
     "nothing is skipped and listed in the run log, so a renamed Liquipedia page",
     "shows up as an unmapped title instead of silently dropping a stage. Pages",
-    "matching `skip` (qualifiers, opens, statistics) are never read."
+    "matching `skip` (qualifiers, opens, statistics) are never read.",
+    "",
+    "pipeline/liquipedia_rosters.py reads the same pages for each event's {{TeamParticipants}}",
+    "(players, coaches, subs) and every person's page for their stream channels. `rosterEvents`",
+    "maps pages the schedule importer has no use for; `rosterTeams` pins a Liquipedia team name",
+    "(or `event|name` for one event) to a site team id when the alias book cannot. It runs on the twice-daily schedule only:",
+    "about 15 requests a run, plus one action=parse (30 s apart) per page whose team list",
+    "Liquipedia fills from match data."
   ],
   "version": 1,
   "api": "https://liquipedia.net/overwatch/api.php",
@@ -36,5 +43,20 @@
     {"match": "(?i)champions[ _]clash", "event": "international/champions-clash"},
     {"match": "(?i)midseason", "event": "international/midseason-championship"},
     {"match": "(?i)world[ _]finals", "event": "international/world-finals"}
-  ]
+  ],
+  "rosterEvents": [
+    {"match": "(?i)pre-season[ _]bootcamp", "event": "pre-season/pre-season"}
+  ],
+  "rosterTeams": {
+    "Team KK (Chinese orgless team)": "x-kitsune-kage",
+    "Kitsune Kage": "x-kitsune-kage",
+    "MMY": "x-miemieyang",
+    "ELMT": "x-elemental",
+    "Quasar Esport": "x-quasar-esports",
+    "Tokyo Ta1yo's": "x-tokyo-taiyos",
+    "ONSIDE GAMING": "x-r-de-onside-gaming",
+    "ZANSIDE GAMING": "x-r-de-zanside-gaming",
+    "9z Team": "x-9z-globant",
+    "international/midseason-championship|All Gamers": "ag-al"
+  }
 }

@@ -1,5 +1,27 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, late night): team rosters on Matches
+
+**Click a team badge on Matches** (World Finals cards and the big Next-up badges, and every Schedule row) and a
+dialog (`app/rosterview.js`, `dialog.rv`, CSS at the end of owcs.css) lists who played that event: players by role
+(Tank, Damage, Support), bench players marked "Did not play", subs, then coaches and staff. Each person shows their
+flag, real name (romanized, plus the local spelling) and their channels: Twitch, CHZZK, SOOP, Bilibili live, Douyu,
+Huya, Kick (named pills, they stream), YouTube and X (icon only). The handle links to their Liquipedia page; the
+footer links the event's Liquipedia page. A team with no roster on file for that event falls back to its latest one.
+
+**Data**: `pipeline/liquipedia_rosters.py` reads every OWCS 2026 event page's `{{TeamParticipants}}` and every
+person's `{{Infobox player}}` through the same polite client as the schedule importer, writes
+`data/external/liquipedia/rosters.json` (Liquipedia's names) and `assets/data/rosters.v1.js`
+(`window.OWCS_ROSTERS`: `events[eventId][teamId].roster`, `people[id]`). Team names resolve with the schedule's
+alias book, then `rosterTeams` in config/liquipedia.json (`"event|name"` for one event: MSC's All Gamers is `ag-al`).
+Virtus.pro's EMEA/Champions Clash line-ups are filled by Liquipedia from match data (`import=true`); the importer reads
+those four rendered pages (action=parse, 30 s apart, one try) and, failing that, borrows the nearest event's players
+(`near`, shown to admins only). The liquipedia workflow refreshes rosters on its twice-daily runs and rebuilds them
+offline on the hourly World Finals runs. `--offline` rebuilds the site file after an alias change.
+
+Tests: `pipeline/test_liquipedia_rosters.py` (parsers, coverage of every team in every event, committed file =
+build); browser scenario "world finals: a team badge opens its event roster…". The Meta page is untouched.
+
 ## UPDATE (2026-12-05, night): TV between the teams; bracket dialog; Bronze → Champion; multi-map Tiers; nav swap
 
 **World Finals** (`app/matchday.js`, CSS by the `.wf-hero__row` rules): the featured series is one box,

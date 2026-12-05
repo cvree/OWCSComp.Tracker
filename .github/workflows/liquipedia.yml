@@ -80,6 +80,25 @@ jobs:
           python pipeline/sheet_sync.py check
           python pipeline/test_schedule.py
 
+      # Who played each event, and where they stream (the team dialog on
+      # Matches). Rosters change between stages, not between series, so
+      # this reads Liquipedia on the twice-daily runs and on demand only;
+      # the hourly World Finals runs just rebuild it against the fresh
+      # schedule. A refusal from Liquipedia keeps the last good read.
+      - name: Rosters
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          OWCS_DATA_RUN: "1"
+        run: |
+          set -uo pipefail
+          if [ "${{ github.event.schedule }}" = "47 * 2-6 12 *" ]; then
+            python pipeline/liquipedia_rosters.py --offline
+          else
+            python pipeline/liquipedia_rosters.py --interval 4 \
+              || { echo "::warning::Liquipedia roster read failed; the last good rosters stay"; python pipeline/liquipedia_rosters.py --offline; }
+          fi
+          python pipeline/test_liquipedia_rosters.py
+
       # A red test means nothing is committed, and the runner (which holds
       # the only copy of the fresh fetch) is thrown away. Keep the fetch and
       # print what the schedule made of the events the tests pin, so the
@@ -107,6 +126,7 @@ jobs:
           path: |
             data/external/liquipedia/
             assets/data/schedule.v1.js
+            assets/data/rosters.v1.js
           if-no-files-found: ignore
           retention-days: 14
 
@@ -115,12 +135,12 @@ jobs:
         if: github.event.inputs.dry_run != 'true'
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain data/external/liquipedia assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js)" ]; then
+          if [ -z "$(git status --porcelain data/external/liquipedia assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js assets/data/rosters.v1.js)" ]; then
             echo "Schedule unchanged."; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git config user.name  "owcs-schedule[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add data/external/liquipedia assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js
+          git add data/external/liquipedia assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js assets/data/rosters.v1.js
           git commit -m "schedule: Liquipedia start times ($(date -u +'%Y-%m-%d %H:%M') UTC)"
           pushed=false
           for attempt in 1 2 3; do
@@ -130,7 +150,8 @@ jobs:
             git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             python pipeline/schedule_build.py
             python pipeline/sheet_sync.py rebuild
-            git add assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js
+            python pipeline/liquipedia_rosters.py --offline
+            git add assets/data/schedule.v1.js assets/data/sheet_tiers.v1.js assets/data/rosters.v1.js
             git diff --cached --quiet || git commit -m "schedule: rebuild after rebase"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
             sleep $((attempt * 5))
