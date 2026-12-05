@@ -528,6 +528,24 @@ class TestSafety(unittest.TestCase):
             committed, sf.render_js(sf.build()),
             "assets/data/discovered.v1.js is out of date — run "
             "`python3 pipeline/automation/cli.py self-fill`")
+        with open(sf.path_for(sf.LITE_REL), encoding="utf-8") as f:
+            lite = f.read()
+        self.assertEqual(
+            lite, sf.render_lite_js(sf.build()),
+            "assets/data/discovered.lite.v1.js is out of date — run "
+            "`python3 pipeline/automation/cli.py self-fill`")
+
+    def test_the_lite_layer_keeps_what_the_fan_pages_read(self):
+        payload = sf.build()
+        lite = sf.slim(payload)
+        self.assertEqual(len(lite["broadcasts"]), len(payload["broadcasts"]))
+        for k in ("scan", "summary", "events", "seasons", "dateCoverage",
+                  "generatedAt", "schema"):
+            self.assertIn(k, lite)
+        for b in lite["broadcasts"]:
+            self.assertNotIn("likeness", b)
+            self.assertNotIn("nextAction", b)
+            self.assertIn("videoId", b)
 
 
 # ------------------------------------------------------- workflow cadence

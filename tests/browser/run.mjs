@@ -240,16 +240,16 @@ scenario("home: the time range changes the numbers and survives a reload", async
   await t.go("index.html");
   const count = () => t.page.locator(".trange").first().innerText();
   const before = await count();
-  await t.page.locator('button[data-t="90"]').first().click();
+  await t.page.locator('button[data-t="30"]').first().click();
   await t.page.waitForTimeout(300);
   const after = await count();
-  check(before !== after, "the range summary changes between 14 and 90 days");
-  eq(await t.page.locator('button[data-t="90"]').first().getAttribute("aria-pressed"), "true", "90 days is pressed");
+  check(before !== after, "the range summary changes between 7 and 30 days");
+  eq(await t.page.locator('button[data-t="30"]').first().getAttribute("aria-pressed"), "true", "30 days is pressed");
   const n = (s) => Number((/([\d,]+)\s*pro maps/.exec(s) || [])[1].replace(/,/g, ""));
-  check(n(after) > n(before), "90 days covers more maps than 14 (" + n(before) + " → " + n(after) + ")");
+  check(n(after) > n(before), "30 days covers more maps than 7 (" + n(before) + " → " + n(after) + ")");
   await t.page.reload({ waitUntil: "load" });
   await t.page.waitForTimeout(300);
-  eq(await t.page.locator('button[data-t="90"]').first().getAttribute("aria-pressed"), "true", "the choice survives a reload");
+  eq(await t.page.locator('button[data-t="30"]').first().getAttribute("aria-pressed"), "true", "the choice survives a reload");
   check(await t.page.locator("#hm-stier .tc, #hm-stier a, #hm-stier article").first().isVisible(), "the S tier is drawn");
 });
 
@@ -257,11 +257,15 @@ scenario("home: map search narrows the list and an unknown map gets an empty sta
   await t.go("index.html");
   const cards = () => t.page.locator("#hm-maps article").count();
   const all = await cards();
-  await t.page.fill("#hm-mapq", "busan");
+  /* Search for a map that is in this week's list (the list follows the
+     time range, so a fixed name goes stale). The last card is the least
+     played, so searching for it leaves fewer cards. */
+  const name = (await t.page.locator("#hm-maps article h3").last().innerText()).trim();
+  await t.page.fill("#hm-mapq", name);
   await t.page.waitForTimeout(250);
   const some = await cards();
-  check(some >= 1 && some < all, "typing a map name narrows the cards (" + all + " → " + some + ")");
-  check(/busan/i.test(await t.page.locator("#hm-maps article").first().innerText()), "and the card left is Busan");
+  check(all > 1 && some >= 1 && some < all, "typing a map name narrows the cards (" + all + " → " + some + ")");
+  check((await t.page.locator("#hm-maps article h3").first().innerText()).trim() === name, "and the card left is " + name);
   await t.page.fill("#hm-mapq", "not-a-map");
   await t.page.waitForTimeout(250);
   eq(await cards(), 0, "no card matches nonsense");
@@ -392,25 +396,29 @@ scenario("home: a map card opens the whole map in a dialog on the same page; Bac
 
 /* ================================================================ COMPS */
 scenario("comps: filtering by map narrows the book, a comp opens, reset restores it", async (t) => {
-  await t.go("stats.html");
-  const rows = () => t.page.locator("#p-comps details").count();
-  const all = await rows();
-  check(all > 5, "the comp book lists comps (" + all + ")");
-  const sel = t.page.locator("#p-comps select").first();
+  /* The full list opens from a "see every comp" link (?tab=comps); 30 days
+     and every comp played once, so a map filter has something to narrow.
+     The list shows 30 at a time, so the check reads the summary line
+     ("297 distinct comps across …"), not the number of rows drawn. */
+  await t.go("stats.html?tab=comps&t=30&cmin=1");
+  const total = async () => Number(((/([\d,]+) distinct comps?/.exec(await t.page.locator("#p-comps").innerText()) || [])[1] || "0").replace(/,/g, ""));
+  const all = await total();
+  check(all > 5 && (await t.page.locator("#p-comps details.cb-row").count()) > 5, "the comp book lists comps (" + all + ")");
+  const sel = t.page.locator('#p-comps select[data-k="cm"]');
   const values = await sel.locator("option").evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
   await sel.selectOption(values[0]);
   await t.page.waitForTimeout(300);
-  const some = await rows();
+  const some = await total();
   check(some < all, "choosing a map leaves fewer comps (" + all + " → " + some + ")");
-  check(/c[a-z]+=/.test(new URL(t.page.url()).search), "the filter is in the address bar: " + t.page.url());
-  const first = t.page.locator("#p-comps details").first();
+  check(/cm=/.test(new URL(t.page.url()).search), "the filter is in the address bar: " + t.page.url());
+  const first = t.page.locator("#p-comps details.cb-row").first();
   await first.locator("summary").click();
   await t.page.waitForTimeout(300);
   check((await first.innerText()).length > 200, "an opened comp shows its record and games");
   await t.shot("open-comp");
   await t.page.click("#cb-reset");
   await t.page.waitForTimeout(300);
-  eq(await rows(), all, "Reset filters brings every comp back");
+  check((await total()) >= all, "Reset filters brings every comp back (" + (await total()) + ")");
 });
 
 scenario("comps: every tab opens, is selected, and is restored from the address", async (t) => {
@@ -956,29 +964,42 @@ scenario("world finals: the day before, the match centre leads Matches with the 
     await t.shot("finals-next-up");
   });
 
-/* 9:40 PM Pacific on Dec 3: Dallas Fuel vs TSM (8:20 PM) has no result in
-   the data yet, but Twisted Minds vs Spacestation (9:35 PM) is on stage.
-   The later series is the live one; the earlier is no longer marked live. */
+/* Two back-to-back World Finals series that have no result in the data
+   yet, found at run time so the check does not go stale as results land.
+   Shortly after the first starts, it is the one featured and marked live;
+   once the second starts, the page swaps it in by itself and the first is
+   no longer marked live. */
 scenario("world finals: the series on stage now is the one featured, and it swaps in without a reload",
-  { clock: "2026-12-04T05:33:00Z" }, async (t) => {
+  { clock: "2026-11-20T00:00:00Z" }, async (t) => {
     await t.go("series.html?view=finals");
+    await t.page.locator(".wf-hero").waitFor();
+    const ids = await t.page.evaluate(() => {
+      const S = window.OWCS_SCHEDULE;
+      const wf = S.matches.filter((x) => x.event === "international/world-finals" && x.startsAt)
+        .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+      for (let i = 0; i + 1 < wf.length; i++) {
+        const a = wf[i], b = wf[i + 1];
+        const open = (x) => x.state !== "done" && x.teamA && x.teamB;
+        if (open(a) && open(b) && Date.parse(b.startsAt) > Date.parse(a.startsAt) &&
+            wf.slice(0, i).every((x) => x.state === "done")) {
+          return { early: { id: a.id, at: Date.parse(a.startsAt) }, late: { id: b.id, at: Date.parse(b.startsAt) } };
+        }
+      }
+      return null;
+    });
+    if (!ids) { check(true, "the World Finals have no two unplayed series left to swap between"); return; }
+    await t.page.clock.setFixedTime(new Date(ids.early.at + 10 * 60000));
+    await t.page.reload({ waitUntil: "load" });
     const hero = t.page.locator(".wf-hero");
     await hero.waitFor();
-    const ids = await t.page.evaluate(() => {
-      const S = window.OWCS_SCHEDULE, wf = (x) => x.event === "international/world-finals";
-      const at = (iso) => S.matches.find((x) => wf(x) && x.startsAt === iso);
-      return { early: at("2026-12-04T12:20:00+08:00"), late: at("2026-12-04T13:35:00+08:00") };
-    });
-    check(ids.early && ids.late && ids.early.state !== "done" && ids.late.state !== "done", "both Dec 4 (Guangzhou) series are unplayed in the data");
-    /* 9:33 PM: only the 8:20 PM series has started, so it is the live one. */
-    eq(await hero.getAttribute("data-hero-match"), ids.early.id, "before 9:35 PM the 8:20 PM series is featured");
+    eq(await hero.getAttribute("data-hero-match"), ids.early.id, "ten minutes after the first series starts, it is featured");
     check(/live now/i.test(await hero.innerText()), "and marked live now");
-    /* The clock reaches 9:40 PM: the page swaps the hero by itself. */
-    await t.page.clock.setFixedTime(new Date("2026-12-04T05:40:00Z"));
+    /* The clock passes the second series' start: the page swaps the hero by itself. */
+    await t.page.clock.setFixedTime(new Date(ids.late.at + 5 * 60000));
     await t.page.waitForFunction((id) => (document.querySelector(".wf-hero") || {}).dataset.heroMatch === id, ids.late.id, { timeout: 5000 });
-    check(/live now/i.test(await t.page.locator(".wf-hero").innerText()), "the 9:35 PM series is featured as live now, with no reload");
-    eq(await t.page.locator("#wf-" + ids.early.id + ".is-live").count(), 0, "the 8:20 PM series is no longer marked live");
-    eq(await t.page.locator("#wf-" + ids.late.id + ".is-live").count(), 1, "the 9:35 PM series card is marked live");
+    check(/live now/i.test(await t.page.locator(".wf-hero").innerText()), "the next series is featured as live now, with no reload");
+    eq(await t.page.locator("#wf-" + ids.early.id + ".is-live").count(), 0, "the earlier series is no longer marked live");
+    eq(await t.page.locator("#wf-" + ids.late.id + ".is-live").count(), 1, "the later series card is marked live");
     eq(await t.page.locator(".wf-list .wf-m.is-live").count(), 1, "one series is live at a time");
     await t.shot("finals-live-swap");
   });

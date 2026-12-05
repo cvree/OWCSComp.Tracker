@@ -150,3 +150,6 @@ docs/screenshots/review/
 # docs/screenshots/.
 /*.png
 .playwright-mcp/
+
+# Graphify knowledge graph (local, rebuilt with `graphify update .`)
+graphify-out/

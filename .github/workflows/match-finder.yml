@@ -207,7 +207,8 @@ jobs:
           # dataset or a layout: a discovery scan has no business touching
           # any of those. discovered.v1.js is derived from the snapshot in
           # the same command that wrote it, so the pair is always in step.
-          git add assets/data/matchfinder.v1.json assets/data/discovered.v1.js
+          git add assets/data/matchfinder.v1.json assets/data/discovered.v1.js \
+            assets/data/discovered.lite.v1.js
           if git diff --cached --quiet; then
             echo "No new broadcasts and no changed metadata this scan."
             echo "committed=false" >> "$GITHUB_OUTPUT"

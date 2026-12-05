@@ -138,8 +138,9 @@ def test_navigation() -> None:
     if not nav or not admin:
         return
     labels = re.findall(r'label: "([^"]+)"', nav.group(1))
-    check(f"the public nav: meta first, comps last, after the matches ({labels})",
-          labels == ["Meta", "Tiers", "Teams", "Matches", "Comps"])
+    # Tiers is last: a ranked-player tool more than a fan destination.
+    check(f"the public nav: meta first, then teams, matches, comps, tiers last ({labels})",
+          labels == ["Meta", "Teams", "Matches", "Comps", "Tiers"])
     check("Draft is parked: no public page links to it yet",
           not any("draft.html" in read(f) for f in
                   ["index.html"] + ["assets/js/app/" + j for j in os.listdir(os.path.join(ROOT, "assets/js/app"))
@@ -404,7 +405,7 @@ ACCENT_ALLOWED = (
     ".card--hoverable:hover", ".card--hoverable:focus-within", ".press:hover",
     ".press:focus-visible", ".game-card:hover", ".game-card:focus-within",
     "a.hero:hover .hero__face", ".teamwall__team:hover", ".teamwall__team:focus-visible",
-    ".hm-map:hover", ".mf-map:hover", ".mf-map:focus-within",
+    ".hm-map:hover", ".mf-map:hover", ".mf-map:focus-within", ".mp-card:hover",
     ".cb-pick:hover", ".cb-pick:focus-visible",
     ".pv-pov:hover .pv-pov__thumb", ".pv-pov:focus-visible .pv-pov__thumb",   # a player-POV tile on hover
     ".dl-team.is-active", ".dl-hero:hover:not([disabled])", ".dl-chip:hover",   # Draft Lab: the side you are picking for, hover

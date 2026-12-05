@@ -5,11 +5,13 @@ test_time_range.py — the site-wide time range (assets/js/app/timerange.js).
 The time window is the most-used control on the site, so its rules are
 held here:
 
-  * the default is the last 14 days, counted back from the newest map —
-    and, with a region chosen, from that region's own newest map;
-  * presets resolve to the dates they say (24 / 48 / 72 hours, 7 / 14 / 30 /
-    60 / 90 days, custom from / to), and a relative window carries the
-    window of equal length before it, for the rising / falling arrows;
+  * four choices, nothing else: 7 days, 30 days, the current patch and
+    custom dates. The default is the last 7 days, counted back from the
+    newest map — and, with a region chosen, from that region's own newest
+    map;
+  * presets resolve to the dates they say, and a relative window carries
+    the window of equal length before it, for the rising / falling arrows;
+    the old 24 / 48 / 72 hour, 14, 60 and 90 day windows open the default;
   * there is no whole-season or per-stage range any more: the control does
     not offer one, and an old ?t=season / ?t=stage:… link opens the default;
   * a page can put a region menu in the bar;
@@ -77,9 +79,10 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     const regions = [...new Set(T.matches.map((m) => m.r).filter(Boolean))];
     return regions.map((r) => ({ r, to: TR.resolve({ region: r }).to, latest: latest(r) }));
   });
-  run("presets", "", null, (TR) => ["7", "30", "60", "90"].map((t) => { TR.set({ t }); return pick(TR.resolve()); }));
-  run("hours", "", null, (TR) => ["1", "2", "3"].map((t) => { TR.set({ t }); const r = TR.resolve();
-    return { r: pick(r), label: r.label, phrase: TR.phrase() }; }));
+  run("presets", "", null, (TR) => ["7", "30"].map((t) => { TR.set({ t }); return pick(TR.resolve()); }));
+  run("retiredUrl1", "?t=1", null, (TR) => TR.get().t);
+  run("retiredUrl14", "?t=14", null, (TR) => TR.get().t);
+  run("retiredUrl90", "?t=90", null, (TR) => TR.get().t);
   run("noSeason", "?t=season", null, (TR) => { TR.set({ t: "season" }); return TR.get().t; });
   run("noStage", "?t=stage:stage-3", { t: "season" }, (TR) => TR.get().t);
   run("control", "", null, (TR) => {
@@ -89,21 +92,21 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     return el.innerHTML;
   });
   run("custom", "?t=custom&tf=2026-06-01&tt=2026-06-14", null, (TR) => pick(TR.resolve()));
-  run("urlBeatsStore", "?t=7", { t: "90" }, (TR) => TR.get().t);
-  run("storeBeatsDefault", "", { t: "90" }, (TR) => TR.get().t);
+  run("urlBeatsStore", "?t=7", { t: "30" }, (TR) => TR.get().t);
+  run("storeBeatsDefault", "", { t: "30" }, (TR) => TR.get().t);
   run("badUrl", "?t=banana", { t: "nope" }, (TR) => TR.get().t);
   run("badCustom", "?t=custom&tf=2026-06-14&tt=2026-06-01", null, (TR) => TR.get().t);
-  run("legacyRange", "?range=60", null, (TR) => TR.get().t);
+  run("legacyRange", "?range=30", null, (TR) => TR.get().t);
   run("legacySeason", "?range=season", null, (TR) => TR.get().t);
   run("legacyStage", "?cs=stage-3", null, (TR) => TR.get().t);
   run("legacyAsof", "?range=30&asof=2026-06-30", null, (TR) => pick(TR.resolve()));
   run("legacyHome", "?w=season", null, (TR) => TR.get().t);
-  run("legacyComps", "?cw=90", null, (TR) => TR.get().t);
+  run("legacyComps", "?cw=30", null, (TR) => TR.get().t);
   run("setWrites", "?range=60&asof=2026-06-30", null, (TR, ctx, url, store) => {
     TR.set({ t: "30" });
     return { search: url.search, stored: store["owcs.range.v1"] };
   });
-  run("setDefaultClearsUrl", "?t=30", null, (TR, ctx, url) => { TR.set({ t: "14" }); return url.search; });
+  run("setDefaultClearsUrl", "?t=30", null, (TR, ctx, url) => { TR.set({ t: "7" }); return url.search; });
   run("buildOpts", "", null, (TR) => TR.buildOpts());
   run("widen", "", null, (TR) => (TR.widenHtml().match(/data-t-widen="([^"]+)"/g) || []).map((m) => m.split('"')[1]));
   run("patch", "?t=patch", null, (TR, ctx) => {
@@ -121,7 +124,7 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     TR.mount(el, {});
     return { t: TR.get().t, vs: TR.prevPhrase(), offered: /value="patch"|data-t="patch"/.test(el.innerHTML) };
   });
-  run("listeners", "", null, (TR) => { let seen = null; TR.onChange((r) => { seen = r.key; }); TR.set({ t: "90" }); return seen; });
+  run("listeners", "", null, (TR) => { let seen = null; TR.onChange((r) => { seen = r.key; }); TR.set({ t: "30" }); return seen; });
   console.log(JSON.stringify(out));
 });
 """
@@ -142,13 +145,13 @@ class TimeRange(unittest.TestCase):
             raise AssertionError(out.stderr)
         cls.o = json.loads(out.stdout)
 
-    def test_default_is_the_last_14_days(self):
+    def test_default_is_the_last_7_days(self):
         d = self.o["default"]
-        self.assertEqual(d["def"], "14")
-        self.assertEqual(d["r"]["key"], "14")
+        self.assertEqual(d["def"], "7")
+        self.assertEqual(d["r"]["key"], "7")
         self.assertEqual(d["r"]["to"], d["max"])
-        self.assertEqual(d["r"]["from"], add_days(d["max"], -13))
-        self.assertEqual(d["r"]["prev"], {"from": add_days(d["max"], -27), "to": add_days(d["max"], -14), "days": 14})
+        self.assertEqual(d["r"]["from"], add_days(d["max"], -6))
+        self.assertEqual(d["r"]["prev"], {"from": add_days(d["max"], -13), "to": add_days(d["max"], -7), "days": 7})
 
     def test_a_region_counts_back_from_its_own_newest_map(self):
         for row in self.o["region"]:
@@ -156,32 +159,33 @@ class TimeRange(unittest.TestCase):
 
     def test_presets_resolve_to_what_they_say(self):
         max_ = self.o["default"]["max"]
-        for r, n in zip(self.o["presets"][:4], (7, 30, 60, 90)):
-            self.assertEqual((r["key"], r["to"], r["from"], r["days"]), (str(n), max_, add_days(max_, -(n - 1)), n))
-
-    def test_24_48_72_hours_are_the_newest_one_two_three_match_days(self):
-        max_ = self.o["default"]["max"]
-        for row, n, h in zip(self.o["hours"], (1, 2, 3), (24, 48, 72)):
-            r = row["r"]
+        self.assertEqual(len(self.o["presets"]), 2)
+        for r, n in zip(self.o["presets"], (7, 30)):
             self.assertEqual((r["key"], r["to"], r["from"], r["days"]), (str(n), max_, add_days(max_, -(n - 1)), n))
             self.assertEqual(r["prev"], {"from": add_days(max_, -(2 * n - 1)), "to": add_days(max_, -n), "days": n})
-            self.assertEqual(row["label"], "Last %d hours" % h)
-            self.assertEqual(row["phrase"], "the last %d hours" % h)
+
+    def test_retired_windows_open_the_default(self):
+        # 24 / 48 / 72 hours and 14 / 60 / 90 days are gone; an old link
+        # to one of them opens the last 7 days instead of breaking.
+        for k in ("retiredUrl1", "retiredUrl14", "retiredUrl90"):
+            self.assertEqual(self.o[k], "7", k)
 
     def test_no_season_or_stage_range(self):
-        self.assertEqual(self.o["noSeason"], "14")
-        self.assertEqual(self.o["noStage"], "14")
+        self.assertEqual(self.o["noSeason"], "7")
+        self.assertEqual(self.o["noStage"], "7")
         html = self.o["control"]
         self.assertNotIn("season", html.lower())
         self.assertNotIn("stage", html.lower())
         self.assertNotIn("optgroup", html)
 
-    def test_the_custom_menu_offers_24_48_72_hours(self):
+    def test_four_choices_nothing_else(self):
         html = self.o["control"]
-        more = re.search(r'class="trange__more".*?</select>', html, re.S).group(0)
-        for label in ("Custom…", "Last 24 hours", "Last 48 hours", "Last 72 hours", "Last 60 days", "Pick dates…"):
-            self.assertIn(label, more)
-        self.assertLess(more.find("Last 24 hours"), more.find("Last 72 hours"))
+        quick = re.findall(r'<button type="button" data-t="([^"]+)"', html)
+        self.assertEqual(quick, ["7", "30", "patch", "custom"])
+        menu = re.search(r'<select class="input" data-t-select>.*?</select>', html, re.S).group(0)
+        self.assertEqual(re.findall(r'<option value="([^"]+)"', menu), ["7", "30", "patch", "custom"])
+        for gone in ("hours", "14 days", "60 days", "90 days"):
+            self.assertNotIn(gone, html)
 
     def test_a_page_can_put_a_region_menu_in_the_bar(self):
         html = self.o["control"]
@@ -196,32 +200,32 @@ class TimeRange(unittest.TestCase):
 
     def test_url_then_memory_then_default(self):
         self.assertEqual(self.o["urlBeatsStore"], "7")
-        self.assertEqual(self.o["storeBeatsDefault"], "90")
-        self.assertEqual(self.o["badUrl"], "14")
-        self.assertEqual(self.o["badCustom"], "14")
+        self.assertEqual(self.o["storeBeatsDefault"], "30")
+        self.assertEqual(self.o["badUrl"], "7")
+        self.assertEqual(self.o["badCustom"], "7")
 
     def test_older_links_still_open_their_window(self):
-        self.assertEqual(self.o["legacyRange"], "60")
+        self.assertEqual(self.o["legacyRange"], "30")
         # season and stage links no longer have a window of their own
-        self.assertEqual(self.o["legacySeason"], "14")
-        self.assertEqual(self.o["legacyStage"], "14")
+        self.assertEqual(self.o["legacySeason"], "7")
+        self.assertEqual(self.o["legacyStage"], "7")
         a = self.o["legacyAsof"]
         self.assertEqual((a["key"], a["from"], a["to"]), ("custom", "2026-06-01", "2026-06-30"))
-        self.assertEqual(self.o["legacyHome"], "14")
-        self.assertEqual(self.o["legacyComps"], "90")
+        self.assertEqual(self.o["legacyHome"], "7")
+        self.assertEqual(self.o["legacyComps"], "30")
 
     def test_a_change_is_written_to_the_url_and_remembered(self):
         w = self.o["setWrites"]
         self.assertEqual(w["search"], "?t=30")
         self.assertEqual(json.loads(w["stored"]), {"t": "30"})
         self.assertEqual(self.o["setDefaultClearsUrl"], "")
-        self.assertEqual(self.o["listeners"], "90")
+        self.assertEqual(self.o["listeners"], "30")
 
     def test_options_and_widening(self):
         b = self.o["buildOpts"]
         self.assertEqual(b["asOf"], self.o["default"]["max"])
-        self.assertEqual(b["from"], add_days(self.o["default"]["max"], -13))
-        self.assertEqual(self.o["widen"], ["30", "60"])
+        self.assertEqual(b["from"], add_days(self.o["default"]["max"], -6))
+        self.assertEqual(self.o["widen"], ["30", "patch"])
 
 
     def test_since_patch_day(self):
@@ -246,7 +250,7 @@ class TimeRange(unittest.TestCase):
 
     def test_no_patch_on_record_means_no_patch_option(self):
         o = self.o["noPatchFile"]
-        self.assertEqual(o["t"], "14")
+        self.assertEqual(o["t"], "7")
         self.assertEqual(o["vs"], "the previous window")
         self.assertFalse(o["offered"])
 

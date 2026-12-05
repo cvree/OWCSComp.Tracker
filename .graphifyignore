@@ -1,0 +1,12 @@
+# Graphify: index the site's code, not its data or generated output.
+assets/data/
+assets/vendor/
+assets/img/
+assets/fonts/
+data/
+reports/
+labelling/
+corrections/
+tests/browser/output/
+graphify-out/
+.claude/

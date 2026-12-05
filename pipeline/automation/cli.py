@@ -1666,9 +1666,16 @@ def cmd_self_fill(args: argparse.Namespace) -> int:
                 committed = f.read()
         except OSError:
             committed = None
-        if committed != fresh:
-            print("[self-fill] assets/data/discovered.v1.js is out of date — "
-                  "run: python3 pipeline/automation/cli.py self-fill")
+        lite_path = sfill.path_for(sfill.LITE_REL)
+        try:
+            with open(lite_path, encoding="utf-8") as f:
+                lite = f.read()
+        except OSError:
+            lite = None
+        if committed != fresh or lite != sfill.render_lite_js(payload):
+            print("[self-fill] assets/data/discovered.v1.js or its lite twin "
+                  "is out of date — run: python3 pipeline/automation/cli.py "
+                  "self-fill")
             return 1
         print("[self-fill] committed artifact matches a fresh build")
         return 0
