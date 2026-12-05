@@ -97,8 +97,8 @@
   function renderSTier() {
     const rows = cur.heroTiers("*");
     const before = new Map(prev ? prev.heroTiers("*").map((r) => [r.id, r.pickShare]) : []);
-    /* The single strongest hero across all three roles: its card glows
-       pink on hover. */
+    /* The single strongest hero across all three roles: its card's
+       border glows pink on hover; its text keeps its colours. */
     const champ = (rows.filter((r) => r.tier === "S" && !r.lowSample).sort(S.byStanding)[0] || {}).id;
     /* One card per S-tier hero. The role's #1 gets the big card; each
        card leans toward the pointer (see bindTilt) and rises in on load. */
@@ -109,9 +109,13 @@
       return '<a class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + (r.id === champ ? " hm-hero--champ" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
         ";--i:" + (k * 3 + i) + '" href="hero.html?id=' + encodeURIComponent(r.id) + '" aria-label="' +
         esc(h.name + ", " + r.tier + " tier: " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
+        /* Art and its light sit in one clipped layer, so the rounded
+           corners hold while the card tilts (Chrome drops overflow
+           clipping on 3D-transformed boxes). */
+        '<span class="hm-hero__media" aria-hidden="true">' +
         (art ? '<img class="hm-hero__art" src="' + esc(art) + '" alt="" loading="lazy" decoding="async">'
-          : '<span class="hm-hero__mono" aria-hidden="true">' + esc(P.heroInitials(h)) + "</span>") +
-        '<span class="hm-hero__shade" aria-hidden="true"></span><span class="hm-hero__sheen" aria-hidden="true"></span>' +
+          : '<span class="hm-hero__mono">' + esc(P.heroInitials(h)) + "</span>") +
+        '<span class="hm-hero__shade"></span><span class="hm-hero__sheen"></span><span class="hm-hero__wash"></span></span>' +
         '<span class="hm-hero__top" aria-hidden="true"><span class="hm-hero__tier">' + esc(r.tier) + "</span>" +
           '<span class="hm-hero__rank">#' + (i + 1) + "</span></span>" +
         (prev ? '<span class="hm-hero__trend">' + trendChip(r.pickShare, before.get(r.id)) + "</span>" : "") +

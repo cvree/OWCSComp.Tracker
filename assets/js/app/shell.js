@@ -39,7 +39,7 @@
      map with its comps, the overall comps, and the teams. Nothing on it
      asks a fan to submit, review or label anything.
 
-         Meta · Matches · Comps · Tiers · Teams
+         Meta · Comps · Matches · Tiers · Teams
 
      The Draft Lab page is parked: it still works by URL, but
      nothing links to it until it is ready to come back.
@@ -62,13 +62,13 @@
   const NAV = [
     { href: "index.html", label: "Meta", note: "What's winning right now: top heroes, bans, best comp per map",
       match: ["index.html", "", "game.html", "map.html"] },
-    { href: "series.html", label: "Matches", note: "Results, series by series",
-      match: ["series.html"] },
     { href: "stats.html", label: "Comps", note: "Every map: how often it is played and what teams run on it",
       match: ["stats.html", "meta.html"] },
+    { href: "series.html", label: "Matches", note: "Results, series by series",
+      match: ["series.html"] },
     { href: "tiers.html", label: "Tiers", note: "Heroes and comps ranked S to D, map by map",
       match: ["tiers.html", "hero.html"] },
-    /* Last, on the owner's word (2026-12-05): Meta, Matches, Comps, Tiers, Teams. */
+    /* Order on the owner's word (2026-12-05, later): Meta, Comps, Matches, Tiers, Teams. */
     { href: "teams.html", label: "Teams", note: "Every team, what they run, and head-to-head",
       match: ["teams.html", "team.html", "versus.html"] },
   ];
@@ -576,8 +576,8 @@
         "</div>" +
         "<div><h2>Explore</h2><ul>" +
           '<li><a href="index.html">Meta</a></li>' +
-          '<li><a href="series.html">Matches</a></li>' +
           '<li><a href="stats.html">Comps</a></li>' +
+          '<li><a href="series.html">Matches</a></li>' +
           '<li><a href="stats.html?tab=heroes">Heroes</a></li>' +
           '<li><a href="tiers.html">Hero tiers</a></li>' +
           '<li><a href="teams.html">Teams</a></li>' +

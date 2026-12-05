@@ -414,6 +414,11 @@
   };
   P.teamMark = (teamOrId, px) => {
     let t = typeof teamOrId === "string" ? P.team(teamOrId) : teamOrId;
+    /* An id outside the registry (a sheet-only "x-…" team) still has a
+       name and, usually, the sheet's logo. */
+    if (!t && typeof teamOrId === "string" && teamOrId) {
+      t = { id: teamOrId, name: P.anyTeamName ? P.anyTeamName(teamOrId) : teamOrId };
+    }
     if (t && !t.logoUrl && t.id && P.team(t.id)) t = P.team(t.id);
     if (t && !t.code) t = { id: t.id || t.name, name: t.name, code: P.teamCode(t.name) };
     const sheetLogo = t && P.sheetIcon("teams", t.id);

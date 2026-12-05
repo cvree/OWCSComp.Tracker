@@ -2928,6 +2928,11 @@ table.tbl.tbl--fit { min-width: 0; }
   font: 700 clamp(64px, 9vw, 120px)/1 var(--f-display); letter-spacing: .02em;
   color: hsl(var(--role-h, 220) 55% 70% / .22); pointer-events: none;
 }
+/* One clipped layer for the art and its light. clip-path holds the
+   rounded corners even while the card is tilted in 3D, where Chrome
+   lets overflow:hidden leak square corners. */
+.hm-hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit;
+  clip-path: inset(0 round var(--r-4)); pointer-events: none; }
 .hm-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; z-index: -3;
   transition: transform .6s var(--ease), filter var(--t-2) var(--ease); filter: saturate(.92); }
 .hm-hero:hover .hm-hero__art, .hm-hero:focus-visible .hm-hero__art { transform: scale(1.07); filter: saturate(1.08); }
@@ -2938,16 +2943,16 @@ table.tbl.tbl--fit { min-width: 0; }
   background: radial-gradient(60% 70% at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 70%);
   transition: opacity var(--t-2) var(--ease); }
 .hm-hero:hover .hm-hero__sheen { opacity: 1; }
-/* The overall #1 hero: a pink champion glow on hover. */
+/* The overall #1 hero: a pink glow round the card on hover. The text
+   and chips keep their colours (owner, 2026-12-05). */
 .hm-hero--champ { --champ: 320 100% 66%; }
 .hm-hero--champ:hover, .hm-hero--champ:focus-visible { border-color: hsl(var(--champ) / .95);
   box-shadow: 0 0 0 2px hsl(var(--champ) / .85), 0 0 34px 2px hsl(var(--champ) / .55), 0 30px 60px -18px hsl(var(--champ) / .8); }
-.hm-hero--champ::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(90% 80% at 50% 100%, hsl(var(--champ) / .42), transparent 70%),
-    linear-gradient(180deg, hsl(var(--champ) / .18), transparent 45%);
+.hm-hero__wash { position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; }
+.hm-hero--champ .hm-hero__wash {
+  background: radial-gradient(90% 80% at 50% 100%, hsl(var(--champ) / .3), transparent 70%);
   mix-blend-mode: screen; transition: opacity var(--t-2) var(--ease); }
-.hm-hero--champ:hover::after, .hm-hero--champ:focus-visible::after { opacity: 1; }
-.hm-hero--champ:hover .hm-hero__rank, .hm-hero--champ:focus-visible .hm-hero__rank { background: hsl(var(--champ)); color: #1a0613; }
+.hm-hero--champ:hover .hm-hero__wash, .hm-hero--champ:focus-visible .hm-hero__wash { opacity: 1; }
 .hm-hero__top { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; }
 .hm-hero__tier { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-2);
   font: 800 24px/1 var(--f-display); color: #06120c; background: var(--emerald);
@@ -3997,7 +4002,7 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .sx-tl__lab { font-size: 12.5px; font-weight: 600; color: var(--tx-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--s-2); }
 .sx-tl__track { position: relative; height: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--well); }
 .sx-tl__bar {
-  position: absolute; top: 2px; bottom: 2px; min-width: 6px; border-radius: var(--r-1); overflow: hidden;
+  position: absolute; top: 2px; bottom: 2px; min-width: 26px; border-radius: var(--r-1); overflow: hidden;
   background: var(--s3); border: 1px solid var(--line-3); color: var(--tx-2); text-decoration: none;
   font: 600 11px/18px var(--f-body); white-space: nowrap;
 }
@@ -4019,6 +4024,14 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .sx-tl__key span[data-k="next"] { background: var(--s2); border-color: var(--bone); }
 
 .sx-month { margin-top: var(--s-6); }
+.sx-past { margin-top: var(--s-6); }
+.sx-past__sum { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--r-3); background: var(--s1); font: 700 13px/1 var(--f-mono);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--tx-2); list-style: none; }
+.sx-past__sum::-webkit-details-marker { display: none; }
+.sx-past__sum::after { content: "▾"; margin-left: auto; transition: transform var(--t-1) var(--ease); }
+.sx-past[open] > .sx-past__sum::after { transform: rotate(180deg); }
+.sx-past__sum:hover { background: var(--s2); color: var(--tx); }
 .sx-month__h { font-size: 13px; font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tx-3); margin-bottom: var(--s-3); }
 .sx-month.is-current .sx-month__h { color: var(--tx); }
 .sx-evrow { padding: 0; }
@@ -4906,9 +4919,43 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
    --ca, --cb); gold is the champion's, as on the power rankings. */
 .wf { --gold: #f1c75b; }
 .wf-lg--lg { --s: 64px; }
-.wf-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: var(--s-4); margin-top: var(--s-4); align-items: start; }
-.wf-stage.is-theater { grid-template-columns: minmax(0, 1fr); }
-.wf-stage.is-theater .wf-rail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+/* The match stage: team | OWCS TV | team, the viewer's rank in the
+   top-right corner, their pick'em along the bottom (owner, 2026-12-05). */
+.wf-hero__hd { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.wf-hero__when { color: var(--tx-2); }
+.wf-hero__row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.8fr) minmax(150px, 1fr);
+  grid-template-areas: "a tv b"; align-items: center; gap: clamp(14px, 2vw, 28px); margin: var(--s-5) 0; }
+.wf-hero__a { grid-area: a; min-width: 0; }
+.wf-hero__b { grid-area: b; min-width: 0; }
+.wf-hero__row > .wf-tv { grid-area: tv; }
+.wf-hero__row .wf-side, .wf-hero__row .wf-side--b { flex-direction: column; text-align: center; gap: var(--s-3); }
+.wf-hero__row .wf-side__meta, .wf-hero__row .wf-side--b .wf-side__meta { justify-content: center; }
+.wf-hero__row .wf-side__nm { font-size: clamp(1.35rem, 2.3vw, 2.3rem); }
+.wf-hero.is-theater .wf-hero__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tv tv" "a b"; }
+.wf-hero:not(.is-theater) .wf-tv.has-chat .wf-tv__body { grid-template-columns: minmax(0, 1fr); }
+.wf-hero:not(.is-theater) .wf-tv.has-chat .wf-tv__chat { height: 360px; border-left: 0; border-top: 1px solid var(--line); }
+/* Both teams already flank the screen: the off-air card skips their logos. */
+@media (min-width: 981px) { .wf-hero:not(.is-theater):not(.is-none) .wf-air__m { display: none; } }
+.wf-hero.is-none .wf-hero__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv"; }
+.wf-hero.is-none .wf-hero__a, .wf-hero.is-none .wf-hero__b { display: none; }
+
+/* Pick'em ranks, Bronze to Champion. */
+[data-rank="bronze"] { --rk: #d08f5f; }
+[data-rank="silver"] { --rk: #c7cfda; }
+[data-rank="gold"] { --rk: #f1c75b; }
+[data-rank="platinum"] { --rk: #8fe3d6; }
+[data-rank="diamond"] { --rk: #8db8ff; }
+[data-rank="master"] { --rk: #c39bff; }
+[data-rank="grandmaster"] { --rk: #a9a4ff; }
+[data-rank="champion"] { --rk: #f08bd6; }
+.wf-myrank { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--rk, var(--gold)) 45%, transparent); border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--rk, var(--gold)) 10%, rgba(9, 10, 13, .7)); }
+.wf-myrank__ic { display: grid; width: 32px; height: 32px; color: var(--rk, var(--gold)); }
+.wf-myrank__ic svg { width: 100%; height: 100%; }
+.wf-myrank__t { display: grid; line-height: 1.1; }
+.wf-myrank__t small { font: 600 10.5px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2); }
+.wf-myrank__t b { font: 800 17px/1.05 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--rk, var(--gold)); }
 .wf-tv { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-4); background: #000;
   box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
 .wf-tv[data-state="online"] { border-color: rgba(229, 72, 77, .55); box-shadow: 0 0 0 1px rgba(229, 72, 77, .25), 0 18px 60px rgba(229, 72, 77, .16); }
@@ -4969,17 +5016,22 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-air__acts .btn { min-height: 44px; }
 
 /* pick'em */
-.wf-rail { display: grid; gap: var(--s-3); }
-.wf-pe { position: relative; overflow: hidden; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-4);
-  background: radial-gradient(120% 80% at 100% 0%, rgba(241, 199, 91, .10), transparent 60%), var(--s1); }
-.wf-pe > * { margin: 0; }
+.wf-pe { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5);
+  padding: var(--s-4) var(--s-5); border: 1px solid var(--line); border-radius: var(--r-4);
+  background: radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--rk, var(--gold)) 10%, transparent), transparent 60%), rgba(9, 10, 13, .72); }
+.wf-pe p { margin: 0; }
+.wf-pe__score { flex: 0 0 auto; }
+.wf-pe__climb { flex: 1 1 180px; min-width: 160px; }
+.wf-pe .wf-pe__stats { flex: 0 0 auto; min-width: 220px; margin-top: 0; }
+.wf-pe .wf-pe__go, .wf-pe .wf-pe-champ { width: auto; flex: 0 1 auto; margin-top: 0; }
+.wf-pe .wf-rank { background: var(--rk, var(--gold)); }
 .wf-pe__k { font: 800 14px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--tx-2); }
-.wf-pe__pts { display: flex; align-items: baseline; gap: 6px; margin-top: var(--s-2); }
-.wf-pe__pts b { font: 800 clamp(3rem, 5vw, 4.2rem)/.9 var(--f-display); font-variant-numeric: tabular-nums; color: var(--gold); }
+.wf-pe__pts { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.wf-pe__pts b { font: 800 clamp(2.2rem, 3.6vw, 3rem)/.9 var(--f-display); font-variant-numeric: tabular-nums; color: var(--gold); }
 .wf-pe__pts span { font: 700 14px var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-2); }
 .wf-pe.is-bump .wf-pe__pts b { animation: wf-bump .6s var(--ease); }
 @keyframes wf-bump { 30% { transform: scale(1.18); text-shadow: 0 0 24px rgba(241, 199, 91, .6); } }
-.wf-pe__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-3); font-size: 12.5px; }
+.wf-pe__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: 12.5px; }
 .wf-rank { padding: 2px 9px; border-radius: var(--r-pill); background: var(--gold); color: var(--ink); font: 800 13px/1.4 var(--f-display); letter-spacing: .06em; text-transform: uppercase; }
 .wf-pe__bar { height: 6px; margin-top: var(--s-2); border-radius: 3px; background: var(--line); overflow: hidden; }
 .wf-pe__bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent), var(--gold));
@@ -5036,6 +5088,9 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-hero.is-soon .wf-clock div { border-color: rgba(229, 72, 77, .5); }
 
 /* call the bracket */
+.wf-bkdlg .sv__box { width: min(1180px, calc(100% - 24px)); padding: var(--s-5); }
+.wf-bkdlg .wf-bk { margin: 0; padding: 0; border: 0; background: none; }
+.wf-bkdlg .wf-bk__hd { padding-right: 48px; }
 .wf-bk { margin-top: var(--s-6); padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-4);
   background: linear-gradient(180deg, rgba(241, 199, 91, .05), transparent 40%), var(--s1); scroll-margin-top: calc(var(--wf-top) + 20px); }
 .wf-bk__hd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
@@ -5103,9 +5158,10 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-toast__x { min-width: 36px; min-height: 36px; border: 0; border-radius: var(--r-2); background: transparent; color: var(--tx-2); font-size: 20px; cursor: pointer; }
 .wf-toast__x:hover { background: var(--s3); color: var(--tx); }
 
+@media (max-width: 980px) {
+  .wf-hero__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tv tv" "a b"; }
+}
 @media (max-width: 1100px) {
-  .wf-stage { grid-template-columns: minmax(0, 1fr); }
-  .wf-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .wf-tv.has-chat .wf-tv__body { grid-template-columns: minmax(0, 1fr); }
   .wf-tv.has-chat .wf-tv__chat { height: 380px; border-left: 0; border-top: 1px solid var(--line); }
 }
@@ -5116,7 +5172,9 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
   .wf-bk__arrow::after { right: -4px; top: auto; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--line-3); border-bottom: 0; }
 }
 @media (max-width: 640px) {
-  .wf-rail, .wf-stage.is-theater .wf-rail { grid-template-columns: minmax(0, 1fr); }
+  .wf-hero__row .wf-lg--xl { --s: 64px; }
+  .wf-myrank { margin-left: 0; }
+  .wf-pe .wf-pe__stats, .wf-pe .wf-pe__go, .wf-pe .wf-pe-champ { flex: 1 1 100%; }
   .wf-air__acts .btn { flex: 1 1 auto; }
   .wf-m__side .wf-pick { white-space: normal; min-width: 0; padding-right: 8px; }
   .wf-pick__n { min-width: 0; flex: 1; overflow-wrap: anywhere; }

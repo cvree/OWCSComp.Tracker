@@ -125,7 +125,7 @@
     const e = extTeams[id] || { name: id };
     return '<span class="team' + (opt.size ? " team--" + opt.size : "") + '" title="' +
       esc(e.name + " — named by the spreadsheet; not in the tracker's team registry") + '">' +
-      '<span class="team__logo">' + P.teamCrest({ id: id, name: e.name }) + "</span>" +
+      '<span class="team__logo">' + P.teamMark({ id: id, name: e.name }) + "</span>" +
       '<span class="team__name">' + esc(e.name) + '<small class="unmapped-mark"> · unmapped</small>' +
       "</span></span>";
   };

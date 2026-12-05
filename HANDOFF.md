@@ -1,5 +1,42 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, night): TV between the teams; bracket dialog; Bronze → Champion; multi-map Tiers; nav swap
+
+**World Finals** (`app/matchday.js`, CSS by the `.wf-hero__row` rules): the featured series is one box,
+team | OWCS TV | team. The viewer's rank sits in its top-right corner (`.wf-myrank`), their pick'em runs along
+the bottom (`.wf-pe` inside `.wf-hero__me`). The box is persistent (`.wf-hero.wf-stage`); `draw()` refills its
+parts, so the Twitch player is never torn down. Under 980 px the TV goes on top, the teams side by side below.
+Theatre does the same at any width. The off-air card drops the two logos when the teams already flank it.
+Pick'em ranks: Bronze 0, Silver 50, Gold 120, Platinum 200, Diamond 300, Master 420, Grandmaster 560,
+Champion 720 (`TITLES`; colours from `[data-rank]`). "Call the bracket" moved off the page into a dialog
+(`dialog.wf-bkdlg`), opened by "Your champion", "N of M called" and every "Call it in your bracket".
+"Watch on Twitch" left the stage CTA (the TV is right there).
+
+**Schedule tab** (`app/schedule.js`): "On now and next" leads, the live event already open on its matches;
+finished events fold into "Finished events N", newest first. Timeline bars under 19 days get short labels
+(S1, CC, MSC, WF) and are at least 26 px. The event's source line and format blurb are admin-only.
+
+**Tiers**: the map chips toggle. Several maps read as one pooled bucket (`?map=busan,ilios`;
+`tierStats.compute().bucket()` takes a comma key and aggregates with `f.maps`). All maps clears the pick;
+picking a map turns All maps off.
+
+**Meta**: the S-tier card's art, shade, sheen and the #1 pink wash sit in one `.hm-hero__media` layer clipped with
+clip-path, so the corners hold while the card tilts (Chrome drops overflow clipping on 3D-transformed boxes).
+The #1 card's "#1" chip no longer turns pink on hover; only its border glows. Player POVs: highest level first
+among uploads from the last 21 days (World Finals > international > grand finals > playoffs > stage), then newest.
+
+**Time range**: Custom offers one "Patch" (the newest patch). `?t=prevpatch` links land on Patch.
+
+**Team icons**: `P.teamMark("x-…")` resolves sheet-only teams by id (it fell to the crest before); extui and
+`P.anyTeamPlate` go through teamMark; POV titles match team names loosely ("Risk" = Team Risk, "Gatos Guappos").
+Still crests: Gen.G Esports, NRG Shock, Quick Esports (no logo file anywhere in the repo; needs an official mark
+in `assets/img/teams/<id>/` per team_asset_sources.json).
+
+**Nav**: Meta · Comps · Matches · Tiers · Teams (Comps and Matches swapped, footer too).
+
+Tests: the bracket scenario opens the dialog and checks the flanking teams and Bronze rank. 57/57 scenarios pass;
+test_site.py and test_tier_stats.py pass.
+
 ## UPDATE (2026-12-05, evening): World Finals tab made fun; Custom range suggests windows; hover hints cut
 
 **Matches → World Finals** (`app/matchday.js`, new `app/owcstv.js`, CSS after the `.wf-` block):

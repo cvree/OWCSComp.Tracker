@@ -46,7 +46,15 @@
     if (t) return t.name;
     return (T.teams[id] || [])[0] || P.anyTeamName(id);
   };
-  const mapName = (id) => (id === "*" || !id ? "All maps" : P.mapInfo(id).name || id);
+  /* state.map is "" for all maps, or one or more map ids joined by
+     commas: the map buttons toggle, so several maps can be read as one. */
+  const picked = () => (state.map ? state.map.split(",").filter(Boolean) : []);
+  const oneName = (id) => P.mapInfo(id).name || id;
+  const mapName = (id) => {
+    const ids = id && id !== "*" ? String(id).split(",").filter(Boolean) : [];
+    if (!ids.length) return "All maps";
+    return ids.length <= 3 ? ids.map(oneName).join(" + ") : ids.length + " maps";
+  };
   const fmtDate = (iso) => (iso ? P.fmtDate(iso) : "—");
   const matchLabel = (m) => {
     if (!m) return "";
@@ -89,8 +97,13 @@
   function update() {
     P.setQs({ region: state.region, map: state.map, role: state.role });
     R = S.compute(T, ROLES, opts());
-    missingMap = state.map && !R.bucket(state.map) ? state.map : "";
-    if (missingMap) state.map = "";
+    /* A map not played in this range drops out of the pick. */
+    const gone = picked().filter((id) => !R.bucket(id));
+    missingMap = gone.join(",");
+    if (gone.length) {
+      state.map = picked().filter((id) => gone.indexOf(id) < 0).join(",");
+      P.setQs({ map: state.map });
+    }
     renderSummary();
     renderMaps();
     /* Each tab is drawn when it is (or next becomes) visible. */
@@ -111,15 +124,16 @@
        window needs a line here. */
     P.mount("summary", (n ? "" : '<p class="small">No maps in this time range.</p>') + (n < 20 ? TR.widenHtml() : "") +
       (missingMap ? '<p class="small u-mt-2" role="status">' + esc(mapName(missingMap)) +
-        " wasn't played in this range (it may have been out of the map pool), so all maps are shown. " +
-        "Widen the time range to see it.</p>" + TR.widenHtml() : ""));
+        (missingMap.indexOf(",") < 0 ? " wasn't" : " weren't") + " played in this range" +
+        (state.map ? "." : ", so all maps are shown.") + "</p>" + TR.widenHtml() : ""));
     TR.note("tr-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s"));
   }
 
   function renderMaps() {
     const all = R.bucket("*");
+    const on = picked();
     const btn = (id, label, n, mode) => '<button type="button" class="tr-map" data-map="' + esc(id) + '" aria-pressed="' +
-      (state.map === id ? "true" : "false") + '"' + (mode ? ' title="' + esc(mode) + '"' : "") + ">" + esc(label) +
+      ((id ? on.indexOf(id) >= 0 : !on.length) ? "true" : "false") + '"' + (mode ? ' title="' + esc(mode) + '"' : "") + ">" + esc(label) +
       ' <span class="count">' + n + "</span></button>";
     const el = P.mount("maps", btn("", "All maps", all ? all.maps : 0) +
       R.maps.map((b) => btn(b.map, mapName(b.map), b.maps, b.mode)).join(""));
@@ -128,7 +142,14 @@
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-map]");
         if (!b) return;
-        state.map = b.dataset.map;
+        /* All maps clears the pick; a map toggles in or out of it, and
+           picking any map turns All maps off. */
+        const id = b.dataset.map;
+        const set = new Set(picked());
+        if (!id) set.clear();
+        else if (set.has(id)) set.delete(id);
+        else set.add(id);
+        state.map = R.maps.map((x) => x.map).filter((m) => set.has(m)).join(",");
         update();
       });
     }
@@ -157,7 +178,7 @@
       const m = T.matches[r.best.match];
       out.push("Its biggest win: " + esc(teamName(r.best.team)) + " beat " + esc(teamName(r.best.opp)) +
         (r.best.e < 0.5 ? " as " + aPct(pct(r.best.e)) + " underdog" : "") +
-        (state.map ? "" : " on " + esc(mapName(r.best.map))) + ", " + esc(matchLabel(m)) + ".");
+        (picked().length === 1 ? "" : " on " + esc(mapName(r.best.map))) + ", " + esc(matchLabel(m)) + ".");
     }
     if (r.worst && r.worst.e != null && r.worst.e >= 0.6) {
       const m = T.matches[r.worst.match];
@@ -264,7 +285,7 @@
   const COMP_SORTS = [["tier", "By tier"], ["played", "Most played"], ["win", "Best win"]];
   const compKey = (heroes) => heroes.slice().sort().join("+");
   const compHref = (r) => "stats.html?tab=comps&cmin=1&cc=" + encodeURIComponent(compKey(r.heroes)) +
-    (state.map ? "&cm=" + encodeURIComponent(state.map) : "");
+    (picked().length === 1 ? "&cm=" + encodeURIComponent(state.map) : "");
   const teamMark = (id, px) => P.teamMark({ id: id, name: teamName(id) }, px);
 
   function pips(w, l) {

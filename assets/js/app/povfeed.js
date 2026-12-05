@@ -1,7 +1,7 @@
 /* =====================================================================
    OWCS Comp Tracker — app/povfeed.js
    The home page's "Player POVs": ObsSojourn's newest uploads, one video
-   per player per series, grouped by series, newest series first. Each
+   per player per series, grouped by series, highest event level first (newest within a level). Each
    tile opens that player's POV on YouTube.
 
    Data: assets/data/pov_vods.v1.js (window.OWCS_POV_VODS), refreshed by
@@ -24,20 +24,30 @@
 
   /* ----------------------------------------------------- team lookup */
   const norm = (s) => String(s || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+  /* Looser key for titles typed by hand: "Risk" is "Team Risk", "Gatos
+     Guappos" is "Gatos Guapos". Drops a leading/trailing "team",
+     "esports" or "gaming" and doubled letters. */
+  const loose = (s) => norm(s).replace(/^team|team$|esports$|gaming$/g, "").replace(/(.)\1+/g, "$1");
   let names = null;
+  const looseNames = new Map();
   function teamId(name) {
     if (!names) {
       names = new Map();
       const T = window.OWCS_SHEET_TIERS;
       if (T && T.teams) Object.keys(T.teams).forEach((id) => {
         const row = T.teams[id];
-        names.set(norm(Array.isArray(row) ? row[0] : row && row.name), id);
+        const nm = Array.isArray(row) ? row[0] : row && row.name;
+        names.set(norm(nm), id);
+        if (!looseNames.has(loose(nm))) looseNames.set(loose(nm), id);
       });
       ((P.pub && P.pub.teams) || []).forEach((t) => {
-        if (t && t.id) { names.set(norm(t.name), t.id); if (t.code) names.set(norm(t.code), t.id); }
+        if (t && t.id) {
+          names.set(norm(t.name), t.id); if (t.code) names.set(norm(t.code), t.id);
+          looseNames.set(loose(t.name), t.id);
+        }
       });
     }
-    return names.get(norm(name)) || null;
+    return names.get(norm(name)) || (loose(name) && looseNames.get(loose(name))) || null;
   }
 
   /* ------------------------------------------------------- grouping */
@@ -57,7 +67,24 @@
     });
     const out = Array.from(groups.values());
     out.forEach((g) => g.povs.sort((x, y) => x.player.localeCompare(y.player, undefined, { sensitivity: "base" })));
-    return out.sort((x, y) => (y.latest > x.latest ? 1 : y.latest < x.latest ? -1 : 0));
+    /* Highest level of play first, among recent uploads (owner,
+       2026-12-05): World Finals, then international events, grand
+       finals, playoffs, then the stage. Ties and anything older than
+       RECENT days before the newest upload go newest first. */
+    const newest = out.reduce((m, g) => (g.latest > m ? g.latest : m), "");
+    const cut = newest ? new Date(Date.parse(newest) - RECENT * 86400000).toISOString() : "";
+    out.forEach((g) => { g.level = g.latest >= cut ? level(g.event) : 0; });
+    return out.sort((x, y) => (y.level - x.level) || (y.latest > x.latest ? 1 : y.latest < x.latest ? -1 : 0));
+  }
+  const RECENT = 21;
+  function level(ev) {
+    const e = String(ev || "");
+    if (/World Finals/i.test(e)) return 6;
+    if (/Champions Clash|Midseason|Major/i.test(e)) return 5;
+    if (/Grand Final/i.test(e)) return 4;
+    if (/Playoff|Final|Third Place|Bracket/i.test(e)) return 3;
+    if (/Group|Stage|Swiss|Regular/i.test(e)) return 2;
+    return 1;
   }
 
   /* -------------------------------------------------------- drawing */
@@ -133,5 +160,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
 
-  P.povFeed = { series: series, teamId: teamId };
+  P.povFeed = { series: series, teamId: teamId, level: level };
 })();

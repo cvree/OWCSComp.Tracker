@@ -1072,9 +1072,15 @@ scenario("world finals: a pick and a follow survive a reload; an unrated team ge
 scenario("world finals: calling the bracket carries winners forward to a champion",
   { clock: "2026-12-01T22:00:00Z" }, async (t) => {
     await t.go("series.html?view=finals");
-    const bk = t.page.locator(".wf-bk");
-    await bk.waitFor();
+    await t.page.locator(".wf-hero .wf-pe").waitFor();
     check(await t.page.locator(".wf-tv .wf-air").count() === 1, "the TV shows its off-air screen with nothing live");
+    check(await t.page.locator(".wf-hero__a .wf-side").count() === 1 && await t.page.locator(".wf-hero__b .wf-side").count() === 1,
+      "the two teams flank the TV");
+    check(/bronze/i.test(await t.page.locator(".wf-hero .wf-myrank").innerText()), "a new viewer is Bronze, top right of the stage");
+    /* "Your champion" opens the bracket in a dialog. */
+    await t.page.locator(".wf-pe-champ").click();
+    const bk = t.page.locator("dialog.wf-bkdlg[open] .wf-bk");
+    await bk.waitFor();
     const nodes = await bk.locator(".wf-bn").count();
     check(nodes >= 1, "the bracket has the unplayed series (" + nodes + ")");
     for (let i = 0; i < nodes; i++) {
@@ -1087,11 +1093,12 @@ scenario("world finals: calling the bracket carries winners forward to a champio
     const gf = await t.page.evaluate(() => (window.OWCS_SCHEDULE.matches || []).some((m) => m.event === "international/world-finals" && m.winTo === "Champion" && m.state !== "done"));
     if (gf && open === 0) {
       eq(await bk.locator(".wf-champ.is-set").count(), 1, "the champion is set");
-      check(/your champion/i.test(await t.page.locator(".wf-rail").innerText()), "and named beside the TV");
+      check(/your champion/i.test(await t.page.locator(".wf-hero .wf-pe").innerText()), "and named under the TV");
     }
     check(/\d+\/\d+/.test(await bk.locator(".wf-bk__n").innerText()), "the bracket counts its calls");
     await t.page.reload({ waitUntil: "load" });
-    await t.page.locator(".wf-bk").waitFor();
+    await t.page.locator(".wf-pe__go, .wf-pe-champ").first().click();
+    await t.page.locator("dialog.wf-bkdlg[open] .wf-bk").waitFor();
     check(await t.page.locator('.wf-bk [aria-pressed="true"]').count() >= 1, "the calls survive a reload");
     await t.shot("finals-bracket");
   });

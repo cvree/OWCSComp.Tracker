@@ -230,6 +230,7 @@
     for (const mp of T.maps || []) {
       const m = (T.matches || [])[mp.m];
       if (!m || !inScope(m, f)) continue;
+      if (f.maps && !f.maps.has(mp.map)) continue;
       const r = per.get(mp.id);
       /* Everything below that does not depend on the bucket is worked out
          once per map, not once per bucket: the map's own bucket and "*"
@@ -502,17 +503,35 @@
     const sk = asOf + "|" + (from || "");
     const R = memo(T, "_sweeps", sk, () => sweep(T, asOf, from));
     const f = { asOf: asOf, from: from, region: opts.region || null, team: opts.team || null, teams: T.teams || {} };
-    const buckets = memo(T, "_aggs", sk + "|" + (f.region || "") + "|" + (f.team || ""), () => aggregate(T, f, R.per));
+    const fk = sk + "|" + (f.region || "") + "|" + (f.team || "");
+    const buckets = memo(T, "_aggs", fk, () => aggregate(T, f, R.per));
+    /* A key may name several maps at once ("busan,ilios"): their maps
+       pooled into one bucket, worked out on demand. */
+    const get = (key) => {
+      if (!key || key === "*" || String(key).indexOf(",") < 0) return buckets.get(key || "*") || null;
+      const ids = String(key).split(",").filter((k) => buckets.has(k)).sort();
+      if (!ids.length) return null;
+      if (ids.length === 1) return buckets.get(ids[0]);
+      const sub = memo(T, "_aggs", fk + "|maps:" + ids.join(","), () =>
+        aggregate(T, Object.assign({}, f, { maps: new Set(ids) }), R.per));
+      const B = sub.get("*");
+      if (B) {
+        B.map = ids.join(",");
+        const modes = new Set(ids.map((k) => buckets.get(k).mode));
+        B.mode = modes.size === 1 ? Array.from(modes)[0] : null;
+      }
+      return B || null;
+    };
     return {
       asOf: asOf, from: from, region: f.region,
       power: R.table, rankOf: R.rankOf, per: R.per,
       maps: Array.from(buckets.values()).filter((b) => b.map !== "*")
         .sort((a, b) => b.maps - a.maps || a.map.localeCompare(b.map)),
-      bucket: (key) => buckets.get(key || "*") || null,
-      heroTiers: (key) => { const B = buckets.get(key || "*"); return B ? heroTiers(B, W, roles) : []; },
-      compTiers: (key) => { const B = buckets.get(key || "*"); return B ? compTiers(B, W) : []; },
-      bans: (key) => { const B = buckets.get(key || "*"); return B ? banRows(B, W, roles) : []; },
-      banProfile: (key) => { const B = buckets.get(key || "*"); return B ? banProfile(B, W, roles) : null; },
+      bucket: get,
+      heroTiers: (key) => { const B = get(key); return B ? heroTiers(B, W, roles) : []; },
+      compTiers: (key) => { const B = get(key); return B ? compTiers(B, W) : []; },
+      bans: (key) => { const B = get(key); return B ? banRows(B, W, roles) : []; },
+      banProfile: (key) => { const B = get(key); return B ? banProfile(B, W, roles) : null; },
       highlights: (n) => { const B = buckets.get("*"); return B ? highlights(B, n) : []; },
     };
   }

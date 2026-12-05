@@ -575,28 +575,37 @@
     const render = () => {
       const evs = (S.events || []).filter((e) => !state.region || e.region === state.region);
       let html = filterBar(state) + (state.region ? "" : seasonMap(S.events || [])) + timeline(evs);
-      const months = new Map();
-      evs.forEach((e) => {
-        const a = (e.window || [])[0];
-        const k = a ? a.slice(0, 7) : "tba";
-        if (!months.has(k)) months.set(k, []);
-        months.get(k).push(e);
-      });
-      Array.from(months.keys()).sort().forEach((k) => {
-        const label = k === "tba" ? "Dates to be announced" : (F_MONTH ? F_MONTH.format(dateOf(k + "-01")) : k);
-        const cur = k !== "tba" && k === today().slice(0, 7);
-        html += '<section class="sx-month' + (cur ? " is-current" : "") + '"><h2 class="sx-month__h">' + esc(label) +
-          (cur ? ' <span class="dim small">· this month</span>' : "") + "</h2>" +
-          '<div class="stack">' + months.get(k).map(eventRow).join("") + "</div></section>";
-      });
+      /* What is on now and what comes next lead, with the live event
+         already open on its matches; finished events fold away below,
+         newest first (owner, 2026-12-05: the list was a long scroll of
+         past events before reaching anything to watch). */
+      const startOfEv = (e) => (e.window || [])[0] || "9999";
+      const active = evs.filter((e) => evStatus(e) !== "done")
+        .sort((x, y) => (evStatus(x) === "live" ? 0 : 1) - (evStatus(y) === "live" ? 0 : 1) || startOfEv(x).localeCompare(startOfEv(y)));
+      const past = evs.filter((e) => evStatus(e) === "done").sort((x, y) => startOfEv(y).localeCompare(startOfEv(x)));
+      html += active.length ? '<section class="sx-month is-current"><h2 class="sx-month__h">On now and next</h2>' +
+        '<div class="stack">' + active.map((e, i) => eventRow(e, { open: i === 0 && evStatus(e) === "live" })).join("") + "</div></section>" : "";
+      if (past.length) {
+        const months = new Map();
+        past.forEach((e) => {
+          const a = (e.window || [])[0];
+          const k = a ? a.slice(0, 7) : "tba";
+          if (!months.has(k)) months.set(k, []);
+          months.get(k).push(e);
+        });
+        html += '<details class="sx-past"' + (active.length ? "" : " open") + '><summary class="sx-past__sum">Finished events <span class="dim">' +
+          past.length + "</span></summary>" +
+          Array.from(months.keys()).map((k) => '<section class="sx-month"><h2 class="sx-month__h">' +
+            esc(k === "tba" ? "Dates to be announced" : (F_MONTH ? F_MONTH.format(dateOf(k + "-01")) : k)) + "</h2>" +
+            '<div class="stack">' + months.get(k).map((e) => eventRow(e)).join("") + "</div></section>").join("") + "</details>";
+      }
       host.innerHTML = html;
       const now = host.querySelector(".sx-tl__scroll");
       const mark = host.querySelector(".sx-tl__today");
       if (now && mark) now.scrollLeft = Math.max(0, mark.offsetLeft - now.clientWidth * 0.6);
     };
-    host.addEventListener("toggle", (e) => {
-      const d = e.target;
-      if (d.matches && d.matches("details[data-ev]") && d.open && !d.dataset.filled) {
+    const fill = (d) => {
+      if (!d.dataset.filled) {
         d.dataset.filled = "1";
         const ms = evMatches(EV.get(d.dataset.ev));
         const days = byDay(ms);
@@ -604,29 +613,34 @@
         d.querySelector(".sx-evrow__days").innerHTML = keys.length ? keys.map((k) =>
           '<div class="sx-day">' + (k === "tba" ? '<div class="sx-day__head"><h3>Date not announced</h3></div>' : dayHead(k, days.get(k).length)) +
           '<ul class="sx-list">' + days.get(k).map((m) => rowHtml(m, { event: false })).join("") + "</ul></div>").join("")
-          : '<p class="dim small">No series listed for this event yet. Its bracket fills in as the regional playoffs finish.</p>';
+          : '<p class="dim small">No series listed for this event yet.</p>';
       }
+    };
+    host.addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (d.matches && d.matches("details[data-ev]") && d.open) fill(d);
     }, true);
-    bindCommon(host, render, state);
+    bindCommon(host, (...a) => { render(...a); host.querySelectorAll("details[data-ev][open]").forEach(fill); }, state);
     render();
+    host.querySelectorAll("details[data-ev][open]").forEach(fill);
   }
 
-  function eventRow(e) {
+  function eventRow(e, opt) {
     const st = evStatus(e);
     const [a, b] = e.window || [];
-    return '<details class="sx-evrow card" data-ev="' + esc(e.id) + '" data-status="' + st + '">' +
+    return '<details class="sx-evrow card" data-ev="' + esc(e.id) + '" data-status="' + st + '"' + (opt && opt.open ? " open" : "") + ">" +
       '<summary><div class="sx-evrow__when"><b>' + esc(range(a, b)) + "</b>" + (a && st === "next" ? '<span class="dim small">' + esc(rel(a)) + "</span>"
         : st === "live" && b ? '<span class="dim small">' + (dayDiff(b) === 0 ? "ends today" : "ends " + esc(rel(b))) + "</span>" : "") + "</div>" +
       '<div class="sx-evrow__name">' + regionChip(e.region) + "<b>" + esc(evName(e)) + "</b>" +
       (e.location ? '<span class="dim small">' + esc(e.location) + "</span>" : "") + "</div>" +
       '<div class="sx-evrow__state">' + evChip(e) + champHtml(e) + "</div>" +
       '<div class="sx-evrow__count dim small">' + (e.counts.matches ? e.counts.done + "/" + e.counts.matches + " played" : "—") + "</div></summary>" +
-      '<div class="sx-evrow__body"><p class="small">' + esc(nextPhaseLine(e)) + (e.format ? " — " + esc(e.format) : "") + "</p>" +
+      '<div class="sx-evrow__body"><p class="small">' + esc(nextPhaseLine(e)) + (e.format && P.isAdmin() ? " — " + esc(e.format) : "") + "</p>" +
       '<div class="row u-mt-3"><a class="btn btn--sm btn--ghost" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '">Bracket &amp; standings</a>' +
       (e.counts.done ? '<a class="btn btn--sm btn--quiet" href="series.html?view=results' + (e.region ? "&amp;region=" + encodeURIComponent(e.region) : "") +
         (e.stage ? "&amp;stage=" + encodeURIComponent(e.stage) : "") + '">Results</a>' : "") +
       (e.counts.scheduled ? '<button type="button" class="btn btn--sm btn--quiet" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) + '">+ Calendar</button>' : "") +
-      "</div>" + (e.source ? '<p class="dim small u-mt-3">Dates: ' + esc(e.source) + "</p>" : "") +
+      "</div>" + (e.source && P.isAdmin() ? '<p class="dim small u-mt-3">Dates: ' + esc(e.source) + "</p>" : "") +
       '<div class="sx-evrow__days u-mt-4"></div></div></details>';
   }
 
@@ -692,7 +706,17 @@
       '<div class="sm__scroll" data-lenis-prevent><ol class="sm__road">' + ch + "</ol></div></section>";
   }
 
-  /* The season at a glance: one lane per region, one bar per event. */
+  /* The season at a glance: one lane per region, one bar per event.
+     A bar too short for its name gets a short one (S1, MSC, WF). */
+  function barLabel(e) {
+    const [a, b] = e.window || [];
+    const days = a ? Math.round((dateOf(b || a).getTime() - dateOf(a).getTime()) / 864e5) + 1 : 0;
+    const full = STAGE_NAME[e.stage] || evName(e);
+    if (days > 18) return full;
+    const words = String(full).replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/);
+    const st = /^Stage (\d)/.exec(full);
+    return st ? "S" + st[1] : words.map((w) => (/^\d+$/.test(w) ? w : w[0])).join("").toUpperCase();
+  }
   function timeline(evs) {
     const dated = evs.filter((e) => (e.window || [])[0]);
     if (!dated.length) return "";
@@ -715,7 +739,7 @@
         '<div class="sx-tl__track">' + dated.filter((e) => (e.region || null) === r).map((e) =>
           '<a class="sx-tl__bar" data-status="' + evStatus(e) + '" style="left:' + x(e.window[0]) + ";width:" + w(e.window[0], e.window[1]) +
           '" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '" title="' + esc(evName(e) + " · " + range(e.window[0], e.window[1])) +
-          '"><span>' + esc(STAGE_NAME[e.stage] || evName(e)) + "</span></a>").join("") + "</div></div>").join("") +
+          '"><span>' + esc(barLabel(e)) + "</span></a>").join("") + "</div></div>").join("") +
       (todayX ? '<span class="sx-tl__today" style="left:calc(var(--lab) + (100% - var(--lab)) * ' + parseFloat(todayX) / 100 + ')"><span>Today</span></span>' : "") +
       "</div></div>" +
       '<p class="sx-tl__key dim small"><span data-k="done"></span>Finished <span data-k="live"></span>On now <span data-k="next"></span>Coming up</p></section>';

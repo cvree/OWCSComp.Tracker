@@ -140,8 +140,9 @@
   };
 
   /* --------------------------------------------------- series list */
-  const teamIcon = (id) => (P.team(id) ? P.teamMark(id, 16) : "") ||
-    P.teamCrest({ id: id, name: P.anyTeamName(id), code: P.teamCode ? P.teamCode(P.anyTeamName(id)) : "" });
+  /* teamMark looks up the sheet's logo by id, so a team outside the
+     registry still gets its picture; the crest is only the last resort. */
+  const teamIcon = (id) => P.teamMark(P.team(id) ? id : { id: id, name: P.anyTeamName(id) }, 16);
   function mapChip(m, row) {
     const name = P.extMapName(m.map, m.raw);
     const won = m.w === "a" ? row.teamA : m.w === "b" ? row.teamB : null;

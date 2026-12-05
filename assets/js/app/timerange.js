@@ -57,14 +57,16 @@
   const quickList = () => QUICK.concat([["custom", "Custom"]]);
   const PREV = "prevpatch";
   /* Custom's suggestions, most useful first. */
-  const more = () => (latestPatch() ? [[PATCH, "This patch"]] : []).concat(patchList()[1] ? [[PREV, "Last patch"]] : [])
+  /* One patch entry only, "Patch": the newest patch (owner, 2026-12-05).
+     Old ?t=prevpatch links land on it too (see clean). */
+  const more = () => (latestPatch() ? [[PATCH, "Patch"]] : [])
     .concat([["2", "48 hours"], ["3", "72 hours"], ["14", "14 days"], ["60", "60 days"], ["90", "90 days"]]);
   const inMore = (t) => more().some((x) => x[0] === t);
   const STORE = "owcs.range.v1";
   /* "Last 24 hours" for 1–3 days, "Last 30 days" otherwise. */
   const isHours = (t) => HOURS.indexOf(String(t)) >= 0;
   const PATCH = "patch";
-  const longLabel = (t) => (t === PATCH ? "Since patch day" : t === PREV ? "Last patch" :
+  const longLabel = (t) => (t === PATCH ? "Patch" : t === PREV ? "Last patch" :
     isHours(t) ? "Last " + Number(t) * 24 + " hours" : "Last " + t + " days");
   const shortLabel = (t) => (t === PATCH ? "Patch" : t === PREV ? "Last patch" : isHours(t) ? Number(t) * 24 + " hours" : t + " days");
 
@@ -135,7 +137,7 @@
     if (!v || !v.t) return null;
     if (DAYS.indexOf(String(v.t)) >= 0) return { t: String(v.t) };
     if (v.t === PATCH && latestPatch()) return { t: PATCH };
-    if (v.t === PREV && patchList()[1]) return { t: PREV };
+    if (v.t === PREV && latestPatch()) return { t: PATCH };
     if (v.t === "custom" && valid(v.tf) && valid(v.tt) && v.tf <= v.tt) return { t: "custom", tf: v.tf, tt: v.tt };
     return null;
   }
@@ -162,7 +164,7 @@
       const p = latestPatch(), before = patchList()[1];
       const from = p.from, to = max && max >= from ? max : from, n = span(from, to);
       const pto = addDays(from, -1);
-      return { key: t, from: from, to: to, days: n, patch: p, label: "Since patch day · " + fmt(from), short: "Patch",
+      return { key: t, from: from, to: to, days: n, patch: p, label: "Patch · " + fmt(from), short: "Patch",
         /* The window before is the previous patch, whatever its length:
            "before the patch" is the comparison people want. */
         prev: before ? { from: before.from, to: pto, days: span(before.from, pto), patch: before }
@@ -383,7 +385,7 @@
     const next = (["30", "60", "90"].indexOf(state.t) >= 0 ? (state.t === "90" ? [] : ["90"]) : ["30"]).concat(latestPatch() && state.t !== PATCH ? [PATCH] : []);
     if (!next.length) return "";
     return '<span class="row trange__widen">' + next.map((t) => '<button type="button" class="btn btn--sm btn--ghost" data-t-widen="' +
-      t + '">' + esc(t === PATCH ? "Since the patch" : longLabel(t)) + "</button>").join("") + "</span>";
+      t + '">' + esc(longLabel(t)) + "</button>").join("") + "</span>";
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-t-widen]");
