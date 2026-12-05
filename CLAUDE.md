@@ -49,10 +49,10 @@ stood on 2026-12-05, commit 2977d5b (restore its files with
 Screenshots: `docs/screenshots/meta-page-approved.jpg` (desktop, full
 page) and `docs/screenshots/meta-page-approved-phone.jpg`.
 
-From top to bottom it is: the "What's winning right now" head and intro;
-the pinned time range (7 days, 30 days, Patch, Custom) with the region
-buttons; the "New here?" welcome strip; Jump to; S tier right now (big
-hero art cards by role, "Also strong" lists); Most banned; Best comp per
+From top to bottom it is: the "What's winning right now" head (no intro
+paragraph); the pinned time range (7 days, 30 days, Patch, Custom) with
+the region buttons; Jump to; S tier right now (big hero art cards by
+role, "Also strong" lists); Most banned; Best comp per
 map (two map cards a row, with map search and mode filter); Upsets and
 big wins; Player POVs.
 
@@ -60,5 +60,10 @@ Do not change its layout, sections, order or card designs unless the
 owner asks for it by name. Data refreshes, bug fixes and site-wide
 changes (shared CSS in `assets/css/owcs.css`, `core.js`, `tierui.js`)
 are fine, but compare against the screenshots before pushing, and say so
-if the Meta page would look different. Its own code is `index.html`,
+if the Meta page would look different.
+
+On 2026-12-05 the owner had the intro paragraph, the "▲▼ compare with"
+note, the "New here?" welcome strip and the "How to read the cards"
+legend cut as wasted text. Do not bring them back. The screenshots
+predate that cut. Its own code is `index.html`,
 `assets/js/app/page-home.js` and `assets/js/app/page-maps.js`.

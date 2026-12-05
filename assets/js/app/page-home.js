@@ -45,10 +45,6 @@
     if (n % 2 && n < list.length) n += 1;
     return n;
   }
-  const store = {
-    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
-  };
   let cur = null, prev = null, label = "", link = "";
 
   /* ----------------------------------------------------------- window
@@ -79,45 +75,13 @@
 
   function renderWindowLine() {
     const B = cur.bucket("*");
-    const rw = TR.resolve({ region: state.region || null });
     const n = B ? B.maps : 0;
     TR.note("hm-range", "<b>" + n + "</b> pro map" + (n === 1 ? "" : "s") +
       (state.region ? " · " + esc((REGIONS.find((r) => r[0] === state.region) || [])[1]) : ""));
     /* A short window in a quiet region can be thin; say so, and offer
        the wider window in one tap rather than leaving a sparse page. */
     P.mount("hm-window", !n ? "No pro maps in this window." + TR.widenHtml()
-      : (prev && prev.bucket("*") ? '<span class="dim">▲▼ compare with ' + (rw.key === "patch"
-          ? "the patch before (" + esc((rw.prev.patch && rw.prev.patch.name) || "the window before") + ")."
-          : "the " + esc(label.toLowerCase().replace("last ", "")) + " before.") + "</span>" : "") +
-        (n < 20 ? ' <span class="dim">Only ' + n + " maps in this window — tiers on a small sample move a lot.</span>" + TR.widenHtml() : ""));
-  }
-
-  /* --------------------------------------------------------- welcome
-     A first visit gets three ways in, in plain words. Dismissed once,
-     it stays gone (per browser). */
-  function renderWelcome() {
-    if (store.get("owcs.welcome") === "0") { P.mount("hm-welcome", ""); return; }
-    P.mount("hm-welcome",
-      '<aside class="welcome" aria-labelledby="welcome-h">' +
-        '<div class="welcome__txt"><h2 id="welcome-h">New here? Start with one of these</h2>' +
-        "<p>Everything comes from pro OWCS matches in the time range above (7 days unless you change it).</p></div>" +
-        '<ol class="welcome__steps">' +
-          '<li><a href="#h-stier"><b>See the top heroes</b><span>The S tier for each role, and what\'s rising</span></a></li>' +
-          '<li><a href="#h-every"><b>Find your map</b><span>The comp pros run on it and what they ban</span></a></li>' +
-          '<li><a href="tiers.html"><b>Check the tier list</b><span>Every hero ranked S to D, map by map</span></a></li>' +
-        "</ol>" +
-        '<div class="welcome__end"><button type="button" class="btn btn--ghost btn--sm" data-help>What do the numbers mean?</button>' +
-        '<button type="button" class="btn btn--ghost btn--sm" data-dismiss aria-label="Hide this introduction">Got it</button></div>' +
-      "</aside>");
-  }
-
-  function renderKey() {
-    if (!P.term) return;
-    P.mount("hm-key", '<span class="dim">How to read the cards:</span> ' +
-      "<b>pick</b> = " + P.term("pick", "how often teams run it") + " · " +
-      "<b>adj. win</b> = " + P.term("adj", "win rate weighed for opponent and stakes (50% is average)") + " · " +
-      "<b>ban</b> = " + P.term("ban", "share of maps it was banned") + " · " +
-      "<b>▲▼</b> = " + P.term("trend", "change since the period before"));
+      : (n < 20 ? '<span class="dim">Only ' + n + " maps in this window — tiers on a small sample move a lot.</span>" + TR.widenHtml() : ""));
   }
 
   /* ---------------------------------------------------------- S tier */
@@ -336,8 +300,6 @@
     run();
     renderControls();
     renderWindowLine();
-    renderWelcome();
-    renderKey();
     renderSTier();
     renderBans();
     renderMapBar();
@@ -350,10 +312,6 @@
     TR.mount("hm-range", { region: state.region || null });
     TR.onChange(update);
     update();
-    document.getElementById("hm-welcome").addEventListener("click", (e) => {
-      if (e.target.closest("[data-dismiss]")) { store.set("owcs.welcome", "0"); renderWelcome(); return; }
-      if (e.target.closest("[data-help]") && P.openHelp) P.openHelp();
-    });
     document.getElementById("hm-bans").addEventListener("click", (e) => {
       if (!e.target.closest("[data-more-bans]")) return;
       state.allBans = !state.allBans;
