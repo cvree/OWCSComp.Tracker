@@ -387,12 +387,37 @@
     const maxPick = eligible.reduce((m, r) => Math.max(m, r.pickShare), 0) || 1;
     rows.forEach((r) => {
       const winPart = (clamp((r.adjWin - 0.5) / span, -1, 1) + 1) / 2;
+      r.winPart = winPart;
       r.score = 100 * (pw * Math.sqrt(Math.min(1, r.pickShare / maxPick)) + ww * winPart);
       r.lowSample = r.picks < minPicks;
       r.tier = r.lowSample ? null : ((bands.find((b) => r.score >= b.min) || bands[bands.length - 1] || {}).id || null);
     });
     rows.sort((a, b) => (b.lowSample ? -1 : 0) - (a.lowSample ? -1 : 0) || b.score - a.score || a.id.localeCompare(b.id));
     return rows;
+  }
+
+  /* Order INSIDE a tier. The score decides which tier a row lands in;
+     inside it, how often it is picked counts far more than how it wins
+     (order.pickWeight, 0.8 unless set): the most-played S-tier hero is
+     #1, and a rare pick with a hot win rate sits below the staples.
+       pick part = pick share / highest pick share among the graded rows
+       order     = 100 x (pickWeight x pick part + (1 - pickWeight) x win part)
+     Heroes are compared across roles, so the pick part is against the
+     most-picked hero of any role, the same number the cards show. */
+  function standing(rows, W) {
+    const opw = ((W && W.order) || {}).pickWeight != null ? W.order.pickWeight : 0.8;
+    const max = rows.reduce((m, r) => (r.lowSample ? m : Math.max(m, r.pickShare)), 0) || 1;
+    rows.forEach((r) => {
+      r.order = 100 * (opw * Math.min(1, r.pickShare / max) + (1 - opw) * (r.winPart || 0));
+    });
+    return rows;
+  }
+  const TIER_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+  /* Sort comparator: best tier first, then the order above. */
+  function byStanding(a, b) {
+    const ta = TIER_RANK[a.tier] != null ? TIER_RANK[a.tier] : 9;
+    const tb = TIER_RANK[b.tier] != null ? TIER_RANK[b.tier] : 9;
+    return ta - tb || (b.order || 0) - (a.order || 0) || (b.score || 0) - (a.score || 0) || String(a.id).localeCompare(String(b.id));
   }
 
   /* Hero rows for one bucket, graded within each role. */
@@ -409,12 +434,12 @@
     });
     const out = [];
     byRole.forEach((rows) => { grade(rows, W, Math.max(W.minPicks != null ? W.minPicks : 1.5, (W.minPickShare || 0) * B.teamMaps)).forEach((r) => out.push(r)); });
-    return out;
+    return standing(out, W);
   }
 
   function compTiers(B, W) {
     const rows = Array.from(B.comps.values()).map((acc) => finishRow(acc, B, W));
-    return grade(rows, W, W.compMinMaps != null ? W.compMinMaps : 2);
+    return standing(grade(rows, W, W.compMinMaps != null ? W.compMinMaps : 2), W);
   }
 
   /* "Recent", for the home page: the shortest of `windows` (days) that
@@ -495,7 +520,7 @@
   const api = {
     HOME: HOME, bracketWeight: bracketWeight, eventWeight: eventWeight, importance: importance,
     addDays: addDays, ordered: ordered, sweep: sweep, inRegion: inRegion, sideIn: sideIn, homeOf: homeOf, inScope: inScope, aggregate: aggregate,
-    heroTiers: heroTiers, compTiers: compTiers, grade: grade, compute: compute,
+    heroTiers: heroTiers, compTiers: compTiers, grade: grade, standing: standing, byStanding: byStanding, compute: compute,
     banRows: banRows, banProfile: banProfile, highlights: highlights, recent: recent,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

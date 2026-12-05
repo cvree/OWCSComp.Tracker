@@ -184,13 +184,14 @@
        so raising the minimum hides rows without regrading the rest. */
     const tierMin = W.compMinMaps != null ? W.compMinMaps : 2;
     S.grade(rows, W, tierMin);
+    if (S.standing) S.standing(rows, W);
 
     const minMaps = Math.max(1, Number(opts.minMaps || 1));
     const shown = rows.filter((r) => r.n >= minMaps);
     const by = {
       played: (a, b) => b.n - a.n || (b.adjWin - a.adjWin),
       win: (a, b) => b.adjWin - a.adjWin || b.n - a.n,
-      tier: (a, b) => (b.score || 0) - (a.score || 0) || b.n - a.n,
+      tier: (a, b) => (S.byStanding ? S.byStanding(a, b) : (b.score || 0) - (a.score || 0)) || b.n - a.n,
       recent: (a, b) => (b.last < a.last ? -1 : b.last > a.last ? 1 : 0) || b.n - a.n,
     }[opts.sort || "played"] || ((a, b) => b.n - a.n);
     shown.sort((a, b) => by(a, b) || a.key.localeCompare(b.key));

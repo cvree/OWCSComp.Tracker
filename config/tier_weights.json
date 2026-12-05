@@ -34,7 +34,14 @@
     "  tier          = first band whose `min` the score reaches; heroes under",
     "                  `minPicks` order-weighted listings, or under `minPickShare` of",
     "                  the team-maps in view, are listed as 'low sample'. Comps need",
-    "                  `compMinMaps` maps and are tiered across all comps on the map."
+    "                  `compMinMaps` maps and are tiered across all comps on the map.",
+    "",
+    "ORDER INSIDE A TIER (the #1, #2 ... on the cards): the score above only picks",
+    "the tier. Inside it, pick rate leads:",
+    "  order = 100 x (order.pickWeight x pick share / highest pick share in view",
+    "                 + (1 - order.pickWeight) x the win part above)",
+    "  so the most-played S-tier hero is #1 and a rare pick with a hot win rate",
+    "  sits below the staples (owner's call, 2026-12-05)."
   ],
   "version": 1,
   "eventWeight": {
@@ -80,6 +87,7 @@
   "shrink": 6,
   "pick": {"weight": 0.5},
   "win": {"weight": 0.5, "span": 0.10},
+  "order": {"pickWeight": 0.8},
   "minPicks": 1.5,
   "minPickShare": 0.02,
   "compMinMaps": 3,

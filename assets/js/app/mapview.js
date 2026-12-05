@@ -79,7 +79,7 @@
     if (!rows.length) return "";
     const cols = U.ROLE_ORDER.map((role) => {
       const mine = rows.filter((r) => r.role === role);
-      const graded = mine.filter((r) => r.tier).sort((a, b) => b.score - a.score);
+      const graded = mine.filter((r) => r.tier).sort(S.byStanding);
       const rest = mine.length - graded.length;
       return '<div class="mv-role"><h4>' + esc(role) + "</h4>" +
         (graded.length ? '<ul class="mv-heroes">' + graded.slice(0, 8).map((r) => {

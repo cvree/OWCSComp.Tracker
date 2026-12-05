@@ -16,7 +16,7 @@ What it guards, in order of how much it would hurt to lose:
      detection it corrects; every published claim resolves to an evidence
      file that exists on disk.
   2. THE INFORMATION ARCHITECTURE. Two audiences: a three-entry public
-     nav (Meta · Tiers · Teams · Matches · Comps) that never asks a fan to submit or review,
+     nav (Meta · Matches · Comps · Tiers · Teams) that never asks a fan to submit or review,
      and the five-entry admin nav on the admin pages only. One page per
      job, no dead links, no orphan pages, no deleted page coming back.
   3. NO DEMO DATA CAN REACH A PAGE. The fixture is a test asset now.
@@ -139,8 +139,8 @@ def test_navigation() -> None:
         return
     labels = re.findall(r'label: "([^"]+)"', nav.group(1))
     # Tiers is last: a ranked-player tool more than a fan destination.
-    check(f"the public nav: meta first, then teams, matches, comps, tiers last ({labels})",
-          labels == ["Meta", "Teams", "Matches", "Comps", "Tiers"])
+    check(f"the public nav: meta, matches, comps, tiers, teams last ({labels})",
+          labels == ["Meta", "Matches", "Comps", "Tiers", "Teams"])
     check("Draft is parked: no public page links to it yet",
           not any("draft.html" in read(f) for f in
                   ["index.html"] + ["assets/js/app/" + j for j in os.listdir(os.path.join(ROOT, "assets/js/app"))

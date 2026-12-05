@@ -56,6 +56,9 @@ role, "Also strong" lists); Most banned; Best comp per
 map (two map cards a row, with map search and mode filter); Upsets and
 big wins; Player POVs.
 
+A hero clicked on it opens in a dialog on the same page
+(`assets/js/app/heroview.js`), never a new screen (owner, 2026-12-05).
+
 Do not change its layout, sections, order or card designs unless the
 owner asks for it by name. Data refreshes, bug fixes and site-wide
 changes (shared CSS in `assets/css/owcs.css`, `core.js`, `tierui.js`)

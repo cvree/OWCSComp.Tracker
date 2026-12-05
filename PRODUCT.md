@@ -44,8 +44,8 @@ labelled sources that are never merged.
 - A Python and OpenCV pipeline writes the data files in `assets/data/`.
   Scheduled GitHub workflows refresh discovery, schedule and spreadsheet
   data.
-- Public nav, left to right: Meta, Teams, Matches, Comps, Tiers. Tiers is
-  last on purpose: it serves ranked players more than fans.
+- Public nav, left to right: Meta, Matches, Comps, Tiers, Teams (the
+  owner's order, 2026-12-05).
 
 ## Capabilities and Constraints
 

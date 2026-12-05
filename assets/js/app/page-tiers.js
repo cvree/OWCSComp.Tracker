@@ -232,9 +232,10 @@
     if (state.role) rows = rows.filter((r) => r.role === state.role);
     const roleRank = (r) => { const i = ROLE_ORDER.indexOf(r.role); return i < 0 ? 9 : i; };
     const html = (W.tiers || []).map((t) => {
-      /* Best first inside a tier: the order IS the ranking. Role is shown
-         on each card, so it no longer needs to drive the order. */
-      const list = rows.filter((r) => r.tier === t.id).sort((a, b) => b.score - a.score);
+      /* Inside a tier the order is the ranking, led by pick rate (see
+         standing() in tierstats.js). Role is shown on each card, so it
+         does not drive the order. */
+      const list = rows.filter((r) => r.tier === t.id).sort(S.byStanding);
       if (!list.length) return "";
       return '<section class="tr-tier u-mt-5" data-tier="' + esc(t.id) + '" aria-labelledby="tier-' + esc(t.id) + '">' +
         '<header class="tr-tier__rank">' +
@@ -341,7 +342,7 @@
     const list = ok.filter((r) => want.every((h) => r.heroes.indexOf(h) >= 0));
     const by = compState.sort === "played" ? (a, b) => b.apps - a.apps || b.adjWin - a.adjWin
       : compState.sort === "win" ? (a, b) => b.adjWin - a.adjWin || b.apps - a.apps
-        : (a, b) => (b.score || 0) - (a.score || 0) || b.apps - a.apps;
+        : (a, b) => S.byStanding(a, b) || b.apps - a.apps;
     list.sort(by);
     const shown = list.slice(0, 60);
 

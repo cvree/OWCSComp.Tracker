@@ -1,5 +1,24 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05) — pick rate orders each tier; heroes open in a dialog on Meta; nav order
+
+**Order inside a tier.** The tier score (config/tier_weights.json) still decides which tier a hero or
+comp lands in. Inside the tier, the #1, #2… now follow `order = 100 x (0.8 x pick share / highest pick
+share in view + 0.2 x win part)` (`standing()` / `byStanding()` in `tierstats.js`, knob
+`order.pickWeight`). Used by the Tiers page, the Meta page's S-tier cards and "Also strong", the map
+cards and map dialog, and the Comps page hero table. The owner asked for pick rate to count for far more
+(2026-12-05): before, a 10% Zarya ranked above a 20% Hazard and a 4% Pharah above a 29% Tracer.
+Test: `pipeline/test_tier_stats.py` `Standing`.
+
+**Hero dialog on Meta.** Clicking a hero card or an "Also strong" row on the Meta page opens
+`app/heroview.js` over the page (`#hero=<id>` in the URL, Back or Esc closes it), never a new screen.
+It shows tier, pick, adj. win and ban for the window and region on screen, then "Best with" up front,
+then "Played most with", "Hardest against" and "Best against" (the hero page's `lab.heroTables`).
+Tapping a hero inside switches the dialog to that hero. Ctrl/Cmd-click still opens hero.html in a new
+tab. index.html now loads `lab.js` and `heroview.js`. The card's hover label reads "Best with & against →".
+
+**Nav.** Meta · Matches · Comps · Tiers · Teams (Teams moved to the far right).
+
 ## UPDATE (2026-12-04, evening) — player POVs from ObsSojourn; series dialog flashed twice
 
 **VODs → player POVs.** The home page's VOD section now shows ObsSojourn's newest OWCS uploads (one video

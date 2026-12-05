@@ -322,5 +322,29 @@ class Maths(unittest.TestCase):
         self.assertTrue(got["finite"])
 
 
+STANDING = r"""
+const S = require(process.argv[1]);
+const W = { order: { pickWeight: 0.8 } };
+/* Same tier. "pop" is picked five times as often; "hot" wins far more. */
+const rows = [
+  { id: "hot", tier: "S", pickShare: 0.10, winPart: 1.0, score: 90 },
+  { id: "pop", tier: "S", pickShare: 0.50, winPart: 0.6, score: 80 },
+  { id: "mid", tier: "S", pickShare: 0.30, winPart: 0.8, score: 85 },
+  { id: "lowA", tier: "A", pickShare: 0.60, winPart: 0.5, score: 60 },
+  { id: "rare", tier: null, lowSample: true, pickShare: 0.01, winPart: 1.0, score: 95 },
+];
+S.standing(rows, W);
+process.stdout.write(JSON.stringify(rows.slice().sort(S.byStanding).map((r) => r.id)));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class Standing(unittest.TestCase):
+    """Inside a tier, pick rate leads (owner's call, 2026-12-05)."""
+
+    def test_pick_rate_orders_a_tier_and_tiers_stay_in_order(self):
+        self.assertEqual(run_node(STANDING, {}), ["pop", "mid", "hot", "lowA", "rare"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

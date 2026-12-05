@@ -426,7 +426,7 @@
       return '<span class="trend" data-dir="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲" : "▼") + " " + Math.abs(d) + "</span>";
     };
     const table = (role) => {
-      const list = rows.filter((x) => x.role === role).sort((a, b) => (a.lowSample ? 1 : 0) - (b.lowSample ? 1 : 0) || (b.score || 0) - (a.score || 0));
+      const list = rows.filter((x) => x.role === role).sort(S.byStanding);
       return '<section class="cb-box"><h3>' + esc(role) + "</h3>" +
         '<table class="tbl tbl--compact cb-tbl cb-htbl"><thead><tr><th>Hero</th><th>Tier</th><th class="num">Pick</th>' +
         '<th class="num">Adj. win</th><th class="num">Ban</th><th class="num" aria-label="Pick change">±</th></tr></thead><tbody>' +

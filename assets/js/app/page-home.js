@@ -116,14 +116,16 @@
         '<span class="hm-hero__stats">' + stat(pct(r.pickShare), "pick") +
           stat(pct(r.adjWin, 1), "win", "Win rate, weighted for how strong the opponent was") +
           (r.banShare >= 0.03 ? stat(pct(r.banShare), "ban") : "") + "</span>" +
-        '<span class="hm-hero__go">Every map →</span></span></a>';
+        '<span class="hm-hero__go">Best with &amp; against →</span></span></a>';
     };
-    const mini = (r) => '<a class="hm-mini" href="' + esc(tiersHref("role=" + encodeURIComponent(r.role))) + '" title="' +
+    /* Hero cards and "Also strong" rows open the hero dialog
+       (app/heroview.js) over this page; the href is the fallback. */
+    const mini = (r) => '<a class="hm-mini" href="hero.html?id=' + encodeURIComponent(r.id) + '" title="' +
       esc(P.hero(r.id).name + ": " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
       P.heroFace(P.hero(r.id), 32) + '<span class="hm-mini__name">' + esc(P.hero(r.id).name) + "</span>" +
       '<span class="hm-mini__v">' + pct(r.pickShare) + "</span>" + (prev ? trendChip(r.pickShare, before.get(r.id)) : "") + "</a>";
     const cols = U.ROLE_ORDER.map((role, k) => {
-      const list = rows.filter((r) => r.role === role && !r.lowSample).sort((a, b) => b.score - a.score);
+      const list = rows.filter((r) => r.role === role && !r.lowSample).sort(S.byStanding);
       let top = list.filter((r) => r.tier === "S");
       if (!top.length) top = list.slice(0, 1);
       const next = list.filter((r) => top.indexOf(r) < 0 && (r.tier === "A" || r.tier === "S")).slice(0, 5);
@@ -252,7 +254,7 @@
       const pool = (note ? longer : cur).compTiers(B.map).filter((c) => c.apps >= 2 && c.decided >= 2);
       const best = pool.slice().sort((a, b) => b.adjWin - a.adjWin || b.apps - a.apps)[0] || null;
       const showBest = best && top && best.id !== top.id && best.adjWin > top.adjWin + 0.02;
-      const heroes = cur.heroTiers(B.map).filter((r) => r.tier === "S").sort((a, b) => b.score - a.score);
+      const heroes = cur.heroTiers(B.map).filter((r) => r.tier === "S").sort(S.byStanding);
       const bp = cur.banProfile(B.map);
       const banCell = (role) => {
         const r = bp && bp.byRole[role] && bp.byRole[role].top[0];
@@ -364,6 +366,9 @@
     });
     /* A map's banner opens the whole map in a dialog over this page. */
     const mapOpts = () => ({ res: cur, label: label });
+    /* A hero opens in a dialog too: the Meta page never sends a click on
+       a hero to another screen (owner's call, 2026-12-05). */
+    if (P.heroView) P.heroView.attach(mapOpts, document.getElementById("main"));
     if (P.mapView) P.mapView.attach(mapOpts);
     document.getElementById("hm-maps").addEventListener("click", (e) => {
       const mb = e.target.closest("[data-map]");
