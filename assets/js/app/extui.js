@@ -188,8 +188,7 @@
         "<th>Maps <span class=\"dim\">(◂ left team won · ▸ right team won · = draw)</span></th><th>Source</th></tr></thead><tbody>" +
         list.map(P.extSeriesRow).join("") + "</tbody></table></div></section>";
     }).join("") + (limit && rows.length > shown
-      ? '<p class="dim small u-mt-4">Showing the first ' + shown + " of " + rows.length + " in the sheet’s order. " +
-        "Narrow the filters to see the rest.</p>" : "");
+      ? '<p class="dim small u-mt-4">Showing the first ' + shown + " of " + rows.length + ".</p>" : "");
   };
 
   /* A filterable list, its state in the URL (prefix keeps two lists on one
@@ -229,10 +228,7 @@
       sel("team", "Team", o.teams.map((x) => [x, P.anyTeamName(x)]).sort((a, b) => a[1].localeCompare(b[1]))) +
       '<label class="field"><span class="mx-label">Search</span><input class="input" type="search" data-k="q" value="' +
       esc(st.q) + '" placeholder="Team, player of the match…" autocomplete="off"></label>' +
-      '</div><p class="dim small u-mt-3">' + (opt.newestFirst
-        ? "Latest first: the spreadsheet's own playing order, reversed. "
-        : "Ordered as the spreadsheet orders them: stage of the season, region, then week, day and game. ") +
-      "The spreadsheet records no dates and no map picks, so neither is shown.</p></div>" +
+      "</div></div>" +
       '<p class="dim small u-mt-4" data-role="count" aria-live="polite"></p><div data-role="list"></div>' +
       '<div class="row u-mt-4" data-role="more"></div>';
     /* A page, not the whole season at once: `opt.page` rows, then a
@@ -281,7 +277,7 @@
     const a = h.all;
     const badge = P.srcBadge("sheet");
     if (!h.known) {
-      return '<div class="card"><h3>' + badge + " In the community spreadsheet</h3>" +
+      return '<div class="card"><h3>Whole season</h3>' +
         '<p class="dim small u-mt-3">The spreadsheet does not list or ban this hero on any of its ' + fmtN(a.maps) +
         " maps with listings.</p></div>";
     }
@@ -293,16 +289,13 @@
         '</td><td class="num">' + r.listedMaps + " / " + r.maps + '</td><td class="num">' + pct(r.rate) + " " +
         P.sampleNote(r.maps) + '</td><td class="num">' + r.banMaps + " / " + r.banDenominator + '</td><td class="num">' +
         pct(r.banRate) + "</td></tr>").join("") + "</tbody></table></div>";
-    return '<div class="card"><h3>' + badge + " In the community spreadsheet</h3>" +
+    return '<div class="card"><h3>Whole season</h3>' +
       '<div class="grid grid--4 u-mt-4">' +
       stat("Listed on", fmtN(a.listedMaps), "of " + fmtN(a.maps) + " maps with hero listings") +
       stat("Appearance rate", pct(a.rate), "maps where any player is listed on it") +
       stat("Banned on", fmtN(a.banMaps), "of " + fmtN(a.banDenominator) + " maps with a ban recorded") +
       stat("Ban rate", pct(a.banRate), fmtN(a.bans) + " ban" + (a.bans === 1 ? "" : "s") + " in all") +
       "</div>" +
-      '<p class="dim small u-mt-3">Counts of what the spreadsheet’s editors list for each player (up to three heroes ' +
-      "per player per map). A listing is an <b>appearance</b>: it says the hero was played on that map, not for how " +
-      "long, and the order the sheet lists heroes in is not the order they were played. Rates are observational.</p>" +
       '<div class="scout-grid u-mt-4"><div>' + lane(h.region, "Region") + "</div><div>" + lane(h.stage, "Stage") + "</div></div>" +
       "</div>";
   };
@@ -343,18 +336,16 @@
         '<div class="card"><h3>Modes</h3><div class="table-wrap"><table class="tbl tbl--compact tbl--fit"><thead><tr><th>Mode</th>' +
           '<th class="num">Played</th><th class="num">Record</th><th>Observed win share</th></tr></thead><tbody>' + modeRows +
           "</tbody></table></div></div>" +
-        '<div class="card"><h3>Most-listed heroes</h3><p class="dim small">Maps on which the sheet lists the hero for this ' +
-          "team, out of " + plural(m.listed, "map") + " with listings. Appearances, not playtime.</p>" +
+        '<div class="card"><h3>Most-played heroes</h3>' +
           '<div class="table-wrap"><table class="tbl tbl--compact tbl--fit"><thead><tr><th>Hero</th><th class="num">Maps listed</th>' +
           '<th class="num">Share of its maps</th></tr></thead><tbody>' + r.heroes.map((x) =>
             '<tr><td><span class="u-flex u-center u-gap-3">' + P.heroTile(x.hero, { size: "xs", link: true }) +
             esc(P.hero(x.hero).name) + '</span></td><td class="num">' + x.maps + '</td><td class="num">' + pct(x.rate) +
             "</td></tr>").join("") + "</tbody></table></div></div>" +
-        '<div class="card"><h3>Bans <span class="dim small">as the spreadsheet lists them</span></h3>' +
+        '<div class="card"><h3>Bans</h3>' +
           '<p class="label">Listed under this team</p>' + chips(r.bansBy, "count") +
           '<p class="label u-mt-4">Listed under its opponents</p>' + chips(r.bansAgainst, "count") +
-          '<p class="dim small u-mt-3">Whether a team column means “banned by” or “banned against” is the sheet’s own ' +
-          "convention; it is reported as listed.</p></div>" +
+          "</div>" +
       "</div></div>";
   };
 
@@ -388,12 +379,8 @@
   P.extTeamsTable = () => {
     const rows = teamRows();
     if (!rows.length) return "";
-    const unmapped = rows.filter((r) => !r.mapped).length;
     const regions = Array.from(new Set(rows.reduce((a, r) => a.concat(r.regions), [])));
-    return '<p class="dim small">' + P.srcBadge("sheet") + " " + plural(rows.length, "team") + " named by the spreadsheet; " +
-      unmapped + " of them are not in the tracker’s team registry and keep the sheet’s spelling, marked " +
-      "<i>unmapped</i>. Records are the sheet’s; a winner the VOD reading disputes is left out.</p>" +
-      '<div class="tt-bar u-mt-4" role="search" aria-label="Find a team">' +
+    return '<div class="tt-bar" role="search" aria-label="Find a team">' +
       '<label class="tt-find"><span class="visually-hidden">Find a team by name</span>' +
       '<input class="input" type="search" id="tt-q" placeholder="Find a team…" autocomplete="off" spellcheck="false"></label>' +
       '<label class="tt-region"><span class="visually-hidden">Region</span><select class="input" id="tt-region">' +
@@ -592,7 +579,7 @@
     const s = S();
     const list = (s && s.unmapped && s.unmapped.hero) || [];
     const named = list.filter((x) => !/^picture:/.test(x.raw || ""));
-    if (!named.length) return "";
+    if (!named.length || !P.isAdmin()) return "";
     return '<p class="dim small u-mt-3">' + P.srcBadge("sheet") + " The spreadsheet also lists heroes the tracker’s " +
       "catalog does not have yet — " + named.map((x) => "<b>" + esc(x.raw) + "</b> (" + fmtN(x.count) + " listings)").join(", ") +
       ". They stay unmapped: shown as the sheet wrote them on each map, never counted in these numbers.</p>";

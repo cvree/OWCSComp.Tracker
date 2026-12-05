@@ -47,10 +47,8 @@
     const sched = P.sched && P.sched.data;
     const next = sched ? P.sched.next() : [];
     const live = sched ? (sched.events || []).filter((e) => P.sched.eventStatus(e) === "live").length : 0;
-    set("head", '<div class="page-head page-head--tight"><p class="eyebrow">OWCS ' +
-      esc(((sched && sched.events && sched.events[0] && sched.events[0].window[0]) || "2026").slice(0, 4)) + " season</p>" +
-      "<h1>Matches</h1><p class=\"lede\">What's on next, in your time zone. Below that: the road through the season, " +
-      "every bracket and standings table, and every result.</p>" +
+    set("head", '<div class="page-head page-head--tight">' +
+      "<h1>Matches</h1>" +
       (next.length || live ? '<p class="small u-mt-3 dim">' + (live ? "<b>" + plural(live, "event") + " on now</b> · " : "") +
         (next.length ? plural(next.length, "dated series") + " ahead" : "") + "</p>" : "") + "</div>");
     const legacy = ["stage", "event", "source", "team", "q"].some((k) => P.qs(k));
@@ -75,11 +73,7 @@
       mounted[name] = true;
       const host = document.getElementById("view-" + name);
       if (name === "results") {
-        host.innerHTML = '<div id="browser"></div>' +
-          '<details class="about-data card u-mt-6"><summary><span class="about-data__title">About these numbers</span>' +
-          '<span class="dim small">where the spreadsheet comes from, and how much of the season it covers</span></summary>' +
-          '<div class="about-data__body"><div class="u-mt-4">' + P.extProvenanceLine() + "</div>" +
-          '<div class="u-mt-4">' + P.extCoverageCard() + "</div></div></details>";
+        host.innerHTML = '<div id="browser"></div>';
         P.mountSeriesBrowser("browser", { page: 40, newestFirst: true });
         return;
       }

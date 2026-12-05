@@ -209,6 +209,8 @@
         "VOD verified only." + (url ? ' <a href="' + esc(url) + '" rel="noopener" ' +
         'target="_blank">Open the spreadsheet →</a>' : "") + "</p>");
     }
+    /* Only a problem is worth a line (owner, 2026-12-05). */
+    if (P.extStatus() !== "failed-kept-last-good") return fixture;
     return fixture + '<p class="dim small ext-line">' + P.srcBadge("sheet") + " " +
       "Imported " + esc(P.fmtDate(snap.importedAt)) + " · snapshot <code>" +
       esc(String(snap.sha256 || "").slice(0, 12)) + "</code>" +

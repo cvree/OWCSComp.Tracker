@@ -325,7 +325,6 @@
     el.className = "dataline";
     el.setAttribute("aria-label", "Dataset status");
     el.innerHTML = '<div class="dataline__in">' + items.join("") +
-      '<a href="how-it-works.html" style="margin-left:auto">Where this data comes from →</a>' +
       "</div>";
     return el;
   }
@@ -388,7 +387,6 @@
       ["Scout a team", "meta.html?tab=scout", "Last 5 or 10 maps: comfort, bans, heroes, comps"],
       ["Teams", "teams.html", "Every org, with its mark"],
       ["Series", "series.html", "Every series the community spreadsheet documents"],
-      ["How it works", "how-it-works.html", "In plain language"],
     ];
     const ADMIN_PAGES = [
       ["Admin dashboard", "admin.html", "Where the pipeline stands"],
@@ -575,18 +573,15 @@
       '<div class="ftr__in">' +
         '<div><h2 class="ftr__brand"><span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
           '<span class="brand__word"><span class="brand__org">OWCS</span> Comp Tracker</span></h2>' +
-        "<p>Every OWCS map, map by map, with the comp each team ran — read off the " +
-        "broadcast itself. A hero the tracker cannot read stays unknown, never a guess, " +
-        "and every comp links back to the frame it came from.</p>" +
-        '<p class="u-mt-3"><a href="how-it-works.html">How it works, in plain language →</a></p></div>' +
+        "</div>" +
         "<div><h2>Explore</h2><ul>" +
           '<li><a href="index.html">Meta</a></li>' +
+          '<li><a href="series.html">Matches</a></li>' +
           '<li><a href="stats.html">Comps</a></li>' +
           '<li><a href="stats.html?tab=heroes">Heroes</a></li>' +
           '<li><a href="tiers.html">Hero tiers</a></li>' +
-          '<li><a href="versus.html">Versus</a></li>' +
           '<li><a href="teams.html">Teams</a></li>' +
-          '<li><a href="series.html">Matches</a></li>' +
+          '<li><a href="versus.html">Versus</a></li>' +
           '<li><a href="meta.html">Meta explorer</a></li>' +
         "</ul></div>" +
         (P.isAdmin()
@@ -606,15 +601,15 @@
               '<li><a href="how-it-works.html#run-it-yourself">Run your own copy</a></li>' +
               '<li><a href="index.html?admin=0">Leave admin mode</a></li>' +
             "</ul></div>"
-          : "<div><h2>About</h2><ul>" +
-              '<li><a href="how-it-works.html">How it works</a></li>' +
-              '<li><a href="how-it-works.html#sources">Data sources &amp; credit</a></li>' +
-              '<li><a href="admin.html" rel="nofollow">Admin</a></li>' +
-            "</ul></div>") +
+          : "") +
       "</div>" +
       '<div class="ftr__in ftr__meta">' +
+        /* Per-source refresh times are for admins; fans see none
+           (owner, 2026-12-05). The list stays in the page, hidden, for the
+           live staleness check (tests/browser/live.mjs). Help still says
+           when the data last updated. */
         (fresh.length
-          ? '<ul class="ftr__fresh" aria-label="How current each data source is">' + fresh.map((x) =>
+          ? '<ul class="ftr__fresh" aria-label="How current each data source is"' + (P.isAdmin() ? "" : " hidden") + ">" + fresh.map((x) =>
               '<li data-source="' + esc(x.id) + '"' + (x.stale ? ' data-stale="true"' : "") + ">" +
               '<span class="ftr__src">' + esc(x.label) + "</span> " +
               '<time datetime="' + esc(x.at) + '" title="' + esc(P.fmtDateTime(x.at)) + '">' +
@@ -625,6 +620,7 @@
           : "<span>Data generated " + esc(gen ? P.fmtDateTime(gen) : "—") + "</span>" +
             (stale ? '<span style="color:var(--amber)">dataset older than 24h</span>' : "")) +
         "<span>Independent fan project · not affiliated with Blizzard or the OWCS</span>" +
+        (P.isAdmin() ? "" : '<a class="ftr__admin" href="admin.html" rel="nofollow">Admin</a>') +
       "</div>";
     document.body.appendChild(f);
   }
@@ -702,7 +698,6 @@
     ["upset", "Upset / underdog", "A win where the model gave the winner under a 40% chance beforehand, from both teams' strength just before the map."],
     ["power", "Team power", "An Elo-style rating for every team, seeded by region and updated after every map. It is what \"expected\" and \"underdog\" are measured against."],
     ["dates", "est. dates", "The match spreadsheet has no dates. A played match takes the day Liquipedia lists it on (same teams, same score); the rest are dated from the official schedule by their stage, week and day, and some of those are estimates."],
-    ["source", "Pro data", "Results, line-ups and bans from every OWCS 2026 series in the community match spreadsheet, plus broadcast VODs where the tracker read them."],
   ];
   P.GLOSSARY = GLOSSARY;
 
@@ -722,9 +717,6 @@
           '<button type="button" class="btn btn--ghost btn--sm" data-close aria-label="Close help">Close <kbd aria-hidden="true">Esc</kbd></button></div></div>' +
         '<div class="help__body">' +
           '<div class="help__fresh" id="help-fresh" hidden></div>' +
-          '<p class="help__lede">Pro Overwatch (OWCS) results turned into answers: which heroes are winning, what to run on each map, and what to ban. ' +
-          "Every page uses the same time range at the top (7 days by default), and you can change it anywhere: " +
-          "7 days, 30 days, since the latest patch, or your own dates.</p>" +
           '<h3 class="help__h">Where to go</h3><ul class="help__pages">' +
           NAV.map((n) => '<li><a href="' + n.href + '"><b>' + esc(n.label) + "</b><span>" + esc(n.note) + "</span></a></li>").join("") +
           "</ul>" +
@@ -733,7 +725,6 @@
           "</dl>" +
           '<h3 class="help__h">Shortcuts</h3><p class="help__keys"><kbd>/</kbd> search heroes, teams and maps · <kbd>?</kbd> this help · ' +
           '<kbd>Esc</kbd> close. Hover or tap any hero picture to see who it is; hover a comp for its full record.</p>' +
-          '<p class="help__more"><a href="how-it-works.html">How the data is collected →</a></p>' +
         "</div>" +
       "</div>";
     document.body.appendChild(wrap);

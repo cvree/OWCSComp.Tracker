@@ -25,6 +25,15 @@ page loads which data file, are not in the graph. `core.js`, `sources.js`
 and `charts.js` come out with no symbols. For those, grep for `P.<name>`
 and read each page's `<script>` list.
 
+## No text about how the site works
+
+Owner's rule (2026-12-05): public pages carry no ledes, notes, badges or
+sections that explain the site, its data sources, its method or its
+pipeline ("Pro data", "read off the broadcast", "the spreadsheet records
+no dates", Elo explanations, "About these numbers"). Show the data and
+short labels only. Pipeline detail is for admins (`P.isAdmin()`).
+"Biggest drop" on the rankings shows only for a top-8 team.
+
 ## Other project skills
 
 Each is vendored in `.claude/skills/` with its licence and a SOURCE.txt

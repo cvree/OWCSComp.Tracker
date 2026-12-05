@@ -4179,6 +4179,8 @@ th[aria-sort="descending"] .th-sort__ic::before { content: "↓"; }
 
 /* Footer: one line per data source the page actually used, with its age. */
 .ftr__fresh { flex: 1 1 100%; display: flex !important; flex-wrap: wrap; gap: var(--s-1) var(--s-5) !important; }
+.ftr__fresh[hidden] { display: none !important; }
+.ftr__admin { display: inline-flex; align-items: center; min-height: 32px; padding: 0 6px; }
 .ftr__fresh li { white-space: normal; }
 .ftr__fresh .ftr__src { color: var(--tx-2); }
 .ftr__fresh time { font-variant-numeric: tabular-nums; }

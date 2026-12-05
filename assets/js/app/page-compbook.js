@@ -356,9 +356,7 @@
   function mount() {
     const host = document.getElementById("comp-book");
     if (host) {
-      host.innerHTML = '<div class="cb-top u-mt-4"><span class="dim small">Every line-up the community spreadsheet records: ' +
-        "who was listed, not seconds played. Tap a comp to open it.</span>" + U.sourceBadge() + "</div>" +
-        filterBar() + '<div id="cb-list" class="u-mt-4"></div>';
+      host.innerHTML = filterBar() + '<div id="cb-list" class="u-mt-4"></div>';
       wireFilters();
       wireDetails(host);
       draw();
@@ -391,7 +389,6 @@
     const bm = document.getElementById("cb-bymap-wrap");
     if (bm) {
       bm.innerHTML = '<div class="sec-head u-mt-5"><h2>What teams run on each map</h2>' + U.sourceBadge() + "</div>" +
-        '<p class="dim small">"Winning most" is the best adjusted win among comps run at least three times.</p>' +
         '<div id="cb-bymap" class="u-mt-4"></div>';
       whenShown("cb-bymap", drawByMap);
     }
@@ -440,8 +437,7 @@
     };
     host.innerHTML = '<p class="cb-summary">Every hero in <b>' + n(B.maps) + "</b> pro maps · " +
       esc(TR.phrase({ region: state.cr || null })) + (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      '. <span class="dim">Pick = share of team line-ups listing the hero; adj. win weighs each map by event, bracket and the ' +
-      'opponent\'s power; ± is pick change against the window before. <a href="tiers.html">Map by map on Hero tiers →</a></span></p>' +
+      ".</p>" +
       (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps — a small sample moves a lot." + TR.widenHtml() + "</p>" : "") +
       '<div class="cb-grid cb-grid--heroes u-mt-4">' + ["Tank", "Damage", "Support"].map(table).join("") + "</div>";
   }
@@ -624,7 +620,7 @@
     host.innerHTML = '<p class="cb-summary"><b>' + n(cur.total) + "</b> pro maps on <b>" + played.length + "</b> of the " + rows.length +
       " maps in the pool · " + esc(TR ? TR.phrase({ region: region }) : "the season") +
       (state.cr ? " · " + esc((REGIONS.find((x) => x[0] === state.cr) || [0, state.cr])[1]) : "") +
-      '. <span class="dim">Tap a mode to filter, a slice to jump to its map.</span></p>' +
+      ".</p>" +
       modeTiles + strip + bar +
       (list.length ? '<div class="mp-grid">' + list.map(card).join("") + "</div>"
         : P.empty("◇", "No " + esc(mapView.mode) + " map was played in this range", "Pick another mode or widen the range.")) +

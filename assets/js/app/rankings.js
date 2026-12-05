@@ -263,12 +263,15 @@
     });
     const total = M.base.filter((r) => state.all || r.active || r.wf).length;
     const climber = rows.filter((r) => r.delta != null).reduce((b, r) => (!b || r.delta > b.delta ? r : b), null);
-    const faller = rows.filter((r) => r.delta != null).reduce((b, r) => (!b || r.delta < b.delta ? r : b), null);
+    /* A drop is news only when a top-8 team takes it (owner, 2026-12-05):
+       top 8 of every active team by power, now or at the window's start. */
+    const live = M.base.filter((r) => r.active || r.wf);
+    const prevPow = M.before[state.win] || new Map();
+    const top8 = new Set(live.slice(0, 8).map((r) => r.team).concat(
+      live.filter((r) => prevPow.has(r.team)).sort((x, y) => prevPow.get(y.team) - prevPow.get(x.team)).slice(0, 8).map((r) => r.team)));
+    const faller = rows.filter((r) => r.delta != null && top8.has(r.team)).reduce((b, r) => (!b || r.delta < b.delta ? r : b), null);
 
     host.innerHTML = '<section class="band pr" aria-labelledby="pr-h">' + head(M) +
-      '<p class="dim small pr-lede">Who is strongest right now. Every map of the season moves a team’s rating — more at the big ' +
-      'events and deeper in a bracket, more for beating a stronger team — the same power the ' +
-      '<a href="tiers.html?tab=power">tier lists</a> weigh wins by. Tap a team to open its season, or pit two against each other below.</p>' +
       controls(counts, total) +
       (rows.length ? podium(rows) + movers(climber, faller) : "") +
       '<ol class="pr-list" id="pr-list" aria-label="Power rankings">' +
@@ -279,9 +282,7 @@
         ? '<div class="pr-more"><button type="button" class="btn btn--sm btn--ghost" data-pr="more">' +
           (state.more ? "Show the top " + SHOW_FIRST : "Show all " + hits.length + " teams") + "</button></div>"
         : "") +
-      '<p class="dim small pr-foot">' + (state.all ? "Every team with a decided map this season." :
-        "Teams that played in the last " + ACTIVE_DAYS + " days" + (M.wf ? ", plus everyone at the " + esc(M.wf.name) : "") +
-        ". ") + ' <button type="button" class="pr-link" data-pr="all" aria-pressed="' + state.all + '">' +
+      '<p class="dim small pr-foot"><button type="button" class="pr-link" data-pr="all" aria-pressed="' + state.all + '">' +
         (state.all ? "Hide inactive teams" : "Include inactive teams") + "</button></p>" +
       versus() + "</section>";
     animateIn();

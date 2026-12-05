@@ -1,5 +1,38 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-05, later) — no text about how the site works; Biggest drop only for a top-8 team
+
+The owner: remove every header, lede and note that explains the site, its sources or its method.
+"No one needs to know or cares." Cut for fans (admins still see the pipeline parts):
+
+* Help panel: the intro paragraph, the "Pro data" glossary entry, "How the data is collected →".
+* Footer: the "Every OWCS map, map by map…" blurb, "How it works", the About column ("Data sources
+  & credit"); the per-source refresh times are hidden for fans (kept in the DOM, `hidden`, for
+  `tests/browser/live.mjs`). A small Admin link stays in the bottom row. Explore links follow the nav order.
+* Page ledes and eyebrows: Matches, Comps, Tiers, Teams, team page, Versus, Meta explorer. The World
+  Finals tab lost "The last event of the season" and its blurb; its footnote is now just the time zone.
+* "About these numbers" on Comps and on Matches → Results (coverage table, credits, provenance).
+* `tierUI.sourceBadge()` ("ⓘ Pro data · N maps") returns nothing; `P.extProvenanceLine()` only
+  speaks when the latest sync failed.
+* Comps: the broadcast-read (VOD) sections are admins-only (`const VOD = P.isAdmin()` in
+  page-stats.js); the comp book's "Every line-up the community spreadsheet records…" line and the
+  heroes-tab method sentence are gone.
+* Tiers: the "How it's scored" tab, the power-tab Elo paragraph, the sample line under the range bar;
+  "See the numbers", "Rarely picked (N heroes)".
+* Teams: "Names the broadcast printed that are not confirmed" is admins-only; the spreadsheet lane is
+  "Latest maps" with no explainer; the rankings intro and the "Teams that played in the last 75 days"
+  note are gone. Team page: "Season record" (was "In the community spreadsheet"), no provenance line,
+  no sheet-convention notes. Hero page: no pairs explainer, no art disclaimer, the VOD-timed card is
+  admins-only, "Season totals" (was "Two sources, two measures"). Map-log subtitles removed.
+* Search palette: no "How it works" entry. how-it-works.html itself still exists by URL.
+
+**Biggest drop** on the power rankings shows only when the team was in the top 8 of active teams,
+now or at the start of the window (`rankings.js`). Today: All Gamers, #8 thirty days ago, now #15.
+Biggest climber is unchanged.
+
+Tests updated to match: `pipeline/test_comp_book.py`, `tests/browser/run.mjs` (Comps tab, Tiers tabs,
+Teams unconfirmed section). 55/55 browser scenarios pass.
+
 ## UPDATE (2026-12-05) — pick rate orders each tier; heroes open in a dialog on Meta; nav order
 
 **Order inside a tier.** The tier score (config/tier_weights.json) still decides which tier a hero or

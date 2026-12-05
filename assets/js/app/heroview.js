@@ -91,7 +91,7 @@
     const full = "hero.html?id=" + encodeURIComponent(h.id) + (location.search ? "&" + location.search.slice(1) : "");
     let body;
     if (!t.maps) {
-      body = '<p class="dim">' + esc(h.name) + " was not in a recorded line-up in this window. Widen the time range to see partners and counters.</p>";
+      body = '<p class="dim">No maps for ' + esc(h.name) + " in this time range.</p>";
     } else {
       body =
         '<p class="hv__base">' + esc(h.name) + "’s team: <b>" + t.base.w + "–" + t.base.l + "</b> over " + t.maps +
@@ -105,8 +105,7 @@
           box3("Hardest against", "Enemy heroes it does worst into.", t.hardestAgainst) +
           box3("Best against", "Enemy heroes it does best into.", t.bestAgainst) +
         "</div>" +
-        '<p class="dim small hv__note">Each row is the record of ' + esc(h.name) + "’s team. Pairs need " + MIN +
-          " decided maps; small samples are pulled toward 50%, and every row keeps its real W–L. Tap a hero to open it.</p>";
+        "";
     }
     return head(res, h, row, all, ctx.label) +
       '<div class="mv__body hv__body">' + body +

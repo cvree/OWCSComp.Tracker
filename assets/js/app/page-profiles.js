@@ -35,9 +35,8 @@
     document.title = "Teams — OWCS Comp Tracker";
     set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Teams" }]));
     set("head",
-      '<div class="page-head page-head--tight"><p class="eyebrow">Directory</p>' +
-      "<h1>Teams</h1><p class=\"lede\">Every org seen on an OWCS broadcast, with its logo or crest, " +
-      "how many of its maps you can watch, and the heroes its players have been seen on.</p>" +
+      '<div class="page-head page-head--tight">' +
+      "<h1>Teams</h1>" +
       (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps, map by map</a></p>' : "") +
       "</div>");
 
@@ -46,13 +45,10 @@
        records are the sheet's, and a team no registry knows keeps the
        sheet's spelling, marked unmapped. */
     const sheetLane = P.extTeamsTable && P.extSummary && P.extSummary.snapshot
-      ? '<section class="band" id="sheet-teams"><div class="sec-head"><h2>In the community spreadsheet</h2>' +
-        P.srcBadge("sheet") + '<a class="sec-link" href="series.html">Every series →</a></div>' +
+      ? '<section class="band" id="sheet-teams"><div class="sec-head"><h2>' + (P.mapReel ? "Latest maps" : "Every team") + '</h2>' +
+        '<a class="sec-link" href="series.html">Every series →</a></div>' +
         (P.mapReel
-          ? '<div class="mr-wrap" id="latest-maps"><h3 class="mr-title">Latest maps, map by map</h3>' +
-            '<p class="dim small">Every map the spreadsheet records, newest series first: the map, the five heroes each team ran, ' +
-            "the bans, and who won. Scroll sideways, drag, or use the arrows; tap a team or a hero to follow it.</p>" +
-            P.mapReel.html() + "</div>" +
+          ? '<div class="mr-wrap" id="latest-maps">' + P.mapReel.html() + "</div>" +
             '<h3 class="mr-title u-mt-7">Every team</h3>'
           : "") +
         P.extTeamsTable() + "</section>"
@@ -111,12 +107,12 @@
           '<div class="row">' + quiet.map((r) =>
             P.teamPlate(r.t.id, { link: true, size: "sm" })).join("") + "</div>") + "</div>"
         : "") +
-      (doubtful.length
+      /* Unconfirmed broadcast readings are an admin chore, not a fan's
+         concern (owner, 2026-12-05). */
+      (doubtful.length && P.isAdmin()
         ? '<section class="band" id="unconfirmed" aria-labelledby="h-unconfirmed"><div class="sec-head">' +
-          '<h2 id="h-unconfirmed">Names the broadcast printed that are not confirmed</h2>' +
+          '<h2 id="h-unconfirmed">Unconfirmed team names</h2>' +
           '<span class="chip" data-state="review"><span class="dot"></span>' + doubtful.length + " to check</span></div>" +
-          '<p class="dim small">Team names are read off the broadcast’s on-screen bar by machine. These readings could not be tied to a team, ' +
-          "so they are kept apart instead of being counted as orgs. Their maps are real and still listed.</p>" +
           '<ul class="tt-doubt u-mt-4">' + doubtful.map((r) =>
             '<li><a class="tt-doubt__name" href="team.html?id=' + encodeURIComponent(r.t.id) + '">' + esc(r.t.name) + "</a>" +
             '<span class="mono small dim">' + r.maps.length + " map" + (r.maps.length === 1 ? "" : "s") + "</span>" +
@@ -187,8 +183,7 @@
     const out = [];
     const panel = P.extTeamPanel ? P.extTeamPanel(id) : "";
     if (panel) {
-      out.push('<section class="band" id="sheet"><div class="sec-head"><h2>In the community spreadsheet</h2>' +
-        P.srcBadge("sheet") + "</div>" + P.extProvenanceLine() + panel + "</section>");
+      out.push('<section class="band" id="sheet"><div class="sec-head"><h2>Season record</h2></div>' + panel + "</section>");
     }
     const rs = P.extSeries;
     if (rs && P.extStats) {
@@ -218,13 +213,12 @@
       { label: name }]));
     set("head", '<div class="page-head page-head--tight"><h1 class="visually-hidden">' + esc(name) + "</h1>" +
       '<div class="u-flex u-center u-gap-4 u-wrap">' +
-      P.anyTeamPlate(id, { size: "lg" }) + P.srcBadge("sheet") + "</div>" +
-      '<p class="lede u-mt-4">What they run, how it goes and who they have played, from the community spreadsheet.</p>' +
+      P.anyTeamPlate(id, { size: "lg" }) + "</div>" +
       (P.extTeamKnown(id) && /^x-/.test(id)
         ? '<p class="admin-only dim small u-mt-3">Not in the tracker’s team registry: the sheet’s spelling is kept, there is ' +
           "no mark of its own and it is not matched to any broadcast.</p>" : "") + teamTools(id) + "</div>");
     const parts = [];
-    const run = compsPart({ team: id }, "What they run", "Their most-run five-hero comps, and the one winning most. Tap one for its full record.");
+    const run = compsPart({ team: id }, "What they run", "");
     const tmaps = teamMapsSection(id);
     if (tmaps) parts.push(tmaps);
     if (run) parts.push(run);
@@ -254,7 +248,7 @@
       { label: t.name }]));
 
     const games = P.games.all().filter((g) => g.teamA === t.id || g.teamB === t.id);
-    const run = compsPart({ team: t.id }, "What they run", "Their most-run five-hero comps, and the one winning most. Tap one for its full record.");
+    const run = compsPart({ team: t.id }, "What they run", "");
     const seen = P.mapIndex ? P.mapIndex.forTeam(t.id) : [];
     const pool = ((D && D.teamHeroPools) || []).filter((p) => p.teamId === t.id)[0];
     const rec = ((D && D.teamMapRecords) || []).filter((r) => r.teamId === t.id)[0];
@@ -400,7 +394,7 @@
     };
     const book = bookIn();
     const run = compsPart({ hero: h.id }, "Comps with " + h.name,
-      "The five-hero comps pros built around " + h.name + ", most-run first, and the one winning most. Tap one for its full record.");
+      "");
 
     set("head",
       '<div class="page-head page-head--tight">' +
@@ -425,8 +419,6 @@
     if (P.lab && window.OWCS_SHEET_TIERS) {
       parts.push('<section class="band" id="pairs"><div class="sec-head"><h2>Best with, hardest against</h2>' +
         (P.tierUI ? P.tierUI.sourceBadge() : "") + "</div>" +
-        '<p class="dim small">How ' + esc(h.name) + "'s team did with each teammate, and against each hero on the other side. " +
-        "Small samples are pulled toward 50%; every row keeps its real W–L.</p>" +
         '<div id="pairs-live">' + pairsHtml(h) + "</div></section>");
     }
     if (art) {
@@ -434,9 +426,7 @@
         'width="640" height="427" ' +
         'style="width:100%;aspect-ratio:3/2;max-height:340px;object-fit:cover;' +
         'object-position:50% 30%;border-radius:var(--r-3);border:1px solid var(--line)">' +
-        '<p class="dim small u-mt-3">Official hero art from Blizzard’s own hero pages, ' +
-        "used for recognition only. Compositions on this site are never illustrated with " +
-        "official art — those show the actual broadcast crop.</p></section>");
+        "</section>");
     }
 
     if (rate) {
@@ -466,7 +456,8 @@
        the field from VOD timelines, and how often the spreadsheet lists
        the hero (an appearance count). Each says which it is. */
     const tw = ((D && D.timeWeighting && D.timeWeighting.heroes) || []).filter((r) => r.hero === h.id)[0];
-    const vodCard = '<div class="card"><h3>' + P.srcBadge("vod") + " On the broadcast, timed</h3>" +
+    /* The VOD-timed card is a pipeline check: admins only. */
+    const vodCard = !P.isAdmin() ? "" : '<div class="card"><h3>' + P.srcBadge("vod") + " On the broadcast, timed</h3>" +
       (tw
         ? '<div class="grid grid--4 u-mt-4">' +
           stat("Time on the field", P.fmtClock(tw.seconds), "known player-time across VOD timelines") +
@@ -477,11 +468,8 @@
           P.sampleNote((tw.mapIds || []).length) + "</p>"
         : '<p class="dim small u-mt-3">No published VOD timeline shows this hero yet.</p>') + "</div>";
     const sheetCard = P.extHeroPanel ? P.extHeroPanel(h.id) : "";
-    if (tw || sheetCard) {
-      parts.push('<section class="band" id="sources"><div class="sec-head"><h2>Two sources, two measures</h2>' +
-        '<a class="sec-link" href="how-it-works.html#sources">How they differ →</a></div>' +
-        '<p class="dim small">Seconds read off the broadcast and appearances listed by the community spreadsheet ' +
-        "measure different things and are never added together.</p>" +
+    if ((tw && P.isAdmin()) || sheetCard) {
+      parts.push('<section class="band" id="sources"><div class="sec-head"><h2>Season totals</h2></div>' +
         '<div class="stack u-mt-4">' + vodCard + sheetCard + "</div></section>");
     }
 
@@ -542,7 +530,7 @@
       '<div class="seg" role="group" aria-label="Which maps">' +
       '<button type="button" data-ml-scope="all" aria-pressed="true">Every map</button>' +
       '<button type="button" data-ml-scope="range" aria-pressed="false">In the time range</button></div></div>' +
-      '<p class="dim small">' + o.sub + "</p>" +
+      (o.sub ? '<p class="dim small">' + o.sub + "</p>" : "") +
       '<div class="ml-summary" id="' + id + '-sum">' + o.summary(first) + "</div>" +
       '<div id="' + id + '-host">' + L.listHtml(id, first, { size: 25, hero: o.hero }) + "</div></section>";
   }
@@ -566,9 +554,7 @@
     const name = P.anyTeamName(id);
     return mapLogSection({
       title: "Every map " + name + " played",
-      sub: "Newest first. The date and time are when the series started (in your time zone); the spreadsheet " +
-        "does not time each map. " + esc(name) + " comes first, with the five heroes each team is listed with " +
-        "first and the bans. Tap a map for every hero listed and the whole match.",
+      sub: "",
       empty: "No maps in this time range.",
       items: (opt) => L.forTeam(id, opt),
       summary: (items) => {
@@ -585,10 +571,7 @@
     if (!L) return "";
     return mapLogSection({
       title: "Every map " + h.name + " was played on",
-      sub: "Newest first. The date and time are when the series started (in your time zone); the spreadsheet " +
-        "does not time each map. " + esc(h.name) + "’s team comes first and " + esc(h.name) + " is outlined; " +
-        "<b>Started, swapped off</b> and <b>Swapped in</b> follow the order the sheet lists each player’s heroes. " +
-        "Tap a map for both comps, the bans and the match.",
+      sub: "",
       hero: h.id,
       empty: "Not played on any map in this time range.",
       items: (opt) => L.forHero(h.id, opt),

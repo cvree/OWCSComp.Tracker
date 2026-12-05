@@ -501,19 +501,12 @@
     const title = day === "tba" ? "Date not published yet" : (F_DAY ? F_DAY.format(dateOfKey(day)) : day);
     host.innerHTML =
       '<div class="wf">' +
-      '<div class="wf-head"><p class="eyebrow">World Finals · ' + esc(ev.location || "") + "</p>" +
-      "<h2>The last event of the season</h2>" +
-      '<p class="lede">Star your teams to light up their games, and call the winner of every series. ' +
-      "Picks and follows stay in this browser.</p></div>" +
+      '<div class="wf-head"><h2 class="visually-hidden">World Finals</h2></div>' +
       followBar(list) + mineStrip(list, now) + hero(nx, now) +
       '<nav class="wf-days" aria-label="World Finals days">' + keys.map(dayBtn).join("") + "</nav>" +
       '<div class="wf-dayhead"><h3>' + esc(title) + '</h3><p class="small dim">Your picks: <b class="wf-count">' + made + "</b> of " + open.length + " open series</p></div>" +
       '<div class="wf-list">' + groups.get(day).map((m) => card(m, now)).join("") + "</div>" +
-      '<p class="wf-foot small dim">Times are in your time zone' + (ZONE ? " (" + esc(ZONE) + ")" : "") + ". " +
-      "Teams, times and formats: " + esc(ev.source || "the schedule") + ", via Liquipedia. " +
-      "Win chances come from each team's power: an Elo rating moved by every map in the community spreadsheet" +
-      (model ? " up to " + esc(model.asOf) : "") + ", the same model as the Versus page. A model, not a promise. " +
-      "Picking the team the model rates lower marks it as an upset call.</p></div>";
+      '<p class="wf-foot small dim">Times are in your time zone' + (ZONE ? " (" + esc(ZONE) + ")" : "") + ".</p></div>";
     tick();
   }
 

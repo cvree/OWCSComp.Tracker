@@ -101,8 +101,7 @@
           '<p class="vs-verdict"><b>' + esc(fav) + "</b> " + (Math.abs(v.pMap - 0.5) < 0.04 ? "by a hair — this one is close to a coin flip"
             : Math.abs(v.pMap - 0.5) < 0.12 ? "are favoured" : "are clear favourites") +
           (v.meetings.length ? ' · <span class="dim">past series ' + esc(nameA) + " " + h2h.a + "–" + h2h.b + " " + esc(nameB) + "</span>" : "") +
-          '</p><p class="dim small">Team power as of ' + esc(U.fmtDate(v.asOf)) + ' (Elo, seeded by region and moved by every map) — ' +
-          '<a href="tiers.html?tab=power">the power ranking →</a>. A model, not a promise.</p></div>') +
+          "</p></div>") +
       "</section>";
 
     const maps = v.maps.filter((m) => m.a.n || m.b.n);

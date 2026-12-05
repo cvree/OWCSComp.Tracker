@@ -224,10 +224,12 @@ class CompsPageWiring(unittest.TestCase):
             js = f.read()
         self.assertIn('id="comp-book"', js)
         self.assertIn("Read off the broadcast", js)
+        # The VOD record stays its own section, shown to admins only; fans
+        # see no copy about sources (owner, 2026-12-05).
+        self.assertIn("const VOD = P.isAdmin();", js)
         with open(os.path.join(ROOT, "assets", "js", "app", "page-compbook.js"), encoding="utf-8") as f:
             page = f.read()
-        self.assertIn("sourceBadge", page)
-        self.assertIn("not seconds played", page)
+        self.assertNotIn("not seconds played", page)
 
 
 if __name__ == "__main__":

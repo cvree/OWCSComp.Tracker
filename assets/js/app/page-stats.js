@@ -15,6 +15,10 @@
   const D = P.pub;
   const esc = P.esc;
   const pct = (v) => (v == null ? "—" : Math.round(v * 100) + "%");
+  /* The broadcast-read (VOD) record is a pipeline check, a handful of
+     maps beside the spreadsheet's thousands: admins only (owner,
+     2026-12-05: no text about how the site works). */
+  const VOD = P.isAdmin();
 
   document.addEventListener("DOMContentLoaded", () => {
     P.evidence.wire(document);
@@ -73,6 +77,7 @@
     const games = new Set(comps.map((c) => c.matchId));
     const teams = new Set(comps.map((c) => c.teamId));
     const el = document.getElementById("coverage");
+    if (!el) return;              /* the "About these numbers" block is gone (owner, 2026-12-05) */
     if (!comps.length) {
       el.innerHTML = P.note("info", "No comps read yet",
         "<p>Every table below counts line-ups read off the broadcast. None have been read " +
@@ -102,6 +107,7 @@
     const rows = ((D && D.heroPickRates) || []).slice()
       .sort((a, b) => b.picks - a.picks || b.pickRate - a.pickRate);
     const host = document.getElementById("p-heroes");
+    if (!VOD) return;
     if (!rows.length) {
       host.innerHTML = P.empty("◇", "No hero has been read in a line-up yet",
         "Hero numbers appear the moment the first map is read.");
@@ -177,6 +183,7 @@
     const winRates = {};
     ((D && D.compWinRate) || []).forEach((c) => { winRates[c.id] = c; });
     const host = document.getElementById("p-comps");
+    if (!VOD) { host.innerHTML = '<div id="comp-book"></div>'; return; }
     /* The spreadsheet's comp book leads (page-compbook.js fills it); the
        broadcast-read comps follow as their own labelled section. Two
        sources, side by side, never added together. */
@@ -213,6 +220,7 @@
      the question "what do teams play on Busan?" answered directly. */
   function renderByMap() {
     const host = document.getElementById("p-bymap");
+    if (!VOD) { host.innerHTML = '<div id="cb-bymap-wrap"></div>'; return; }
     const F = P.mapFeed;
     const read = F ? F.maps().filter(F.hasComp) : [];
     const sheetHead = '<div id="cb-bymap-wrap"></div><div class="sec-head u-mt-6"><h2>Read off the broadcast</h2>' +
@@ -293,6 +301,7 @@
     const modes = (D && D.modeStats) || [];
     const played = stats.filter((m) => m.played > 0);
     const host = document.getElementById("p-maps");
+    if (!VOD) { host.innerHTML = '<div id="cb-maps-wrap"></div>'; return; }
 
     /* The spreadsheet's maps lead (page-compbook.js fills #cb-maps-wrap,
        following the time range); what was read off the broadcast follows

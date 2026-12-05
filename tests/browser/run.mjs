@@ -434,9 +434,9 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
   await t.go("stats.html?tab=maps");
   eq(await t.page.getAttribute('[role="tab"][data-tab="maps"]', "aria-selected"), "true", "?tab=maps opens Maps");
   const catalog = await t.page.evaluate(() => ((window.OWCS_PUBLIC && window.OWCS_PUBLIC.mapsCatalog) || []).map((m) => m.id).sort());
-  const listed = await t.page.$$eval("#maps-table tbody tr[data-map]", (rs) => rs.map((r) => r.dataset.map).sort());
   check(catalog.length > 0, "the map catalog loaded (" + catalog.length + " maps)");
-  eq(JSON.stringify(listed), JSON.stringify(catalog), "the Maps tab lists every map in the catalog");
+  /* The broadcast-read (VOD) record is admins-only since 2026-12-05. */
+  eq(await t.page.locator("#maps-vod").count(), 0, "fans do not get the broadcast-read section");
   /* The full table sits in a closed "Every number as a table" section under the map cards. */
   await t.page.waitForSelector("#cb-maps-table", { state: "attached", timeout: 15000 });
   const sheet = await t.page.$$eval("#cb-maps-table tbody tr[data-map]", (rs) => rs.map((r) => ({
@@ -451,7 +451,8 @@ scenario("tiers: heroes are ranked S to D, tabs switch, a region changes the sam
   await t.go("tiers.html");
   const text = await t.page.locator("#p-heroes").innerText();
   check(/\bS\b/.test(text) && /\bA\b/.test(text), "tier rows are drawn");
-  for (const id of ["comps", "bans", "power", "how", "heroes"]) {
+  eq(await t.page.locator('[role="tab"][data-tab="how"]').count(), 0, "no 'How it's scored' tab (cut 2026-12-05)");
+  for (const id of ["comps", "bans", "power", "heroes"]) {
     await t.page.click('[role="tab"][data-tab="' + id + '"]');
     await t.page.waitForTimeout(200);
     check((await t.page.locator("#p-" + id).innerText()).trim().length > 30, id + " has content");
@@ -494,22 +495,15 @@ scenario("meta explorer: only the open tab is drawn, each tab fills when opened,
 });
 
 /* ================================================================ TEAMS */
-scenario("teams: no org appears twice and HUD misreads are kept apart, with the reason", async (t) => {
+scenario("teams: no org appears twice and HUD misreads stay out of the directory", async (t) => {
   await t.go("teams.html");
   const cards = await t.page.$$eval("#body > .grid a.card .team__name", (ns) => ns.map((n) => n.textContent.trim()));
   check(cards.length > 10, "the directory lists teams (" + cards.length + ")");
   eq(new Set(cards.map((c) => c.toLowerCase())).size, cards.length, "no team card is repeated");
   const bad = cards.filter((c) => /^(whibo gaming|who gaming|feamrisk|phekafe|the kafi|team)$/i.test(c));
   check(!bad.length, "machine misreadings are not shown as teams: " + bad.join(", "));
-  const doubt = t.page.locator("#unconfirmed");
-  check(await doubt.isVisible(), "unconfirmed names have their own section");
-  const why = await doubt.locator("li").evaluateAll((ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
-  check(why.length >= 1 && why.every((w) => /HUD|broadcast/i.test(w)), "each one says why: " + JSON.stringify(why.slice(0, 1)));
-  await doubt.scrollIntoViewIfNeeded();
-  await t.shot("unconfirmed");
-  await doubt.locator("a").first().click();
-  await t.page.waitForLoadState("load");
-  check(/not confirmed|machine reading/i.test(await t.page.locator("main").innerText()), "its page says the name is unconfirmed");
+  /* Unconfirmed readings are an admin chore since 2026-12-05: fans see no section about them. */
+  eq(await t.page.locator("#unconfirmed").count(), 0, "fans get no unconfirmed-names section");
 });
 
 scenario("teams: the map reel shows the latest maps map by map, winner marked, and filters by team and hero", async (t) => {

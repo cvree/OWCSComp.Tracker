@@ -107,15 +107,9 @@
   function renderSummary() {
     const B = R.bucket("*");
     const n = B ? B.maps : 0;
-    const region = (REGIONS.find((r) => r[0] === (state.region || "")) || REGIONS[0])[1];
-    P.mount("summary", '<p class="small">' +
-      (n ? "<strong>" + n + "</strong> maps (" + B.decided + " with a recorded winner) " +
-        (B.from === B.to ? "on <strong>" + esc(fmtDate(B.to)) + "</strong>"
-          : "between <strong>" + esc(fmtDate(B.from)) + "</strong> and <strong>" + esc(fmtDate(B.to)) + "</strong>") +
-        " · " + esc(region) +
-        " · team power as of <strong>" + esc(fmtDate(R.asOf)) + "</strong>"
-        : "No maps in this time range.") +
-      ' <span class="dim">(estimated dates)</span></p>' + (n < 20 ? TR.widenHtml() : "") +
+    /* The range bar already says how many maps; only an empty or thin
+       window needs a line here. */
+    P.mount("summary", (n ? "" : '<p class="small">No maps in this time range.</p>') + (n < 20 ? TR.widenHtml() : "") +
       (missingMap ? '<p class="small u-mt-2" role="status">' + esc(mapName(missingMap)) +
         " wasn't played in this range (it may have been out of the map pool), so all maps are shown. " +
         "Widen the time range to see it.</p>" + TR.widenHtml() : ""));
@@ -247,8 +241,7 @@
         '<div class="tr-tier__main">' +
           '<p class="tr-tier__blurb">' + esc(t.blurb || "") + "</p>" +
           '<ol class="tr-roster">' + list.map((r, i) => heroCard(r, t.id, i)).join("") + "</ol>" +
-          '<details class="tr-tier__more"><summary>See the numbers for tier ' + esc(t.id) +
-            " <span class=\"dim\">· pick, win, adj. win, value, and why</span></summary>" +
+          '<details class="tr-tier__more"><summary>See the numbers</summary>' +
             '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact tr-tbl">' + HERO_HEAD + "<tbody>" +
             list.map((r) => heroRow(r, B)).join("") + "</tbody></table></div></details>" +
         "</div></section>";
@@ -258,8 +251,7 @@
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + (B.mode ? ' <span class="dim small">' + esc(B.mode) + "</span>" : "") +
       ' <span class="sample">' + B.maps + " maps · " + B.teamMaps + " team-maps</span></h2>" +
       (html || P.empty("◇", "Not enough picks to tier", "Widen the range.")) +
-      (low.length ? '<details class="card u-mt-5 tr-low"><summary>Low sample (' + low.length + " heroes on under " +
-        pct(W.minPickShare) + " of team-maps, or under " + esc(String(W.minPicks)) + " weighted listings)</summary>" +
+      (low.length ? '<details class="card u-mt-5 tr-low"><summary>Rarely picked (' + low.length + " heroes)</summary>" +
         '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact tr-tbl">' + HERO_HEAD + "<tbody>" +
         low.map((r) => heroRow(r, B)).join("") + "</tbody></table></div></details>" : ""));
   }
@@ -526,11 +518,7 @@
       return '<span class="tr-move" data-dir="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲" : "▼") + Math.abs(d) + "</span>";
     };
     P.mount("p-power",
-      '<p class="small dim u-mt-5">Power as of <strong>' + esc(fmtDate(R.asOf)) + "</strong>: an Elo rating that starts " +
-      "at the team's region tier and moves after every map (more at bigger events and deeper in the bracket), plus a " +
-      "bonus or penalty for the team's record in its current regional stage. Movement is since the start of the range" +
-      (R.from ? " (" + esc(fmtDate(R.from)) + ")" : "") + ". This is what decides how much each hero's win is worth.</p>" +
-      '<div class="table-wrap u-mt-4"><table class="tbl tbl--compact"><thead><tr>' +
+      '<div class="table-wrap u-mt-5"><table class="tbl tbl--compact"><thead><tr>' +
       '<th scope="col" class="num">#</th><th scope="col">Move</th><th scope="col">Team</th><th scope="col">Region</th>' +
       '<th scope="col" class="num">Power</th><th scope="col" class="num">Elo</th><th scope="col" class="num">Standings</th>' +
       '<th scope="col" class="num">Maps W–L</th><th scope="col">Current stage</th><th scope="col">Last played</th></tr></thead><tbody>' +

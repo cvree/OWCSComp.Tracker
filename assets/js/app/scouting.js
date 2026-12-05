@@ -34,17 +34,9 @@
       return P.empty("◇", "No maps on record for this team",
         "Neither the VOD readings nor the imported spreadsheet record a map for it yet.");
     }
-    /* "Last N" needs an order. VOD maps carry a date; the spreadsheet
-       records none, so its maps are ordered by the sheet's own stage /
-       week / day / game — and the report says which order it used. */
-    const order = r.ordering === "sheet"
-      ? " · ordered by the spreadsheet’s stage, week, day and game (it records no dates)"
-      : r.ordering === "mixed"
-        ? " · dated VOD maps first, then undated spreadsheet maps by stage, week, day and game"
-        : "";
     const span = r.fromLabel ? " · " + esc(r.fromLabel) + " → " + esc(r.toLabel) : "";
     const head = '<p class="dim small">Last <b>' + r.window + "</b> of " + r.available + " recorded map" +
-      (r.available === 1 ? "" : "s") + span + order + " · " +
+      (r.available === 1 ? "" : "s") + span + " · " +
       r.sources.vod + " with a VOD timeline " + P.srcBadge("vod") + " · " + r.sources.sheet +
       " in the spreadsheet " + P.srcBadge("sheet") + "</p>";
     const maps = '<div class="table-wrap"><table class="tbl tbl--compact"><thead><tr><th>When</th><th>Map</th>' +
@@ -73,9 +65,7 @@
       "</th></tr></thead><tbody>" + r.heroes.slice(0, 15).map((h) => "<tr><td><span class=\"u-flex u-center u-gap-3\">" + P.heroTile(h.hero, { size: "xs", link: true }) +
         esc(P.hero(h.hero).name) + '</span></td><td class="num mono">' + (h.vodSeconds ? P.fmtClock(h.vodSeconds) : "—") + '</td><td class="num">' +
         (h.sheetMaps || "—") + "</td></tr>").join("") + "</tbody></table></div>" +
-      '<p class="dim small">VOD time is seconds on the field across the window’s VOD timelines (' +
-      P.fmtClock(r.vodKnownSeconds) + " known player-time). Sheet maps listed counts maps where the spreadsheet " +
-      "lists the hero for this team — an observation, not time.</p>";
+      "";
     const comps = r.comps.length ? r.comps.slice(0, 6).map((c) => '<div class="lu">' +
       P.compStrip(c.heroes, { size: "xs", tight: true }) +
       (c.vodSeconds ? '<span class="small">' + P.srcBadge("vod", "VOD") + " " + P.fmtClock(c.vodSeconds) + "</span>" : "") +
