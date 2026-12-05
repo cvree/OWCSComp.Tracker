@@ -64,7 +64,7 @@ labelled sources that are never merged.
 - The design rules: docs/DESIGN.md. Its thesis: a quiet instrument that
   lets the broadcast supply the colour (team marks, hero portraits,
   scores) and spends its own colour only on what is known, what is
-  proven, and what still needs a person. One accent colour (lime).
+  proven, and what still needs a person. One accent colour (electric blue).
 - No Overwatch or OWCS logo shapes, no borrowed hero likenesses in the
   brand itself. Hero portraits and map art appear as content.
 
