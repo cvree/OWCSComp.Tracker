@@ -40,3 +40,24 @@ naming the upstream commit.
 - **humanizer** (MIT): for user-facing copy and text the JS writes (hero
   blurbs in `page-tiers.js`, comp hover cards in `tierui.js`, page ledes).
   Rewrite for plain sentences; never change a number or a claim.
+
+## The Meta page is approved: keep it as it is
+
+The owner likes the Meta page (`index.html`, the first nav entry) as it
+stood on 2026-12-05, commit 2977d5b, git tag `meta-page-approved`.
+Screenshots: `docs/screenshots/meta-page-approved.jpg` (desktop, full
+page) and `docs/screenshots/meta-page-approved-phone.jpg`.
+
+From top to bottom it is: the "What's winning right now" head and intro;
+the pinned time range (7 days, 30 days, Patch, Custom) with the region
+buttons; the "New here?" welcome strip; Jump to; S tier right now (big
+hero art cards by role, "Also strong" lists); Most banned; Best comp per
+map (two map cards a row, with map search and mode filter); Upsets and
+big wins; Player POVs.
+
+Do not change its layout, sections, order or card designs unless the
+owner asks for it by name. Data refreshes, bug fixes and site-wide
+changes (shared CSS in `assets/css/owcs.css`, `core.js`, `tierui.js`)
+are fine, but compare against the screenshots before pushing, and say so
+if the Meta page would look different. Its own code is `index.html`,
+`assets/js/app/page-home.js` and `assets/js/app/page-maps.js`.
