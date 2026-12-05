@@ -65,15 +65,15 @@
     const rec = (row.wins != null ? Math.round(row.wins) + "–" + Math.round(row.losses) : "");
     const body =
       '<strong class="tip__title">' + esc(names) + "</strong>" +
-      '<span class="tip__line">Started on <b>' + row.apps + "</b> map" + (row.apps === 1 ? "" : "s") +
-      (rec ? " · <b>" + rec + "</b>" : "") + (row.adjWin != null ? " · " + U.pct(row.adjWin, 1) + " adj. win" : "") + "</span>" +
-      (row.swaps && row.swaps.length ? '<span class="tip__line">Swapped to: ' + U.faces(row.swaps.map((s) => s[0]), 22) + "</span>" : "") +
-      (row.teams && row.teams.length ? '<span class="tip__line">Ran it: ' + row.teams.slice(0, 3)
+      '<span class="tip__line">Started <b>' + row.apps + "</b> map" + (row.apps === 1 ? "" : "s") +
+      (rec ? ", went <b>" + rec + "</b>" : "") + (row.adjWin != null ? " (" + U.pct(row.adjWin, 1) + " adj. win)" : "") + "</span>" +
+      (row.swaps && row.swaps.length ? '<span class="tip__line">Players swapped to ' + U.faces(row.swaps.map((s) => s[0]), 22) + "</span>" : "") +
+      (row.teams && row.teams.length ? '<span class="tip__line">Run most by ' + row.teams.slice(0, 3)
         .map((t) => esc(U.teamName(t[0])) + " (" + Math.round(t[1]) + ")").join(", ") + "</span>" : "") +
       (row.last ? '<span class="tip__line dim">Last seen ' + esc(U.fmtDate(row.last)) +
         (row.regions && row.regions.length ? " · " + row.regions.map((r) => esc(REGION_SHORT[r[0]] || r[0])).join(", ") : "") +
         "</span>" : "") +
-      '<span class="tip__line dim">The five heroes the players are listed with first. The sheet records line-ups, not seconds.</span>';
+      '<span class="tip__line dim">Each player\'s first-listed hero. The spreadsheet records line-ups, not time played.</span>';
     return U.tip(U.faces(heroes, opt.px || 34), body, { cls: "tip--comp" });
   };
 

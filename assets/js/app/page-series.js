@@ -49,8 +49,8 @@
     const live = sched ? (sched.events || []).filter((e) => P.sched.eventStatus(e) === "live").length : 0;
     set("head", '<div class="page-head page-head--tight"><p class="eyebrow">OWCS ' +
       esc(((sched && sched.events && sched.events[0] && sched.events[0].window[0]) || "2026").slice(0, 4)) + " season</p>" +
-      "<h1>Matches</h1><p class=\"lede\">What's on next and when, in your time zone; the whole season at a glance; " +
-      "every bracket and standings table; and every result, series by series.</p>" +
+      "<h1>Matches</h1><p class=\"lede\">What's on next, in your time zone. Below that: the road through the season, " +
+      "every bracket and standings table, and every result.</p>" +
       (next.length || live ? '<p class="small u-mt-3 dim">' + (live ? "<b>" + plural(live, "event") + " on now</b> · " : "") +
         (next.length ? plural(next.length, "dated series") + " ahead" : "") + "</p>" : "") + "</div>");
     const legacy = ["stage", "event", "source", "team", "q"].some((k) => P.qs(k));

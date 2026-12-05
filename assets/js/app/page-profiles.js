@@ -36,8 +36,8 @@
     set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Teams" }]));
     set("head",
       '<div class="page-head page-head--tight"><p class="eyebrow">Directory</p>' +
-      "<h1>Teams</h1><p class=\"lede\">Every org seen on an OWCS broadcast, with its mark, " +
-      "how many maps of it there are to watch, and the heroes it has been seen playing.</p>" +
+      "<h1>Teams</h1><p class=\"lede\">Every org seen on an OWCS broadcast, with its logo or crest, " +
+      "how many of its maps you can watch, and the heroes its players have been seen on.</p>" +
       (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps, map by map</a></p>' : "") +
       "</div>");
 

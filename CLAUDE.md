@@ -24,3 +24,19 @@ JS file. What it misses: the site's JS hangs everything on one global
 page loads which data file, are not in the graph. `core.js`, `sources.js`
 and `charts.js` come out with no symbols. For those, grep for `P.<name>`
 and read each page's `<script>` list.
+
+## Other project skills
+
+Each is vendored in `.claude/skills/` with its licence and a SOURCE.txt
+naming the upstream commit.
+
+- **impeccable** (Apache-2.0): design review and lint. `PRODUCT.md` is its
+  product record; deliberate exceptions are in
+  `.impeccable/critique/ignore.md`. CI runs
+  `npx impeccable@4.13.2 detect` on the public pages as an advisory step.
+  Telemetry is off (`.impeccable/config.json`).
+- **diagram-design** (MIT): layout rules for diagrams. The season map on
+  Matches (`seasonMap` in `assets/js/app/schedule.js`) follows it.
+- **humanizer** (MIT): for user-facing copy and text the JS writes (hero
+  blurbs in `page-tiers.js`, comp hover cards in `tierui.js`, page ledes).
+  Rewrite for plain sentences; never change a number or a claim.

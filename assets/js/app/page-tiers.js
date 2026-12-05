@@ -141,25 +141,36 @@
   }
 
   /* ---------------------------------------------------- hero blurbs */
+  /* A hero's line in the table, written as sentences a person would say
+     about it. Every number in it is one the row already shows. */
+  /* "an 11% underdog", "an 89% chance", "a 32% underdog" */
+  const aPct = (txt) => (/^(8|11|18)/.test(txt) ? "an " : "a ") + txt;
+  const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
   function heroBlurb(r, B) {
     const out = [];
-    out.push("On " + pct(r.pickShare) + " of team-maps" + (state.map ? " here" : "") + " (" + r.apps + " listings).");
+    out.push("Picked on " + pct(r.pickShare) + " of team-maps" + (state.map ? " here" : "") +
+      " (" + r.apps + " time" + (r.apps === 1 ? "" : "s") + ").");
     if (r.decided >= 1) {
-      out.push("Won " + pct(r.rawWin) + "; weighed for opponent power and stakes, " + pct(r.adjWin, 1) +
-        " (" + signed(r.value) + " wins vs expected).");
+      const v = r.value;
+      out.push("Won " + pct(r.rawWin) + " of its maps (" + pct(r.adjWin, 1) +
+        " once opponent strength and stakes are weighed).");
+      if (v != null && isFinite(v)) {
+        out.push(Math.abs(v) < 0.05 ? "That is about as many wins as expected."
+          : "That is " + Math.abs(v).toFixed(1) + (v > 0 ? " more" : " fewer") + " wins than expected.");
+      }
     }
     if (r.best && r.best.e != null) {
       const m = T.matches[r.best.match];
-      out.push("Biggest win: " + esc(teamName(r.best.team)) + " over " + esc(teamName(r.best.opp)) +
-        (r.best.e < 0.5 ? " as a " + pct(r.best.e) + " underdog" : "") + " · " + esc(matchLabel(m)) +
-        (state.map ? "" : " on " + esc(mapName(r.best.map))) + ".");
+      out.push("Its biggest win: " + esc(teamName(r.best.team)) + " beat " + esc(teamName(r.best.opp)) +
+        (r.best.e < 0.5 ? " as " + aPct(pct(r.best.e)) + " underdog" : "") +
+        (state.map ? "" : " on " + esc(mapName(r.best.map))) + ", " + esc(matchLabel(m)) + ".");
     }
     if (r.worst && r.worst.e != null && r.worst.e >= 0.6) {
       const m = T.matches[r.worst.match];
-      out.push("Worst loss: " + esc(teamName(r.worst.team)) + " to " + esc(teamName(r.worst.opp)) + " at " +
-        pct(r.worst.e) + " to win · " + esc(matchLabel(m)) + ".");
+      out.push("Its worst loss: " + esc(teamName(r.worst.team)) + " lost to " + esc(teamName(r.worst.opp)) +
+        " with " + aPct(pct(r.worst.e)) + " chance to win, " + esc(matchLabel(m)) + ".");
     }
-    if (r.teams.length) out.push("Most by " + r.teams.slice(0, 3).map((t) => esc(teamName(t[0]))).join(", ") + ".");
+    if (r.teams.length) out.push("Played most by " + andList(r.teams.slice(0, 3).map((t) => esc(teamName(t[0])))) + ".");
     if (r.banShare >= 0.02) out.push("Banned on " + pct(r.banShare) + " of maps.");
     return out.join(" ");
   }
@@ -368,9 +379,9 @@
 
     P.mount("p-comps",
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + B.teamMaps + " team-maps · " + ok.length + " tiered comps</span></h2>" +
-      '<p class="small dim">The five heroes each team\'s players are listed with first, when all five are known. ' +
-      "Comps run at least " + esc(String(W.compMinMaps)) + " times are tiered; tiers are cut across all comps on the map. " +
-      "Tap any hero to see only comps with them.</p>" + bar + body);
+      '<p class="small dim">A comp is the five heroes a team\'s players were listed with first, where all five are known. ' +
+      "A comp needs " + esc(String(W.compMinMaps)) + " runs to get a tier, and tiers are cut across every comp on the map. " +
+      "Tap a hero to see only the comps with it.</p>" + bar + body);
 
     const el = document.getElementById("p-comps");
     if (el && !el.dataset.bound) {
