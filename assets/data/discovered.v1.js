@@ -24,9 +24,65 @@ window.OWCS_DISCOVERED = {
    },
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
    "channelTitle": "Overwatch Esports",
+   "durationSeconds": 34315,
+   "firstSeenAt": "2026-12-03T08:19:42+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 571m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "+25 livestream metadata (completed)",
+     "+20 substantial duration (34315s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 60
+   },
+   "liveStatus": "completed",
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=Aew7OvbT89c\"",
+    "href": "submit.html?url=https://www.youtube.com/watch?v=Aew7OvbT89c",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "2026 OWCS World Finals | Day 4",
+    "companion": false,
+    "confidence": "clear",
+    "day": 4,
+    "eventKey": "2026-owcs-world-finals",
+    "eventName": "2026 OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": 2026
+   },
+   "publishedAt": "2026-12-05T14:16:21+00:00",
+   "sources": [
+    "rss",
+    "streams"
+   ],
+   "state": "found",
+   "title": "[DROPS] 2026 OWCS World Finals | Day 4",
+   "url": "https://www.youtube.com/watch?v=Aew7OvbT89c",
+   "videoId": "Aew7OvbT89c",
+   "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "no calendar event covers this date"
+   },
+   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
+   "channelTitle": "Overwatch Esports",
    "durationSeconds": 39039,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -82,7 +138,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 39192,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -138,7 +194,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 28138,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -194,7 +250,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 28440,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -250,7 +306,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 20193,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -306,7 +362,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 20550,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -362,16 +418,16 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
-     "+25 livestream metadata (upcoming)",
+     "+25 livestream metadata (live)",
      "+15 tournament/broadcast terminology in title/description"
     ],
     "score": 40
    },
-   "liveStatus": "upcoming",
+   "liveStatus": "live",
    "matchId": null,
    "nextAction": {
     "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=kLze6nIGQJ0\"",
@@ -416,7 +472,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -470,7 +526,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -523,62 +579,8 @@ window.OWCS_DISCOVERED = {
    "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
-   "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
-   "likeness": {
-    "confidence": "likely",
-    "reasons": [
-     "+25 livestream metadata (live)",
-     "+15 tournament/broadcast terminology in title/description"
-    ],
-    "score": 40
-   },
-   "liveStatus": "live",
-   "matchId": null,
-   "nextAction": {
-    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.youtube.com/watch?v=Aew7OvbT89c\"",
-    "href": "submit.html?url=https://www.youtube.com/watch?v=Aew7OvbT89c",
-    "label": "Process this broadcast"
-   },
-   "parsed": {
-    "cleanTitle": "2026 OWCS World Finals | Day 4",
-    "companion": false,
-    "confidence": "clear",
-    "day": 4,
-    "eventKey": "2026-owcs-world-finals",
-    "eventName": "2026 OWCS World Finals",
-    "fixture": null,
-    "phase": "finals",
-    "regions": [],
-    "stage": null,
-    "week": null,
-    "year": 2026
-   },
-   "publishedAt": "2026-11-30T10:58:29+00:00",
-   "sources": [
-    "rss",
-    "streams"
-   ],
-   "state": "found",
-   "title": "[DROPS] 2026 OWCS World Finals | Day 4",
-   "url": "https://www.youtube.com/watch?v=Aew7OvbT89c",
-   "videoId": "Aew7OvbT89c",
-   "why": "Found automatically. Nobody has processed it yet."
-  },
-  {
-   "calendar": {
-    "candidates": [],
-    "eventId": null,
-    "eventIds": [],
-    "eventName": null,
-    "matchedBy": null,
-    "why": "no calendar event covers this date"
-   },
-   "channelId": "UCiAInBL9kUzz1XRxk66v-gw",
-   "channelTitle": "Overwatch Esports",
-   "durationSeconds": null,
    "firstSeenAt": "2026-11-25T21:59:12+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "unlikely",
     "reasons": [
@@ -628,7 +630,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 21184,
    "firstSeenAt": "2026-11-16T22:31:40+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -684,7 +686,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": 19858,
    "firstSeenAt": "2026-11-16T22:31:40+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -740,7 +742,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "Overwatch Esports",
    "durationSeconds": null,
    "firstSeenAt": "2026-11-18T20:54:46+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "unlikely",
     "reasons": [
@@ -841,7 +843,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20319,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -897,7 +899,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 23121,
    "firstSeenAt": "2026-11-14T18:30:08+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -957,7 +959,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 30834,
    "firstSeenAt": "2026-11-08T18:05:23+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1017,7 +1019,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20290,
    "firstSeenAt": "2026-11-08T06:43:16+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1132,7 +1134,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25139,
    "firstSeenAt": "2026-11-01T18:07:30+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1191,7 +1193,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 29208,
    "firstSeenAt": "2026-10-31T13:05:25+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1301,7 +1303,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20778,
    "firstSeenAt": "2026-10-30T13:36:18+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1461,7 +1463,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 23208,
    "firstSeenAt": "2026-10-25T12:01:09+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1520,7 +1522,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 30363,
    "firstSeenAt": "2026-10-24T11:38:47+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1579,7 +1581,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28505,
    "firstSeenAt": "2026-10-18T11:44:07+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1688,7 +1690,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 27862,
    "firstSeenAt": "2026-10-17T11:11:38+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -1953,7 +1955,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 30271,
    "firstSeenAt": "2026-10-11T13:32:53+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2012,7 +2014,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 29558,
    "firstSeenAt": "2026-10-10T13:04:10+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2728,7 +2730,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 33695,
    "firstSeenAt": "2026-09-13T16:38:24+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -2885,7 +2887,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 38653,
    "firstSeenAt": "2026-09-12T20:57:52+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3295,7 +3297,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 19369,
    "firstSeenAt": "2026-09-06T11:21:51+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3351,7 +3353,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 14837,
    "firstSeenAt": "2026-09-05T10:55:41+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3558,7 +3560,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 18406,
    "firstSeenAt": "2026-08-28T12:14:46+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3614,7 +3616,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 17463,
    "firstSeenAt": "2026-08-28T12:14:46+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -3829,7 +3831,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30748,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4110,7 +4112,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 31900,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4170,7 +4172,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 31937,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4286,7 +4288,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32770,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4402,7 +4404,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 34071,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4462,7 +4464,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 34089,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4523,7 +4525,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32400,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4638,7 +4640,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 37741,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4698,7 +4700,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 37782,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4813,7 +4815,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42900,
    "firstSeenAt": "2026-08-25T21:20:04+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -4873,7 +4875,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 43424,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5206,7 +5208,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 24371,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5267,7 +5269,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24375,
    "firstSeenAt": "2026-08-10T08:17:09+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5327,7 +5329,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 22789,
    "firstSeenAt": "2026-08-03T22:34:18+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5387,7 +5389,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 22788,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5448,7 +5450,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 21185,
    "firstSeenAt": "2026-08-03T22:34:18+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5508,7 +5510,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 21184,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -5733,7 +5735,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30221,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6012,7 +6014,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 31849,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6072,7 +6074,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 32045,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6133,7 +6135,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23240,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6302,7 +6304,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24861,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6362,7 +6364,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25187,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6478,7 +6480,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 24070,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6701,7 +6703,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25656,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6816,7 +6818,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25087,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -6984,7 +6986,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 40894,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7428,7 +7430,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 2502,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7544,7 +7546,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 34113,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7609,7 +7611,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 24414,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7670,7 +7672,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20606,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7729,7 +7731,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28383,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7788,7 +7790,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25657,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7847,7 +7849,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 27361,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -7906,7 +7908,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28697,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8022,7 +8024,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 28455,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8138,7 +8140,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 25714,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8254,7 +8256,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42373,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8369,7 +8371,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42899,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8484,7 +8486,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 37659,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8597,7 +8599,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20974,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8710,7 +8712,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 42899,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -8823,7 +8825,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_global",
    "durationSeconds": 20389,
    "firstSeenAt": "2026-07-29T23:14:15+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22614,7 +22616,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25830,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22670,7 +22672,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23433,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22726,7 +22728,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25493,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22782,7 +22784,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 39232,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22838,7 +22840,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 41156,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22894,7 +22896,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 2473,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -22949,7 +22951,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 34175,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23005,7 +23007,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25048,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23061,7 +23063,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20743,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23117,7 +23119,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28490,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23173,7 +23175,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25848,
    "firstSeenAt": "2026-08-27T10:34:20+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23735,7 +23737,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 17455,
    "firstSeenAt": "2026-08-29T21:16:21+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23791,7 +23793,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 18406,
    "firstSeenAt": "2026-08-30T21:35:25+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23847,7 +23849,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 14837,
    "firstSeenAt": "2026-09-05T20:43:28+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23903,7 +23905,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 19368,
    "firstSeenAt": "2026-09-07T05:14:27+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -23959,7 +23961,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 38802,
    "firstSeenAt": "2026-09-12T20:57:52+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24015,7 +24017,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 27599,
    "firstSeenAt": "2026-09-13T05:23:28+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24071,7 +24073,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 33761,
    "firstSeenAt": "2026-09-13T16:38:24+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24127,7 +24129,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30850,
    "firstSeenAt": "2026-09-14T13:22:25+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24183,7 +24185,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 29713,
    "firstSeenAt": "2026-10-10T22:00:10+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24239,7 +24241,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30460,
    "firstSeenAt": "2026-10-11T22:28:57+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24295,7 +24297,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28027,
    "firstSeenAt": "2026-10-17T20:59:10+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24351,7 +24353,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28563,
    "firstSeenAt": "2026-10-18T21:03:08+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24407,7 +24409,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30481,
    "firstSeenAt": "2026-10-24T21:12:01+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24463,7 +24465,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23263,
    "firstSeenAt": "2026-10-25T16:49:37+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24519,7 +24521,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20860,
    "firstSeenAt": "2026-10-30T22:39:22+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24575,7 +24577,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 29349,
    "firstSeenAt": "2026-10-31T21:52:41+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24631,7 +24633,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 25265,
    "firstSeenAt": "2026-11-01T18:07:30+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24687,7 +24689,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 22659,
    "firstSeenAt": "2026-11-07T22:18:35+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24743,7 +24745,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 30685,
    "firstSeenAt": "2026-11-08T18:05:23+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24799,7 +24801,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20315,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24855,7 +24857,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 23112,
    "firstSeenAt": "2026-11-15T19:07:13+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24911,7 +24913,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 19856,
    "firstSeenAt": "2026-11-21T19:48:29+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -24967,7 +24969,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 21180,
    "firstSeenAt": "2026-11-22T19:59:05+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25023,7 +25025,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28464,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25079,7 +25081,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 8494,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25135,7 +25137,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 11412,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25191,7 +25193,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 20585,
    "firstSeenAt": "2026-12-03T08:19:42+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25245,15 +25247,15 @@ window.OWCS_DISCOVERED = {
    },
    "channelId": "ow_esports",
    "channelTitle": "ow_esports_twitch",
-   "durationSeconds": 17747,
+   "durationSeconds": 34356,
    "firstSeenAt": "2026-12-05T08:29:37+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
-     "long-form: 295m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "long-form: 572m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
      "-10 no livestream timing metadata",
-     "+20 substantial duration (17747s)",
+     "+20 substantial duration (34356s)",
      "+15 tournament/broadcast terminology in title/description"
     ],
     "score": 25
@@ -25303,7 +25305,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 39037,
    "firstSeenAt": "2026-12-05T08:29:37+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25359,7 +25361,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 39282,
    "firstSeenAt": "2026-12-05T08:29:37+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25415,7 +25417,7 @@ window.OWCS_DISCOVERED = {
    "channelTitle": "ow_esports_twitch",
    "durationSeconds": 28135,
    "firstSeenAt": "2026-12-05T08:29:37+00:00",
-   "lastSeenAt": "2026-12-05T08:29:37+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
    "likeness": {
     "confidence": "likely",
     "reasons": [
@@ -25457,24 +25459,80 @@ window.OWCS_DISCOVERED = {
    "url": "https://www.twitch.tv/videos/2948061797",
    "videoId": "2948061797",
    "why": "Found automatically. Nobody has processed it yet."
+  },
+  {
+   "calendar": {
+    "candidates": [],
+    "eventId": null,
+    "eventIds": [],
+    "eventName": null,
+    "matchedBy": null,
+    "why": "the broadcast has no publish date"
+   },
+   "channelId": "ow_esports",
+   "channelTitle": "ow_esports_twitch",
+   "durationSeconds": 17811,
+   "firstSeenAt": "2026-12-05T20:56:59+00:00",
+   "lastSeenAt": "2026-12-05T20:56:59+00:00",
+   "likeness": {
+    "confidence": "likely",
+    "reasons": [
+     "long-form: 296m of runtime is longer than any promo, clip or cutdown — considered a broadcast regardless of what the title says",
+     "-10 no livestream timing metadata",
+     "+20 substantial duration (17811s)",
+     "+15 tournament/broadcast terminology in title/description"
+    ],
+    "score": 25
+   },
+   "liveStatus": null,
+   "matchId": null,
+   "nextAction": {
+    "command": "python3 pipeline/automation/cli.py convert-link --url \"https://www.twitch.tv/videos/2950002572\"",
+    "href": "submit.html?url=https://www.twitch.tv/videos/2950002572",
+    "label": "Process this broadcast"
+   },
+   "parsed": {
+    "cleanTitle": "OWCS World Finals | Day 4",
+    "companion": false,
+    "confidence": "clear",
+    "day": 4,
+    "eventKey": "owcs-world-finals",
+    "eventName": "OWCS World Finals",
+    "fixture": null,
+    "phase": "finals",
+    "regions": [],
+    "stage": null,
+    "week": null,
+    "year": null
+   },
+   "platform": "twitch",
+   "publishedAt": null,
+   "sources": [
+    "twitch-videos"
+   ],
+   "state": "found",
+   "title": "[DROPS][REBROADCAST] OWCS World Finals | Day 4",
+   "url": "https://www.twitch.tv/videos/2950002572",
+   "videoId": "2950002572",
+   "why": "Found automatically. Nobody has processed it yet."
   }
  ],
  "counts": {
-  "found": 371,
+  "found": 372,
   "ignored": 77,
   "published": 1,
   "queued": 0,
   "review": 0,
-  "total": 449,
+  "total": 450,
   "working": 0
  },
  "dateCoverage": {
   "blocked": false,
-  "considered": 372,
+  "considered": 373,
   "failedLookups": 0,
   "known": 321,
   "reason": "The scan reads a whole channel in one cheap request, and that listing carries no air date. A bounded number of per-video lookups per run fills them in over time.",
-  "unknown": 51
+  "unknown": 52
  },
  "events": [
   {
@@ -25491,18 +25549,18 @@ window.OWCS_DISCOVERED = {
     4,
     5
    ],
-   "firstAt": "2026-11-30T10:58:29+00:00",
+   "firstAt": "2026-11-30T10:59:27+00:00",
    "found": 10,
    "key": "2026-owcs-world-finals",
-   "lastAt": "2026-12-05T03:11:31+00:00",
+   "lastAt": "2026-12-05T14:16:21+00:00",
    "name": "2026 OWCS World Finals",
    "phases": [
     "finals"
    ],
    "published": 0,
    "regions": [],
-   "runtimeKnown": 6,
-   "runtimeSeconds": 175552,
+   "runtimeKnown": 7,
+   "runtimeSeconds": 209867,
    "season": 2026,
    "stages": [],
    "weeks": [],
@@ -29093,7 +29151,7 @@ window.OWCS_DISCOVERED = {
    ]
   },
   {
-   "broadcasts": 8,
+   "broadcasts": 9,
    "calendarEventIds": [],
    "channels": [
     "ow_esports_twitch"
@@ -29106,7 +29164,7 @@ window.OWCS_DISCOVERED = {
     4
    ],
    "firstAt": null,
-   "found": 8,
+   "found": 9,
    "key": "owcs-world-finals",
    "lastAt": null,
    "name": "OWCS World Finals",
@@ -29115,8 +29173,8 @@ window.OWCS_DISCOVERED = {
    ],
    "published": 0,
    "regions": [],
-   "runtimeKnown": 8,
-   "runtimeSeconds": 193156,
+   "runtimeKnown": 9,
+   "runtimeSeconds": 227576,
    "season": null,
    "stages": [],
    "weeks": [],
@@ -29409,7 +29467,7 @@ window.OWCS_DISCOVERED = {
    "years": []
   }
  ],
- "generatedAt": "2026-12-05T08:29:37+00:00",
+ "generatedAt": "2026-12-05T20:56:59+00:00",
  "inputs": [
   {
    "loaded": true,
@@ -29442,9 +29500,9 @@ window.OWCS_DISCOVERED = {
     "title": "ow_esports_twitch"
    }
   ],
-  "generatedAt": "2026-12-05T08:29:37+00:00",
+  "generatedAt": "2026-12-05T20:56:59+00:00",
   "intervalHours": 6.0,
-  "nextExpectedAt": "2026-12-05T14:29:37+00:00",
+  "nextExpectedAt": "2026-12-06T02:56:59+00:00",
   "sourceErrors": [],
   "staleAfterHours": 24
  },
@@ -29487,8 +29545,8 @@ window.OWCS_DISCOVERED = {
    "events": 29,
    "found": 127,
    "published": 1,
-   "runtimeKnown": 124,
-   "runtimeSeconds": 3614320,
+   "runtimeKnown": 125,
+   "runtimeSeconds": 3648635,
    "season": 2026
   },
   {
@@ -29578,7 +29636,7 @@ window.OWCS_DISCOVERED = {
    "season": 2024
   },
   {
-   "broadcasts": 90,
+   "broadcasts": 91,
    "dated": 66,
    "eventKeys": [
     "100-soldiers-vs-1-gorilla-overwatch-2-showmatch",
@@ -29622,16 +29680,16 @@ window.OWCS_DISCOVERED = {
     "owwc-group-draw"
    ],
    "events": 39,
-   "found": 90,
+   "found": 91,
    "published": 0,
-   "runtimeKnown": 90,
-   "runtimeSeconds": 1889041,
+   "runtimeKnown": 91,
+   "runtimeSeconds": 1923461,
    "season": null
   }
  ],
  "summary": {
-  "awaitingProcessing": 371,
-  "broadcastsKnown": 449,
+  "awaitingProcessing": 372,
+  "broadcastsKnown": 450,
   "calendarLinked": 27,
   "channelsScanned": 2,
   "datedBroadcasts": 321,
@@ -29639,8 +29697,8 @@ window.OWCS_DISCOVERED = {
   "ignored": 77,
   "inFlight": 0,
   "published": 1,
-  "runtimeKnown": 368,
-  "runtimeSeconds": 9364238,
+  "runtimeKnown": 370,
+  "runtimeSeconds": 9432973,
   "seasons": 3
  }
 };
