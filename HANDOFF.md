@@ -1,6 +1,32 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
-## UPDATE (2026-12-06, latest): repository renamed, one-word wordmark, Hero line
+## UPDATE (2026-12-06, latest): every public page on blue; CI green again
+
+- **Blue pages.** The owner asked for every page to have the blue
+  background the Meta and Hero pages have. Comps, Matches, Teams, team,
+  hero, map, series, Versus, Draft Lab, Meta explorer, game and 404 now
+  carry `body.opens-blue`. The "Blue pages" block in `owcs.css` (after the
+  `.page-head` rules) gives the see-through lists a navy panel (`.ml-list`,
+  `.sx-list`, `.mp-comp`, the map chip), turns what sits straight on the
+  blue navy (section heads, counts, summaries, Matches day heads, bracket
+  column heads, the Comps and Meta explorer tab bars, "Show more"
+  buttons), and gives navy surfaces inside those strips (`.seg`,
+  `.cb-picks`, pills) their light inks back through `--nv-*` copies of the
+  page tokens. Everything is scoped `:not(.zone *)`: Meta and Hero are
+  pixel-identical to before (full-page screenshots compared). A contrast
+  sweep over every public page (text on lead blue below 4.5:1, or 3:1
+  large) finds nothing, and no page has more failing text on any
+  background than before. Admin and editor pages are unchanged.
+- **CI.** Three test files had been failing on `main` since the time-range
+  and World Finals work: `test_time_range.py` now holds the 24 hours /
+  7 days / 30 days / Custom bar with Custom's suggestions;
+  `test_meta_hub.py` names the World Finals TV and visit-counter loops the
+  reduced-motion rule stops; `test_schedule.py` keeps testing "a World
+  Finals round the sheet has no card for is kept from Liquipedia" now
+  that the sheet has a Grand Final card (it hides that card during the
+  test and dates the Liquipedia series on a day with no empty slot).
+
+## UPDATE (2026-12-06): repository renamed, one-word wordmark, Hero line
 
 - The owner renamed the repository to `cvree/StatSparrOW`; the site is now
   https://cvree.github.io/StatSparrOW/. Every live reference to the old name

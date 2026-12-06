@@ -112,6 +112,13 @@ references are `docs/screenshots/meta-page-blue.jpg` and
 `meta-page-blue-phone.jpg`; the `-approved` ones still show the layout.
 Restoring index.html from 2977d5b drops the zone classes: put them back.
 
+Every other public page is blue too (owner, 2026-12-06: "make all pages
+have this bluer background like the Meta and Hero tabs"): `body.opens-blue`
+plus the "Blue pages" block in `owcs.css` (docs/DESIGN.md, the rhythm).
+Navy cards and panels sit on the blue; small text straight on the blue is
+navy. A new public page gets `class="opens-blue"` on its body. Those rules
+skip `.zone` sections, so they never touch Meta or Hero.
+
 On 2026-12-05 the owner had the intro paragraph, the "▲▼ compare with"
 note, the "New here?" welcome strip and the "How to read the cards"
 legend cut as wasted text, then the eyebrow and big "What's winning

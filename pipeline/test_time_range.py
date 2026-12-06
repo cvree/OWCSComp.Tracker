@@ -5,13 +5,15 @@ test_time_range.py — the site-wide time range (assets/js/app/timerange.js).
 The time window is the most-used control on the site, so its rules are
 held here:
 
-  * four choices, nothing else: 7 days, 30 days, the current patch and
-    custom dates. The default is the last 7 days, counted back from the
-    newest map — and, with a region chosen, from that region's own newest
-    map;
+  * four buttons: 24 hours, 7 days, 30 days and Custom; Custom suggests
+    the current patch, 48 and 72 hours and 14, 60 and 90 days, then dates
+    (owner, 2026-12-05). The default is the last 7 days, counted back from
+    the newest map — and, with a region chosen, from that region's own
+    newest map;
   * presets resolve to the dates they say, and a relative window carries
     the window of equal length before it, for the rising / falling arrows;
-    the old 24 / 48 / 72 hour, 14, 60 and 90 day windows open the default;
+    every offered window opens as itself from a link, anything else opens
+    the default;
   * there is no whole-season or per-stage range any more: the control does
     not offer one, and an old ?t=season / ?t=stage:… link opens the default;
   * a page can put a region menu in the bar;
@@ -80,9 +82,11 @@ let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end",
     return regions.map((r) => ({ r, to: TR.resolve({ region: r }).to, latest: latest(r) }));
   });
   run("presets", "", null, (TR) => ["7", "30"].map((t) => { TR.set({ t }); return pick(TR.resolve()); }));
-  run("retiredUrl1", "?t=1", null, (TR) => TR.get().t);
-  run("retiredUrl14", "?t=14", null, (TR) => TR.get().t);
-  run("retiredUrl90", "?t=90", null, (TR) => TR.get().t);
+  run("url1", "?t=1", null, (TR) => TR.get().t);
+  run("url14", "?t=14", null, (TR) => TR.get().t);
+  run("url90", "?t=90", null, (TR) => TR.get().t);
+  run("unknownUrl5", "?t=5", null, (TR) => TR.get().t);
+  run("unknownUrlYear", "?t=365", null, (TR) => TR.get().t);
   run("noSeason", "?t=season", null, (TR) => { TR.set({ t: "season" }); return TR.get().t; });
   run("noStage", "?t=stage:stage-3", { t: "season" }, (TR) => TR.get().t);
   run("control", "", null, (TR) => {
@@ -164,10 +168,13 @@ class TimeRange(unittest.TestCase):
             self.assertEqual((r["key"], r["to"], r["from"], r["days"]), (str(n), max_, add_days(max_, -(n - 1)), n))
             self.assertEqual(r["prev"], {"from": add_days(max_, -(2 * n - 1)), "to": add_days(max_, -n), "days": n})
 
-    def test_retired_windows_open_the_default(self):
-        # 24 / 48 / 72 hours and 14 / 60 / 90 days are gone; an old link
-        # to one of them opens the last 7 days instead of breaking.
-        for k in ("retiredUrl1", "retiredUrl14", "retiredUrl90"):
+    def test_offered_windows_open_from_a_link_and_others_open_the_default(self):
+        self.assertEqual(self.o["url1"], "1")
+        self.assertEqual(self.o["url14"], "14")
+        self.assertEqual(self.o["url90"], "90")
+        # A window the control never offers opens the last 7 days instead
+        # of breaking.
+        for k in ("unknownUrl5", "unknownUrlYear"):
             self.assertEqual(self.o[k], "7", k)
 
     def test_no_season_or_stage_range(self):
@@ -176,16 +183,21 @@ class TimeRange(unittest.TestCase):
         html = self.o["control"]
         self.assertNotIn("season", html.lower())
         self.assertNotIn("stage", html.lower())
-        self.assertNotIn("optgroup", html)
 
-    def test_four_choices_nothing_else(self):
+    def test_four_buttons_and_custom_suggests_the_rest(self):
         html = self.o["control"]
         quick = re.findall(r'<button type="button" data-t="([^"]+)"', html)
-        self.assertEqual(quick, ["7", "30", "patch", "custom"])
+        self.assertEqual(quick, ["1", "7", "30"])
+        self.assertRegex(html, r'<button type="button" data-t-more[^>]*>Custom')
+        sugg = re.search(r'<div class="trange__sugg">(.*?)</div>', html, re.S).group(1)
+        self.assertEqual(re.findall(r'data-t="([^"]+)"', sugg), ["patch", "2", "3", "14", "60", "90"])
+        self.assertIn('class="trange__pick"', html)
+        # On a phone it is one menu: the three quick windows, then the
+        # suggestions and "Pick dates…" under More.
         menu = re.search(r'<select class="input" data-t-select>.*?</select>', html, re.S).group(0)
-        self.assertEqual(re.findall(r'<option value="([^"]+)"', menu), ["7", "30", "patch", "custom"])
-        for gone in ("hours", "14 days", "60 days", "90 days"):
-            self.assertNotIn(gone, html)
+        self.assertEqual(re.findall(r'<option value="([^"]+)"', menu),
+                         ["1", "7", "30", "patch", "2", "3", "14", "60", "90", "custom"])
+        self.assertIn('<optgroup label="More">', menu)
 
     def test_a_page_can_put_a_region_menu_in_the_bar(self):
         html = self.o["control"]

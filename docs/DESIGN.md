@@ -56,8 +56,16 @@ information, not brand.
 **The rhythm.** A page reads blue opening → ice statistics → blue maps →
 navy details. On the Meta page: the time range and S tier sit on blue,
 Most banned on ice, Best comp per map on blue, Upsets and Player POVs on
-navy. Every other page opens on blue (its `.page-head` and breadcrumbs)
-and continues on navy. The classes are `zone zone--blue`,
+navy. Every other public page (Comps, Matches, Teams, a team, a hero, a
+map, a series, Versus, Draft Lab, Meta explorer, a game, 404) carries
+`body.opens-blue` and stays on blue below its title (owner, 2026-12-06):
+its cards, tables and range bar keep their navy, the lists whose rows
+used to sit on the navy page (`.ml-list`, `.sx-list`, `.mp-comp`) get a
+navy panel, and what sits straight on the blue (section heads, counts,
+summaries, tab bars, notes) takes the on-blue inks. The rules are the
+"Blue pages" block in `owcs.css`; they skip anything inside a `.zone`,
+so Meta and Hero are untouched. Admin and editor pages still open on
+blue and continue on navy. The classes are `zone zone--blue`,
 `zone zone--ice` and `zone zone--navy` on a `section.band`; a zone
 paints the full window width behind the section without changing its
 markup or width. `body.opens-blue` makes the area under the header blue

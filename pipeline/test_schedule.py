@@ -290,6 +290,33 @@ class korea_playoffs_unplayed:
         return False
 
 
+class world_finals_grand_final_unset:
+    """test_merge feeds a Liquipedia World Finals Grand Final and expects
+    the sheet to have no card for that round yet, as when the test was
+    written. Once the editors add the card, the rule under test (a round
+    the sheet has no card for is kept from Liquipedia) has nothing to
+    show. So, while the test runs, the sheet's World Finals Grand Final
+    card is left out; everything else is the real committed import."""
+
+    def __enter__(self):
+        self._cards = SB.scheduled_cards
+        cards = self._cards
+
+        def scheduled_cards(aliases):
+            out = cards(aliases)
+            for tab, rows in out.items():
+                if SB.tab_event(tab or "")["key"] == "international/world-finals":
+                    out[tab] = [c for c in rows if SB.classify(c.get("format"))["round"] != "Grand Final"]
+            return out
+
+        SB.scheduled_cards = scheduled_cards
+        return self
+
+    def __exit__(self, *exc):
+        SB.scheduled_cards = self._cards
+        return False
+
+
 def test_merge() -> None:
     print("joining Liquipedia onto the sheet:")
     cfg = LQ.load_config()
@@ -302,11 +329,13 @@ def test_merge() -> None:
         json.dump({"fetchedAt": "2026-11-04T00:00:00+00:00", "pages": [{"title": "x"}],
                    "matches": found + [{"event": "international/world-finals", "round": "Grand Final",
                                         "teamA": "Crazy Raccoon", "teamB": "Twisted Minds",
-                                        "startsAt": "2026-12-06T18:00:00+08:00", "date": "2026-12-06",
+                                        "startsAt": "2026-12-07T18:00:00+08:00", "date": "2026-12-07",
                                         "finished": False, "order": 1}]}, f)
+    # The day after the sheet's last World Finals cards: a day with no empty
+    # slot, so the series is not read as one of that day's TBD cards.
     SB.LIQUIPEDIA = tmp
     try:
-        with korea_playoffs_unplayed():
+        with korea_playoffs_unplayed(), world_finals_grand_final_unset():
             doc = SB.build()
     finally:
         SB.LIQUIPEDIA = real

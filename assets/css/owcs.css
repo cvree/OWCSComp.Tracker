@@ -715,6 +715,63 @@ main > #crumbs:has(+ #head .page-head) .breadcrumbs { margin-bottom: 0; }
 .page-head .lede { font-weight: 500; }
 .page-head code { background: rgba(245, 249, 252, .3); border-color: var(--blue-line); color: var(--on-blue); }
 
+/* Blue pages (owner, 2026-12-06): every public page stays on lead blue
+   below its title, as Meta and Hero do (body.opens-blue). Navy surfaces
+   (cards, tables, the range bar, the power rankings) keep their navy.
+   Lists whose rows used to sit straight on the navy page get a navy
+   panel of their own. What still sits straight on the blue (section
+   heads, counts, summaries, tabs, loose notes) takes the on-blue inks,
+   as the title block does: navy small text (5.4:1), ice large headings. */
+body.opens-blue :is(.ml-list, .sx-list, .mp-comp) { background: var(--bg); }
+body.opens-blue .sx-list { border: 1px solid var(--line); border-radius: var(--r-3); overflow: hidden; }
+body.opens-blue .sx-list > .sx-row:last-child { border-bottom: 0; }
+body.opens-blue .mp-comp { border-color: rgba(7, 26, 45, .6); }
+body.opens-blue main .mr-chip:not(.zone *) { background: linear-gradient(var(--wash-sel), var(--wash-sel)), var(--bg); }
+body.opens-blue main {
+  /* The navy inks as this page has them (high contrast included), kept
+     so a navy surface inside an on-blue strip can take them back. */
+  --nv-tx: var(--tx); --nv-tx-2: var(--tx-2); --nv-tx-3: var(--tx-3); --nv-link: var(--link);
+  --nv-link-line: var(--link-line); --nv-accent-hi: var(--accent-hi); --nv-line: var(--line);
+  --nv-line-2: var(--line-2); --nv-win: var(--win);
+}
+body.opens-blue main :is(
+  .sec-head, .ml-summary, .cb-summary-box, .mr-active, .mr-progress, .sx-day__head, .sx-filters,
+  .wf-follow__k, .wf-dayhead, .tt-bar, .pr-more, .dl-out > .dl-note, .dl-vs, .breadcrumbs,
+  main > p, main > div > p, main > div > div.grid > p, section.band > p, section.band > div > p,
+  section > h3, .map-hd__vs, .mp-nav, #browser > p, #browser > .row,
+  .sx-month__h, .sx-pick, .bx-lane__h, .bx-col__h
+):not(.zone *) {
+  --tx: var(--on-blue); --tx-2: var(--on-blue); --tx-3: var(--on-blue); --win: var(--on-blue);
+  --link: var(--on-blue); --link-line: rgba(7, 26, 45, .45); --accent-hi: var(--on-blue);
+  --line: var(--blue-line); --line-2: rgba(7, 26, 45, .45);
+  color: var(--on-blue);
+}
+/* Navy surfaces inside those strips (a segmented control, a pill, a list
+   of picks) keep their light inks. */
+body.opens-blue main :is(.seg, .cb-picks, .mr-chip, .sx-rel, .chip:not(.chip--outline), .card, .table-wrap):not(.zone *) {
+  --tx: var(--nv-tx); --tx-2: var(--nv-tx-2); --tx-3: var(--nv-tx-3); --link: var(--nv-link);
+  --link-line: var(--nv-link-line); --accent-hi: var(--nv-accent-hi); --line: var(--nv-line);
+  --line-2: var(--nv-line-2); --win: var(--nv-win);
+  color: var(--tx);
+}
+body.opens-blue main :is(.sec-head, .wf-dayhead):not(.zone *) h2,
+body.opens-blue main .wf-dayhead:not(.zone *) h3 { color: var(--ice); }
+body.opens-blue main .sec-head:not(.zone *) h2::before { background: var(--navy); }
+body.opens-blue main .sec-head:not(.zone *) .sec-link { font-weight: 700; }
+body.opens-blue main :is(.sec-head, .cb-summary-box, .pr-more, section.band > p, section.band > div > p, .mr-active, .mp-nav, #browser > .row):not(.zone *) .btn {
+  --btn-bg: var(--navy); --btn-fg: var(--ice); --btn-line: transparent;
+}
+body.opens-blue main :is(.sec-head, .cb-summary-box, .pr-more, section.band > p, section.band > div > p, .mr-active, .mp-nav, #browser > .row):not(.zone *) .btn:hover { --btn-bg: var(--s2); }
+body.opens-blue main .breadcrumbs:not(.zone *) .sep { opacity: .7; }
+body.opens-blue main :is(.pr-live, .sx-rel[data-n="0"]):not(.zone *) { color: var(--on-blue); }
+body.opens-blue main .sx-rel[data-n="0"]:not(.zone *) { background: rgba(245, 249, 252, .35); }
+/* A tab bar straight on the blue: navy words; the open tab is a navy tab
+   with ice words, so it reads as chosen without a colour of its own. */
+body.opens-blue main > [role="tablist"] { border-bottom-color: var(--navy); }
+body.opens-blue main > [role="tablist"] [role="tab"] { color: var(--on-blue); border-radius: var(--r-2) var(--r-2) 0 0; }
+body.opens-blue main > [role="tablist"] [role="tab"]:hover { background: rgba(7, 26, 45, .14); }
+body.opens-blue main > [role="tablist"] [role="tab"][aria-selected="true"] { background: var(--navy); color: var(--ice); border-bottom-color: var(--navy); }
+
 /* A section head reads like a broadcast lower-third: an angled accent slab,
    the title in capitals, and a rule whose first stretch is the accent. */
 .sec-head {
