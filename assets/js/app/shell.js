@@ -67,10 +67,11 @@
       match: ["stats.html", "meta.html"] },
     { href: "series.html", label: "Matches", note: "Results, series by series",
       match: ["series.html"] },
-    { href: "tiers.html", label: "Hero", note: "Every hero's pick, win and ban rate, and the S–D tier list",
+    { href: "tiers.html", label: "Heroes", note: "Every hero's pick, win and ban rate, and the S–D tier list",
       match: ["tiers.html", "hero.html"] },
     /* Order on the owner's word (2026-12-05, later): Meta, Comps, Matches, Tiers, Teams.
-       Tiers became Hero, a hero statistics page, on 2026-12-06. */
+       Tiers became Hero, a hero statistics page, on 2026-12-06, and
+       Hero became Heroes later that day. */
     { href: "teams.html", label: "Teams", note: "Every team, what they run, and head-to-head",
       match: ["teams.html", "team.html", "versus.html"] },
   ];
@@ -373,7 +374,7 @@
       ["Maps", "index.html", "Every map, map by map, with both comps"],
       ["Comps", "stats.html", "Most-run comps and hero picks"],
       ["Heroes", "stats.html?tab=heroes", "Pick rates by hero"],
-      ["Hero", "tiers.html", "Every hero's pick, win and ban rate by role, map and region; the S–D tier list"],
+      ["Heroes", "tiers.html", "Every hero's pick, win and ban rate by role, map and region; the S–D tier list"],
       ["Tier list", "tiers.html?view=tiers", "S–D hero tiers map by map, by date"],
       ["Versus", "versus.html", "Any two teams head to head: odds, maps, form, meetings"],
       ["Meta explorer", "meta.html", "Filter time-weighted VOD usage and spreadsheet history"],
@@ -562,39 +563,18 @@
     const fresh = P.freshness ? P.freshness() : [];
     const f = document.createElement("footer");
     f.className = "ftr";
+    /* One wide row (owner, 2026-12-06: "much more horizontal"): the
+       wordmark, then the pages in a line. Admin links are not here: admin
+       mode is reached from Help only. */
     f.innerHTML =
-      '<div class="ftr__in">' +
-        '<div><h2 class="ftr__brand"><span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
-          '<span class="brand__word"><span class="brand__org">STAT</span>SPARROW</span></h2>' +
-        "</div>" +
-        "<div><h2>Explore</h2><ul>" +
-          '<li><a href="index.html">Meta</a></li>' +
-          '<li><a href="stats.html">Comps</a></li>' +
-          '<li><a href="series.html">Matches</a></li>' +
-          '<li><a href="stats.html?tab=heroes">Heroes</a></li>' +
-          '<li><a href="tiers.html">Hero</a></li>' +
-          '<li><a href="teams.html">Teams</a></li>' +
+      '<div class="ftr__in ftr__row">' +
+        '<a class="ftr__brand" href="index.html" aria-label="StatSparrOW home"><span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
+          '<span class="brand__word"><span class="brand__org">STAT</span>SPARROW</span></a>' +
+        '<nav class="ftr__nav" aria-label="Footer"><ul>' +
+          NAV.map((n) => '<li><a href="' + n.href + '">' + esc(n.label) + "</a></li>").join("") +
           '<li><a href="versus.html">Versus</a></li>' +
           '<li><a href="meta.html">Meta explorer</a></li>' +
-        "</ul></div>" +
-        (P.isAdmin()
-          ? "<div><h2>Admin</h2><ul>" +
-              '<li><a href="admin.html">Dashboard</a></li>' +
-              '<li><a href="games.html">Games</a></li>' +
-              '<li><a href="submit.html">Submit a game</a></li>' +
-              '<li><a href="review.html">Review</a></li>' +
-              '<li><a href="label.html">Name the heroes</a></li>' +
-            "</ul></div>" +
-            "<div><h2>Operators</h2><ul>" +
-              '<li><a href="guide.html">Guides — every step, walked through</a></li>' +
-              '<li><a href="tools.html">Tools &amp; diagnostics</a></li>' +
-              '<li><a href="sheet-sync.html">Source health</a></li>' +
-              '<li><a href="calibrate.html">Calibrate a broadcast</a></li>' +
-              '<li><a href="styleguide.html">Design system</a></li>' +
-              '<li><a href="how-it-works.html#run-it-yourself">Run your own copy</a></li>' +
-              '<li><a href="index.html?admin=0">Leave admin mode</a></li>' +
-            "</ul></div>"
-          : "") +
+        "</ul></nav>" +
       "</div>" +
       '<div class="ftr__in ftr__meta">' +
         /* Per-source refresh times are for admins; fans see none
@@ -613,7 +593,6 @@
           : "<span>Data generated " + esc(gen ? P.fmtDateTime(gen) : "—") + "</span>" +
             (stale ? '<span style="color:var(--amber)">dataset older than 24h</span>' : "")) +
         "<span>Not affiliated with Blizzard or the OWCS</span>" +
-        (P.isAdmin() ? "" : '<a class="ftr__admin" href="admin.html" rel="nofollow">Admin</a>') +
       "</div>";
     document.body.appendChild(f);
   }
@@ -858,6 +837,16 @@
           "</dl>" +
           '<h3 class="help__h">Shortcuts</h3><p class="help__keys"><kbd>?</kbd> this help · ' +
           '<kbd>Esc</kbd> close. Hover or tap any hero picture to see who it is; hover a comp for its full record.</p>' +
+          /* Admin mode is reached from here and nowhere else in the public
+             chrome (owner, 2026-12-06). */
+          (P.isAdmin()
+            ? '<div class="help__admin"><h3 class="help__h">Admin</h3><ul class="help__admin-list">' +
+                [["admin.html", "Dashboard"], ["games.html", "Games"], ["submit.html", "Submit a game"], ["review.html", "Review"],
+                 ["label.html", "Name the heroes"], ["guide.html", "Guides"], ["tools.html", "Tools & diagnostics"],
+                 ["sheet-sync.html", "Source health"], ["calibrate.html", "Calibrate a broadcast"], ["styleguide.html", "Design system"],
+                 ["index.html?admin=0", "Leave admin mode"]].map((x) => '<li><a href="' + x[0] + '">' + esc(x[1]) + "</a></li>").join("") +
+              "</ul></div>"
+            : '<p class="help__admin"><a class="help__admin-go" href="admin.html" rel="nofollow">Admin</a></p>') +
         "</div>" +
       "</div>";
     document.body.appendChild(wrap);

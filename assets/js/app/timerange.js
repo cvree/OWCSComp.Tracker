@@ -271,6 +271,11 @@
   function paint(host) {
     const r = resolve({ region: host.dataset.region || null });
     host.innerHTML = controlHtml(host);
+    if (host._slot) {
+      const inn = host.querySelector(".trange__in");
+      host._slot.classList.add("trange__slot");
+      inn.insertBefore(host._slot, host.querySelector("[data-tr-res]"));
+    }
     const res = host.querySelector("[data-tr-res]");
     if (res) {
       /* The hour windows count back from the newest match, not from now
@@ -306,6 +311,9 @@
     if (opt.regions) el._regions = opt.regions;
     if (opt.regionButtons) el._regionButtons = true;
     if (opt.onRegion) el._onRegion = opt.onRegion;
+    /* opt.slot: a page's own control (the Hero page's view tabs), kept
+       alive across repaints and placed right of the time buttons. */
+    if (opt.slot) el._slot = opt.slot;
     paint(el);
     opening(el);
     if (!el._wired) {

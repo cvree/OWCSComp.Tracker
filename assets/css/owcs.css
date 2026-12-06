@@ -738,7 +738,7 @@ body.opens-blue main :is(
   .sec-head, .ml-summary, .cb-summary-box, .mr-active, .mr-progress, .sx-day__head, .sx-filters,
   .wf-follow__k, .wf-dayhead, .tt-bar, .pr-more, .dl-out > .dl-note, .dl-vs, .breadcrumbs,
   main > p, main > div > p, main > div > div.grid > p, section.band > p, section.band > div > p,
-  section > h3, .map-hd__vs, .mp-nav, #browser > p, #browser > .row,
+  section:not(.cb-box, .dl-box, .card) > h3, .map-hd__vs, .mp-nav, #browser > p, #browser > .row,
   .sx-month__h
 ):not(.zone *) {
   --tx: var(--on-blue); --tx-2: var(--on-blue); --tx-3: var(--on-blue); --win: var(--on-blue);
@@ -6485,3 +6485,246 @@ img.tmark.is-darkmark { box-sizing: border-box; padding: 12%; border-radius: 22%
 .trange.trange--opening { margin-top: calc(-1 * (var(--bar-h, 58px) + var(--s-6))); margin-bottom: calc(var(--s-6) + var(--s-5)); }
 .trange--opening:not(.is-stuck) .trange__in { border-color: rgba(7, 26, 45, .6); box-shadow: 0 14px 34px -18px rgba(3, 12, 22, .8); }
 #provenance:empty { display: none; }
+
+/* =====================================================================
+   Owner's list, 2026-12-06 (later)
+   ===================================================================== */
+/* Footer: one wide row, wordmark then the pages in a line. */
+.ftr { padding: var(--s-5) 0 var(--s-4); }
+.ftr__in.ftr__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); }
+.ftr__row > :first-child { grid-column: auto; }
+.ftr a.ftr__brand { display: inline-flex; align-items: center; gap: var(--s-3); color: var(--tx); text-decoration: none; }
+.ftr a.ftr__brand .brand__word { font-size: 18px; }
+.ftr a.ftr__brand .brand__mark { width: 30px; height: 30px; }
+.ftr__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.ftr__nav a { font-size: 14px; font-weight: 600; }
+.ftr__meta { margin-top: var(--s-4); padding-top: var(--s-3); }
+@media (pointer: coarse) { .ftr__nav li a { display: inline-block; padding: 12px 0; } }
+
+/* Help: the one way into admin mode. */
+.help__admin { margin: var(--s-5) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.help__admin-go { color: var(--tx-3); font: 500 12px/1 var(--f-mono); text-decoration: none; display: inline-block; padding-block: 6px; }
+.help__admin-go:hover { color: var(--tx); }
+.help__admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.help__admin-list a { color: var(--tx-2); font-size: 13.5px; display: inline-block; padding-block: 4px; }
+
+/* The wordmark lights up on hover: a mint box, the sparrow hops and tilts,
+   SPARROW catches the light. */
+.hdr .brand { position: relative; padding: 6px 12px 6px 8px; margin-left: -8px; border-radius: var(--r-3);
+  border: 1px solid transparent;
+  transition: background var(--t-2) var(--ease), border-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease); }
+.hdr .brand .brand__mark { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), filter var(--t-2) var(--ease); }
+.hdr .brand .brand__word { transition: letter-spacing var(--t-2) var(--ease), color var(--t-2) var(--ease); }
+.hdr .brand:hover, .hdr .brand:focus-visible {
+  background: linear-gradient(120deg, rgba(46, 232, 189, .18), rgba(33, 143, 254, .22));
+  border-color: rgba(46, 232, 189, .55);
+  box-shadow: 0 0 0 3px rgba(46, 232, 189, .12), 0 8px 24px -8px rgba(46, 232, 189, .55);
+}
+.hdr .brand:hover .brand__mark, .hdr .brand:focus-visible .brand__mark {
+  transform: translateY(-3px) rotate(-12deg) scale(1.12);
+  filter: drop-shadow(0 4px 8px rgba(46, 232, 189, .55));
+}
+.hdr .brand:hover .brand__word, .hdr .brand:focus-visible .brand__word { letter-spacing: .05em; }
+.hdr .brand:hover .brand__word > :not(.brand__org), .hdr .brand:hover .brand__word { color: var(--mint); }
+.hdr .brand:hover .brand__org { color: var(--ice); }
+.hdr .brand:active .brand__mark { transform: translateY(0) rotate(4deg) scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .hdr .brand .brand__mark, .hdr .brand .brand__word { transition: none; }
+  .hdr .brand:hover .brand__mark { transform: none; }
+}
+
+/* Hero page: the view tabs in the range bar, right of the time buttons. */
+.trange .hs-viewbar.trange__slot { display: flex; align-items: center; max-width: none; margin: 0; }
+.trange .hs-tabs { display: inline-flex; gap: 2px; padding: 2px; margin: 0; background: rgba(245, 249, 252, .06); box-shadow: none;
+  border: 1px solid var(--line); border-radius: var(--r-2); }
+.trange .hs-tab { min-height: 0; padding: 6px 12px; font-size: 13px; letter-spacing: .06em; }
+.trange .hs-vmenu__btn { min-height: 40px; box-shadow: none; border: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .trange .hs-viewbar.trange__slot { flex: 1 1 100%; order: 5; }
+  .trange .hs-tabs { display: none; }
+}
+
+/* Hero page: the tier list, comp tiers and bans sit on blue like the
+   statistics (owner, 2026-12-06). Their cards are navy and keep the navy
+   page's light inks; only what sits straight on the blue goes navy. */
+.hs-views.zone--blue { color: var(--tx); }
+.hs-views.zone--blue > div > h2 .sample, .hs-views.zone--blue .bn-h .sample { color: var(--on-blue); }
+.bn-split__seg b, .bn-split__seg span { color: inherit; }
+
+/* Navy on navy (owner, 2026-12-06: "black text on dark blue"). The
+   on-blue inks above reach headings and notes inside a few navy panels
+   (a section > h3 in a comp box, a summary in a Versus box, a team name
+   on the series head). A navy panel always takes the light inks back. */
+body.opens-blue main :is(.cb-box, .dl-box, .map-hd__team, .card, .table-wrap, .hs-views .bn-map):not(.zone--ice *) {
+  --tx: var(--nv-tx); --tx-2: var(--nv-tx-2); --tx-3: var(--nv-tx-3); --link: var(--nv-link);
+  --link-line: var(--nv-link-line); --line: var(--nv-line); --line-2: var(--nv-line-2); --win: var(--nv-win);
+  color: var(--tx);
+}
+body.opens-blue.opens-blue main :is(.cb-box, .dl-box, .map-hd__team, .card, .table-wrap, .bn-map):not(.zone--ice *) :is(h3, p, p b, .team__name, .bn-map__name, .bn-slot__name) { color: var(--nv-tx); }
+body.opens-blue.opens-blue main :is(.cb-box, .dl-box, .map-hd__team, .card, .table-wrap, .bn-map):not(.zone--ice *) .dim { color: var(--nv-tx-3); }
+/* Comps list: the summary line and the column heads sit straight on blue. */
+body.opens-blue main :is(.u-mt-4 > .cb-summary, .cb-list > .cb-head):not(.zone *) { --tx: var(--on-blue); --tx-2: var(--on-blue); --tx-3: var(--on-blue); color: var(--on-blue); }
+body.opens-blue main :is(.u-mt-4 > .cb-summary, .cb-list > .cb-head):not(.zone *) :is(.dim, span, b) { color: var(--on-blue); }
+
+/* Teams page, bigger (owner, 2026-12-06: "make all the teams and text
+   larger"). Power rankings rows: the logo is a button that opens the
+   roster, the name a button that opens the row. */
+.pr-row__main { min-height: 70px; padding-block: 10px; grid-template-columns: 40px 50px minmax(200px, 1.6fr) minmax(0, auto) minmax(120px, 1fr) 96px 120px 36px; }
+.pr-rank { font-size: 28px; }
+.pr-move { font-size: 13px; }
+.pr-team__logo { display: inline-grid; place-items: center; flex: 0 0 auto; padding: 3px; border: 1px solid transparent; border-radius: var(--r-2);
+  background: none; cursor: pointer; transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease), transform var(--t-1) var(--ease); }
+.pr-team__logo:hover, .pr-team__logo:focus-visible { border-color: var(--line-2); background: var(--s3); transform: scale(1.06); }
+.pr-row .pr-mark { width: 42px; height: 42px; }
+.pr-row .pr-mark img, .pr-row .pr-mark svg { width: 40px; height: 40px; }
+.pr-team__name { padding: 4px 2px; border: 0; background: none; color: var(--tx); cursor: pointer; text-align: left; min-width: 0;
+  font: 700 19px/1.2 var(--f-body); }
+.pr-team__name:hover, .pr-team__name:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.pr-tag { font-size: 11.5px; padding: 5px 7px; }
+.pr-troph { font-size: 13px; }
+.pr-power__v { font-size: 17px; }
+.pr-bar { height: 10px; }
+.pr-f { width: 22px; height: 22px; font-size: 11px; }
+@media (max-width: 1180px) {
+  .pr-row__main { grid-template-columns: 34px 44px minmax(160px, 1.4fr) minmax(0, auto) minmax(100px, 1fr) 120px 34px; }
+}
+@media (max-width: 860px) {
+  .pr-row__main { grid-template-columns: 30px 40px minmax(0, 1fr) minmax(88px, 140px) 34px; }
+  .pr-team__name { font-size: 17px; }
+}
+@media (max-width: 640px) {
+  .pr-row__main { grid-template-columns: 26px 34px minmax(0, 1fr) 34px; }
+  .pr-rank { font-size: 22px; }
+  .pr-row .pr-mark { width: 34px; height: 34px; }
+  .pr-row .pr-mark img, .pr-row .pr-mark svg { width: 32px; height: 32px; }
+  .pr-team__name { font-size: 16px; }
+  .pr-f { width: 17px; height: 17px; font-size: 9.5px; }
+  .pr-tag { font-size: 10px; padding: 4px 5px; }
+  .pr-troph { font-size: 11px; }
+  .pr-power__v { font-size: 15px; }
+}
+/* Every team: bigger rows, the logo opens the roster. */
+#tt-table { font-size: 15px; }
+#tt-table td { padding-block: 10px; }
+#tt-table thead th { font-size: 12px; }
+#tt-table td.small { font-size: 14px; }
+.team--tt { gap: var(--s-3); }
+.team--tt .team__logo { width: 40px; height: 40px; padding: 3px; border: 1px solid transparent; border-radius: var(--r-2); background: none; cursor: pointer;
+  transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease), transform var(--t-1) var(--ease); }
+.team--tt .team__logo:hover, .team--tt .team__logo:focus-visible { border-color: var(--line-2); background: var(--s3); transform: scale(1.06); }
+.team--tt .team__name { font: 700 17px/1.2 var(--f-body); color: var(--tx); text-decoration: none; }
+.team--tt .team__name:hover { text-decoration: underline; text-underline-offset: 4px; }
+#tt-table .comp--tight .hero, #tt-table .comp--tight img { width: 32px; height: 32px; }
+/* Latest maps: the two links under a card always share one line; a long
+   map name shortens instead of pushing "Map details" down. */
+.mr-card__foot { flex-wrap: nowrap; min-width: 0; }
+.mr-card__all { flex: 0 1 auto; min-width: 0; }
+.mr-card__all-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mr-card__foot a { flex: 0 0 auto; white-space: nowrap; }
+/* Meta: the broadcast VOD index, tucked into one quiet line. */
+.about-data.bvods { background: none; border: 0; box-shadow: none; opacity: .55; transition: opacity var(--t-1) var(--ease); }
+.about-data.bvods:hover, .about-data.bvods[open], .about-data.bvods:focus-within { opacity: 1; }
+.about-data.bvods > summary { padding: 6px 0; gap: var(--s-2); align-items: center; }
+.about-data.bvods .about-data__title { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
+.about-data.bvods > summary::before { font-size: 12px; }
+.bvods__tag { font: 600 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 999px;
+  color: var(--amber-hi, #FFB547); border: 1px solid currentColor; }
+.about-data.bvods[open] { padding: var(--s-3); background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-3); }
+.about-data.bvods .about-data__body { padding: var(--s-3) 0 0; }
+
+/* The season timeline on Matches, livelier (owner, 2026-12-06). Each
+   stage its own colour; finished bars solid with the champion's logo;
+   the event on now pulses; the season so far is lit up to today. */
+.sx-tl__inner { --lab: 118px; padding-top: 30px; }
+.sx-tl__months span { border-left: 0; padding: 0 0 0 8px; font-size: 11.5px; color: var(--tx-2); }
+.sx-tl__months span.is-alt { background: rgba(245, 249, 252, .025); }
+.sx-tl__inner::before { /* the season so far */
+  content: ""; position: absolute; top: 24px; bottom: 0; left: var(--lab); width: calc((100% - var(--lab)) * var(--now, 0));
+  background: linear-gradient(90deg, rgba(46, 232, 189, 0), rgba(46, 232, 189, .07)); border-radius: var(--r-2) 0 0 var(--r-2); pointer-events: none;
+}
+.sx-tl__lane { height: 44px; }
+.sx-tl__lab { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--tx); }
+.sx-tl__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--tx-3); }
+.sx-tl__lane[data-region="na"] .sx-tl__dot { background: #5FA8FF; }
+.sx-tl__lane[data-region="emea"] .sx-tl__dot { background: #B388FF; }
+.sx-tl__lane[data-region="korea"] .sx-tl__dot { background: #FF6B81; }
+.sx-tl__lane[data-region="japan"] .sx-tl__dot { background: #FF9E5E; }
+.sx-tl__lane[data-region="china"] .sx-tl__dot { background: #FFD54F; }
+.sx-tl__lane[data-region="pacific"] .sx-tl__dot { background: #2EE8BD; }
+.sx-tl__lane[data-region="asia"] .sx-tl__dot { background: #7EE2B4; }
+.sx-tl__lane[data-region="international"] .sx-tl__dot { background: #FFD54F; box-shadow: 0 0 8px rgba(255, 213, 79, .6); }
+.sx-tl__track { height: 32px; border: 0; border-radius: 999px; background: rgba(3, 12, 22, .45); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35); }
+.sx-tl__bar {
+  --h: 210; top: 3px; bottom: 3px; min-width: 30px; display: inline-flex; align-items: center; justify-content: space-between; gap: 4px;
+  border-radius: 999px; border: 1px solid hsl(var(--h) 90% 66% / .7); overflow: hidden;
+  background: linear-gradient(180deg, hsl(var(--h) 85% 58%), hsl(var(--h) 80% 44%)); color: #fff;
+  font: 700 11.5px/1 var(--f-body); letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  box-shadow: 0 2px 8px -2px hsl(var(--h) 90% 50% / .6), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transform-origin: left center;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow var(--t-2) var(--ease), filter var(--t-2) var(--ease);
+}
+.sx-tl__bar[data-stage="s1"] { --h: 210; }
+.sx-tl__bar[data-stage="s2"] { --h: 266; }
+.sx-tl__bar[data-stage="s3"] { --h: 22; }
+.sx-tl__bar[data-stage="intl"] { --h: 44; color: #2A1A00; text-shadow: none; }
+.sx-tl__bar[data-stage="pre"] { --h: 205; filter: saturate(.25); }
+.sx-tl__bar .sx-tl__name { padding: 0 8px; overflow: hidden; text-overflow: ellipsis; }
+.sx-tl__champ { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 2px; border-radius: 50%;
+  background: var(--navy); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 1px 3px rgba(0, 0, 0, .35); overflow: hidden; }
+.sx-tl__champ img, .sx-tl__champ svg { width: 16px; height: 16px; object-fit: contain; }
+.sx-tl__bar[data-status="done"] { background: linear-gradient(180deg, hsl(var(--h) 85% 58%), hsl(var(--h) 80% 44%)); border-color: hsl(var(--h) 90% 66% / .7); color: #fff; }
+.sx-tl__bar[data-stage="intl"][data-status="done"] { color: #2A1A00; }
+.sx-tl__bar[data-status="next"], .sx-tl__bar[data-status="awaiting"] {
+  background: repeating-linear-gradient(-45deg, hsl(var(--h) 60% 30% / .55) 0 6px, hsl(var(--h) 60% 22% / .55) 6px 12px);
+  border: 1px dashed hsl(var(--h) 90% 70% / .8); color: hsl(var(--h) 100% 88%); box-shadow: none; text-shadow: none;
+}
+.sx-tl__bar[data-status="live"] {
+  background: linear-gradient(90deg, hsl(var(--h) 85% 55%), #FF5A6E, hsl(var(--h) 85% 55%)); background-size: 200% 100%;
+  border-color: #FF8A98; color: #fff; animation: sx-tl-glow 1.6s ease-in-out infinite;
+}
+@keyframes sx-tl-glow { 50% { box-shadow: 0 0 0 4px rgba(255, 90, 110, .25), 0 0 18px rgba(255, 90, 110, .55); } }
+.sx-tl__bar:hover, .sx-tl__bar:focus-visible { z-index: 3; overflow: visible; transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.12); box-shadow: 0 8px 20px -6px hsl(var(--h) 90% 50% / .8), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.sx-tl__bar:hover .sx-tl__name, .sx-tl__bar:focus-visible .sx-tl__name { background: none; }
+.sx-tl__today { top: 22px; border-left: 2px solid #FF5A6E; filter: drop-shadow(0 0 6px rgba(255, 90, 110, .7)); }
+.sx-tl__today::after { content: ""; position: absolute; bottom: -5px; left: -6px; width: 10px; height: 10px; border-radius: 50%;
+  background: #FF5A6E; animation: sx-tl-ping 1.8s ease-out infinite; }
+@keyframes sx-tl-ping { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 110, .7); } 100% { box-shadow: 0 0 0 10px rgba(255, 90, 110, 0); } }
+.sx-tl__today span { top: -22px; padding: 3px 8px; border-radius: 999px; background: #FF5A6E; color: #fff; font-size: 10.5px; }
+/* Bars grow in, left to right, the first time the timeline is drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  .sx-tl__bar { animation: sx-tl-grow .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * 25ms); }
+  .sx-tl__bar[data-status="live"] { animation: sx-tl-grow .6s cubic-bezier(.22, 1, .36, 1) both, sx-tl-glow 1.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 25ms), 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-tl__bar[data-status="live"], .sx-tl__today::after { animation: none; }
+}
+@keyframes sx-tl-grow { from { transform: scaleX(0); opacity: 0; } }
+.sx-tl__key { gap: 6px var(--s-2); }
+.sx-tl__key .sx-tl__sw { width: 16px; height: 10px; border-radius: 999px; margin-left: var(--s-3); border: 0; }
+.sx-tl__key .sx-tl__sw:first-child { margin-left: 0; }
+.sx-tl__sw[data-stage="s1"] { background: hsl(210 85% 55%); }
+.sx-tl__sw[data-stage="s2"] { background: hsl(266 85% 55%); }
+.sx-tl__sw[data-stage="s3"] { background: hsl(22 85% 55%); }
+.sx-tl__sw[data-stage="intl"] { background: hsl(44 85% 55%); }
+.sx-tl__key .sx-tl__sw[data-k="live"] { background: #FF5A6E; box-shadow: 0 0 6px rgba(255, 90, 110, .7); }
+.sx-tl__key .sx-tl__sw[data-k="next"] { background: repeating-linear-gradient(-45deg, rgba(185, 203, 221, .5) 0 3px, transparent 3px 6px); border: 1px dashed var(--tx-3); }
+.sx-tl__sep { display: inline-block; width: 1px; height: 14px; margin-left: var(--s-3); background: var(--line-2); }
+.sx-tl__bar.is-short .sx-tl__name { padding: 0 6px; }
+.sx-tl__bar.is-tiny { justify-content: center; min-width: 30px; }
+.sx-tl__bar.is-tiny .sx-tl__name { padding: 0 3px; font-size: 10.5px; overflow: visible; }
+.sx-tl__bar.is-tiny.has-champ .sx-tl__name { display: none; }
+.sx-tl__bar.is-tiny .sx-tl__champ { margin: 0; }
+.sx-tl__key .sx-tl__sep { width: 1px; height: 14px; border: 0; border-radius: 0; background: var(--line-2); }
+/* Matches: a series with a team still to be decided is as tall as one
+   with both teams, so the list keeps one rhythm (owner, 2026-12-06). */
+@media (min-width: 1101px) { .wf-m { min-height: 150px; } }
+.sx-row__teams.is-tbd .sx-team__name { color: var(--tx-3); }
+/* One fixed actions column, so a row with "Details · Watch" and one with
+   "Watch · + Calendar" put their teams and event in the same place. */
+@media (min-width: 881px) { .sx-row { grid-template-columns: 76px minmax(0, 1.25fr) minmax(0, 1fr) 190px; } }
+/* "Bans by role": a slimmer bar (owner, 2026-12-06: shorter). */
+.bn-split { height: 40px; }
+.bn-split__seg b { font-size: 15px; }
+.bn-split__seg span { font-size: 14px; }
