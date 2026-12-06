@@ -612,7 +612,7 @@
               "</li>").join("") + "</ul>"
           : "<span>Data generated " + esc(gen ? P.fmtDateTime(gen) : "—") + "</span>" +
             (stale ? '<span style="color:var(--amber)">dataset older than 24h</span>' : "")) +
-        "<span>Independent fan project · not affiliated with Blizzard or the OWCS</span>" +
+        "<span>Not affiliated with Blizzard or the OWCS</span>" +
         (P.isAdmin() ? "" : '<a class="ftr__admin" href="admin.html" rel="nofollow">Admin</a>') +
       "</div>";
     document.body.appendChild(f);
@@ -688,11 +688,6 @@
   const VISIT_GAP = 6 * 3600000;
   const VISIT_SEEN = "owcs.visits.v1";
   const VISIT_CACHE = "owcs.visits.cache.v1";
-  const VISIT_REGIONS = [
-    ["na", "North America"], ["sa", "South America"], ["emea", "EMEA"],
-    ["korea", "Korea"], ["japan", "Japan"], ["china", "China"],
-    ["pacific", "Pacific"], ["asia", "Rest of Asia"], ["other", "Elsewhere"],
-  ];
   const TZ_SA = /^(America\/(Argentina\/|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|Sao_Paulo|Santiago|Punta_Arenas|Lima|Bogota|Caracas|La_Paz|Montevideo|Asuncion|Guayaquil|Cayenne|Paramaribo|Guyana|Fortaleza|Recife|Belem|Manaus|Bahia|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Eirunepe|Araguaina|Maceio|Santarem|Noronha)|Brazil\/|Chile\/)/;
   const TZ_ME = /^Asia\/(Dubai|Riyadh|Qatar|Tehran|Jerusalem|Tel_Aviv|Baghdad|Kuwait|Bahrain|Amman|Beirut|Damascus|Muscat|Aden|Istanbul|Tbilisi|Yerevan|Baku|Nicosia|Famagusta|Gaza|Hebron)$/;
   const TZ_CN = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/;
@@ -753,157 +748,43 @@
         if (v[1] != null) visits.regions[visits.mine] = v[1];
       });
   }
-  /* Every region's count, once a page load (or once in 5 minutes across
-     pages, from sessionStorage), so opening Help twice costs nothing. */
+  /* The total, once a page load (or once in 5 minutes across pages,
+     from sessionStorage), so opening Last updated twice costs nothing.
+     Only the total is ever shown (owner, 2026-12-06): nothing about where
+     visitors are. */
   function loadVisits() {
     if (visits.loading) return visits.loading;
     if (!netOk()) return (visits.loading = Promise.resolve(false));
     let cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(VISIT_CACHE) || "null"); } catch (e) { cached = null; }
-    const merge = (total, regions) => {
-      /* A count read earlier can only be lower than the truth: keep the higher. */
-      if (total != null) visits.total = Math.max(visits.total || 0, total);
-      Object.keys(regions).forEach((k) => {
-        if (regions[k] != null) visits.regions[k] = Math.max(visits.regions[k] || 0, regions[k]);
-      });
-    };
-    if (cached && Date.now() - cached.at < 5 * 60000 && !visits.counted) {
-      merge(cached.total, cached.regions || {});
-      visits.at = cached.at;
+    if (cached && Date.now() - cached.at < 5 * 60000 && !visits.counted && cached.total != null) {
+      visits.total = Math.max(visits.total || 0, cached.total);
       return (visits.loading = Promise.resolve(true));
     }
     visits.loading = Promise.resolve(visits.pending)
-      .then(() => Promise.all([abacus("get", "visits")]
-        .concat(VISIT_REGIONS.map((r) => abacus("get", "visits-" + r[0])))))
+      .then(() => abacus("get", "visits"))
       .then((v) => {
-        if (v.every((x) => x == null)) return false;
-        const regions = {};
-        VISIT_REGIONS.forEach((r, i) => { regions[r[0]] = v[i + 1]; });
-        merge(v[0], regions);
-        visits.at = Date.now();
-        try {
-          sessionStorage.setItem(VISIT_CACHE, JSON.stringify({ at: visits.at, total: visits.total, regions: visits.regions }));
-        } catch (e) { /* fine */ }
+        if (v == null) return false;
+        /* A count read earlier can only be lower than the truth: keep the higher. */
+        visits.total = Math.max(visits.total || 0, v);
+        try { sessionStorage.setItem(VISIT_CACHE, JSON.stringify({ at: Date.now(), total: visits.total })); } catch (e) { /* fine */ }
         return true;
       });
     return visits.loading;
   }
-  const VISIT_STEPS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
-  const nextMilestone = (n) => VISIT_STEPS.find((m) => m > n) || Math.pow(10, Math.ceil(Math.log10(n + 1)));
-  const fmtLeft = (ms) => {
-    const m = Math.max(1, Math.ceil(ms / 60000));
-    return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + "m";
-  };
   const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* The Help dialog's visits panel: the total counts up when it opens; a
-     region's bar, hovered or tapped, puts that region's count in the big
-     number, and tapping it again (or the number) goes back to the total. */
-  function visitsPanel(root) {
-    const numEl = root.querySelector(".visits__n");
-    const ofEl = root.querySelector(".visits__of");
-    const barsEl = root.querySelector(".visits__bars");
-    const meEl = root.querySelector(".visits__me");
-    const goalEl = root.querySelector(".visits__goal");
-    let shown = 0, raf = 0, picked = null, ticker = 0;
-    const tween = (to) => {
-      cancelAnimationFrame(raf);
-      if (to == null) { numEl.textContent = "—"; shown = 0; return; }
-      const from = shown;
-      if (reduceMotion() || from === to) { shown = to; numEl.textContent = to.toLocaleString(); return; }
-      const t0 = performance.now(), dur = Math.min(1100, 450 + Math.abs(to - from) * 2);
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        shown = Math.round(from + (to - from) * e);
-        numEl.textContent = shown.toLocaleString();
-        if (k < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
+  /* Count a number up from zero, once, when it is first shown. */
+  const countUp = (el, to) => {
+    if (to == null) { el.textContent = "—"; return; }
+    if (reduceMotion()) { el.textContent = to.toLocaleString(); return; }
+    const t0 = performance.now(), dur = Math.min(1100, 450 + to * 2);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e).toLocaleString();
+      if (k < 1) requestAnimationFrame(step);
     };
-    const show = (id) => {
-      const total = visits.total;
-      barsEl.querySelectorAll(".visits__bar").forEach((b) => {
-        b.setAttribute("aria-pressed", String(b.dataset.region === picked));
-        b.classList.toggle("is-peek", b.dataset.region === id && id !== picked);
-      });
-      root.classList.toggle("is-region", !!id);
-      if (!id) {
-        ofEl.textContent = "visits, all regions";
-        tween(total);
-        if (total != null) {
-          const goal = nextMilestone(total), prev = VISIT_STEPS.filter((m) => m <= total).pop() || 0;
-          goalEl.hidden = false;
-          goalEl.querySelector("span").textContent = (goal - total).toLocaleString() + " more to reach " + goal.toLocaleString();
-          goalEl.style.setProperty("--p", Math.round(((total - prev) / Math.max(1, goal - prev)) * 100) + "%");
-        } else goalEl.hidden = true;
-        return;
-      }
-      const name = (VISIT_REGIONS.find((r) => r[0] === id) || [id, id])[1];
-      const n = visits.regions[id] || 0;
-      const sum = VISIT_REGIONS.reduce((a, r) => a + (visits.regions[r[0]] || 0), 0);
-      ofEl.textContent = name + (sum ? " · " + Math.round((n / sum) * 100) + "%" : "");
-      goalEl.hidden = true;
-      tween(n);
-    };
-    const paintMe = () => {
-      if (!netOk()) { meEl.hidden = true; return; }
-      meEl.hidden = false;
-      const left = visits.next ? visits.next - Date.now() : 0;
-      meEl.dataset.state = visits.counted ? "counted" : "wait";
-      meEl.textContent = visits.counted ? "Your visit counted" :
-        left > 0 ? "Counted · again in " + fmtLeft(left) : "Counted";
-    };
-    const paintBars = () => {
-      const rows = VISIT_REGIONS.map((r) => ({ id: r[0], name: r[1], n: visits.regions[r[0]] || 0 }))
-        .filter((r) => r.n > 0 || r.id === visits.mine)
-        .sort((a, b) => b.n - a.n || (a.id === visits.mine ? -1 : 1));
-      const max = Math.max(1, ...rows.map((r) => r.n));
-      barsEl.hidden = visits.total == null;
-      barsEl.innerHTML = rows.map((r, i) =>
-        '<li><button type="button" class="visits__bar" data-region="' + r.id + '" aria-pressed="false"' +
-          (r.id === visits.mine ? ' data-me="true"' : "") + ' style="--w:' + (r.n ? Math.max(3, (r.n / max) * 100) : 0).toFixed(1) +
-          '%;--i:' + i + '">' +
-          '<span class="visits__name">' + esc(r.name) + (r.id === visits.mine ? ' <b class="visits__you">You</b>' : "") + "</span>" +
-          '<span class="visits__track" aria-hidden="true"><span class="visits__fill"></span></span>' +
-          '<span class="visits__val">' + r.n.toLocaleString() + "</span></button></li>").join("");
-    };
-    barsEl.addEventListener("click", (e) => {
-      const b = e.target.closest(".visits__bar");
-      if (!b) return;
-      picked = picked === b.dataset.region ? null : b.dataset.region;
-      show(picked);
-    });
-    barsEl.addEventListener("mouseover", (e) => {
-      const b = e.target.closest(".visits__bar");
-      if (b && e.pointerType !== "touch" && matchMedia("(hover: hover)").matches) show(b.dataset.region);
-    });
-    barsEl.addEventListener("mouseleave", () => show(picked));
-    barsEl.addEventListener("focusin", (e) => { const b = e.target.closest(".visits__bar"); if (b) show(b.dataset.region); });
-    barsEl.addEventListener("focusout", (e) => { if (!barsEl.contains(e.relatedTarget)) show(picked); });
-    numEl.addEventListener("click", () => { picked = null; show(null); });
-    return {
-      open() {
-        shown = 0; picked = null;
-        paintMe();
-        clearInterval(ticker);
-        ticker = setInterval(paintMe, 30000);
-        root.classList.add("is-loading");
-        numEl.textContent = netOk() ? "…" : "—";
-        ofEl.textContent = "visits, all regions";
-        goalEl.hidden = true;
-        barsEl.hidden = true;
-        loadVisits().then(() => {
-          root.classList.remove("is-loading");
-          paintBars();
-          root.classList.remove("is-in");
-          void root.offsetWidth;
-          root.classList.add("is-in");
-          show(null);
-        });
-      },
-      close() { clearInterval(ticker); cancelAnimationFrame(raf); },
-    };
-  }
+    requestAnimationFrame(step);
+  };
 
   /* The newest commit on the repo's main branch, for the Last updated
      details: when the site itself last changed on GitHub. Fetched the first
@@ -969,14 +850,6 @@
           '<button type="button" class="btn btn--ghost btn--sm" data-close aria-label="Close help">Close <kbd aria-hidden="true">Esc</kbd></button></div></div>' +
         '<div class="help__body">' +
           '<div class="help__fresh" id="help-fresh" hidden></div>' +
-          '<section class="visits" id="help-visits" aria-labelledby="visits-h">' +
-            '<div class="visits__hd"><h3 class="help__h" id="visits-h">Site visits</h3>' +
-              '<span class="visits__me" hidden></span></div>' +
-            '<div class="visits__big"><button type="button" class="visits__n" aria-live="polite" aria-label="Show all regions">—</button>' +
-              '<span class="visits__of">visits, all regions</span></div>' +
-            '<p class="visits__goal" hidden><span></span><i aria-hidden="true"></i></p>' +
-            '<ol class="visits__bars" hidden></ol>' +
-          "</section>" +
           '<h3 class="help__h">Where to go</h3><ul class="help__pages">' +
           NAV.map((n) => '<li><a href="' + n.href + '"><b>' + esc(n.label) + "</b><span>" + esc(n.note) + "</span></a></li>").join("") +
           "</ul>" +
@@ -994,7 +867,6 @@
        Drawn on each open, so "2 hours ago" is never a stale phrase. */
     const upd = wrap.querySelector("#help-upd");
     const freshEl = wrap.querySelector("#help-fresh");
-    const vp = visitsPanel(wrap.querySelector("#help-visits"));
     const when = (iso) => (new Date(iso).getTime() > Date.now() ? "just now" : (P.fmtRel(iso) || P.fmtDateTime(iso)));
     const paintFresh = () => {
       const list = (P.freshness ? P.freshness() : []).filter((x) => x.at && !isNaN(new Date(x.at).getTime()));
@@ -1013,7 +885,9 @@
           '<time datetime="' + esc(x.at) + '">' + esc(when(x.at)) + '<span class="dim"> · ' + esc(P.fmtDateTime(x.at)) + "</span></time>" +
           (x.checked && x.checked !== x.at ? '<span class="dim small">checked ' + esc(when(x.checked)) + "</span>" : "") +
           (x.stale ? '<b class="help__fresh-stale">stale: no refresh in over ' + x.staleAfterHours + "h</b>" : "") +
-          "</li>").join("") + '<li class="help__fresh-gh" id="help-gh" hidden></li></ul>' +
+          "</li>").join("") + '<li class="help__fresh-gh" id="help-gh" hidden></li>' +
+        '<li class="help__fresh-views" id="help-views"><span class="help__fresh-src">Site views</span>' +
+          '<b class="help__views-n" aria-live="polite">' + (visits.total != null ? visits.total.toLocaleString() : netOk() ? "…" : "—") + "</b></li></ul>" +
         '<p class="help__fresh-note dim small">Times are when each source was last pulled in; the pages reflect it on the next load. ' +
         '<button type="button" class="help__reload" id="help-reload">Reload for the latest</button></p>';
     };
@@ -1025,20 +899,23 @@
         '<time datetime="' + esc(c.at) + '">' + esc(when(c.at)) + '<span class="dim"> · ' + esc(P.fmtDateTime(c.at)) + "</span></time>" +
         (c.sha ? '<span class="dim small">commit ' + esc(c.sha) + "</span>" : "");
     });
+    const paintViews = () => loadVisits().then(() => {
+      const el = freshEl.querySelector(".help__views-n");
+      if (el) countUp(el, visits.total);
+    });
     upd.addEventListener("click", () => {
       const show = freshEl.hidden;
       freshEl.hidden = !show;
       upd.setAttribute("aria-expanded", String(show));
-      if (show) { wrap.querySelector(".help__body").scrollTop = 0; paintGh(); }
+      if (show) { wrap.querySelector(".help__body").scrollTop = 0; paintGh(); paintViews(); }
     });
     freshEl.addEventListener("click", (e) => { if (e.target.closest("#help-reload")) location.reload(); });
     let last = null;
     const open = (term) => {
       last = document.activeElement;
       paintFresh();
-      if (!freshEl.hidden) paintGh();
+      if (!freshEl.hidden) { paintGh(); paintViews(); }
       wrap.hidden = false;
-      vp.open();
       document.documentElement.classList.add("palette-open");
       wrap.querySelectorAll(".is-hit").forEach((el) => el.classList.remove("is-hit"));
       const hit = term && wrap.querySelector("#term-" + term);
@@ -1053,7 +930,6 @@
     const close = () => {
       if (wrap.hidden) return;
       wrap.hidden = true;
-      vp.close();
       document.documentElement.classList.remove("palette-open");
       if (last && last.focus) last.focus();
     };

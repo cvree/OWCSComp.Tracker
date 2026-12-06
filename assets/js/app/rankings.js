@@ -282,8 +282,10 @@
         ? '<div class="pr-more"><button type="button" class="btn btn--sm btn--ghost" data-pr="more">' +
           (state.more ? "Show the top " + SHOW_FIRST : "Show all " + hits.length + " teams") + "</button></div>"
         : "") +
-      '<p class="dim small pr-foot"><button type="button" class="pr-link" data-pr="all" aria-pressed="' + state.all + '">' +
+      '<p class="pr-foot"><button type="button" class="pr-link" data-pr="all" aria-pressed="' + state.all + '">' +
         (state.all ? "Hide inactive teams" : "Include inactive teams") + "</button></p>" +
+      "</section>" +
+      '<section class="band pr pr-vs-band" id="who-wins" aria-labelledby="pr-vs-h"><div class="sec-head"><h2 id="pr-vs-h">Who wins?</h2></div>' +
       versus() + "</section>";
     animateIn();
   }
@@ -466,10 +468,9 @@
     }
     const nx = M.nextUp;
     const isNext = nx && A && B && ((nx.a === A.team && nx.b === B.team) || (nx.a === B.team && nx.b === A.team));
-    return '<div class="pr-vs card" id="pr-vs" aria-labelledby="pr-vs-h">' +
-      '<div class="pr-vs__head"><div><h3 id="pr-vs-h" class="pr-vs__title">Who wins?</h3>' +
-      '<p class="dim small">' + (isNext ? "Up next at the " + esc(M.wf.name) + ": " + esc(nx.label) + "."
-        : "Head-to-head odds from the two teams’ power right now.") + "</p></div>" +
+    return '<div class="pr-vs card" id="pr-vs">' +
+      '<div class="pr-vs__head"><div>' +
+      (isNext ? '<p class="pr-vs__next"><span class="pr-live__dot"></span>Up next · ' + esc(M.wf.name) + " · " + esc(nx.label) + "</p>" : "") + "</div>" +
       '<div class="pr-vs__acts">' +
       (nx && !isNext ? '<button type="button" class="btn btn--sm btn--ghost" data-pr="next">Next World Finals series</button>' : "") +
       '<button type="button" class="btn btn--sm btn--ghost" data-pr="dice">Random matchup</button></div></div>' +

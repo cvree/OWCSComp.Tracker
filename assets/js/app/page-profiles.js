@@ -34,10 +34,15 @@
   function renderDirectory() {
     document.title = "Teams — StatSparrOW";
     /* A top-level page: no breadcrumbs (owner, 2026-12-06). */
+    /* The title and one row of jumps to the page's sections (owner,
+       2026-12-06: organised, oriented, polished). */
+    const jumps = [["rankings", "Power rankings"], ["who-wins", "Who wins?"]]
+      .concat(P.mapReel ? [["latest-maps", "Latest maps"]] : [], [["every-team", "Every team"]]);
     set("head",
-      '<div class="page-head page-head--tight">' +
+      '<div class="page-head page-head--tight tm-head">' +
       "<h1>Teams</h1>" +
-      (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps</a></p>' : "") +
+      '<nav class="tm-jump" aria-label="On this page">' + jumps.map((j) =>
+        '<a href="#' + j[0] + '">' + esc(j[1]) + "</a>").join("") + "</nav>" +
       "</div>");
 
     const teams = P.teams().slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -45,12 +50,12 @@
        records are the sheet's, and a team no registry knows keeps the
        sheet's spelling, marked unmapped. */
     const sheetLane = P.extTeamsTable && P.extSummary && P.extSummary.snapshot
-      ? '<section class="band" id="sheet-teams"><div class="sec-head"><h2>' + (P.mapReel ? "Latest maps" : "Every team") + '</h2>' +
-        '<a class="sec-link" href="series.html">Every series →</a></div>' +
-        (P.mapReel
-          ? '<div class="mr-wrap" id="latest-maps">' + P.mapReel.html() + "</div>" +
-            '<h3 class="mr-title u-mt-7">Every team</h3>'
+      ? (P.mapReel
+          ? '<section class="band tm-sec" id="latest-maps" aria-labelledby="h-latest"><div class="sec-head"><h2 id="h-latest">Latest maps</h2>' +
+            '<a class="sec-link" href="series.html">Every series →</a></div>' +
+            '<div class="mr-wrap">' + P.mapReel.html() + "</div></section>"
           : "") +
+        '<section class="band tm-sec" id="every-team" aria-labelledby="h-every"><div class="sec-head"><h2 id="h-every">Every team</h2></div>' +
         P.extTeamsTable() + "</section>"
       : "";
     const mountSheet = (host) => {
@@ -101,8 +106,10 @@
           : "") +
         "</a>";
     };
-    set("body", '<div class="grid grid--3">' + active.map(card).join("") + "</div>" +
-      (quiet.length
+    /* The broadcast-read team cards are an admin view; fans get the
+       rankings, the latest maps and the table of every team. */
+    set("body", (P.isAdmin() ? '<div class="grid grid--3">' + active.map(card).join("") + "</div>" : "") +
+      (quiet.length && P.isAdmin()
         ? '<div class="u-mt-6">' + P.diag("Also on record, no maps yet (" + quiet.length + ")",
           '<div class="row">' + quiet.map((r) =>
             P.teamPlate(r.t.id, { link: true, size: "sm" })).join("") + "</div>") + "</div>"
@@ -193,9 +200,13 @@
         const latest = rows.slice().reverse();
         out.push('<section class="band" id="series"><div class="sec-head"><h2>Matches</h2>' +
           '<span class="dim small">' + rows.length + " · latest first</span>" +
-          '<a class="sec-link" href="series.html?team=' + encodeURIComponent(id) + '">' +
-          (rows.length > 10 ? "All " + rows.length + " →" : "Filter them →") + "</a></div>" +
-          P.extSeriesListHtml(latest, { limit: 10 }) + "</section>");
+          (rows.length > 10 ? '<button type="button" class="sec-link" data-series-all>All ' + rows.length + " →</button>" : "") + "</div>" +
+          '<div id="team-series">' + P.extSeriesListHtml(latest, { limit: 10 }) + "</div></section>");
+        /* "All N" opens the rest right here: Matches has no per-team list. */
+        setTimeout(() => {
+          const b = document.querySelector("[data-series-all]");
+          if (b) b.addEventListener("click", () => { P.mount("team-series", P.extSeriesListHtml(latest)); b.remove(); });
+        });
       }
     }
     return out;

@@ -667,6 +667,94 @@
     return el;
   };
 
+  /* Redraw a section in place (owner, 2026-12-06: switching region or
+     time on Meta "feels like opening a whole new site"). The new markup is
+     merged into what is on screen: an element that is still there is
+     kept (its picture never reloads, its entrance never replays), only
+     the attributes and text that differ change, and a number that
+     changes fades in. Children with data-key are matched by key, so a
+     hero who moves glides to the new place (FLIP), a new one fades in.
+     The section's height eases between the old and new size. Reduced
+     motion or a first draw is a plain innerHTML. */
+  const motionOK = () => !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const keyOf = (n) => (n.nodeType === 1 && n.getAttribute("data-key")) || null;
+  P.morph = (id, html) => {
+    const el = typeof id === "string" ? document.getElementById(id) : id;
+    if (!el) return null;
+    if (!el.firstElementChild || !el.animate || !motionOK()) {
+      el.innerHTML = html;
+      if (P.observeReveals) P.observeReveals(el);
+      return el;
+    }
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    const keyed = (root) => Array.from(root.querySelectorAll("[data-key]"))
+      .filter((n) => !n.parentElement.closest("[data-key]") || !root.contains(n.parentElement.closest("[data-key]")));
+    const before = new Map();
+    keyed(el).forEach((n) => before.set(n.getAttribute("data-key"), n.getBoundingClientRect()));
+    const h0 = el.getBoundingClientRect().height;
+    const changed = new Set();
+    const morphNode = (a, b) => {
+      if (a.nodeType !== 1) {
+        if (a.nodeValue !== b.nodeValue) {
+          a.nodeValue = b.nodeValue;
+          if (/\d/.test(b.nodeValue || "") && a.parentElement) changed.add(a.parentElement);
+        }
+        return;
+      }
+      Array.from(a.attributes).forEach((at) => { if (!b.hasAttribute(at.name)) a.removeAttribute(at.name); });
+      Array.from(b.attributes).forEach((at) => { if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); });
+      if (a.tagName === "INPUT" && document.activeElement !== a) a.value = b.getAttribute("value") || "";
+      morphKids(a, b);
+    };
+    const morphKids = (a, b) => {
+      const olds = Array.from(a.childNodes);
+      const byKey = new Map();
+      olds.forEach((n) => { const k = keyOf(n); if (k) byKey.set(k, n); });
+      const used = new Set();
+      let i = 0;
+      const out = Array.from(b.childNodes).map((nb) => {
+        const k = keyOf(nb);
+        let na = null;
+        if (k) {
+          const c = byKey.get(k);
+          if (c && !used.has(c) && c.nodeName === nb.nodeName) na = c;
+        } else {
+          while (i < olds.length && (used.has(olds[i]) || keyOf(olds[i]))) i++;
+          if (i < olds.length && olds[i].nodeType === nb.nodeType && olds[i].nodeName === nb.nodeName) na = olds[i++];
+        }
+        if (!na) return nb;
+        used.add(na);
+        morphNode(na, nb);
+        return na;
+      });
+      olds.forEach((n) => { if (!used.has(n)) n.remove(); });
+      out.forEach((n, j) => { if (a.childNodes[j] !== n) a.insertBefore(n, a.childNodes[j] || null); });
+    };
+    morphKids(el, tpl.content);
+    if (P.observeReveals) P.observeReveals(el);
+    const ease = "cubic-bezier(.2, .6, .3, 1)";
+    keyed(el).forEach((n) => {
+      const r0 = before.get(n.getAttribute("data-key"));
+      if (!r0) { n.animate([{ opacity: 0, transform: "translateY(8px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: ease }); return; }
+      const r1 = n.getBoundingClientRect();
+      const dx = r0.left - r1.left, dy = r0.top - r1.top;
+      const sx = r1.width ? r0.width / r1.width : 1, sy = r1.height ? r0.height / r1.height : 1;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
+      n.animate([{ transformOrigin: "0 0", transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")" },
+        { transformOrigin: "0 0", transform: "none" }], { duration: 380, easing: ease });
+    });
+    changed.forEach((n) => { if (n.isConnected) n.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 420, easing: ease }); });
+    const h1 = el.getBoundingClientRect().height;
+    if (Math.abs(h1 - h0) > 2) {
+      const ov = el.style.overflow;
+      el.style.overflow = "clip";
+      const an = el.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 320, easing: ease });
+      an.onfinish = an.oncancel = () => { el.style.overflow = ov; };
+    }
+    return el;
+  };
+
   /* A broken image must never leave a hole. Capture-phase because `error`
      does not bubble. */
   document.addEventListener("error", (e) => {

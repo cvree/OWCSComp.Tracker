@@ -63,6 +63,10 @@
     if (state.region) link += "&region=" + state.region;
   }
 
+  /* Redraws merge into what is on screen (P.morph): switching region or
+     time keeps a hero that stays in place and changes only its numbers. */
+  const mount = (id, html) => (P.morph ? P.morph(id, html) : P.mount(id, html));
+
   const tiersHref = (extra) => "tiers.html?" + link + (extra ? "&" + extra : "");
 
   function renderWindowLine() {
@@ -94,7 +98,7 @@
       const art = P.heroCard(r.id) || P.heroArtwork(r.id);
       const h = P.hero(r.id);
       const stat = (v, k2, tip) => '<span class="hm-stat"' + (tip ? ' title="' + esc(tip) + '"' : "") + "><b>" + v + "</b><i>" + k2 + "</i></span>";
-      return '<a class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + (r.id === champ ? " hm-hero--champ" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
+      return '<a data-key="h-' + esc(r.id) + '" class="hm-hero' + (i === 0 ? " hm-hero--lead" : "") + (r.id === champ ? " hm-hero--champ" : "") + '" data-tier="' + esc(r.tier) + '" style="--role-h:' + P.roleHue(h.role) +
         ";--i:" + (k * 3 + i) + '" href="hero.html?id=' + encodeURIComponent(r.id) + '" aria-label="' +
         esc(h.name + ", " + r.tier + " tier: " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
         /* Art and its light sit in one clipped layer, so the rounded
@@ -114,7 +118,7 @@
     };
     /* Hero cards and "Also strong" rows open the hero dialog
        (app/heroview.js) over this page; the href is the fallback. */
-    const mini = (r) => '<a class="hm-mini" href="hero.html?id=' + encodeURIComponent(r.id) + '" title="' +
+    const mini = (r) => '<a data-key="m-' + esc(r.id) + '" class="hm-mini" href="hero.html?id=' + encodeURIComponent(r.id) + '" title="' +
       esc(P.hero(r.id).name + ": " + pct(r.pickShare) + " pick, " + pct(r.adjWin, 1) + " win") + '">' +
       P.heroFace(P.hero(r.id), 32) + '<span class="hm-mini__name">' + esc(P.hero(r.id).name) + "</span>" +
       '<span class="hm-mini__v">' + pct(r.pickShare) + "</span>" + (prev ? trendChip(r.pickShare, before.get(r.id)) : "") + "</a>";
@@ -128,7 +132,7 @@
         (next.length ? '<p class="hm-role__k">Also strong</p><div class="hm-role__a">' + next.map(mini).join("") + "</div>" : "") +
         "</div>";
     }).join("");
-    P.mount("hm-stier", '<div class="hm-roles">' + cols + "</div>");
+    mount("hm-stier", '<div class="hm-roles">' + cols + "</div>");
   }
 
   /* The hero cards lean a few degrees toward the pointer and catch a
@@ -174,7 +178,7 @@
         '<span class="tip__line">Teams that banned it won <b>' + pct(r.afterWin) + "</b> of those maps (" +
         pct(r.afterAdj, 1) + " weighted for opponent).</span>" +
         (r.teams.length ? '<span class="tip__line">Banned most by ' + r.teams.slice(0, 3).map((t) => esc(U.teamName(t[0])) + " (" + t[1] + ")").join(", ") + "</span>" : "");
-      return '<li class="hm-ban">' + U.tip(
+      return '<li class="hm-ban" data-key="b-' + esc(r.id) + '">' + U.tip(
         '<span class="hm-ban__rank">' + (i + 1) + "</span>" +
         '<span class="hm-ban__face" style="--role-h:' + P.roleHue(h.role) + '">' + P.heroFace(h, 44) + "</span>" +
         '<span class="hm-ban__who"><span class="hm-ban__name">' + esc(h.name) + '</span><span class="hm-ban__role">' + esc(h.role) + "</span></span>" +
@@ -189,7 +193,7 @@
         x.top.map((r) => '<p class="hm-banrole__row">' + P.heroFace(P.hero(r.id), 28) + "<span>" + esc(P.hero(r.id).name) +
           "</span><b>" + pct(r.rate) + "</b></p>").join("") + "</div>";
     };
-    P.mount("hm-bans",
+    mount("hm-bans",
       '<div class="hm-bans">' +
       '<div><ol class="hm-banlist" aria-label="Most banned heroes">' + top.map(row).join("") + "</ol>" +
       (all10.length > BANS_SHOWN ? '<button type="button" class="btn btn--ghost btn--sm more-btn" data-more-bans aria-expanded="' +
@@ -215,7 +219,7 @@
 
   function renderMapBar() {
     const modes = Array.from(new Set(cur.maps.map((B) => B.mode).filter(Boolean))).sort();
-    P.mount("hm-mapbar",
+    mount("hm-mapbar",
       '<label class="hm-mapbar__q"><span class="visually-hidden">Find a map</span>' +
         '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
         '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>' +
@@ -258,7 +262,7 @@
       const art = P.mapArt ? P.mapArt(B.map) : null;
       const rec = (c) => '<span class="hm-map__n"><b>' + c.apps + "×</b> " + Math.round(c.wins) + "–" + Math.round(c.losses) + "</span>";
       const longNote = note ? '<span class="hm-map__note">last ' + LONG_DAYS + " days</span>" : "";
-      return '<article class="hm-map">' +
+      return '<article class="hm-map" data-key="map-' + esc(B.map) + '">' +
         '<button type="button" class="hm-map__banner" data-map="' + esc(B.map) + '" aria-haspopup="dialog"' +
           ' aria-label="' + esc("Open everything on " + U.mapName(B.map)) + '"' +
           (art ? ' style="background-image:url(\'' + esc(art) + '\')"' : "") + ">" +
@@ -278,7 +282,7 @@
     const more = !filtered && shown.length > cut
       ? '<button type="button" class="btn btn--ghost more-btn" data-more-maps aria-expanded="' + state.allMaps + '">' +
         (state.allMaps ? "Show the " + cut + " most-played maps only" : "Show all " + shown.length + " maps (" + (shown.length - cut) + " more)") + "</button>" : "";
-    P.mount("hm-maps", cards.length ? '<div class="hm-mapgrid">' + cards.join("") + "</div>" + more
+    mount("hm-maps", cards.length ? '<div class="hm-mapgrid">' + cards.join("") + "</div>" + more
       : cur.maps.length ? P.empty("◇", "No map matches \u201c" + (state.mapQ || state.mode) + "\u201d", "Clear the search to see every map.")
       : P.empty("◇", "No maps in this window", "Pick a longer window."));
   }
@@ -295,7 +299,7 @@
       const score = SV ? (mine === "a" ? SV.a + "–" + SV.b : SV.b + "–" + SV.a) : "";
       const verdict = SV && SV.win ? (SV.win === mine ? "Won series" : "Lost series") : "Series";
       const who = SV ? U.teamName(m.a) + " " + SV.a + "–" + SV.b + " " + U.teamName(m.b) : "";
-      return '<article class="hm-play"' + (upset ? " data-upset" : "") + (SV ? " data-open" : "") + ">" +
+      return '<article class="hm-play" data-key="w-' + esc(w.match + "-" + (w.mapId || w.map) + "-" + w.team) + '"' + (upset ? " data-upset" : "") + (SV ? " data-open" : "") + ">" +
         (SV ? '<button type="button" class="hm-play__open" data-series="' + w.match + '" data-focus="' + esc(w.mapId) + '"' +
           ' aria-label="' + esc("Open the series" + (who ? ": " + who : "")) + '"></button>' : "") +
         '<div class="hm-play__tag">' + (upset ? '<span class="hm-upset">Upset</span> <span>' + pct(w.e) + " to win</span>"
@@ -310,7 +314,7 @@
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' : "") +
         "</div></article>";
     };
-    P.mount("hm-upsets", list.length ? '<div class="hm-plays">' + list.map(card).join("") + "</div>"
+    mount("hm-upsets", list.length ? '<div class="hm-plays">' + list.map(card).join("") + "</div>"
       : P.empty("◇", "No full line-ups in this window", ""));
   }
 
@@ -333,6 +337,9 @@
       onRegion: (v) => { state.region = v; update(); } });
     TR.onChange(update);
     update();
+    /* The hero cards rise in once, on the first draw; later redraws keep
+       them (P.morph) and only a new card fades in. */
+    setTimeout(() => { const st = document.getElementById("hm-stier"); if (st) st.dataset.settled = ""; }, 1200);
     bindTilt(document.getElementById("hm-stier"));
     document.getElementById("hm-bans").addEventListener("click", (e) => {
       if (!e.target.closest("[data-more-bans]")) return;

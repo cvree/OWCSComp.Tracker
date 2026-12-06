@@ -3,9 +3,10 @@
    series.html: the Matches page — the season's schedule (app/schedule.js)
    and the community spreadsheet's series, as its own record.
 
-     series.html              (World Finals) · Upcoming · Schedule · Brackets · Results
-                              (?view=); Results is every series,
-                              filterable by region, stage, event and team
+     series.html              (World Finals) · Upcoming · Schedule · Brackets
+                              (?view=); the Results tab is gone (owner,
+                              2026-12-06): old ?view=results and filter
+                              links open Brackets
      series.html?id=xm-…      one series, the way the sheet's match card
                               records it: teams, format, series score, and
                               per map the winner, map score, bans and each
@@ -38,10 +39,9 @@
        Upcoming  — what is on next, day by day, in the viewer's time zone
        Schedule  — the season at a glance, event by event
        Brackets  — any event's bracket, standings and series lists
-       Results   — every played series (the spreadsheet's record)
-     ?view= picks one; the old filter links (?stage=, ?region=, ?team=…)
-     still open Results, filtered, as they always did. */
-  const BASE_VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"], ["results", "Results"]];
+     ?view= picks one; the old filter links (?stage=&region=) open the
+     matching event's bracket. */
+  const BASE_VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"]];
   function renderList() {
     /* A top-level page: no breadcrumbs (owner, 2026-12-06). */
     set("head", '<div class="page-head page-head--tight"><h1>Matches</h1></div>');
@@ -54,8 +54,12 @@
     const finalsFirst = finalsTab && MD.isDefault();
     const VIEWS = finalsFirst ? [["finals", "World Finals"]].concat(BASE_VIEWS)
       : finalsTab ? BASE_VIEWS.slice(0, 1).concat([["finals", "World Finals"]], BASE_VIEWS.slice(1)) : BASE_VIEWS;
-    const want = P.qs("view") || (legacy ? "results" : finalsFirst ? "finals" : "upcoming");
-    if (!P.qs("view") && legacy) P.setQs({ view: "results" });
+    if (P.qs("view") === "results" || (!P.qs("view") && legacy)) {
+      const ev = P.qs("event") || (P.qs("stage") && P.qs("region") ? P.qs("region") + "/" + P.qs("stage") : P.qs("stage") === "world-finals" ? "international/world-finals" : null);
+      P.setQs({ view: "brackets", event: ev && P.sched && P.sched.data && P.sched.data.events.some((e) => e.id === ev) ? ev : null,
+        stage: null, region: null, source: null, team: null, q: null });
+    }
+    const want = VIEWS.some((v) => v[0] === P.qs("view")) ? P.qs("view") : finalsFirst ? "finals" : "upcoming";
     set("body", '<div role="tablist" aria-label="Matches" class="sx-tabs">' + VIEWS.map((v) =>
       '<button type="button" role="tab" id="tab-' + v[0] + '" data-tab="' + v[0] + '" aria-controls="view-' + v[0] + '" aria-selected="' +
       (v[0] === want ? "true" : "false") + '">' + v[1] + "</button>").join("") + "</div>" +
@@ -66,14 +70,9 @@
       if (mounted[name]) return;
       mounted[name] = true;
       const host = document.getElementById("view-" + name);
-      if (name === "results") {
-        host.innerHTML = '<div id="browser"></div>';
-        P.mountSeriesBrowser("browser", { page: 40, newestFirst: true });
-        return;
-      }
       if (name === "finals") { MD.mount(host); return; }
       if (!P.sched) {
-        host.innerHTML = P.note("info", "The schedule could not load", "<p>Results are still on the Results tab.</p>");
+        host.innerHTML = P.note("info", "The schedule could not load", "");
         return;
       }
       if (name === "upcoming") P.sched.mountUpcoming(host);
@@ -112,8 +111,8 @@
     const nameA = P.anyTeamName(row.teamA), nameB = P.anyTeamName(row.teamB);
     document.title = nameA + " vs " + nameB + " · " + (row.stageRaw || "") + " — StatSparrOW";
     set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Matches", href: "series.html" },
-      { label: row.stageRaw || P.extStageName(row.stage), href: "series.html?stage=" + encodeURIComponent(row.stage || "") +
-        (row.region ? "&region=" + encodeURIComponent(row.region) : "") },
+      { label: row.stageRaw || P.extStageName(row.stage), href: "series.html?view=brackets" + (P.sched && P.sched.eventOfSeries(row.id) ? "&event=" +
+        encodeURIComponent(P.sched.eventOfSeries(row.id).id) : "") },
       { label: nameA + " vs " + nameB }]));
     const winA = row.winner && row.winner === row.teamA, winB = row.winner && row.winner === row.teamB;
     const side = (tid, win) => '<a class="map-hd__team' + (win ? " is-win" : "") + '" href="team.html?id=' +

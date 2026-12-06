@@ -90,8 +90,7 @@
     el.innerHTML =
       sel("role", "Role", [["", "All roles"]].concat(ROLE_ORDER.map((r) => [r, r]))) +
       sel("map", "Map", mapOpts) +
-      sel("region", "Region", REGIONS) +
-      sel("view", "View", VIEWS);
+      sel("region", "Region", REGIONS);
     if (!el.dataset.bound) {
       el.dataset.bound = "1";
       el.addEventListener("change", (e) => {
@@ -99,10 +98,59 @@
         if (!k) return;
         state[k] = e.target.value;
         if (k === "region") TR.setRegion("tr-range", state.region);
-        if (k === "view") { showView(); return; }
         update();
       });
     }
+  }
+
+  /* The views, on top (owner, 2026-12-06): each its own tab; where the
+     page is too narrow for the row, one "View" button opens them as a
+     menu. Both are drawn; CSS shows the one that fits. */
+  function renderViewbar() {
+    const el = document.getElementById("viewbar");
+    if (!el) return;
+    const cur = VIEWS.find((v) => v[0] === state.view) || VIEWS[0];
+    el.innerHTML = '<div class="hs-tabs" role="tablist" aria-label="View">' + VIEWS.map((v) =>
+      '<button type="button" role="tab" class="hs-tab" data-view="' + v[0] + '" aria-selected="' + (v[0] === state.view) + '">' +
+      esc(v[1]) + "</button>").join("") + "</div>" +
+      '<div class="hs-vmenu"><button type="button" class="hs-vmenu__btn" aria-haspopup="true" aria-expanded="false">' +
+      '<span class="hs-vmenu__k">View</span><b>' + esc(cur[1]) + '</b><span class="hs-vmenu__chev" aria-hidden="true">▾</span></button>' +
+      '<div class="hs-vmenu__list" role="menu" hidden>' + VIEWS.map((v) => '<button type="button" role="menuitemradio" data-view="' + v[0] +
+        '" aria-checked="' + (v[0] === state.view) + '">' + esc(v[1]) + "</button>").join("") + "</div></div>";
+    if (el.dataset.bound) return;
+    el.dataset.bound = "1";
+    const close = () => {
+      const l = el.querySelector(".hs-vmenu__list"), b = el.querySelector(".hs-vmenu__btn");
+      if (l) l.hidden = true;
+      if (b) b.setAttribute("aria-expanded", "false");
+    };
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest(".hs-vmenu__btn");
+      if (btn) {
+        const l = el.querySelector(".hs-vmenu__list");
+        l.hidden = !l.hidden;
+        btn.setAttribute("aria-expanded", String(!l.hidden));
+        if (!l.hidden) (l.querySelector('[aria-checked="true"]') || l.firstChild).focus();
+        return;
+      }
+      const v = e.target.closest("[data-view]");
+      if (!v) return;
+      close();
+      if (v.dataset.view === state.view) return;
+      state.view = v.dataset.view;
+      renderViewbar();
+      showView();
+    });
+    document.addEventListener("click", (e) => { if (!el.contains(e.target)) close(); });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); const b = el.querySelector(".hs-vmenu__btn"); if (b && getComputedStyle(b).display !== "none") b.focus(); }
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && e.target.closest(".hs-tab")) {
+        const tabs = Array.from(el.querySelectorAll(".hs-tab"));
+        const i = tabs.indexOf(e.target.closest(".hs-tab"));
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); n.click();
+      }
+    });
   }
 
   /* Which view is on screen. The statistics table lives on the blue
@@ -135,6 +183,7 @@
       P.setQs({ map: state.map });
     }
     renderSummary();
+    renderViewbar();
     renderFilters();
     /* Each view is drawn when it is (or next becomes) visible. */
     P.whenShown("p-stats", renderStats);

@@ -207,14 +207,14 @@ def results_message(base: str) -> dict | None:
         parts.append(f"__{stage}__\n" + "\n".join(result_lines(rows[:room], names)))
         shown += min(len(rows), room)
     if len(fresh) > shown:
-        parts.append(f"…and {len(fresh) - shown} more on the [Matches page]({SITE}series.html?view=results)")
+        parts.append(f"…and {len(fresh) - shown} more on the [Matches page]({SITE}series.html?view=brackets)")
 
     line, fields = meta_fields(tiers, heroes)
     desc = "\n\n".join(parts + ([line] if line else []))
     n = len(fresh)
     return {"username": "OWCS Comp Tracker", "allowed_mentions": {"parse": []}, "embeds": [{
         "title": f"{n} new series result{'s' if n != 1 else ''}",
-        "url": f"{SITE}series.html?view=results",
+        "url": f"{SITE}series.html?view=brackets",
         "description": desc[:4000],
         "color": LIME,
         "fields": fields,

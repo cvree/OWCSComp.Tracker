@@ -547,7 +547,7 @@
     const list = done.filter((m) => days.indexOf(m.date) >= 0).slice(0, 10);
     days.splice(0, days.length, ...Array.from(new Set(list.map((m) => m.date))));
     return '<section class="u-mt-7" aria-labelledby="sx-recent"><div class="sec-head"><h2 id="sx-recent">Latest results</h2>' +
-      '<a class="sec-link" href="series.html?view=results">Every result →</a></div>' +
+      '<a class="sec-link" href="series.html?view=brackets">Brackets →</a></div>' +
       days.map((d) => '<div class="sx-day">' + dayHead(d) + '<ul class="sx-list">' +
         list.filter((m) => m.date === d).map((m) => rowHtml(m)).join("") + "</ul></div>").join("") + "</section>";
   }
@@ -639,8 +639,6 @@
       '<div class="sx-evrow__count dim small">' + (e.counts.matches ? e.counts.done + "/" + e.counts.matches + " played" : "—") + "</div></summary>" +
       '<div class="sx-evrow__body"><p class="small">' + esc(nextPhaseLine(e)) + (e.format && P.isAdmin() ? " — " + esc(e.format) : "") + "</p>" +
       '<div class="row u-mt-3"><a class="btn btn--sm btn--ghost" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '">Bracket &amp; standings</a>' +
-      (e.counts.done ? '<a class="btn btn--sm btn--quiet" href="series.html?view=results' + (e.region ? "&amp;region=" + encodeURIComponent(e.region) : "") +
-        (e.stage ? "&amp;stage=" + encodeURIComponent(e.stage) : "") + '">Results</a>' : "") +
       (e.counts.scheduled ? '<button type="button" class="btn btn--sm btn--quiet" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) + '">+ Calendar</button>' : "") +
       "</div>" + (e.source && P.isAdmin() ? '<p class="dim small u-mt-3">Dates: ' + esc(e.source) + "</p>" : "") +
       '<div class="sx-evrow__days u-mt-4"></div></div></details>';
@@ -759,62 +757,255 @@
     return (done.pop() || evs[0] || {}).id;
   }
 
+  /* The Brackets view (owner, 2026-12-06: "make it fun, more interactive,
+     more professional"). A stage row and a region row pick the event (no
+     dark select); the event head carries the champion and progress; the
+     bracket is a navy board with drawn connector lines. Hover a team to
+     trace its run, click a series for its card, drag to pan. */
+  const STAGES = [["pre-season", "Pre-Season"], ["stage-1", "Stage 1"], ["champions-clash", "Champions Clash"],
+    ["stage-2", "Stage 2"], ["midseason-championship", "Midseason"], ["stage-3", "Stage 3"], ["world-finals", "World Finals"]];
+  const stDot = (s) => '<i class="bk-dot" data-s="' + s + '" aria-hidden="true"></i>';
+  const STAGE_SAY = { live: "on now", done: "finished", next: "coming up", awaiting: "awaiting results", tba: "dates TBA" };
+  const stageStatus = (evs) => {
+    const ss = evs.map(evStatus);
+    return ss.indexOf("live") >= 0 ? "live" : ss.indexOf("awaiting") >= 0 ? "awaiting" : ss.every((s) => s === "done") ? "done" : "next";
+  };
+  const TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM5 5H3v1a4 4 0 0 0 4 4M19 5h2v1a4 4 0 0 1-4 4M12 12v4m-4 4h8m-6 0l1-4h2l1 4"/></svg>';
+  const F_BOX = fmt({ weekday: "short", hour: "numeric", minute: "2-digit" });
+  const boxWhen = (m) => m.startsAt ? (F_BOX ? F_BOX.format(new Date(m.startsAt)) : fTime(new Date(m.startsAt)))
+    : m.date ? fShort(m.date) : "TBA";
+
   function mountBrackets(host) {
     if (!host) return;
     if (!S) { host.innerHTML = ""; return; }
     let cur = defaultEvent();
     let phase = P.qs("phase") || null;
-    const groups = new Map();
-    (S.events || []).forEach((e) => {
-      const k = STAGE_NAME[e.stage] || "Other";
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(e);
-    });
-    const picker = () => '<div class="sx-pick"><label class="field"><span class="label">Event</span>' +
-      '<select class="input" data-event>' + Array.from(groups.entries()).map(([k, evs]) => '<optgroup label="' + esc(k) + '">' +
-        evs.map((e) => '<option value="' + esc(e.id) + '"' + (e.id === cur ? " selected" : "") + ">" + esc(evName(e)) +
-          (evStatus(e) === "live" ? " — on now" : evStatus(e) === "next" ? " — coming up" : "") + "</option>").join("") + "</optgroup>").join("") +
-      "</select></label>" +
-      '<div class="sx-pick__quick" role="group" aria-label="Events coming up">' + (S.events || []).filter((e) => ["live", "next"].indexOf(evStatus(e)) >= 0)
-        .map((e) => '<button type="button" class="chip chip--outline" data-goto="' + esc(e.id) + '" aria-pressed="' + (e.id === cur ? "true" : "false") + '">' +
-          esc(evName(e)) + "</button>").join("") + "</div></div>";
+    let traced = null;            /* a team key locked by a click */
+    const byStage = new Map(STAGES.map((s) => [s[0], []]));
+    (S.events || []).forEach((e) => { if (byStage.has(e.stage)) byStage.get(e.stage).push(e); });
+    const regionLabel = (e) => (e.region && e.region !== "international" ? regionName(e.region) : evName(e));
+
+    const picker = (e) => {
+      const stage = e ? e.stage : "";
+      const evs = (byStage.get(stage) || []).slice().sort((a, b) =>
+        REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region));
+      return '<div class="bk-pick">' +
+        '<div class="bk-stages" role="group" aria-label="Stage">' + STAGES.filter((s) => byStage.get(s[0]).length).map((s) => {
+          const list = byStage.get(s[0]);
+          const st = stageStatus(list);
+          return '<button type="button" class="bk-stage" data-stage="' + s[0] + '" aria-pressed="' + (s[0] === stage) + '"' +
+            ' title="' + esc(s[1] + " · " + (STAGE_SAY[st] || "")) + '">' + stDot(st) + "<span>" + esc(s[1]) + "</span></button>";
+        }).join("") + "</div>" +
+        (evs.length > 1 ? '<div class="bk-regions" role="group" aria-label="Region">' + evs.map((x) =>
+          '<button type="button" class="bk-region" data-goto="' + esc(x.id) + '" aria-pressed="' + (x.id === cur) + '"' +
+          ' title="' + esc(evName(x) + " · " + (STAGE_SAY[evStatus(x)] || "")) + '">' + stDot(evStatus(x)) +
+          "<span>" + esc(regionLabel(x)) + "</span></button>").join("") + "</div>" : "") +
+        "</div>";
+    };
+
+    const head = (e) => {
+      const ms = evMatches(e);
+      const done = ms.filter((m) => m.state === "done").length;
+      const pct = ms.length ? Math.round((done / ms.length) * 100) : 0;
+      const live = ms.filter((m) => status(m) === "live").length;
+      return '<header class="bk-head">' +
+        '<div class="bk-head__main"><p class="bk-head__eyebrow">' + stDot(evStatus(e)) + esc(EV_STATUS[evStatus(e)][0]) +
+          " · " + esc(e.region === "international" ? "International" : regionName(e.region)) + " · " + esc(range(e.window[0], e.window[1])) + "</p>" +
+          "<h2>" + esc(evName(e)) + "</h2>" + (e.location ? '<p class="bk-head__loc">' + esc(e.location) + "</p>" : "") +
+          (ms.length ? '<div class="bk-prog" title="' + done + " of " + ms.length + ' series played"><span class="bk-prog__bar"><i style="width:' + pct + '%"></i></span>' +
+            "<span><b>" + done + "</b>/" + ms.length + " series" + (live ? ' · <b class="bk-prog__live">' + live + " live</b>" : "") + "</span></div>" : "") +
+        "</div>" +
+        '<div class="bk-head__side">' +
+          (e.champion ? '<div class="bk-champ"><span class="bk-champ__ic">' + TROPHY + "</span>" +
+            '<div><span class="bk-champ__k">Champion</span><span class="bk-champ__t">' + P.anyTeamPlate(e.champion, { size: "sm" }) + "</span>" +
+            (e.runnerUp ? '<span class="bk-champ__ru">over ' + esc(P.anyTeamName(e.runnerUp)) + "</span>" : "") + "</div></div>" : "") +
+          (e.counts.scheduled ? '<button type="button" class="btn btn--sm btn--ghost" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) + '">+ Add to calendar</button>' : "") +
+        "</div></header>";
+    };
+
     const render = () => {
       const e = EV.get(cur);
-      if (!e) { host.innerHTML = picker() + P.empty("◇", "No event selected", ""); return; }
+      if (!e) { host.innerHTML = picker(null) + P.empty("◇", "No event selected", ""); return; }
       const phases = e.phases || [];
       const pick = phases.find((p) => p.id === phase) || phases.slice().reverse().find((p) => p.kind === "bracket" && !p.done && p.matches.some((id) => dayKey(M.get(id))))
         || phases.find((p) => p.kind === "bracket" && p.id === "playoffs") || phases[phases.length - 1];
-      let html = picker() + '<header class="sx-bhead card"><div><p class="eyebrow">' + esc(regionName(e.region)) + " · " +
-        esc(range(e.window[0], e.window[1])) + "</p><h2>" + esc(evName(e)) + "</h2>" +
-        (e.location ? '<p class="dim small">' + esc(e.location) + "</p>" : "") +
-        (e.format ? '<p class="small u-mt-3">' + esc(e.format) + "</p>" : "") + "</div>" +
-        '<div class="sx-bhead__side">' + evChip(e) + (e.champion ? '<div class="sx-bhead__champ"><span class="label">Champion</span>' +
-          P.anyTeamPlate(e.champion, {}) + (e.runnerUp ? '<span class="dim small">beat ' + esc(P.anyTeamName(e.runnerUp)) + " in the final</span>" : "") + "</div>" : "") +
-        (e.counts.scheduled ? '<button type="button" class="btn btn--sm btn--ghost" data-ics-all="' + esc(e.id) + '" data-name="' + esc(evName(e)) + '">+ Add to calendar</button>' : "") +
-        "</div></header>";
+      let html = picker(e) + '<div class="bk-board">' + head(e);
       if (!phases.length) {
-        html += P.empty("◇", "The bracket is not drawn yet", (e.source ? e.source + ". " : "") +
-          "It fills in as the teams qualify — the regional playoffs decide who goes.");
+        html += '<div class="bk-body">' + P.empty("◇", "The bracket is not drawn yet", "") + "</div></div>";
         host.innerHTML = html;
         return;
       }
       host._icsAll = (id) => evMatches(EV.get(id)).filter(isOpen);
       if (phases.length > 1) {
-        html += '<div class="seg sx-phases u-mt-5" role="group" aria-label="Phase">' + phases.map((p) =>
+        html += '<div class="bk-phases" role="group" aria-label="Phase">' + phases.map((p) =>
           '<button type="button" data-phase="' + esc(p.id) + '" aria-pressed="' + (p === pick ? "true" : "false") + '">' + esc(p.name) +
           (!p.done ? ' <span class="count">' + p.matches.filter((id) => isOpen(M.get(id))).length + " to play</span>" : "") + "</button>").join("") + "</div>";
       }
-      html += '<div class="u-mt-5">' + phaseHtml(e, pick) + "</div>";
+      html += '<div class="bk-body">' + phaseHtml(e, pick) + "</div></div>";
       host.innerHTML = html;
+      const bk = host.querySelector(".bk");
+      if (bk) wireBracket(bk);
     };
-    host.addEventListener("change", (ev) => {
-      if (ev.target.matches && ev.target.matches("[data-event]")) { cur = ev.target.value; phase = null; P.setQs({ event: cur, phase: null }); render(); }
-    });
+
+    /* ---- the bracket's behaviour: lines, tracing, the card, panning */
+    const esc2 = (k) => (window.CSS && CSS.escape ? CSS.escape(k) : k);
+    function wireBracket(bk) {
+      const scroll = bk.querySelector(".bk-scroll");
+      const canvas = bk.querySelector(".bk-canvas");
+      const svg = bk.querySelector(".bk-lines");
+      const draw = () => {
+        const c = canvas.getBoundingClientRect();
+        svg.setAttribute("width", c.width); svg.setAttribute("height", c.height);
+        svg.setAttribute("viewBox", "0 0 " + c.width + " " + c.height);
+        const paths = [];
+        bk.querySelectorAll(".bk-m[data-to]").forEach((a) => {
+          const b = canvas.querySelector('.bk-m[data-id="' + esc2(a.dataset.to) + '"]');
+          if (!b) return;
+          const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+          const x1 = ra.right - c.left, y1 = ra.top + ra.height / 2 - c.top;
+          const x2 = rb.left - c.left, y2 = rb.top + rb.height / 2 - c.top;
+          const mx = x1 + Math.max(12, (x2 - x1) / 2);
+          const r = Math.min(8, Math.abs(y2 - y1) / 2);
+          const dy = y2 > y1 ? 1 : -1;
+          const d = Math.abs(y2 - y1) < 1 ? "M" + x1 + " " + y1 + "H" + x2
+            : "M" + x1 + " " + y1 + "H" + (mx - r) + "Q" + mx + " " + y1 + " " + mx + " " + (y1 + dy * r) +
+              "V" + (y2 - dy * r) + "Q" + mx + " " + y2 + " " + (mx + r) + " " + y2 + "H" + x2;
+          paths.push('<path d="' + d + '" class="bk-ln' + (a.dataset.adv ? " is-adv" : "") + '"' +
+            (a.dataset.adv ? ' data-team="' + esc(a.dataset.adv) + '"' : "") + "/>");
+        });
+        svg.innerHTML = paths.join("");
+        if (traced) trace(traced, true);
+        edges();
+      };
+      const edges = () => {
+        const max = scroll.scrollWidth - scroll.clientWidth;
+        bk.classList.toggle("can-l", scroll.scrollLeft > 4);
+        bk.classList.toggle("can-r", scroll.scrollLeft < max - 4);
+      };
+      const trace = (k, on) => {
+        bk.querySelectorAll(".is-tr").forEach((x) => x.classList.remove("is-tr"));
+        bk.classList.toggle("is-tracing", !!(on && k));
+        if (!on || !k) return;
+        bk.querySelectorAll('[data-team="' + esc2(k) + '"]').forEach((x) => {
+          x.classList.add("is-tr");
+          const box = x.closest && x.closest(".bk-m");
+          if (box) box.classList.add("is-tr");
+        });
+      };
+      requestAnimationFrame(() => { draw(); bk.classList.add("is-in"); });
+      if (window.ResizeObserver) { const ro = new ResizeObserver(() => draw()); ro.observe(canvas); }
+      else window.addEventListener("resize", draw);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+      scroll.addEventListener("scroll", edges, { passive: true });
+      bk.querySelectorAll("[data-pan]").forEach((b) => b.addEventListener("click", () =>
+        scroll.scrollBy({ left: Number(b.dataset.pan) * scroll.clientWidth * 0.7, behavior: "smooth" })));
+      /* hover traces; a click on a legend chip locks it */
+      bk.addEventListener("mouseover", (ev) => {
+        if (traced) return;
+        const t = ev.target.closest("[data-team]");
+        trace(t ? t.dataset.team : null, !!t);
+      });
+      bk.addEventListener("mouseleave", () => { if (!traced) trace(null, false); });
+      bk.addEventListener("click", (ev) => {
+        const chip = ev.target.closest("[data-trace]");
+        if (chip) {
+          traced = traced === chip.dataset.trace ? null : chip.dataset.trace;
+          bk.querySelectorAll("[data-trace]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.trace === traced)));
+          trace(traced, !!traced);
+          return;
+        }
+        const box = ev.target.closest(".bk-m");
+        if (box && !ev.target.closest("a") && !moved) openCard(box);
+        else if (!ev.target.closest(".bk-pop")) closeCard();
+      });
+      bk.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") closeCard();
+        const box = ev.target.closest && ev.target.closest(".bk-m");
+        if (box && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); openCard(box); }
+      });
+      /* drag to pan (mouse only: touch scrolls natively) */
+      let down = null, moved = false;
+      scroll.addEventListener("pointerdown", (ev) => {
+        if (ev.pointerType !== "mouse" || ev.button !== 0 || ev.target.closest("a, button, .bk-pop")) return;
+        down = { x: ev.clientX, l: scroll.scrollLeft }; moved = false;
+      });
+      window.addEventListener("pointermove", (ev) => {
+        if (!down) return;
+        const dx = ev.clientX - down.x;
+        if (Math.abs(dx) > 4) { moved = true; bk.classList.add("is-panning"); }
+        scroll.scrollLeft = down.l - dx;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!down) return;
+        down = null; bk.classList.remove("is-panning");
+        setTimeout(() => { moved = false; }, 0);
+      });
+      /* the series card */
+      const pop = bk.querySelector(".bk-pop");
+      function closeCard() {
+        if (pop.hidden) return;
+        pop.hidden = true;
+        bk.querySelectorAll(".bk-m.is-open").forEach((x) => x.classList.remove("is-open"));
+      }
+      function openCard(box) {
+        const m = M.get(box.dataset.id);
+        if (!m) return;
+        if (box.classList.contains("is-open")) { closeCard(); return; }
+        closeCard();
+        box.classList.add("is-open");
+        const st = status(m), done = st === "done";
+        const side = (s) => {
+          const nm = teamName(m, s), k = teamKey(m, s);
+          const win = done && m.winner && m.winner === m["team" + s];
+          return '<div class="bk-pop__t' + (win ? " is-win" : "") + '">' + '<span class="bk-pop__mk">' + mark(m, s, 40) + "</span>" +
+            "<b>" + esc(nm || "TBD") + "</b>" + (done ? '<span class="bk-pop__sc">' + esc(m["score" + s]) + "</span>" : "") +
+            (k ? '<button type="button" class="bk-pop__tr" data-trace="' + esc(k) + '" aria-pressed="' + (traced === k) + '">Trace run</button>' : "") + "</div>";
+        };
+        const when = m.startsAt ? fDay(dayKey(m)) + " · " + fTime(new Date(m.startsAt)) + " " + tzShort(new Date(m.startsAt))
+          : m.date ? fDay(m.date) : "Date TBA";
+        const acts = [];
+        if (m.series) acts.push('<a class="btn btn--sm btn--primary" href="series.html?id=' + encodeURIComponent(m.series) + '">Maps & heroes</a>');
+        (m.streams || []).slice(0, 1).forEach((s) => { if (!done) acts.push('<a class="btn btn--sm btn--ghost" href="' + esc(s.url) + '" target="_blank" rel="noopener">Watch ↗</a>'); });
+        if (!done && (m.startsAt || m.date)) acts.push('<button type="button" class="btn btn--sm btn--ghost" data-ics="' + esc(m.id) + '">+ Calendar</button>');
+        pop.innerHTML = '<div class="bk-pop__hd"><span>' + esc(m.round || "") + (m.bestOf ? " · Bo" + m.bestOf : "") + "</span>" +
+          (st === "live" ? '<span class="sx-live"><span class="dot pulse"></span>Live</span>' : "") +
+          '<button type="button" class="bk-pop__x" aria-label="Close">×</button></div>' +
+          '<div class="bk-pop__teams">' + side("A") + '<span class="bk-pop__vs">' + (done ? "Final" : "vs") + "</span>" + side("B") + "</div>" +
+          '<p class="bk-pop__when">' + esc(when) + "</p>" +
+          ((m.winTo || m.loseTo) && !done ? '<p class="bk-pop__route">' + (m.winTo ? "<span><b>Win</b> → " + esc(m.winTo) + "</span>" : "") +
+            (m.loseTo ? "<span><b>Lose</b> → " + esc(m.loseTo) + "</span>" : "<span><b>Lose</b> → out</span>") + "</p>" : "") +
+          (acts.length ? '<div class="bk-pop__acts">' + acts.join("") + "</div>" : "");
+        pop.querySelector(".bk-pop__x").addEventListener("click", closeCard);
+        pop.hidden = false;
+        const c = canvas.getBoundingClientRect(), r = box.getBoundingClientRect();
+        const w = pop.offsetWidth, h = pop.offsetHeight;
+        let x = r.right - c.left + 12;
+        if (x + w > canvas.scrollWidth - 8) x = r.left - c.left - w - 12;
+        let y = r.top - c.top + r.height / 2 - h / 2;
+        y = Math.max(8, Math.min(y, canvas.offsetHeight - h - 8));
+        pop.style.left = Math.max(8, x) + "px"; pop.style.top = y + "px";
+        const pr = pop.getBoundingClientRect(), sr = scroll.getBoundingClientRect();
+        if (pr.right > sr.right) scroll.scrollBy({ left: pr.right - sr.right + 16, behavior: "smooth" });
+        else if (pr.left < sr.left) scroll.scrollBy({ left: pr.left - sr.left - 16, behavior: "smooth" });
+      }
+    }
+
+    const go = (id) => { cur = id; phase = null; traced = null; P.setQs({ event: cur, phase: null }); render(); };
     host.addEventListener("click", (ev) => {
-      const g = ev.target.closest && ev.target.closest("[data-goto]");
-      if (g) { cur = g.dataset.goto; phase = null; P.setQs({ event: cur, phase: null }); render(); return; }
-      const p = ev.target.closest && ev.target.closest("[data-phase]");
-      if (p) { phase = p.dataset.phase; P.setQs({ phase: phase }); render(); }
+      const t = ev.target.closest ? ev.target : null;
+      if (!t) return;
+      const st = t.closest("[data-stage]");
+      if (st) {
+        const list = (byStage.get(st.dataset.stage) || []).slice().sort((a, b) => REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region));
+        const keep = list.find((x) => EV.get(cur) && x.region === EV.get(cur).region);
+        const live = list.find((x) => ["live", "next", "awaiting"].indexOf(evStatus(x)) >= 0);
+        if (list.length) go((keep || live || list[0]).id);
+        return;
+      }
+      const g = t.closest("[data-goto]");
+      if (g) { go(g.dataset.goto); return; }
+      const p = t.closest("[data-phase]");
+      if (p) { phase = p.dataset.phase; traced = null; P.setQs({ phase: phase }); render(); }
     });
     bindCommon(host, render, {});
     render();
@@ -840,8 +1031,7 @@
     const st = p.standings || [];
     if (!st.length) return '<p class="dim">No teams are listed for this phase yet.</p>';
     const open = p.matches.some((id) => isOpen(M.get(id)));
-    return '<div class="table-wrap"><table class="tbl sx-stand"><caption>Ordered by series won, then map difference. ' +
-      "The official tiebreakers (head-to-head, then a tiebreaker match) can order tied teams differently.</caption>" +
+    return '<div class="table-wrap"><table class="tbl sx-stand">' +
       '<thead><tr><th class="num">#</th><th>Team</th><th class="num">Series</th><th class="num">Maps</th><th class="num">Diff</th>' +
       (open ? '<th class="num">To play</th>' : "") + "</tr></thead><tbody>" +
       st.map((r) => '<tr data-team="' + esc(r.team) + '"><td class="num">' + r.rank + "</td><td>" + P.extTeamLink(r.team) + "</td>" +
@@ -850,46 +1040,90 @@
       "</tbody></table></div>";
   }
 
-  /* A series box in the bracket. */
-  function boxHtml(id, label) {
+  /* A series in the bracket: a focusable card (click for details). `to`
+     is the series its winner goes on to, for the connector line; `adv` is
+     the team that line carries once it is decided. */
+  function boxHtml(id, label, to) {
     const m = M.get(id);
     if (!m) return "";
     const st = status(m);
     const done = st === "done";
+    const wkey = done && m.winner ? (m.winner === m.teamA ? teamKey(m, "A") : m.winner === m.teamB ? teamKey(m, "B") : null) : null;
     const team = (s) => {
       const nm = teamName(m, s), k = teamKey(m, s);
       const win = done && m.winner && m.winner === m["team" + s];
       const sc = done ? m["score" + s] : null;
-      return '<div class="bx-team' + (win ? " is-win" : "") + (nm ? "" : " is-tbd") + (done && m.winner && !win ? " is-loss" : "") + '"' +
-        (k ? ' data-team="' + esc(k) + '"' : "") + '><span class="bx-mark">' + mark(m, s, 20) + "</span>" +
-        '<span class="bx-name">' + esc(nm || "TBD") + "</span>" +
-        '<span class="bx-score">' + (sc == null ? "" : esc(sc)) + "</span></div>";
+      return '<div class="bk-t' + (win ? " is-win" : "") + (nm ? "" : " is-tbd") + (done && m.winner && !win ? " is-loss" : "") + '"' +
+        (k ? ' data-team="' + esc(k) + '"' : "") + '><span class="bk-t__mk">' + mark(m, s, 22) + "</span>" +
+        '<span class="bk-t__nm">' + esc(nm || "TBD") + "</span>" +
+        '<span class="bk-t__sc">' + (sc == null ? "" : esc(sc)) + "</span></div>";
     };
-    const when = m.startsAt ? fShort(dayKey(m)) + " · " + fTime(new Date(m.startsAt)) : m.date ? fShort(m.date) + (done ? "" : " · TBA") : "Date TBA";
-    const inner = '<div class="bx-meta"><span>' + esc(label || "") + (m.bestOf ? " · Bo" + m.bestOf : "") + "</span>" +
-      (st === "live" ? '<span class="sx-live"><span class="dot pulse"></span>Live</span>' : '<span>' + esc(when) + "</span>") + "</div>" +
-      team("A") + team("B");
-    return m.series ? '<a class="bx" data-status="' + st + '" href="series.html?id=' + encodeURIComponent(m.series) + '">' + inner + "</a>"
-      : '<div class="bx" data-status="' + st + '">' + inner + "</div>";
+    const nmA = teamName(m, "A") || "TBD", nmB = teamName(m, "B") || "TBD";
+    return '<div class="bk-m" role="button" tabindex="0" data-status="' + st + '" data-id="' + esc(id) + '"' +
+      (to ? ' data-to="' + esc(to) + '"' : "") + (wkey && to ? ' data-adv="' + esc(wkey) + '"' : "") +
+      ' aria-label="' + esc(label + ": " + nmA + " vs " + nmB + (done ? ", " + m.scoreA + "–" + m.scoreB : "")) + '">' +
+      '<div class="bk-m__hd"><span>' + esc(label || "") + "</span>" +
+      (st === "live" ? '<span class="bk-m__live">Live</span>' : "<span>" + esc(done ? "Final" : boxWhen(m)) + "</span>") + "</div>" +
+      team("A") + team("B") + "</div>";
+  }
+
+  /* Where each series' winner goes next: the series in the next round
+     that has the winner in it, or else by position (two feed one when the
+     round halves, one feeds one when it does not). */
+  function nextOf(cols, finalId) {
+    const to = {};
+    const keys = (m) => [teamKey(m, "A"), teamKey(m, "B")].filter(Boolean);
+    cols.forEach((c, i) => {
+      const nx = cols[i + 1];
+      c.matches.forEach((id, j) => {
+        const m = M.get(id);
+        if (!nx) { if (finalId) to[id] = finalId; return; }
+        const wk = m && m.state === "done" && m.winner ? (m.winner === m.teamA ? teamKey(m, "A") : teamKey(m, "B")) : null;
+        const hit = wk && nx.matches.find((x) => M.get(x) && keys(M.get(x)).indexOf(wk) >= 0);
+        to[id] = hit || (nx.matches.length * 2 === c.matches.length ? nx.matches[Math.floor(j / 2)]
+          : nx.matches.length === c.matches.length ? nx.matches[j] : nx.matches[Math.min(nx.matches.length - 1, Math.floor(j * nx.matches.length / c.matches.length))]);
+      });
+    });
+    return to;
   }
 
   function bracketHtml(b) {
     if (!b) return "";
-    const col = (c, i, all, side) => '<div class="bx-col"><h4 class="bx-col__h">' + esc(c.round) + "</h4>" +
-      '<div class="bx-col__body">' + c.matches.map((id, j) => '<div class="bx-slot">' + boxHtml(id, short(c.round) + (c.matches.length > 1 ? " " + (j + 1) : "")) + "</div>").join("") +
+    const finalId = (b.final || [])[0] || null;
+    const teams = new Map();
+    const note = (id) => { const m = M.get(id); if (!m) return; ["A", "B"].forEach((s) => { const k = teamKey(m, s); if (k && !teams.has(k)) teams.set(k, { m: m, s: s }); }); };
+    const col = (c, to, i) => '<div class="bk-col" style="--ci:' + i + '"><div class="bk-col__h"><b>' + esc(c.round) + "</b>" +
+      (c.bestOf ? "<span>Bo" + c.bestOf + "</span>" : "") + "</div>" +
+      '<div class="bk-col__body">' + c.matches.map((id, j) => { note(id); return boxHtml(id, short(c.round) + (c.matches.length > 1 ? " " + (j + 1) : ""), to[id]); }).join("") +
       "</div></div>";
-    const lane = (cols, side, title) => cols && cols.length ? '<div class="bx-lane" data-side="' + side + '">' +
-      (title ? '<p class="label bx-lane__h">' + esc(title) + "</p>" : "") +
-      '<div class="bx-cols">' + cols.map((c, i) => col(c, i, cols, side)).join("") + "</div></div>" : "";
-    const fin = (b.final || []).length ? '<div class="bx-col bx-col--final"><h4 class="bx-col__h">Grand Final</h4><div class="bx-col__body">' +
-      b.final.map((id) => '<div class="bx-slot">' + boxHtml(id, "GF") + "</div>").join("") + "</div>" +
-      ((b.third || []).length ? '<h4 class="bx-col__h u-mt-5">Third place</h4>' + b.third.map((id) => '<div class="bx-slot">' + boxHtml(id, "3rd") + "</div>").join("") : "") +
-      "</div>" : "";
+    const lane = (cols, side, title) => {
+      if (!cols || !cols.length) return "";
+      const to = nextOf(cols, finalId);
+      return '<div class="bk-lane" data-side="' + side + '">' + (title ? '<p class="bk-lane__h">' + esc(title) + "</p>" : "") +
+        '<div class="bk-cols">' + cols.map((c, i) => col(c, to, i)).join("") + "</div></div>";
+    };
     const lanes = b.type === "double"
       ? lane(b.upper || b.main, "upper", "Upper bracket") + lane(b.lower, "lower", "Lower bracket")
       : lane(b.main || b.upper, "main", "");
-    return '<div class="bx-wrap" data-type="' + esc(b.type) + '" data-lenis-prevent><div class="bx-grid">' +
-      '<div class="bx-lanes">' + lanes + "</div>" + fin + "</div></div>";
+    const gf = finalId ? M.get(finalId) : null;
+    const champ = gf && gf.state === "done" && gf.winner ? gf.winner : null;
+    const fin = (b.final || []).length ? '<div class="bk-col bk-col--final" style="--ci:9"><div class="bk-col__h"><b>Grand Final</b>' +
+      (gf && gf.bestOf ? "<span>Bo" + gf.bestOf + "</span>" : "") + '</div><div class="bk-col__body">' +
+      '<div class="bk-cup' + (champ ? " is-won" : "") + '"><span class="bk-cup__ic">' + TROPHY + "</span>" +
+        (champ ? '<span class="bk-cup__k">Champion</span><span class="bk-cup__t" data-team="' + esc(champ) + '">' + P.anyTeamPlate(champ, { size: "sm" }) + "</span>"
+          : '<span class="bk-cup__k">Champion</span><span class="bk-cup__tbd">To be decided</span>') + "</div>" +
+      b.final.map((id) => { note(id); return boxHtml(id, "Grand Final"); }).join("") +
+      ((b.third || []).length ? '<div class="bk-col__h bk-col__h--sub"><b>Third place</b></div>' + b.third.map((id) => { note(id); return boxHtml(id, "3rd place"); }).join("") : "") +
+      "</div></div>" : "";
+    const legend = Array.from(teams.entries()).map(([k, v]) => '<button type="button" class="bk-chip" data-trace="' + esc(k) + '" data-team="' + esc(k) + '" aria-pressed="false" title="Trace ' +
+      esc(teamName(v.m, v.s) || "") + '"><span class="bk-chip__mk">' + mark(v.m, v.s, 20) + "</span><span>" + esc(teamName(v.m, v.s) || "") + "</span></button>").join("");
+    return '<div class="bk" data-type="' + esc(b.type) + '">' +
+      (legend ? '<div class="bk-tools"><span class="bk-tools__k">Trace a team</span><div class="bk-legend">' + legend + "</div></div>" : "") +
+      '<div class="bk-frame"><button type="button" class="bk-pan bk-pan--l" data-pan="-1" aria-label="Scroll the bracket left">‹</button>' +
+      '<div class="bk-scroll" data-lenis-prevent><div class="bk-canvas"><svg class="bk-lines" aria-hidden="true"></svg>' +
+      '<div class="bk-grid"><div class="bk-lanes">' + lanes + "</div>" + fin + "</div>" +
+      '<div class="bk-pop" role="dialog" aria-label="Series" hidden></div></div></div>' +
+      '<button type="button" class="bk-pan bk-pan--r" data-pan="1" aria-label="Scroll the bracket right">›</button></div></div>';
   }
   const short = (r) => r.replace(/^Upper /, "UB ").replace(/^Lower /, "LB ").replace("Quarterfinals", "QF").replace("Semifinals", "SF")
     .replace(/ Final$/, " Final").replace(/^Round (\d)/, "R$1");

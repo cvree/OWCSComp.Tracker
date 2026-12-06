@@ -1,6 +1,67 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
-## UPDATE (2026-12-06, latest): every public page on blue; CI green again
+## UPDATE (2026-12-06, latest): bracket redesign, Hero view tabs, Teams polish, smooth Meta switches
+
+The owner's list, done in one pass:
+
+- **Comps: no Clash.** Clash maps are out of the pool for good. The Maps
+  tab (`drawMaps` in `page-compbook.js`) leaves them out of the mode tiles,
+  the cards, "Not played" and the comp table.
+- **Matches: the player sits between the teams.** In the World Finals
+  theatre, `.wf-hero__row` is team | player | team on wide screens. Chat
+  goes under the player below 1600px. Under 860px the player is on top
+  and the teams sit side by side under it.
+- **Matches: new bracket.** `mountBrackets` in `schedule.js` was rewritten
+  with `.bk-*` classes:
+  - A stage row and a region row pick the event (no select).
+  - The head shows the event, a progress bar and the champion.
+  - Rounds are drawn as cards joined by SVG elbow lines. A result's line
+    turns blue.
+  - Hovering a team traces its run (`is-tr`). The legend chips lock a
+    trace.
+  - A click on a series opens a card with the teams, where the winner and
+    loser go, "Maps & heroes", Watch and + Calendar. Esc closes it.
+  - The board pans by drag or with the arrow buttons.
+- **Matches: no Results tab.** Old `?view=results` links and filter links
+  (stage/region/team/q) open Brackets. The team page's Matches section
+  now shows the rest of its series in place ("All N →") instead of
+  linking out. The Discord post links to Brackets.
+- **Blue-page selects.** `.input` is now on the navy-surface restore list
+  in `owcs.css`. This fixes the event select and every other select whose
+  text was navy on navy.
+- **Hero page: view tabs.** The view is no longer a select among the
+  filters. It is a tab row on top (`#viewbar`, `renderViewbar` in
+  `page-tiers.js`). Under 640px it becomes a "View" button with a
+  dropdown.
+- **Teams page.** The page has:
+  - a head with jump pills (Power rankings, Who wins?, Latest maps, Every
+    team);
+  - "Who wins?" as its own section;
+  - the map reel and the team table as separate sections.
+
+  The broadcast-read team card grid and "Also on record" are admin-only.
+- **Meta: smooth switches.** `P.morph(id, html)` in `core.js` updates a
+  section in place rather than replacing it:
+  - It keeps DOM nodes matched by `data-key`, so a hero that stays keeps
+    its image.
+  - Moved cards slide (FLIP) and new ones fade in.
+  - The section height eases.
+
+  `page-home.js` uses it for S tier, Most banned, the map bar, Best comp
+  per map and Upsets. The entry animation of the hero cards runs only on
+  the first draw. Layout, sections, order and cards are unchanged.
+- **Footer.** Only "Not affiliated with Blizzard or the OWCS" remains.
+- **Help.** The visits panel is gone. "Site views" (the total only, no
+  regions) is the last row of the list that the Last updated button
+  opens.
+- **Tests.** In `tests/browser/run.mjs`, the Results scenarios were
+  replaced by bracket (trace, open card, Esc) and team-page series
+  scenarios. The Comps map-table, Teams directory and Help scenarios
+  follow the changes above. All 60 scenarios and 60 page checks pass
+  locally. Every Python suite passes, except those that import OpenCV
+  (not installed in the session container).
+
+## UPDATE (2026-12-06): every public page on blue; CI green again
 
 - **Blue pages.** The owner asked for every page to have the blue
   background the Meta and Hero pages have. Comps, Matches, Teams, team,

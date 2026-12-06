@@ -219,16 +219,19 @@ scenario("search is off for now: no button, and / opens nothing", async (t) => {
   eq(await t.page.locator("#palette-input").count(), 0, "/ does not open a search box");
 });
 
-scenario("help: titled Help, no est. dates entry, and the visits panel draws offline", async (t) => {
+scenario("help: titled Help, no est. dates entry, site views only under Last updated", async (t) => {
   await t.go("index.html");
   eq(await t.page.getAttribute("#help-btn", "aria-label"), "Help", "the header button is called Help");
   await t.page.click("#help-btn");
   await t.page.locator("#help-title").waitFor({ state: "visible", timeout: 3000 });
   eq((await t.page.innerText("#help-title")).trim(), "Help", "the dialog is titled Help");
   eq(await t.page.locator("#term-dates").count(), 0, "the est. dates entry is gone");
+  eq(await t.page.locator("#help-visits, .visits__bars").count(), 0, "no visits panel and no region bars");
+  eq(await t.page.locator("#help-views").isVisible(), false, "site views are hidden until Last updated opens");
+  await t.page.click("#help-upd");
+  await t.page.locator("#help-views").waitFor({ state: "visible", timeout: 3000 });
   /* A local copy never calls the counter, so the number is a dash. */
-  await t.page.locator("#help-visits").waitFor({ state: "visible", timeout: 3000 });
-  eq((await t.page.innerText(".visits__n")).trim(), "—", "the visits number is a dash on a local copy");
+  eq((await t.page.innerText(".help__views-n")).trim(), "—", "the site views number is a dash on a local copy");
   await t.shot("help");
 });
 
@@ -452,7 +455,9 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
   }
   await t.go("stats.html?tab=maps");
   eq(await t.page.getAttribute('[role="tab"][data-tab="maps"]', "aria-selected"), "true", "?tab=maps opens Maps");
-  const catalog = await t.page.evaluate(() => ((window.OWCS_PUBLIC && window.OWCS_PUBLIC.mapsCatalog) || []).map((m) => m.id).sort());
+  /* Clash maps are out of the pool for good (owner, 2026-12-06): Comps leaves them out. */
+  const catalog = await t.page.evaluate(() => ((window.OWCS_PUBLIC && window.OWCS_PUBLIC.mapsCatalog) || [])
+    .filter((m) => m.mode !== "Clash").map((m) => m.id).sort());
   check(catalog.length > 0, "the map catalog loaded (" + catalog.length + " maps)");
   /* The broadcast-read (VOD) record is admins-only since 2026-12-05. */
   eq(await t.page.locator("#maps-vod").count(), 0, "fans do not get the broadcast-read section");
@@ -466,7 +471,7 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
 });
 
 /* ================================================================ TIERS */
-scenario("hero: a sortable statistics table by default, the tier list and other views from the View menu, region changes the sample", async (t) => {
+scenario("hero: a sortable statistics table by default, the tier list and other views from the view tabs on top, region changes the sample", async (t) => {
   await t.go("tiers.html");
   const rows = t.page.locator("#p-stats .hs-table tbody tr");
   check(await rows.count() > 10, "the statistics table lists heroes (" + await rows.count() + ")");
@@ -486,14 +491,15 @@ scenario("hero: a sortable statistics table by default, the tier list and other 
   check(await rows.count() > 2 && await rows.count() < 20, "the role menu narrows the table");
   await t.page.selectOption('select[data-key="role"]', "");
   for (const [view, id] of [["tiers", "heroes"], ["comps", "comps"], ["bans", "bans"]]) {
-    await t.page.selectOption('select[data-key="view"]', view);
+    await t.page.click('#viewbar .hs-tab[data-view="' + view + '"]');
     await t.page.waitForTimeout(200);
+    eq(await t.page.getAttribute('#viewbar .hs-tab[data-view="' + view + '"]', "aria-selected"), "true", view + " tab is selected");
     check((await t.page.locator("#p-" + id).innerText()).trim().length > 30, view + " has content");
     eq(await t.page.locator("#p-stats").isVisible(), false, view + " replaces the table");
   }
-  const tiers = await (async () => { await t.page.selectOption('select[data-key="view"]', "tiers"); await t.page.waitForTimeout(200); return t.page.locator("#p-heroes").innerText(); })();
+  const tiers = await (async () => { await t.page.click('#viewbar .hs-tab[data-view="tiers"]'); await t.page.waitForTimeout(200); return t.page.locator("#p-heroes").innerText(); })();
   check(/\bS\b/.test(tiers) && /\bA\b/.test(tiers), "tier rows are drawn");
-  await t.page.selectOption('select[data-key="view"]', "stats");
+  await t.page.click('#viewbar .hs-tab[data-view="stats"]');
   await t.page.waitForTimeout(200);
   const all = await t.page.locator("#tr-range [data-tr-res]").innerText();
   const regs = await t.page.locator('select[data-key="region"] option').evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
@@ -538,9 +544,11 @@ scenario("meta explorer: only the open tab is drawn, each tab fills when opened,
 /* ================================================================ TEAMS */
 scenario("teams: no org appears twice and HUD misreads stay out of the directory", async (t) => {
   await t.go("teams.html");
-  const cards = await t.page.$$eval("#body > .grid a.card .team__name", (ns) => ns.map((n) => n.textContent.trim()));
+  /* The directory is the Every team table (owner, 2026-12-06); the broadcast-read card grid is admin-only. */
+  await t.page.waitForSelector("#every-team tbody tr", { timeout: 15000 });
+  const cards = await t.page.$$eval("#every-team tbody tr td:first-child", (ns) => ns.map((n) => n.innerText.trim()));
   check(cards.length > 10, "the directory lists teams (" + cards.length + ")");
-  eq(new Set(cards.map((c) => c.toLowerCase())).size, cards.length, "no team card is repeated");
+  eq(new Set(cards.map((c) => c.toLowerCase())).size, cards.length, "no team row is repeated");
   const bad = cards.filter((c) => /^(whibo gaming|who gaming|feamrisk|phekafe|the kafi|team)$/i.test(c));
   check(!bad.length, "machine misreadings are not shown as teams: " + bad.join(", "));
   /* Unconfirmed readings are an admin chore since 2026-12-05: fans see no section about them. */
@@ -911,8 +919,8 @@ scenario("matches: an editor's 'Copy of' tab is not an event and its series are 
   check(!/copy of/i.test(await t.page.locator("main").innerText()), "the page never prints 'Copy of'");
 });
 
-scenario("matches: Schedule, Brackets and Results each render and open from the address", async (t) => {
-  for (const v of ["schedule", "brackets", "results"]) {
+scenario("matches: Schedule and Brackets each render and open from the address", async (t) => {
+  for (const v of ["schedule", "brackets"]) {
     await t.go("series.html?view=" + v);
     eq(await t.page.getAttribute("#tab-" + v, "aria-selected"), "true", v + " tab is selected");
     check((await t.page.locator("#view-" + v).innerText()).trim().length > 200, v + " has content");
@@ -921,22 +929,48 @@ scenario("matches: Schedule, Brackets and Results each render and open from the 
   await t.page.click("#tab-upcoming");
   await t.page.waitForTimeout(200);
   check(await t.page.locator("#view-upcoming").isVisible(), "tabs switch by click too");
+  /* The Results tab is gone (owner, 2026-12-06); old links open Brackets. */
+  await t.go("series.html?view=results");
+  eq(await t.page.locator("#tab-results").count(), 0, "there is no Results tab");
+  eq(await t.page.getAttribute("#tab-brackets", "aria-selected"), "true", "an old ?view=results link opens Brackets");
 });
 
-scenario("matches: results filter by region and a series opens its detail", async (t) => {
-  await t.go("series.html?view=results");
-  const count = async () => Number((/([\d,]+)\s+series/.exec(await t.page.locator("#view-results").innerText()) || [0, "0"])[1].replace(/,/g, ""));
-  const all = await count();
-  check(all > 100, "the season's series are counted (" + all + ")");
-  const sel = t.page.locator('#view-results select:has(option[value="korea"])').first();
-  await sel.selectOption("korea");
-  await t.page.waitForTimeout(400);
-  const some = await count();
-  check(some > 0 && some < all, "Korea is a subset of the season (" + all + " → " + some + ")");
-  check(/korea/.test(t.page.url()), "and the filter is in the address: " + t.page.url());
-  await t.shot("korea");
-  const details = t.page.locator('#view-results a[href*="series.html?id="]').first();
-  await details.click();
+scenario("matches: the bracket traces a team and a series opens its card", async (t) => {
+  await t.go("series.html?view=brackets");
+  const box = t.page.locator("#view-brackets .bk-m[data-id]").first();
+  check(await box.count(), "the bracket draws series boxes");
+  check(await t.page.locator("#view-brackets .bk-ln").count() > 0, "with lines between rounds");
+  const chip = t.page.locator("#view-brackets .bk-chip[data-trace]").first();
+  if (await chip.count()) {
+    await chip.click();
+    await t.page.waitForTimeout(200);
+    check(await t.page.locator("#view-brackets .bk-m.is-tr").count() > 0, "a legend chip traces that team's run");
+    await chip.click();
+  }
+  await box.click();
+  await t.page.waitForTimeout(250);
+  check(await t.page.locator("#view-brackets .bk-pop:not([hidden])").count(), "clicking a series opens its card");
+  await t.shot("bracket-pop");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForTimeout(150);
+  eq(await t.page.locator("#view-brackets .bk-pop:not([hidden])").count(), 0, "Esc closes it");
+});
+
+scenario("team page: every series is one tap away and opens its detail", async (t) => {
+  await t.go("teams.html");
+  const top = await t.page.evaluate(() => { const T = window.OWCS_EXTERNAL_SUMMARY.teamProfiles;
+    return Object.keys(T).sort((a, b) => T[b].maps.played - T[a].maps.played)[0]; });
+  await t.go("team.html?id=" + encodeURIComponent(top));
+  const rows = () => t.page.locator('#series a[href*="series.html?id="]').count();
+  const before = await rows();
+  check(before > 0, "the team's latest series are listed");
+  const all = t.page.locator("#series [data-series-all]");
+  if (await all.count()) {
+    await all.click();
+    await t.page.waitForTimeout(250);
+    check(await rows() > before, "All N shows the rest in place (" + before + " → " + await rows() + ")");
+  }
+  await t.page.locator('#series a[href*="series.html?id="]').first().click();
   await t.page.waitForLoadState("load");
   await t.page.waitForTimeout(300);
   check(/\d\s*[:–-]\s*\d/.test(await t.page.locator("main").innerText()), "the series page shows a score");
@@ -1192,8 +1226,11 @@ scenario("hero page: opens from the statistics table with the hero's name and nu
 });
 
 scenario("map page: a spreadsheet map opens with both teams and no source label", async (t) => {
-  await t.go("series.html?view=results");
-  await t.page.locator('#view-results a[href*="series.html?id="]').first().click();
+  await t.go("teams.html");
+  const top = await t.page.evaluate(() => { const T = window.OWCS_EXTERNAL_SUMMARY.teamProfiles;
+    return Object.keys(T).sort((a, b) => T[b].maps.played - T[a].maps.played)[0]; });
+  await t.go("team.html?id=" + encodeURIComponent(top));
+  await t.page.locator('#series a[href*="series.html?id="]').first().click();
   await t.page.waitForLoadState("load");
   await t.page.waitForTimeout(400);
   const link = t.page.locator('a[href*="map.html?"]').first();
@@ -1227,7 +1264,7 @@ scenario("data: the numbers a page states add up from the rows behind them", asy
 });
 
 scenario("data: every series score agrees with its own maps and best-of", async (t) => {
-  await t.go("series.html?view=results");
+  await t.go("series.html?view=schedule");
   // "The future" is after the real today (UTC, plus a day for time zones),
   // taken outside the page: the page clock is frozen (FROZEN_NOW) but the
   // committed data keeps moving, so a fixed date fails once the season
@@ -1268,7 +1305,7 @@ scenario("help: Last updated opens the refresh time of every data source", async
   eq(await upd.getAttribute("aria-expanded"), "false", "closed at first");
   await upd.click();
   eq(await upd.getAttribute("aria-expanded"), "true", "a click opens it");
-  const rows = await t.page.$$eval("#help-fresh li:not([hidden])", (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
+  const rows = await t.page.$$eval("#help-fresh li:not([hidden]):not(#help-views)", (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
   check(rows.length >= 2, "every source this page loaded is listed: " + JSON.stringify(rows));
   check(rows.some((r) => /spreadsheet/i.test(r)) && rows.some((r) => /Liquipedia/i.test(r)), "including the spreadsheet and Liquipedia");
   check(await t.page.locator("#help-fresh time[datetime]").count() === rows.length, "each with a machine-readable time");
@@ -1495,7 +1532,7 @@ function report() {
     const sched = readData("assets/data/schedule.v1.js").data;
     const top = Object.keys(ext.teamProfiles).sort((a, b) => ext.teamProfiles[b].maps.played - ext.teamProfiles[a].maps.played)[0];
     const done = sched.matches.filter((m) => m.state === "done" && m.series).pop();
-    DETAIL_PAGES.push("team.html?id=" + encodeURIComponent(top), "hero.html?id=kiriko", "series.html?view=results", "series.html?view=brackets");
+    DETAIL_PAGES.push("team.html?id=" + encodeURIComponent(top), "hero.html?id=kiriko", "series.html?view=schedule", "series.html?view=brackets");
     if (done) DETAIL_PAGES.push("series.html?id=" + encodeURIComponent(done.series));
   } catch (e) { console.log("  (detail pages skipped: " + e.message + ")"); }
 

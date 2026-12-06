@@ -531,8 +531,10 @@
     const prev = r.prev && r.prev.from >= ((T.dates || {}).min || "") ? mapTally(r.prev.from, r.prev.to, region) : null;
     /* Every map in the catalog, plus any the spreadsheet names that the
        catalog does not (none today; kept so one is never dropped). */
-    const ids = new Set(P.maps().map((m) => m.id));
-    cur.maps.forEach((_, id) => ids.add(id));
+    /* Clash maps are out of the pool for good (owner, 2026-12-06): no
+       Clash tile and no Clash maps under Not played. */
+    const ids = new Set(P.maps().filter((m) => m.mode !== "Clash").map((m) => m.id));
+    cur.maps.forEach((x, id) => { if ((x.mode || P.mapInfo(id).mode) !== "Clash") ids.add(id); });
     const rows = Array.from(ids).map((id) => {
       const x = cur.maps.get(id) || { id: id, n: 0, decided: 0, comps: new Map(), bans: new Map(), teams: new Map() };
       const info = P.mapInfo(id);
