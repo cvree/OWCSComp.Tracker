@@ -352,12 +352,8 @@ img { height: auto; }
   flex: 0 1 auto; min-width: 0;
 }
 .brand__mark {
-  /* The tile: the app-icon proportion (22.5% corners) and the favicon's
-     diagonal, --accent-hi to --accent. The slots inside are ink. */
-  flex: none; width: 28px; height: 28px; display: block;
-  border-radius: 22.5%;
-  background: linear-gradient(135deg, var(--accent-hi), var(--accent));
-  color: var(--accent-ink);
+  /* Nerd Visor's blue silhouette reads cleanly on the navy header. */
+  flex: none; width: 30px; height: 30px; display: block;
 }
 .brand__mark svg { display: block; }
 .brand__name {
@@ -371,7 +367,7 @@ img { height: auto; }
   font: 700 16px/1 var(--f-display); letter-spacing: .045em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
-.brand__org { color: var(--tx-2); font-weight: 600; }
+.brand__org { color: var(--accent-hi); font-weight: 700; }
 /* The footer signs off with the same lockup, a size down. */
 .ftr .ftr__brand { display: flex; align-items: center; gap: var(--s-3); color: var(--tx); letter-spacing: normal; }
 .ftr__brand .brand__mark { width: 22px; height: 22px; box-shadow: none; }

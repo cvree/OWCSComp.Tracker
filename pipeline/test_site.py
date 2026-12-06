@@ -392,7 +392,7 @@ def test_accessibility_and_motion() -> None:
 #: new thing is not published, primary or the brand, it wants --sel,
 #: --win, --bar or --link instead.
 ACCENT_ALLOWED = (
-    ":root", "body::before", "::selection", ".skip-link", ".brand__mark",
+    ":root", "body::before", "::selection", ".skip-link", ".brand__mark", ".brand__org",
     ".btn--primary", ".eyebrow--accent", ".spine--accent", ".slab--accent",
     '.chip[data-state="published"]', '.trust[data-trust="published"]',
     '.trust[data-trust="manual"]', '.stat[data-accent="gold"]',
