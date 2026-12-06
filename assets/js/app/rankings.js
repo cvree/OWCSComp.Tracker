@@ -40,7 +40,7 @@
   const state = {
     region: P.qs("pr") || "",
     win: P.qs("pw") || "30",
-    wf: P.qs("pwf") === "1",
+    wf: false,
     all: P.qs("pall") === "1",
     more: false,
     q: "",
@@ -301,8 +301,7 @@
       seg("region", regionItems, state.region, "Region") +
       '<div class="pr-controls__right">' +
       seg("win", WINDOWS, state.win, "Movement over") +
-      (M.wf ? '<button type="button" class="pr-toggle" data-pr="wf" aria-pressed="' + state.wf + '">' +
-        '<span class="pr-toggle__box" aria-hidden="true"></span>' + esc(M.wf.name) + " only</button>" : "") +
+      /* No "World Finals only" toggle (owner, 2026-12-06: remove). */
       '<label class="pr-search"><span class="visually-hidden">Find a team</span>' +
       '<input type="search" id="pr-q" class="input" placeholder="Find a team" autocomplete="off" value="' +
       esc(state.q) + '"></label>' +
@@ -346,8 +345,11 @@
       '" style="--hue:' + hue(r.team) + ";--w:" + w.toFixed(1) + "%;--d:" + (r.pos - 1) + '">' +
       '<div class="pr-row__main">' +
       '<span class="pr-rank" data-place="' + (r.pos <= 3 ? r.pos : "") + '">' + r.pos + "</span>" + mv +
-      '<a class="pr-team" href="team.html?id=' + encodeURIComponent(r.team) + '">' + mark(r, 28) +
-      '<span class="pr-team__name">' + esc(r.name) + "</span></a>" +
+      /* The logo opens the roster; the name opens the row's fuller view
+         (owner, 2026-12-06). */
+      '<span class="pr-team"><button type="button" class="pr-team__logo" data-team-roster="' + esc(r.team) + '" aria-label="' + esc(r.name) +
+        ' roster" title="' + esc(r.name) + ' roster">' + mark(r, 36) + "</button>" +
+      '<button type="button" class="pr-team__name" data-pr="open" data-team="' + esc(r.team) + '" aria-expanded="' + open + '">' + esc(r.name) + "</button></span>" +
       '<span class="pr-tags">' + (r.region && REGION_SHORT[r.region] ? '<span class="pr-tag">' + esc(REGION_SHORT[r.region]) + "</span>" : "") +
       (r.wf ? '<span class="pr-tag pr-tag--wf" title="Playing at the ' + esc(M.wf ? M.wf.name : "World Finals") + '">WF</span>' : "") +
       (r.titles.length ? trophies(r.titles) : "") + "</span>" +
@@ -524,7 +526,7 @@
       if (!b) {
         /* A click anywhere on a row (not on its link) opens it. */
         const li = e.target.closest(".pr-row__main");
-        if (li && !e.target.closest("a")) toggle(li.parentElement.getAttribute("data-team"));
+        if (li && !e.target.closest("a, [data-team-roster]")) toggle(li.parentElement.getAttribute("data-team"));
         return;
       }
       const k = b.getAttribute("data-pr"), v = b.getAttribute("data-v");

@@ -52,7 +52,7 @@
 
   <section class="band zone zone--navy" aria-labelledby="h-plays">
     <div class="sec-head">
-      <h2 id="h-plays">Upsets and big wins</h2>
+      <h2 id="h-plays">Upsets</h2>
     </div>
     <div id="hm-upsets"></div>
   </section>
@@ -67,9 +67,11 @@
     <!-- The tracker's own map-by-map broadcast index, folded away: it is
          drawn the first time it is opened (or straight away when the URL
          carries one of its filters). -->
-    <details class="about-data card u-mt-6" id="bvods">
+    <!-- Tucked away (owner, 2026-12-06): one quiet line, marked in progress. -->
+    <details class="about-data bvods u-mt-7" id="bvods">
       <summary><span class="about-data__title">Broadcast VODs</span>
-        <span class="dim small" id="feed-count"></span></summary>
+        <span class="bvods__tag">In progress</span>
+        <span class="visually-hidden" id="feed-count"></span></summary>
       <div class="about-data__body">
         <div class="mf-filters" id="filters" role="group" aria-label="Filter maps"></div>
         <div id="feed" class="u-mt-5" aria-live="polite"></div>

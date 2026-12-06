@@ -777,8 +777,13 @@ scenario("teams: sorting by win share ranks the numbers, missing values last", a
 
 scenario("team page: opens from the table with a record; an unknown id says so", async (t) => {
   await t.go("teams.html");
-  const first = t.page.locator("#tt-body tr td:first-child a").first();
-  const name = (await first.locator(".team__name").innerText()).trim();
+  /* The logo opens the team's roster in a dialog; the name opens the page. */
+  await t.page.locator("#tt-body tr td:first-child .tt-logo").first().click();
+  await t.page.waitForSelector("dialog[open]", { timeout: 5000 });
+  check(/played|staff/i.test(await t.page.locator("dialog[open]").innerText()), "the logo opens the roster");
+  await t.page.keyboard.press("Escape");
+  const first = t.page.locator("#tt-body tr td:first-child a.team__name").first();
+  const name = (await first.innerText()).trim();
   await first.click();
   await t.page.waitForLoadState("load");
   await t.page.waitForTimeout(300);

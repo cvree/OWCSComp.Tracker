@@ -90,6 +90,9 @@ now" → "S tier"; bigger section titles site-wide; hover cards wait
 ~0.75 s and never open while scrolling; the duplicate "Bans for every
 map →" link and the POV lede cut. The approved screenshots predate this.
 
+Later on 2026-12-06: "Upsets and big wins" became "Upsets", and the
+Broadcast VODs fold is one faint line tagged "In progress".
+
 A hero clicked on it opens in a dialog on the same page
 (`assets/js/app/heroview.js`), never a new screen (owner, 2026-12-05).
 Its hero cards carry no "Best with & against →" hover label (owner,
@@ -117,7 +120,8 @@ have this bluer background like the Meta and Hero tabs"): `body.opens-blue`
 plus the "Blue pages" block in `owcs.css` (docs/DESIGN.md, the rhythm).
 Navy cards and panels sit on the blue; small text straight on the blue is
 navy. A new public page gets `class="opens-blue"` on its body. Those rules
-skip `.zone` sections, so they never touch Meta or Hero.
+skip `.zone` sections, so they never touch Meta or Heroes (the Hero tab
+was renamed Heroes on 2026-12-06).
 
 On 2026-12-05 the owner had the intro paragraph, the "▲▼ compare with"
 note, the "New here?" welcome strip and the "How to read the cards"

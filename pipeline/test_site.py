@@ -75,7 +75,7 @@ PRODUCT_PAGES = {
     # The Hero page (was Tiers, 2026-12-06): every hero's pick, win and ban
     # rate as one sortable table, with the S–D tier list as another view;
     # comp tiers and bans are the other views. Public, in the nav.
-    "tiers.html": "Hero",
+    "tiers.html": "Heroes",
     # The tools (app/lab.js): build a line-up from pro results, and any two
     # teams head to head. Versus sits under Teams; Draft is parked (reachable
     # by URL, linked from nowhere) until it is ready.
@@ -139,8 +139,8 @@ def test_navigation() -> None:
         return
     labels = re.findall(r'label: "([^"]+)"', nav.group(1))
     # Hero (the old Tiers) sits before Teams.
-    check(f"the public nav: meta, comps, matches, hero, teams last ({labels})",
-          labels == ["Meta", "Comps", "Matches", "Hero", "Teams"])
+    check(f"the public nav: meta, comps, matches, heroes, teams last ({labels})",
+          labels == ["Meta", "Comps", "Matches", "Heroes", "Teams"])
     check("Draft is parked: no public page links to it yet",
           not any("draft.html" in read(f) for f in
                   ["index.html"] + ["assets/js/app/" + j for j in os.listdir(os.path.join(ROOT, "assets/js/app"))

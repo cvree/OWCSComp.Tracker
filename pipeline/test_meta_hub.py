@@ -166,13 +166,15 @@ def main() -> None:
           and "transition-duration: 0.001ms !important" in css)
     # The loops the site keeps on purpose: the live ring, the skeleton,
     # the spinner, the World Finals TV (live beat, screen sweep, tuning
-    # blink, the countdown's glow and shine). The reduced-motion rule above
+    # blink, the countdown's glow and shine), and the season timeline on
+    # Matches (the event on now glows, the today line pings). The reduced-motion rule above
     # runs each of them once. Any
     # other "infinite" is a new loop and has to be named here.
     loops = ("pulse-ring 2.4s var(--ease) infinite", "sk 1.4s ease-in-out infinite",
              "spin .8s linear infinite", "wf-beat 1.6s var(--ease) infinite",
              "wf-sweep 6s linear infinite", "wf-blink 1s steps(2) infinite",
-             "wf-glow 2.4s ease-in-out infinite", "wf-shine 3.2s var(--ease) infinite")
+             "wf-glow 2.4s ease-in-out infinite", "wf-shine 3.2s var(--ease) infinite",
+             "sx-tl-glow 1.6s ease-in-out infinite", "sx-tl-ping 1.8s ease-out infinite")
     rest = css
     for loop in loops:
         rest = rest.replace(loop, "")
@@ -192,7 +194,7 @@ def main() -> None:
           all(f'label: "{n}"' in shell for n in
               ["Dashboard", "Games", "Submit", "Review", "Stats"]))
     check("the public nav is meta, comps, tiers, teams and matches",
-          all(f'label: "{n}"' in shell for n in ["Meta", "Comps", "Hero", "Teams", "Matches"]))
+          all(f'label: "{n}"' in shell for n in ["Meta", "Comps", "Heroes", "Teams", "Matches"]))
     check("secondary destinations live in an overflow menu, not a second row",
           "RAIL" in shell and "more__panel" in shell and "subnav" not in shell)
     check("the overflow menu closes on Escape and on an outside click",
@@ -202,8 +204,8 @@ def main() -> None:
     check("the overflow menu reaches guides, tools and how-it-works",
           all(f'href: "{p}"' in shell for p in
               ["guide.html", "tools.html", "how-it-works.html"]))
-    check("guides and the design system are in the footer too",
-          'href="guide.html"' in shell and 'href="styleguide.html"' in shell)
+    check("guides and the design system are in the shared shell too (Help, in admin mode)",
+          '"guide.html"' in shell and '"styleguide.html"' in shell)
 
     print("shell — the dataset line is built from the export, never invented:")
     check("there is no ticker left in the shell",

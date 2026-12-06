@@ -1,5 +1,39 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-06, latest): Heroes tabs in the range bar, Teams rosters, livelier timeline
+
+The owner's next list, done in one pass:
+
+- **Hero → Heroes** (nav, title, footer, Help). The view tabs (Statistics,
+  Tier list, Comp tiers, Bans) sit in the range bar right of the time
+  buttons: `TR.mount(..., { slot })` in `timerange.js` keeps a page's own
+  control alive across repaints. The tier list, comp tiers and bans are on
+  blue now (`.hs-views` is `zone--blue`). Bans: each role's list is highest
+  ban rate first; "Which role gets banned" is "Bans by role", a slimmer bar.
+- **Teams.** A logo opens the team's roster (`data-team-roster`,
+  `P.openTeamRoster` in `extui.js` lazy-loads rosters + `rosterview.js`;
+  no roster → the team page). In Power rankings the name opens the row's
+  fuller view; in Every team the name opens the team page. Rows, names,
+  logos and the table are bigger. The "World Finals only" toggle is gone.
+  Latest maps: the two links under a card share one line (the map name
+  shortens).
+- **Footer**: one row, wordmark then the pages. No Admin link: admin mode
+  is reached from Help only (an "Admin" line at its foot; the admin links
+  there when already in admin mode).
+- **Header wordmark**: a mint box, the sparrow hops and tilts on hover.
+- **Meta**: "Upsets and big wins" → "Upsets". Broadcast VODs is one faint
+  line with an "In progress" tag.
+- **Matches**: two undecided teams keep the team | vs | team grid; the
+  actions column is a fixed width so rows line up; World Finals cards share
+  one height. The season timeline: stage colours, champion logos on
+  finished bars, "S1" on short bars, the season so far lit to today, a
+  glowing event on now and a pinging today line (both named in
+  `test_meta_hub.py`'s loop list).
+- **Navy on navy fixed**: headings and notes in navy panels on blue pages
+  (comp boxes, Versus boxes, series team names, the bans map cards) take
+  the light inks back; Comps' summary line and column heads are navy on
+  the blue.
+
 ## UPDATE (2026-12-06, latest): bracket redesign, Hero view tabs, Teams polish, smooth Meta switches
 
 The owner's list, done in one pass:

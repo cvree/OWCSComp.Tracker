@@ -237,9 +237,9 @@
       '" title="Save this series to your calendar">+ Calendar</button>');
     return '<li class="sx-row' + (followed(m) ? " is-followed" : "") + '" data-status="' + st + '" data-id="' + esc(m.id) + '">' +
       '<div class="sx-row__when">' + whenHtml(m, opt) + "</div>" +
-      (tbdBoth ? '<div class="sx-row__teams sx-row__teams--tbd"><span class="sx-tbd-mark" aria-hidden="true">?</span>' +
-        '<span>Teams to be decided</span></div>'
-        : '<div class="sx-row__teams">' + side("A", winA) + mid + side("B", winB) + "</div>") +
+      /* Two undecided teams keep the same team | vs | team grid as any
+         other row, so the columns never jump (owner, 2026-12-06). */
+      '<div class="sx-row__teams' + (tbdBoth ? " is-tbd" : "") + '">' + side("A", winA) + mid + side("B", winB) + "</div>" +
       '<div class="sx-row__ctx">' + (opt.event !== false ? regionChip(ev && ev.region) +
         '<a class="sx-evlink" href="series.html?view=brackets&amp;event=' + encodeURIComponent(m.event) + '">' + esc(evName(ev)) + "</a>" : "") +
       '<span class="sx-round">' + esc(roundLabel(m)) + "</span>" + boChip(m) + stateChip(m) +
@@ -732,17 +732,38 @@
     for (let d = dateOf(start); d < end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(isoLocal(d));
     const t = today();
     const todayX = t >= start && dateOf(t) < end ? x(t) : null;
+    /* Made livelier (owner, 2026-12-06): each stage has its own colour,
+       a finished event carries its champion's logo, the season so far is
+       lit up to today, and the bars grow in on first draw. */
+    const STAGE_KEY = { "pre-season": "pre", "stage-1": "s1", "stage-2": "s2", "stage-3": "s3" };
+    const stKey = (e) => STAGE_KEY[e.stage] || (e.region === "international" || !e.region ? "intl" : "s1");
+    const champ = (e) => (e.champion && evStatus(e) === "done"
+      ? '<span class="sx-tl__champ" aria-hidden="true">' + P.teamMark(P.team(e.champion) ? e.champion : { id: e.champion, name: P.anyTeamName ? P.anyTeamName(e.champion) : e.champion }, 18) + "</span>" : "");
+    const tip = (e) => evName(e) + " · " + range(e.window[0], e.window[1]) +
+      (e.champion && evStatus(e) === "done" ? " · won by " + (P.anyTeamName ? P.anyTeamName(e.champion) : e.champion) : "");
+    /* A short bar says "S1"; a tiny one shows just its champion's logo. */
+    const daysOf = (e) => Math.round((dateOf(e.window[1] || e.window[0]).getTime() - dateOf(e.window[0]).getTime()) / 864e5) + 1;
+    const sizeCls = (e) => (daysOf(e) <= 12 ? " is-tiny" + (e.champion && evStatus(e) === "done" ? " has-champ" : "") : daysOf(e) <= 60 ? " is-short" : "");
+    const shortLabel = (e) => {
+      const st = /^stage-(\d)/.exec(e.stage || "");
+      return st ? "S" + st[1] : barLabel(e).length <= 4 ? barLabel(e) : String(evName(e)).split(/\s+/).map((w) => w[0]).join("").toUpperCase().slice(0, 3);
+    };
+    const keys = [["s1", "Stage 1"], ["s2", "Stage 2"], ["s3", "Stage 3"], ["intl", "International"]];
+    let n = 0;
     return '<section class="sx-tl card" aria-label="The season at a glance"><div class="sx-tl__scroll" data-lenis-prevent>' +
-      '<div class="sx-tl__inner"><div class="sx-tl__months">' + months.map((m) => '<span style="left:' + x(m) + '">' +
+      '<div class="sx-tl__inner"' + (todayX ? ' style="--now:' + parseFloat(todayX) / 100 + '"' : "") + '><div class="sx-tl__months">' + months.map((m, i) => '<span style="left:' + x(m) +
+        (months[i + 1] ? ";width:calc(" + x(months[i + 1]) + " - " + x(m) + ")" : ";right:0") + '"' + (i % 2 ? ' class="is-alt"' : "") + ">" +
         esc(F_MON ? new Intl.DateTimeFormat(undefined, { month: "short" }).format(dateOf(m)) : m.slice(5, 7)) + "</span>").join("") + "</div>" +
-      lanes.map((r) => '<div class="sx-tl__lane"><span class="sx-tl__lab">' + esc(regionName(r)) + "</span>" +
+      lanes.map((r) => '<div class="sx-tl__lane" data-region="' + esc(r || "none") + '"><span class="sx-tl__lab"><i class="sx-tl__dot" aria-hidden="true"></i>' + esc(regionName(r)) + "</span>" +
         '<div class="sx-tl__track">' + dated.filter((e) => (e.region || null) === r).map((e) =>
-          '<a class="sx-tl__bar" data-status="' + evStatus(e) + '" style="left:' + x(e.window[0]) + ";width:" + w(e.window[0], e.window[1]) +
-          '" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '" title="' + esc(evName(e) + " · " + range(e.window[0], e.window[1])) +
-          '"><span>' + esc(barLabel(e)) + "</span></a>").join("") + "</div></div>").join("") +
+          '<a class="sx-tl__bar' + sizeCls(e) + '" data-status="' + evStatus(e) + '" data-stage="' + stKey(e) + '" style="left:' + x(e.window[0]) + ";width:" + w(e.window[0], e.window[1]) +
+          ";--i:" + (n++) + '" href="series.html?view=brackets&amp;event=' + encodeURIComponent(e.id) + '" title="' + esc(tip(e)) +
+          '"><span class="sx-tl__name">' + esc(sizeCls(e) ? shortLabel(e) : barLabel(e)) + "</span>" + champ(e) + "</a>").join("") + "</div></div>").join("") +
       (todayX ? '<span class="sx-tl__today" style="left:calc(var(--lab) + (100% - var(--lab)) * ' + parseFloat(todayX) / 100 + ')"><span>Today</span></span>' : "") +
       "</div></div>" +
-      '<p class="sx-tl__key dim small"><span data-k="done"></span>Finished <span data-k="live"></span>On now <span data-k="next"></span>Coming up</p></section>';
+      '<p class="sx-tl__key dim small">' + keys.map((k) => '<span class="sx-tl__sw" data-stage="' + k[0] + '"></span>' + esc(k[1])).join(" ") +
+      ' <span class="sx-tl__sep" aria-hidden="true"></span><span class="sx-tl__sw" data-k="live"></span>On now' +
+      ' <span class="sx-tl__sw" data-k="next"></span>Coming up</p></section>';
   }
 
   /* ================================================== BRACKETS */

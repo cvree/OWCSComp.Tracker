@@ -235,8 +235,8 @@
       '<div class="mr-vs" aria-hidden="true"><span>vs</span></div>' +
       sideHtml(s, c, "b", 1) +
       '<footer class="mr-card__foot">' +
-        (state.map === m.map ? "" : '<button type="button" class="mr-card__all" data-mr-map="' + esc(m.map) + '">Every game on ' + esc(info.name) +
-          ' <span aria-hidden="true">→</span></button>') +
+        (state.map === m.map ? "" : '<button type="button" class="mr-card__all" data-mr-map="' + esc(m.map) + '" title="Every game on ' + esc(info.name) + '">' +
+          '<span class="mr-card__all-t">Every game on ' + esc(info.name) + '</span> <span aria-hidden="true">→</span></button>') +
         '<a href="map.html?ext=' + encodeURIComponent(m.id) + '">Map details <span aria-hidden="true">→</span></a></footer>' +
     "</article>";
   }

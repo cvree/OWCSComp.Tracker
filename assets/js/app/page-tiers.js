@@ -595,7 +595,8 @@
     };
     const cols = ROLE_ORDER.map((role) => {
       const x = bp.byRole[role];
-      const list = bp.rows.filter((r) => r.role === role);
+      /* Highest ban rate first, always (owner, 2026-12-06). */
+      const list = bp.rows.filter((r) => r.role === role).sort((a, b) => b.rate - a.rate);
       const max = list.reduce((m, r) => Math.max(m, r.rate), 0) || 1;
       return '<section class="bn-col" data-role="' + esc(role) + '"><h3 class="bn-col__hd">' + roleIcon(role, 22) + esc(role) + " bans" +
         (x ? ' <span class="bn-col__share">' + pct(x.share) + " of bans</span>" : "") + "</h3>" +
@@ -634,7 +635,7 @@
     P.mount("p-bans",
       '<h2 class="u-mt-5">' + esc(mapName(state.map)) + ' <span class="sample">' + bp.maps + " maps · " + bp.total + " bans</span></h2>" +
       '<div class="bn-posters u-mt-5">' + top3.map(poster).join("") + "</div>" +
-      '<h3 class="bn-h u-mt-6">Which role gets banned</h3>' + split +
+      '<h3 class="bn-h u-mt-6">Bans by role</h3>' + split +
       '<div class="bn-cols u-mt-5">' + cols + "</div>" + byMap + pairs);
     const el = document.getElementById("p-bans");
     if (el && !el.dataset.bound) {
@@ -659,7 +660,9 @@
     renderProvenance();
     /* Region is a menu in the filter row, as on the game's page; the bar
        follows it so its relative windows count back from that region. */
-    TR.mount("tr-range", { region: state.region || null });
+    /* The view tabs ride in the range bar, right of the time buttons
+       (owner, 2026-12-06). */
+    TR.mount("tr-range", { region: state.region || null, slot: document.getElementById("viewbar") });
     TR.onChange(update);
     showView();
     update();

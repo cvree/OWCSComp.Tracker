@@ -45,6 +45,31 @@
     return id ? '<a class="plain-link" href="team.html?id=' + encodeURIComponent(id) + '">' + plate + "</a>" : plate;
   };
 
+  /* A team's roster on a click of its logo (owner, 2026-12-06: on Teams
+     the logo opens the roster, the name the fuller view). The roster data
+     and its dialog load on the first click; a team with no roster on file
+     opens its page instead. */
+  P.openTeamRoster = (id, from) => {
+    const go = () => { location.href = "team.html?id=" + encodeURIComponent(id); };
+    const ready = window.OWCS_ROSTERS ? Promise.resolve(true) : P.loadScriptOnce("assets/data/rosters.v1.js");
+    ready.then(() => (P.rosterView ? true : P.loadScriptOnce("assets/js/app/rosterview.js")))
+      .then(() => { if (!P.rosterView || !P.rosterView.open(id, null, { from: from })) go(); });
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-team-roster]");
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    P.openTeamRoster(b.getAttribute("data-team-roster"), b);
+  });
+  /* A team cell for a list: the logo opens the roster, the name the page. */
+  P.teamRosterCell = (id, px) => {
+    const name = (P.team(id) && P.team(id).name) || (P.anyTeamName ? P.anyTeamName(id) : id);
+    return '<span class="team team--tt"><button type="button" class="team__logo tt-logo" data-team-roster="' + esc(id) +
+      '" aria-label="' + esc(name) + ' roster" title="' + esc(name) + ' roster">' + P.teamMark(id, px || 36) + "</button>" +
+      '<a class="team__name tt-name" href="team.html?id=' + encodeURIComponent(id) + '">' + esc(name) + "</a></span>";
+  };
+
   /* Load a script once (for the per-map detail shards and friends). */
   const loading = {};
   P.loadScriptOnce = (src) => loading[src] || (loading[src] = new Promise((resolve) => {
@@ -370,7 +395,7 @@
     return s && s.teamProfiles ? E.teamList(s).map((p) => E.teamRecord(p)) : [];
   };
   const teamRowHtml = (r) =>
-    "<tr><td>" + P.extTeamLink(r.id) + '</td><td class="small">' + esc(r.regions.map((x) => P.extRegionName(x)).join(", ") || "—") +
+    "<tr><td>" + (r.id ? P.teamRosterCell(r.id) : P.extTeamLink(r.id)) + '</td><td class="small">' + esc(r.regions.map((x) => P.extRegionName(x)).join(", ") || "—") +
     '</td><td class="num">' + (r.series.won || 0) + "–" + (r.series.lost || 0) + '</td><td class="num">' + r.maps.played +
     '</td><td class="num">' + r.maps.won + "–" + r.maps.lost + (r.maps.draw ? "–" + r.maps.draw : "") + "</td><td>" +
     pct(r.winShare) + " " + P.sampleNote(r.decided, "decided map") + '</td><td><span class="comp comp--tight">' +
