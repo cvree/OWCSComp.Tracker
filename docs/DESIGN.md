@@ -27,39 +27,150 @@ wrong change.
 
 | Budget | Spent on |
 | --- | --- |
-| One accent colour | Electric blue: a published fact, the one primary action, the brand mark, the headline's phrase, a faint edge on hover |
+| One brand colour | Lead blue `#218FFE`: each page's opening, the map exploration, the brand mark, the one primary action, a published fact, section slabs (rule 0) |
+| One selected colour | Mint `#2EE8BD`: the chosen option, the tab you are on, focus, S tier |
+| One rare colour | Amber `#FFC47A`: something live, or a featured moment (an upset). Never a status. |
 | One light source | The faint wash behind the header. Static. It never moves. |
 | One transition language | Content rises once as it arrives, and can never withhold itself |
 | A few micro-interactions | Button lift, the map story's playhead, a hero's ring when it swaps in |
 
 ## The rules
 
-### 1. The blue accent is spent, not sprinkled
+### 0. The palette and the page's rhythm (owner, 2026-12-05)
 
-The site uses midnight navy `#071A2D` for its base and electric blue
-`--accent: #218FFE` for the one primary action, published facts and subtle
-hover edges. `--accent-hi: #75BBFF` stays legible on dark blue washes. Primary
-buttons carry navy `--accent-ink: #071A2D`. The shared StatSparrow mark uses
-blue for the bird body and mint `#2EE8BD` for its visor (docs/BRAND.md).
+The owner asked for the site to be built around electric blue. Five
+colours, each with one job:
 
-The accent also marks the homepage headline phrase. It does not mark
-ordinary links, winners, data bars or keyboard focus. Those have their own
-neutral tokens. `ACCENT_ALLOWED` in `pipeline/test_site.py` lists the exact
-selectors and guards this budget. The old `*--gold` selectors and
-`data-accent="gold"` remain aliases for existing markup; they now draw blue.
+| Colour | Token | Job |
+| --- | --- | --- |
+| Lead blue `#218FFE` | `--blue`, `--accent` | Large feature sections and focal elements: the page opening, the map exploration, the brand mark, section slabs, data bars. |
+| Midnight navy `#071A2D` | `--navy`, `--bg`, `--ink`, `--on-blue` | Navigation, dark cards, buttons, and every small piece of text set on blue. |
+| Electric mint `#2EE8BD` | `--mint`, `--outline`/`--sel`, `--tier-s` | Selected states (segmented controls, tabs, the current nav item, focus), S-tier badges, key data signals ("Winning most"). |
+| Warm amber `#FFC47A` | `--live` | Rare: live indicators (Matches) and featured moments (the Upset tag, a champion). Kept apart from the operator's orange `--amber`, "needs a person", by 24° of hue. |
+| Ice white `#F5F9FC` | `--ice`, `--tx` | The statistics canvas, and the light text on navy. |
 
-The desktop operator pages use blue for the product accent as well. Their
-orange `--warn`, red and indigo retain their distinct status jobs.
+The status colours (cyan working, emerald evidence, indigo detected, red
+blocked, orange needs a person) and the role colours stay: they are
+information, not brand.
+
+**The rhythm.** A page reads blue opening → ice statistics → blue maps →
+navy details. On the Meta page: the time range and S tier sit on blue,
+Most banned on ice, Best comp per map on blue, Upsets and Player POVs on
+navy. Every other page opens on blue (its `.page-head` and breadcrumbs)
+and continues on navy. The classes are `zone zone--blue`,
+`zone zone--ice` and `zone zone--navy` on a `section.band`; a zone
+paints the full window width behind the section without changing its
+markup or width. `body.opens-blue` makes the area under the header blue
+until the first other zone. The ice zone swaps the navy tokens for a
+light set, so anything drawn with tokens turns light inside it.
+
+**Contrast, measured** (`test_design_rules`):
+
+- Navy on blue is 5.4:1, so every small thing on blue is navy.
+- White on blue is 3.1:1, which passes only for large text, so white on
+  blue is for large headings only (section titles from 1.6rem, h1).
+- On ice, navy text is 14.8:1 and up; the quietest ink (`#45607D`) is
+  5.5:1 on the darkest light surface; the focus ring (`#0A6FD6`) 4.7:1.
+- On navy, the quietest text (`#93ABC4`) is 5.3:1 on the most raised card.
+- Mint on blue is only 2.1:1, so on blue the focus ring turns ice and a
+  selected thing keeps its navy card behind it.
+
+The rules below were written for the lime accent. Their discipline
+holds unchanged for the blue `--accent`: read "lime" as "the accent".
+
+### 1. The accent is a classy lime, and it is spent, not sprinkled
+
+*Superseded in colour by rule 0 (2026-12-05): the accent is lead blue now
+and the outline is mint. The discipline stands.*
+
+*From Bellwether:* "Gold appears once. It is the early sign. If it
+starts marking buttons and links it stops meaning anything, and the icon
+loses the thing that makes it legible at 40 pixels."
+
+**The colour.** The accent is `--accent: #c7e770`, which is
+`oklch(0.88 0.15 122)`, with `--accent-hi: #d6f290` for text on a wash
+and `#7c9529` as the deep end of the brand mark's gradient. It replaced
+the warm OWCS gold (`#f3a72f`). "Classy" here means a specific thing:
+high lightness and restrained chroma, so it reads as a considered
+chartreuse rather than a highlighter. It sits beside deep ink
+(`--accent-ink: #0e1206`) on a primary button at 14:1, and it is 13:1
+as a mark on a card. Six candidates were rendered side by side on the
+real surfaces. The brighter ones read as neon, and the duller ones
+read as olive.
+
+It is kept 38° of hue from emerald and the Support role, so
+"published" is never read as "evidence". The test holds that gap.
+
+**The discipline.** The stylesheet already said the accent meant
+*published*. In practice the phone home page drew it about 160 times:
+every ▶ Watch button (77 of them, each styled as the primary action),
+every map number, every link, every winner, every data bar, every
+selected tab. The one map in the feed that actually has a published comp
+was outlined in it too, and among 160 other marks it could not stand
+out.
+
+The lime now marks three things:
+
+- **a published fact**: the published chip, a published broadcast on
+  the archive calendar, a map with a published comp, a swap on a
+  published timeline;
+- **the one primary action on a screen**, such as "Submit a game" or
+  "Play the map". An action repeated on every row is not primary, by
+  definition;
+- **the brand mark**: the Nerd Visor sparrow in the header, the footer, the favicon and the app icons (docs/BRAND.md).
+
+And it lends the page two quieter touches, both chosen deliberately
+rather than leaked:
+
+- **the headline's one phrase** ("What's winning *right now*"), in
+  `--accent-hi`. That is the page's single brand moment, and it is a
+  phrase, never a highlighter block;
+- **a faint lime edge when you hover a card**: a map, a game, a team
+  tile or a hero portrait. It is `--accent-line`, 42% alpha, so a
+  hovered card is still told apart from the map with a published comp,
+  which carries its lime edge at rest. The S-tier hero cards keep their
+  own role-coloured glow, because that glow is the heroes' personality.
+
+Everything that used to borrow the accent now has a neutral token of
+its own:
+
+| Token | Job |
+| --- | --- |
+| `--link` | A link. Told apart by its underline, not by colour. |
+| `--win` | A result. The winner of a map is bright, not lime. A result is not a status. |
+| `--bar` | A quantity. Every meter, every data bar. |
+| `--outline` (`--sel`, `--wash-sel`) | Bone. Every "this one": the keyboard focus ring, the chosen option, the current row, the playhead. Neutral so that "where you are" is never confused with "published", and so focus stops borrowing cyan, which means "working". |
+| `--tier-s` … `--tier-d` | Tiers, as one diverging ramp around a neutral B. |
+
+`ACCENT_ALLOWED` in the test is the list of
+selectors allowed to spend the accent. Adding to it is a design
+decision, not a lint fix. The old `--gold` tokens are now `--accent`.
+The `*--gold` modifier classes and `data-accent="gold"` remain as
+aliases so existing markup keeps working, and they draw lime.
+
+The operator pages (`control-room.html`, `setup.html`) use their own
+stylesheet, `appliance.css`, where the accent was also used for
+warnings, the Damage dot and "detected" badges. Those three now have
+their proper colours (orange `--warn`, red and indigo) rather than
+turning lime, which would have made them read as published.
 
 ### 2. Distinct meanings get distinct colours, by measurement
 
 *From Bellwether:* both themes are contrast-audited in CI, and the
 severity ramp picks its own label colour by luminance.
 
-The brand blue, evidence emerald, tier-A violet and review amber are
-separated by at least 15° of OKLCH hue. Caption ink is tested at 4.5:1 on
-every surface; signalling colours are tested at 3:1 on cards. These checks
-run with the site tests after changes to the palette.
+Two things were wrong and only measuring showed them:
+
+- **Amber ("needs a person") was the old gold ("published").**
+  `#e8a33d` and `#f3a72f` are 72.9° and 73.1° in OKLCH hue, a fifth of
+  a degree apart, so the two most important states in the product were
+  one colour. Amber is now `#ef8448`, OKLCH hue 48: 25° from red and
+  lighter than it, and 74° from the lime accent. The test requires 15°
+  between any two states that mean different things.
+- **`--tx-3` claimed 4.7:1 and measured 4.29:1.** It is the colour of
+  every caption, unit and helper line, so it failed AA across most of
+  the site. It is now `#828a96`: 5.3:1 on a card and 4.7:1 on the
+  deepest inset. The test checks all three inks on all five surfaces.
 
 Bellwether's ink rule applies unchanged. Three readable weights, and the
 hierarchy between them comes from size, weight and capitals, which

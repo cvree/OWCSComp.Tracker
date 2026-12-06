@@ -12,13 +12,13 @@ browser tab.
 
 | Role | Value | Use |
 | --- | --- | --- |
-| Electric blue | `#218FFE` | Bird body, published facts, primary action |
+| Electric blue | `#218FFE` | Bird body and the site's focal blue |
 | Midnight navy | `#071A2D` | Background, negative-space wing, text on blue |
-| Electric mint | `#2EE8BD` | Bird's visor and three larger-mark data points |
-| Warm amber | `#FFC47A` | Review / human-attention states |
+| Electric mint | `#2EE8BD` | Bird's visor and three data points; UI selection and S tier |
+| Warm amber | `#FFC47A` | Sparing live or featured accents |
 | Ice white | `#F5F9FC` | Text, visor glint, light-ground contrast |
 
-The bird is the only three-colour mark. It has no silhouette borrowed from a
+The full-colour bird uses blue, navy and mint. It has no silhouette borrowed from a
 game publisher or platform. Descriptive page titles keep “OWCS Comp Tracker”
 so returning readers can identify the product.
 

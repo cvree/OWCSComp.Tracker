@@ -64,7 +64,9 @@ labelled sources that are never merged.
 - The design rules: docs/DESIGN.md. Its thesis: a quiet instrument that
   lets the broadcast supply the colour (team marks, hero portraits,
   scores) and spends its own colour only on what is known, what is
-  proven, and what still needs a person. One accent colour (electric blue).
+  proven, and what still needs a person. The palette (owner, 2026-12-05) is
+  built around lead blue #218FFE, with midnight navy, mint, a rare amber and
+  ice white; see docs/DESIGN.md rule 0.
 - No Overwatch or OWCS logo shapes, no borrowed hero likenesses in the
   brand itself. Hero portraits and map art appear as content.
 

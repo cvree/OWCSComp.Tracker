@@ -385,8 +385,8 @@ def test_accessibility_and_motion() -> None:
           "IntersectionObserver" not in shell and ".rv-in" not in css)
 
 
-#: Every rule allowed to spend the lime accent (--accent, formerly gold).
-#: It means a PUBLISHED fact, the one
+#: Every rule allowed to spend the accent (--accent: lead blue #218FFE;
+#: lime before 2026-12-05, gold before that). It means a PUBLISHED fact, the one
 #: primary action on a screen, or the brand itself — see docs/DESIGN.md.
 #: Adding a selector here is a design decision, not a lint fix: if the
 #: new thing is not published, primary or the brand, it wants --sel,
@@ -409,8 +409,8 @@ ACCENT_ALLOWED = (
     ".cb-pick:hover", ".cb-pick:focus-visible",
     ".pv-pov:hover .pv-pov__thumb", ".pv-pov:focus-visible .pv-pov__thumb",   # a player-POV tile on hover
     ".dl-team.is-active", ".dl-hero:hover:not([disabled])", ".dl-chip:hover",   # Draft Lab: the side you are picking for, hover
-    # Broadcast package (direction A): blue is the on-air slab that marks a
-    # section, and the selected state. Nothing else.
+    # Broadcast package (direction A): the accent is the on-air slab that
+    # marks a section. Nothing else.
     ".eyebrow::before", ".sec-head", ".sec-head h2::before", '[role="tab"][aria-selected="true"]',
 )
 
@@ -466,8 +466,9 @@ def test_design_rules() -> None:
 
     # Distinct meanings need distinct colours. "Needs a person" and
     # "published" were once the same hue to a tenth of a degree.
-    for a, b in (("accent", "emerald"), ("accent", "role-support"), ("accent", "tier-a"),
-                 ("accent", "amber"), ("amber", "red")):
+    for a, b in (("accent", "emerald"), ("accent", "role-support"), ("accent", "mint"),
+                 ("accent", "amber"), ("amber", "red"), ("live", "amber"), ("live", "red"),
+                 ("mint", "live"), ("mint", "tier-a"), ("tier-a", "amber-hi")):
         d = abs(_oklch_hue(tok[a]) - _oklch_hue(tok[b]))
         d = min(d, 360 - d)
         check(f"--{a} and --{b} are told apart by hue ({d:.0f}° apart)", d >= 15)
@@ -478,10 +479,10 @@ def test_design_rules() -> None:
         sel, body = " ".join(m.group(1).split()), m.group(2)
         if re.match(r"^\d+%$", sel):
             continue  # a keyframe step belongs to its animation
-        if re.search(r"var\(--(accent|accent-hi|accent-line|wash-accent)\)|33,\s*143,\s*254|117,\s*187,\s*255", body):
+        if re.search(r"var\(--(accent|accent-hi|accent-line|wash-accent)\)", body):
             if not any(part.strip().startswith(ACCENT_ALLOWED) for part in sel.split(",")):
                 spenders.append(sel)
-    check("the blue accent marks only published facts, the primary action, the brand, the headline phrase, card hover, section slabs and the selected tab"
+    check("the accent marks only published facts, the primary action, the brand, the headline phrase, card hover, section slabs and the selected tab"
           + (f" (also: {', '.join(spenders[:4])})" if spenders else ""), not spenders)
     js_gold = [f for f in os.listdir(os.path.join(ROOT, "assets/js/app"))
                if f.endswith(".js") and re.search(r'class="btn btn--sm btn--primary[^"]*" href="\' \+ esc\(vodAt',
@@ -506,8 +507,32 @@ def test_design_rules() -> None:
     check("prefers-contrast: more is honoured", "@media (prefers-contrast: more)" in css)
     check("the focus ring is the outline colour, not cyan (cyan means working)",
           not re.search(r"outline:\s*2px solid var\(--cyan\)", css) and "var(--outline)" in css)
-    check("the outline is neutral, so 'where you are' never reads as published",
-          "--outline: var(--bone)" in css)
+    check("the outline is mint, the selected state, so 'where you are' never reads as the brand or published",
+          "--outline: var(--mint)" in css and "--tier-s: var(--mint)" in css)
+
+    # The palette (owner, 2026-12-05) and its zones. On lead blue, small
+    # text is navy and only large headings are white; the ice zone's light
+    # inks clear AA on every light surface it declares.
+    for name, hexv in (("blue", "#218FFE"), ("navy", "#071A2D"), ("mint", "#2EE8BD"),
+                       ("live", "#FFC47A"), ("ice", "#F5F9FC")):
+        check(f"--{name} is the palette's {hexv}", tok.get(name, "").upper() == hexv)
+    c = _contrast(tok["on-blue"], tok["blue"])
+    check(f"small text on lead blue is navy and clears 4.5:1 ({c:.2f})", c >= 4.5)
+    c = _contrast(tok["ice"], tok["blue"])
+    check(f"white on lead blue clears the 3:1 large-text floor ({c:.2f})", c >= 3)
+    blue_zone = re.search(r"\.zone--blue > \.sec-head h2 \{(.*?)\}", css, re.S)
+    check("white on blue is reserved for large headings (section titles 1.6rem and up)",
+          bool(blue_zone) and "clamp(1.6rem" in blue_zone.group(1))
+    ice = re.search(r"\.zone--ice \{(.*?)\n\}", css, re.S)
+    itok = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})\b", ice.group(1))) if ice else {}
+    if itok:
+        for ink in ("tx", "tx-2", "tx-3"):
+            worst = min(_contrast(itok[ink], itok[sf]) for sf in ("bg", "s1", "s2", "s3", "well"))
+            check(f"on the ice canvas --{ink} clears 4.5:1 on every surface (worst {worst:.2f})", worst >= 4.5)
+        c = min(_contrast(itok["outline"], itok[sf]) for sf in ("bg", "s1"))
+        check(f"the focus ring on the ice canvas clears 3:1 ({c:.2f})", c >= 3)
+    else:
+        check("the ice zone declares its light tokens", False)
 
     shell = read("assets/js/app/shell.js")
     check("a row that scrolls sideways says so (edge fade)",
