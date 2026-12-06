@@ -1,6 +1,6 @@
 {
  "_readme": "Written by pipeline/liquipedia_schedule.py from Liquipedia (CC BY-SA 3.0). Do not hand-edit; put corrections in config/schedule.json `matches`.",
- "fetchedAt": "2026-12-06T12:12:08+00:00",
+ "fetchedAt": "2026-12-06T12:38:31+00:00",
  "matches": [
   {
    "bestOf": 3,
@@ -16345,7 +16345,7 @@
   {
    "event": "international/world-finals",
    "matches": 23,
-   "revid": 1157971,
+   "revid": 1157973,
    "title": "Overwatch Champions Series/2026/World Finals"
   }
  ],
