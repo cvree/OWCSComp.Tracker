@@ -32,7 +32,7 @@
 
   /* -------------------------------------------------------- directory */
   function renderDirectory() {
-    document.title = "Teams — OWCS Comp Tracker";
+    document.title = "Teams — StatSparrOW";
     /* A top-level page: no breadcrumbs (owner, 2026-12-06). */
     set("head",
       '<div class="page-head page-head--tight">' +
@@ -206,7 +206,7 @@
      as a verified organisation. */
   function renderSheetTeam(id) {
     const name = P.anyTeamName(id);
-    document.title = name + " — OWCS Comp Tracker";
+    document.title = name + " — StatSparrOW";
     set("crumbs", P.breadcrumbs([
       { label: "Home", href: "index.html" },
       { label: "Teams", href: "teams.html" },
@@ -241,7 +241,7 @@
       set("head", notFound("team", "teams.html", "See every team"));
       return;
     }
-    document.title = t.name + " — OWCS Comp Tracker";
+    document.title = t.name + " — StatSparrOW";
     set("crumbs", P.breadcrumbs([
       { label: "Home", href: "index.html" },
       { label: "Teams", href: "teams.html" },
@@ -369,7 +369,7 @@
       set("head", notFound("hero", "stats.html?tab=heroes", "See every hero"));
       return;
     }
-    document.title = h.name + " — OWCS Comp Tracker";
+    document.title = h.name + " — StatSparrOW";
     set("crumbs", P.breadcrumbs([
       { label: "Comps", href: "stats.html" },
       { label: "Heroes", href: "stats.html?tab=heroes" },

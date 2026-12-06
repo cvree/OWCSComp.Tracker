@@ -40,6 +40,14 @@ unless `P.isAdmin()`, and no public table has a Source column. Never use
 a source badge as the only text of a label. Say "N maps", never "N pro
 maps".
 
+## Brand: StatSparrOW
+
+The site's name is StatSparrOW; the header and footer wordmark reads
+STAT SPARROW (owner, 2026-12-06). The logo is the mint sparrow redrawn
+from the owner's artwork; `desktop/build_icon.py` writes every icon and
+`pipeline/test_brand.py` guards them (docs/BRAND.md). Do not rename the
+repository, data identifiers or the Windows app's install names.
+
 ## Other project skills
 
 Each is vendored in `.claude/skills/` with its licence and a SOURCE.txt

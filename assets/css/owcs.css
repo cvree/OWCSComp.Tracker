@@ -352,12 +352,10 @@ img { height: auto; }
   flex: 0 1 auto; min-width: 0;
 }
 .brand__mark {
-  /* The tile: the app-icon proportion (22.5% corners) and the favicon's
-     diagonal, --accent-hi to --accent. The slots inside are ink. */
-  flex: none; width: 28px; height: 28px; display: block;
-  border-radius: 22.5%;
-  background: linear-gradient(135deg, var(--accent-hi), var(--accent));
-  color: var(--accent-ink);
+  /* The sparrow (docs/BRAND.md): transparent, its own ice keyline gives
+     it an edge on the navy chrome, so it sits on no tile. */
+  flex: none; width: 34px; height: 34px; display: block;
+  margin-block: -3px;
 }
 .brand__mark svg { display: block; }
 .brand__name {
@@ -365,16 +363,16 @@ img { height: auto; }
   min-width: 0;
 }
 .brand__word {
-  /* The wordmark: Saira Condensed caps, tracked open a touch so the
-     condensed letters do not clot at 16px. OWCS steps back a shade; the
-     product's own name carries the weight. */
+  /* The wordmark, STAT SPARROW: Saira Condensed caps, tracked open a
+     touch so the condensed letters do not clot at 16px. STAT steps back a
+     shade; SPARROW carries the weight. */
   font: 700 16px/1 var(--f-display); letter-spacing: .045em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 .brand__org { color: var(--tx-2); font-weight: 600; }
 /* The footer signs off with the same lockup, a size down. */
 .ftr .ftr__brand { display: flex; align-items: center; gap: var(--s-3); color: var(--tx); letter-spacing: normal; }
-.ftr__brand .brand__mark { width: 22px; height: 22px; box-shadow: none; }
+.ftr__brand .brand__mark { width: 26px; height: 26px; margin-block: 0; }
 .ftr__brand .brand__word { font-size: 14px; }
 .brand__name small {
   display: block; font: 400 10px/1 var(--f-mono); letter-spacing: .08em;

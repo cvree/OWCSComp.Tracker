@@ -1,92 +1,107 @@
-# The brand mark
+# StatSparrOW: the brand
+
+The site is **StatSparrOW**. The wordmark in the header and footer reads
+**STAT SPARROW**. OWCS is what the statistics are about and still appears in
+descriptions ("StatSparrOW — OWCS meta"), never as the product's name.
 
 One mark, everywhere: the browser tab, the header, the footer, the home-screen
-icon, the Windows installer, the tray and the control room. Before this there
-were four (a "CT" text tile in the header, a lime target in the tab, violet and
-cyan bars on the desktop app, and a gold hexagon left in a stylesheet), and none
-of them said what the site does.
+icon, the Windows installer, the tray and the control room.
 
-![The mark](../assets/img/brand/mark.svg)
+![The mark](../assets/img/brand/statsparrow.svg)
 
-## What it says
+## What it is
 
-**Five portrait slots on the corners of a pentagon.** Five slots are a team's
-five heroes. Read from the top, the pentagon is one, two, two: the 1-2-2 lineup,
-in the order the site always lists roles (Tank, Damage, Support). The slots are
-the same rounded squares as the hero tiles on every page, so the mark looks like
-the product's own furniture, not a badge stuck on top of it.
+A mint sparrow in profile, facing right: a two-point crown, a navy beak, an
+angular electric-blue visor with one mint square glint, a navy wing drawn as a
+rising arrow, and a blue tail. The rising arrow is the stats; the visor is the
+OWCS player; the sparrow is the name.
 
-The pentagon itself is never drawn. Five evenly spaced shapes are enough for the
-eye to close the outline by itself (Gestalt closure), so the mark stays five
-simple shapes and still reads as one unit: the comp.
+The authority is the owner's transparent artwork (2026-12-06). The SVG is a
+redraw of it, traced point by point and tidied, not a reinterpretation. The
+character sheet of emotions shows the same mascot posed; it is not the logo.
+The older five-slot mark and the blue-bodied bird from PR #124 are retired.
 
-## Why it is built the way it is
+## Colour and contrast
 
-The choices below are the usual tests a mark has to pass. Each one was checked
-on rendered candidates, not argued in the abstract. Six concepts were drawn at
-16, 24, 32, 64 and 128 px on a dark tab and a light one. The rejected ones are
-listed at the end.
+Four colours, all site tokens (`assets/css/owcs.css`), nothing else:
 
-| Test | What the mark does |
-| --- | --- |
-| **Recognisable at 16 px** | Five solid squares, no lines, no text. A drawn outline (a ring joining the slots) blurred into a smudge at 16 px and was dropped. |
-| **Silhouette** | A filled lead-blue tile (lime until 2026-12-05), not a dark one. The dark-tile versions disappeared on dark browser tabs; a bright tile holds on light and dark. |
-| **One colour** | Works as blue on dark, navy on light, or any single colour (`mark-lime.svg`, `mark-ink.svg`). The gradient is a finish, never load-bearing. |
-| **Built from the system** | The tile is `--accent-hi` to `--accent` (lead blue), the slots are `--accent-ink` (navy). The brand is the one place the accent is spent besides published facts (docs/DESIGN.md, rule 1). |
-| **Optical, not only geometric, centre** | The slot group is centred in the tile and then lifted 0.3 units: a shape centred exactly looks low. |
-| **Even rhythm** | On a regular pentagon every neighbouring pair of slots is the same distance apart (10.8 units), so all the gaps match. |
-| **Symmetry survives pixels** | At 16, 24 and 32 px every slot edge snaps to a whole pixel, and the five are snapped as a mirrored set. A 3 px slot cannot centre on a 16 px canvas, so the whole mark moves half a pixel rather than the top slot alone sitting off-centre. A symmetry error reads far worse than a half-pixel shift. |
-| **Not borrowed** | No Overwatch or OWCS logo shapes, no circle-and-break, no hero likenesses. The site is an independent fan project and its mark says so by looking like itself. |
+| Part | Colour | Token |
+| --- | --- | --- |
+| body, crown, glint | mint `#2EE8BD` | `--mint` |
+| lens, tail | electric blue `#218FFE` | `--blue`, `--accent` |
+| wing, beak, visor frame, strap | navy `#071A2D` | `--navy`, `--accent-ink` |
+| keyline on dark grounds | ice white `#F5F9FC` | `--ice` |
 
-## Construction
+The artwork's own colours (`#26E2B6`, `#0B81FB`, `#081E32`) were snapped to
+these tokens. Flat, the bird has two contrast problems: mint fades into a
+light ground (1.5:1 on ice), and the navy beak and visor edge vanish into the
+site's navy chrome. So the mark carries a **keyline** round its whole
+silhouette, a round-joined stroke grown from the union of every outer shape:
 
-On a 32-unit grid (`desktop/build_icon.py` holds the numbers):
+- **navy** on light and lead-blue grounds (`statsparrow.svg`): 17:1 on ice,
+  5.4:1 on blue;
+- **ice** on navy and black grounds (`statsparrow-on-dark.svg`, the header and
+  footer): 17:1 on `--bg-deep`.
 
-- **Tile:** 32 × 32, corner radius 7.2 (22.5%, the app-icon proportion).
-  Diagonal gradient `#70B9FF` → `#218FFE` (lead blue, since 2026-12-05;
-  lime `#d6f290` → `#c7e770` before).
-- **Slots:** 6.6 square, corner radius 1.8 (27%, the hero tiles' rounding).
-  Midnight navy `#071A2D` (ink `#0e1206` before).
-- **Layout:** slot centres on a regular pentagon of circumradius 9.2, centred at
-  (16, 16.58). Vertices at −90° (the tank, top), −18° / 198° (damage) and
-  54° / 126° (support).
-- **Clear space:** at least 3.9 units (12%) inside the tile on every side.
-  Outside the tile, keep a quarter of the tile's width clear.
+Inside the bird, navy wing on mint body is 11:1. The keyline only grows the
+silhouette; the shape is the artwork's.
+
+## Two drawings
+
+| | Detail | Small |
+| --- | --- | --- |
+| Used at | 48 px and up, every SVG but the favicon | 32 px and down, the favicon, the header and footer |
+| Bird height | 54 of 64 units | 52 of 64 units |
+| Keyline | 3 units | 5 units |
+| Visor | lens with a mint glint | bigger lens, no glint |
+| Beak, strap | as traced | a touch heavier |
+
+At 16 px the crown, beak, blue visor, rising wing and blue tail all still read;
+`pipeline/test_brand.py` checks that each colour is still there. Raster icons
+(the `.ico` files and the tray PNG) add a hairline navy rim outside the ice
+keyline, so they hold an edge on a light Explorer window and a dark taskbar
+alike. The SVG favicon instead swaps its keyline: navy on light browser
+chrome, ice under `prefers-color-scheme: dark`.
 
 ## The lockup
 
-Mark, then the name in Saira Condensed caps, tracked +0.045em: **OWCS** a shade
-back (`--tx-2`), **COMP TRACKER** in full white. The product's own name carries the
-weight. The mark is 28 px in the header and 22 px in the footer, and the control
-room uses the same lockup. The mono tagline ("every map · every comp") sits under
-the name on wide screens only.
+The sparrow, then the name in Saira Condensed caps, tracked +0.045em:
+**STAT** a shade back (`--tx-2`), **SPARROW** in full white. The sparrow is
+34 px in the header and 26 px in the footer, on no tile. The control room and
+setup page use the same lockup with `owcs.png`.
 
 ## Files
 
-`python3 desktop/build_icon.py` writes every one of these from the numbers above.
-`--check` (run by the tests) fails if any of them drifts from the generator.
+`python3 desktop/build_icon.py` writes every one of these. `--check` (run by
+the tests and the Windows build) fails if any of them drifts from it.
 
 | File | Used for |
 | --- | --- |
-| `assets/img/favicon.svg` | the browser tab, every page |
-| `assets/img/brand/mark.svg` | the tile, anywhere an `<img>` is wanted |
-| `assets/img/brand/mark-lime.svg` | slots only, lead blue, for dark grounds (the name is from the lime era) |
-| `assets/img/brand/mark-ink.svg` | slots only, ink, for light grounds |
-| `assets/img/brand/apple-touch-icon.png` | iOS / Android home screen (180 px, full bleed) |
+| `assets/img/brand/statsparrow.svg` | primary mark, navy keyline, for light and blue grounds |
+| `assets/img/brand/statsparrow-on-dark.svg` | ice keyline, for navy and black grounds |
+| `assets/img/brand/statsparrow-flat.svg` | the artwork's flat colours, no keyline (print, large sizes on mid grounds) |
+| `assets/img/favicon.svg` | the browser tab, every page (small drawing, keyline follows the colour scheme) |
+| `assets/img/favicon.ico` | 16, 32, 48 px, for browsers without SVG icons |
+| `assets/img/brand/apple-touch-icon.png` | iOS / Android home screen, 180 px, full bleed on navy with a blue glow |
 | `desktop/assets/owcs.ico` | installer and executable, 16 to 256 px |
 | `desktop/assets/owcs.png` | tray, control room, setup |
 
-The header and footer draw the slots inline (`BRAND_MARK` in `app/shell.js`) with
-the tile in CSS. `pipeline/test_brand.py` holds that copy to the generator.
+The header and footer draw the small drawing inline (`BRAND_MARK` in
+`app/shell.js`); `pipeline/test_brand.py` holds that copy to the generator.
 
-## Rejected candidates
+Every page's head carries `application-name`, `apple-mobile-web-app-title` and
+`og:site_name` set to StatSparrOW, and a title ending "— StatSparrOW".
 
-- **Slots on a dark tile.** The cleanest drawing, but invisible at 16 px on a
-  dark tab.
-- **Slots joined by a ring.** Reads as a molecule or a network diagram, and the
-  ring becomes a grey haze at small sizes.
-- **Dots instead of squares.** Lost the link to the hero tiles and read as a
-  flower at 16 px.
-- **A chevron of five slots** ("rising"). Too wide for a square tile; at 16 px it
-  was a dotted line.
-- **A pentagon shield.** Bold, but generic: a hundred esports badges look like it.
+## Not renamed
+
+The repository, the GitHub Pages URL, data identifiers, `localStorage` keys,
+the visit-counter namespace and the Windows application's install folder,
+credential vault and installer name (`OWCS Comp Tracker`) keep their names, so
+nothing already installed or stored breaks. Code comments that open each file
+still say OWCS Comp Tracker.
+
+## Previews
+
+`docs/screenshots/statsparrow-brand-sheet.png` (the mark on ice, blue, navy and
+white, favicon sizes at real pixels and zoomed, the home-screen icon) and
+`statsparrow-site.jpg` / `statsparrow-site-phone.jpg` (the Meta page header).

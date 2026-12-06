@@ -1,4 +1,7 @@
-# OWCS Comp Tracker
+# StatSparrOW
+
+The public site is **StatSparrOW** (OWCS statistics); the repository and the
+Windows app keep the name OWCS Comp Tracker. Brand: [docs/BRAND.md](docs/BRAND.md).
 
 A $0, no-build system that turns an **OWCS broadcast VOD** into an auditable
 hero-composition timeline — automatic HUD calibration, live/replay frame

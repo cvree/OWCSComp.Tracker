@@ -185,7 +185,7 @@ def test_shared_shell() -> None:
               'class="skip-link"' in h and '<html lang="en">' in h
               and 'name="viewport"' in h)
         check(f"{page}: a title that names the product",
-              re.search(r"<title>[^<]*OWCS Comp Tracker[^<]*</title>", h) is not None)
+              re.search(r"<title>[^<]*StatSparrOW[^<]*</title>", h) is not None)
         check(f"{page}: no superseded stylesheet",
               "public.css" not in h and "portal-guide.css" not in h
               and "assets/css/style.css" not in h)

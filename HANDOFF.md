@@ -1,6 +1,33 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
-## UPDATE (2026-12-06, latest): Help gets a visit counter; search is off; Last GitHub update
+## UPDATE (2026-12-06, latest): the site becomes StatSparrOW
+
+**Owner's request**: rename the brand to StatSparrOW, wordmark "STAT SPARROW" in the header and footer; the owner's
+transparent sparrow artwork is the logo (mint body, two-point crown, navy beak, rising-arrow wing, electric-blue
+visor with one mint glint, blue tail); site palette colours with stronger contrast. Not the five-slot mark, not the
+blue-bodied bird from PR #124 (not merged).
+
+**Mark** (`desktop/build_icon.py`, rewritten): the artwork traced onto a 64-unit grid as path data, colours snapped
+to the tokens (mint #2EE8BD, blue #218FFE, navy #071A2D, ice #F5F9FC). A round-joined keyline round the silhouette
+carries the contrast: navy on light and blue grounds, ice on navy. A SMALL drawing (32 px and down: bigger lens and
+beak, no glint, thicker keyline) keeps the bird legible at 16 px. Rasters come from a numpy scanline rasterizer
+(deterministic, so `--check` still compares bytes). New files: `brand/statsparrow.svg`, `-on-dark.svg`,
+`-flat.svg`, `img/favicon.ico`; `favicon.svg` swaps its keyline with `prefers-color-scheme`. `mark*.svg` removed.
+
+**Site**: `BRAND_MARK` in `app/shell.js` is the small drawing with the ice keyline, on no tile (`.brand__mark` lost
+its gradient); the lockup is STAT (a shade back) SPARROW. Every page title ends "— StatSparrOW" (index:
+"StatSparrOW — OWCS meta"), and every head carries application-name, apple-mobile-web-app-title, og:site_name and
+the .ico link. Script-set titles follow. The Design system's brand card shows the new mark on ice, blue and navy.
+The Meta page layout is unchanged; only the header and footer lockup look different.
+
+**Kept**: repository name, Pages URL, data identifiers, storage keys, the visit-counter namespace, ICS PRODIDs, the
+Windows app's name, install folder and credential vault (`OWCS Comp Tracker`), and file-header comments.
+
+**Tests**: `pipeline/test_brand.py` rewritten (generator drift, tokens only, favicon scheme swap, .ico sizes, 16 px
+parts present, header mark = generator, wordmark STAT SPARROW, titles and metadata on every page);
+`test_site.py`'s title check now looks for StatSparrOW.
+
+## UPDATE (2026-12-06, later still): Help gets a visit counter; search is off; Last GitHub update
 
 **Owner's request**: a visit counter in Help that counts a device once per place every 6 hours; remove search for
 now; drop the "est. dates" entry; call the dialog "Help"; show the last GitHub update in Last updated's details.

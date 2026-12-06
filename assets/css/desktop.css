@@ -31,9 +31,9 @@
   padding: 0 8px 14px; margin-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
-.app-brand img { width: 30px; height: 30px; border-radius: 8px; }
-/* The same lockup as the public header: mark, then OWCS a shade back and
-   COMP TRACKER in condensed caps (docs/BRAND.md). */
+.app-brand img { width: 32px; height: 32px; }
+/* The same lockup as the public header: the sparrow, then STAT a shade
+   back and SPARROW in condensed caps (docs/BRAND.md). */
 .app-brand b { font-family: var(--display); line-height: 1.15;
   text-transform: uppercase; letter-spacing: .04em; font-weight: 700; white-space: nowrap; font-size: .86rem; }
 .app-brand b i { font-style: normal; font-weight: 600; color: var(--muted); }

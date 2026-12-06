@@ -29,28 +29,29 @@
     '<img src="' + src + '" width="' + px + '" height="' + px + '" alt=""></span>';
   set("#sg-brand",
     '<div class="grid grid--3">' +
-      '<div class="card" style="padding:var(--s-5)"><h3>The mark</h3>' +
+      '<div class="card" style="padding:var(--s-5)"><h3>The sparrow</h3>' +
         '<div class="row u-mt-3" style="gap:var(--s-3);align-items:end">' +
-          img("assets/img/brand/mark.svg", 96) + img("assets/img/brand/mark.svg", 32) +
-          img("assets/img/brand/mark.svg", 16) + "</div>" +
-        '<p class="small dim u-mt-3">Five portrait slots on the corners of a pentagon: a team\'s five heroes in the ' +
-        "1-2-2 lineup, read top down in the site's role order, Tank, Damage, Support. The pentagon is never drawn; " +
-        "the eye closes it, so the mark stays five shapes and still reads as one comp.</p></div>" +
+          img("assets/img/brand/statsparrow-on-dark.svg", 96, "var(--bg-deep)") +
+          img("assets/img/favicon.svg", 32, "var(--bg-deep)") +
+          img("assets/img/favicon.svg", 16, "var(--bg-deep)") + "</div>" +
+        '<p class="small dim u-mt-3">StatSparrOW: a mint sparrow with a two-point crown, a blue visor with one ' +
+        "mint glint, a navy beak, a wing drawn as a rising arrow and a blue tail. At 32 px and below the lens grows " +
+        "and the glint goes, so the bird still reads at 16 px.</p></div>" +
       '<div class="card" style="padding:var(--s-5)"><h3>On any ground</h3>' +
         '<div class="row u-mt-3" style="gap:var(--s-3);align-items:end">' +
-          img("assets/img/brand/mark-lime.svg", 56, "var(--bg-deep)") +
-          img("assets/img/brand/mark-ink.svg", 56, "#f4f5f7") +
+          img("assets/img/brand/statsparrow.svg", 56, "#f5f9fc") +
+          img("assets/img/brand/statsparrow.svg", 56, "var(--blue)") +
+          img("assets/img/brand/statsparrow-on-dark.svg", 56, "var(--bg-deep)") +
           img("assets/img/brand/apple-touch-icon.png", 56) + "</div>" +
-        '<p class="small dim u-mt-3">Lime slots on a dark ground, ink slots on a light one, and the full-bleed ' +
-        "home-screen icon. One colour is enough: the mark never depends on the gradient.</p></div>" +
+        '<p class="small dim u-mt-3">A navy keyline on ice and blue, an ice keyline on navy, and the full-bleed ' +
+        "home-screen icon. The keyline only grows the silhouette; it never changes its shape.</p></div>" +
       '<div class="card" style="padding:var(--s-5)"><h3>Construction</h3>' +
         '<ul class="small dim u-mt-3" style="margin:0;padding-left:1.1em;display:grid;gap:4px">' +
-          "<li>32-unit grid; tile corners 22.5%, the app-icon proportion</li>" +
-          "<li>Slots 6.6 square, corners 27%, the rounding of the hero tiles</li>" +
-          "<li>Slot centres on a pentagon of radius 9.2: every neighbour 10.8 apart, one rhythm</li>" +
-          "<li>Centred, then lifted 0.3 to the optical centre</li>" +
-          "<li>At 16, 24 and 32 px every edge snaps to a whole pixel, mirrored about one axis</li>" +
-          "<li>Lockup: mark, then <b>OWCS</b> a shade back and <b>COMP TRACKER</b> in Saira Condensed caps</li>" +
+          "<li>Traced from the original artwork onto a 64-unit grid</li>" +
+          "<li>Four colours, all site tokens: mint #2EE8BD, blue #218FFE, navy #071A2D, ice #F5F9FC</li>" +
+          "<li>Keyline 3 units (detail) or 5 units (small), round joins</li>" +
+          "<li>Small drawing at 32 px and below: bigger lens and beak, no glint</li>" +
+          "<li>Lockup: the sparrow, then <b>STAT</b> a shade back and <b>SPARROW</b> in Saira Condensed caps</li>" +
         "</ul></div>" +
     "</div>");
 

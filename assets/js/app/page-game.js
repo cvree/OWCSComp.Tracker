@@ -47,7 +47,7 @@
       return;
     }
 
-    document.title = game.title + " — OWCS Comp Tracker";
+    document.title = game.title + " — StatSparrOW";
     P.evidence.wire(document);
     renderCrumbs();
     renderHead();

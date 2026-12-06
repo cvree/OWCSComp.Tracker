@@ -21,10 +21,11 @@
 (function () {
   "use strict";
 
-  /* The brand mark's five slots (desktop/build_icon.py → svg_slots). The
-     lime tile behind them is CSS (.brand__mark), drawn from the tokens. */
-  const BRAND_MARK = '<svg viewBox="0 0 32 32" width="100%" height="100%" focusable="false">' +
-    '<rect x="12.7" y="4.08" width="6.6" height="6.6" rx="1.8" fill="currentColor"/><rect x="3.95" y="10.44" width="6.6" height="6.6" rx="1.8" fill="currentColor"/><rect x="21.45" y="10.44" width="6.6" height="6.6" rx="1.8" fill="currentColor"/><rect x="7.29" y="20.72" width="6.6" height="6.6" rx="1.8" fill="currentColor"/><rect x="18.11" y="20.72" width="6.6" height="6.6" rx="1.8" fill="currentColor"/>' + "</svg>";
+  /* The StatSparrOW mark, small drawing with its ice keyline for the navy
+     header and footer (desktop/build_icon.py → svg_inner("small", ICE)).
+     test_brand.py holds this copy to the generator. */
+  const BRAND_MARK = '<svg viewBox="0 0 64 64" width="100%" height="100%" focusable="false">' +
+    '<g fill="#F5F9FC" stroke="#F5F9FC" stroke-width="5" stroke-linejoin="round"><path d="M10.56 49.82C11.77 39.32 16.2 29.93 23.38 24.68L24.26 20.53Q25.15 17.88 26.81 15.95L22.72 12.85L31.83 10.81L27.47 6.28C34.98 5.61 44.93 7.27 50.18 14.18L52 16.67L51.84 23.74L50.35 26.78C53.77 32.69 53.5 42.09 46.31 47.89C40.79 52.31 29.46 54.52 18.52 50.04Z"/><path d="M23.93 46.34C19.51 46.78 13.99 47.89 11.11 49.55L6.64 56.29C5.97 57.34 6.52 58.22 7.91 57.67Z"/><path d="M46.53 26.56L37.47 28.82L39.85 30.54C36.09 34.07 30.56 36.84 22.27 37.55C15.64 38.11 11.22 39.87 9.34 46.62C18.41 45.12 29.46 44.85 36.09 41.26C39.4 39.32 42.17 36.01 43.33 32.75L45.37 34.46Z"/><path d="M51.56 18.1L58.19 21.14L49.35 24.73Z"/><path d="M25.31 17.33L32.77 16.39L32.5 20.98L23.93 21.53Z"/><path d="M32.33 16.94L34.76 14.51L50.79 14.45L52 16.61L51.84 17.55L48.08 23.02L36.42 24.4L32.06 20.42Z"/></g><path fill="#2EE8BD" d="M10.56 49.82C11.77 39.32 16.2 29.93 23.38 24.68L24.26 20.53Q25.15 17.88 26.81 15.95L22.72 12.85L31.83 10.81L27.47 6.28C34.98 5.61 44.93 7.27 50.18 14.18L52 16.67L51.84 23.74L50.35 26.78C53.77 32.69 53.5 42.09 46.31 47.89C40.79 52.31 29.46 54.52 18.52 50.04Z"/><path fill="#218FFE" d="M23.93 46.34C19.51 46.78 13.99 47.89 11.11 49.55L6.64 56.29C5.97 57.34 6.52 58.22 7.91 57.67Z"/><path fill="#071A2D" d="M46.53 26.56L37.47 28.82L39.85 30.54C36.09 34.07 30.56 36.84 22.27 37.55C15.64 38.11 11.22 39.87 9.34 46.62C18.41 45.12 29.46 44.85 36.09 41.26C39.4 39.32 42.17 36.01 43.33 32.75L45.37 34.46Z"/><path fill="#071A2D" d="M51.56 18.1L58.19 21.14L49.35 24.73Z"/><path fill="#071A2D" stroke="#071A2D" stroke-width="0.7" stroke-linejoin="round" d="M25.31 17.33L32.77 16.39L32.5 20.98L23.93 21.53Z"/><path fill="#071A2D" stroke="#071A2D" stroke-width="0.7" stroke-linejoin="round" d="M32.33 16.94L34.76 14.51L50.79 14.45L52 16.61L51.84 17.55L48.08 23.02L36.42 24.4L32.06 20.42Z"/><path fill="#218FFE" d="M33.88 19.04L36.2 15.73L50.68 15.67L51.12 16.55L47.69 22.3L37.64 23.08Z"/>' + "</svg>";
 
   const P = window.OWCS;
   const esc = P.esc;
@@ -146,11 +147,10 @@
     hdr.innerHTML =
       '<div class="hdr__in">' +
         '<a class="brand" href="' + (adminPage ? "admin.html" : "index.html") + '">' +
-          /* The mark: five portrait slots on a pentagon, the 1-2-2 comp.
-             Drawn by desktop/build_icon.py, which also writes the favicon
-             and the app icons; test_brand.py holds this copy to it. */
+          /* The sparrow, drawn by desktop/build_icon.py, which also
+             writes the favicon and the app icons. */
           '<span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
-          '<span class="brand__name"><span class="brand__word"><span class="brand__org">OWCS</span> Comp Tracker</span>' +
+          '<span class="brand__name"><span class="brand__word"><span class="brand__org">STAT</span> SPARROW</span>' +
             (adminPage ? "<small>admin</small>" : "") + "</span>" +
         "</a>" +
         /* On a phone the overflow destinations join the same sheet;
@@ -565,7 +565,7 @@
     f.innerHTML =
       '<div class="ftr__in">' +
         '<div><h2 class="ftr__brand"><span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
-          '<span class="brand__word"><span class="brand__org">OWCS</span> Comp Tracker</span></h2>' +
+          '<span class="brand__word"><span class="brand__org">STAT</span> SPARROW</span></h2>' +
         "</div>" +
         "<div><h2>Explore</h2><ul>" +
           '<li><a href="index.html">Meta</a></li>' +
