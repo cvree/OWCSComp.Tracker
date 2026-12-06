@@ -16,7 +16,7 @@ What it guards, in order of how much it would hurt to lose:
      detection it corrects; every published claim resolves to an evidence
      file that exists on disk.
   2. THE INFORMATION ARCHITECTURE. Two audiences: a three-entry public
-     nav (Meta · Comps · Matches · Tiers · Teams) that never asks a fan to submit or review,
+     nav (Meta · Comps · Matches · Hero · Teams) that never asks a fan to submit or review,
      and the five-entry admin nav on the admin pages only. One page per
      job, no dead links, no orphan pages, no deleted page coming back.
   3. NO DEMO DATA CAN REACH A PAGE. The fixture is a test asset now.
@@ -72,10 +72,10 @@ PRODUCT_PAGES = {
     # its match card records it (?id=). Public; spreadsheet data only,
     # labelled, with the VOD reading beside it where a map is linked.
     "series.html": "Spreadsheet series",
-    # S–D hero and comp tiers map by map from the spreadsheet, for any
-    # viewing date and range, with the team power ranking that weighs each
-    # win. Public, reached from Comps (stats.html, meta.html), not a nav slot.
-    "tiers.html": "Hero tiers",
+    # The Hero page (was Tiers, 2026-12-06): every hero's pick, win and ban
+    # rate as one sortable table, with the S–D tier list as another view;
+    # comp tiers and bans are the other views. Public, in the nav.
+    "tiers.html": "Hero",
     # The tools (app/lab.js): build a line-up from pro results, and any two
     # teams head to head. Versus sits under Teams; Draft is parked (reachable
     # by URL, linked from nowhere) until it is ready.
@@ -138,9 +138,9 @@ def test_navigation() -> None:
     if not nav or not admin:
         return
     labels = re.findall(r'label: "([^"]+)"', nav.group(1))
-    # Tiers is last: a ranked-player tool more than a fan destination.
-    check(f"the public nav: meta, matches, comps, tiers, teams last ({labels})",
-          labels == ["Meta", "Comps", "Matches", "Tiers", "Teams"])
+    # Hero (the old Tiers) sits before Teams.
+    check(f"the public nav: meta, comps, matches, hero, teams last ({labels})",
+          labels == ["Meta", "Comps", "Matches", "Hero", "Teams"])
     check("Draft is parked: no public page links to it yet",
           not any("draft.html" in read(f) for f in
                   ["index.html"] + ["assets/js/app/" + j for j in os.listdir(os.path.join(ROOT, "assets/js/app"))

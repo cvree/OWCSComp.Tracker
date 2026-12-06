@@ -364,6 +364,77 @@ class PickFloor(unittest.TestCase):
         self.assertIn(g["rare"][0], ("C", "D"))
 
 
+TOP_PICK = r"""
+const S = require(process.argv[1]);
+const W = { pick: { weight: 0.5, floor: 0.70 }, win: { weight: 0.5, span: 0.10 }, order: { pickWeight: 0.8 },
+  tiers: [{ id: "S", min: 72 }, { id: "A", min: 58 }, { id: "B", min: 44 }, { id: "C", min: 30 }, { id: "D", min: -1000 }] };
+/* One role: "staple" is the most-picked and loses (A on its score); "hot"
+   wins big on a fair pick rate (S on its score). */
+const rows = [
+  { id: "staple", picks: 12, pickShare: 0.37, adjWin: 0.37 },
+  { id: "hot", picks: 8, pickShare: 0.30, adjWin: 0.64 },
+  { id: "rare", picks: 2, pickShare: 0.06, adjWin: 0.40 },
+];
+S.grade(rows, W, 1.5, { topPickS: true });
+S.standing(rows, W);
+const plain = rows.map((r) => Object.assign({}, r, { topPick: false }));
+S.grade(plain, W, 1.5);
+process.stdout.write(JSON.stringify({
+  tiers: Object.fromEntries(rows.map((r) => [r.id, r.tier])),
+  order: rows.slice().sort(S.byStanding).map((r) => r.id),
+  plain: Object.fromEntries(plain.map((r) => [r.id, r.tier])),
+}));
+"""
+
+
+REAL_TOP_PICK = r"""
+const S = require(process.argv[1]);
+let buf = ""; process.stdin.on("data", (d) => buf += d); process.stdin.on("end", () => {
+  const { exportPath, roles } = JSON.parse(buf);
+  global.window = {};
+  require(exportPath);
+  const T = window.OWCS_SHEET_TIERS;
+  const out = {};
+  [1, 7, 30].forEach((days) => {
+    const rows = S.compute(T, roles, { days: days }).heroTiers("*");
+    ["Tank", "Damage", "Support"].forEach((role) => {
+      const mine = rows.filter((r) => r.role === role && !r.lowSample);
+      const top = mine.slice().sort((a, b) => b.pickShare - a.pickShare || b.score - a.score)[0];
+      const first = mine.slice().sort(S.byStanding)[0];
+      out[days + "d " + role] = [top.id, first.id, first.tier];
+    });
+  });
+  console.log(JSON.stringify(out));
+});
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class TopPickIsS(unittest.TestCase):
+    """Each role's most-picked hero is S and that role's S #1 (owner,
+    2026-12-06). The rest of the formula is unchanged."""
+
+    def test_most_picked_hero_is_s_and_first(self):
+        g = run_node(TOP_PICK, {})
+        self.assertEqual(g["plain"]["staple"], "A")
+        self.assertEqual(g["tiers"]["staple"], "S")
+        self.assertEqual(g["tiers"]["hot"], "S")
+        self.assertEqual(g["order"][:2], ["staple", "hot"])
+        self.assertEqual(g["tiers"]["rare"], g["plain"]["rare"])
+
+    def test_real_data_every_role_leads_s_with_its_top_pick(self):
+        roles = {}
+        with open(os.path.join(ROOT, "assets", "data", "public_data.v1.js"), encoding="utf-8") as f:
+            src = f.read()
+        for hero in json.loads(src[src.index("{"):src.rindex("}") + 1]).get("heroes") or []:
+            roles[hero["id"]] = hero["role"]
+        out = run_node(REAL_TOP_PICK, {"exportPath": EXPORT, "roles": roles})
+        self.assertEqual(len(out), 9)
+        for key, (top, first, tier) in out.items():
+            self.assertEqual(first, top, key)
+            self.assertEqual(tier, "S", key)
+
+
 @unittest.skipUnless(NODE, "node is not installed")
 class Standing(unittest.TestCase):
     """Inside a tier, pick rate leads (owner's call, 2026-12-05)."""

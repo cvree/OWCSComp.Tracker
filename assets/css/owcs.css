@@ -2797,6 +2797,95 @@ table.tbl.tbl--fit { min-width: 0; }
 /* =====================================================================
    Tiers (tiers.html, app/page-tiers.js)
    ===================================================================== */
+/* ---------------------------------------------------------------------
+   Hero statistics (the Hero page's default view). Laid out like the
+   game's own hero statistics page: a row of labelled menus on lead blue,
+   then one table with a navy head and ice rows, each rate a number over a
+   thin bar. Pick is the mint bar, win the blue, ban the grey.
+   --------------------------------------------------------------------- */
+body.opens-blue main > section.hs.band.zone { padding-top: 0; }
+body.opens-blue main > section.hs.band.zone.hs--top { padding-bottom: var(--s-6); }
+section.band.zone.hs-views { padding-top: var(--s-5); }
+.hs-views > div > h2:first-child { margin-top: 0; }
+.hs-filters {
+  display: grid; gap: var(--s-3) var(--s-4); max-width: 1000px; margin: 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hs-field__k { font: 800 15px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--on-blue); }
+.hs-select {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 36px; cursor: pointer;
+  padding: 7px 30px 7px 10px; border: 1px solid var(--navy); border-radius: 2px;
+  background: var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23071A2D' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: var(--navy); font: 700 12.5px/1.2 var(--f-body); letter-spacing: .04em; text-transform: uppercase;
+  text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+}
+.hs-select:hover { background-color: #fff; }
+.hs-select:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; box-shadow: 0 0 0 4px var(--navy); }
+.hs-select option, .hs-select optgroup { text-transform: none; background: #fff; color: var(--navy); }
+#summary:not(:empty) { max-width: 1000px; margin: var(--s-3) auto 0; }
+
+.hs-panel { margin-top: var(--s-5); }
+.hs-wrap { max-width: 1000px; margin: 0 auto; }
+.hs-empty { max-width: 1000px; margin: 0 auto; background: var(--ice); color: var(--navy); border-radius: 2px; }
+.hs-table {
+  width: 100%; border-collapse: separate; border-spacing: 0 5px; margin-top: -5px;
+  table-layout: fixed; color: var(--navy);
+}
+.hs-table thead th {
+  background: var(--navy); color: var(--ice); text-align: left; padding: 0; height: 52px;
+  font: 800 13px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase;
+}
+.hs-table thead th:first-child { width: 34%; }
+.hs-sort {
+  appearance: none; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
+  text-transform: inherit; cursor: pointer; width: 100%; height: 100%; min-height: 52px; text-align: left;
+  padding: 0 var(--s-4); display: inline-flex; align-items: center; gap: 6px;
+}
+.hs-table thead th:first-child .hs-sort { padding-left: var(--s-5); }
+.hs-sort:hover { color: var(--mint); }
+.hs-sort:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
+.hs-sort__dir { font: 700 12px/1 var(--f-body); color: var(--mint); }
+.hs-table tbody tr { background: var(--ice); }
+.hs-table tbody tr:hover { background: #fff; }
+.hs-table tbody th, .hs-table tbody td { padding: 10px var(--s-4); vertical-align: middle; border: 0; }
+.hs-table tbody th { padding-left: var(--s-3); text-align: left; font-weight: inherit; }
+.hs-hero a { display: flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; min-width: 0; }
+.hs-hero a:hover .hs-name { text-decoration: underline; text-underline-offset: 3px; }
+.hs-hero a:focus-visible { outline: 2px solid #0A6FD6; outline-offset: 3px; border-radius: 2px; }
+.hs-face {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: #D3DFEB; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #8FA8C2;
+}
+.hs-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hs-face .hero-mono { --mono-px: 44px; border-radius: 50%; }
+.hs-role { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; color: #2B4763; }
+.hs-name { font: 800 14px/1.15 var(--f-display); letter-spacing: .05em; text-transform: uppercase; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-stat__v { display: block; font: 700 13px/1 var(--f-body); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.hs-bar { display: block; height: 6px; background: #fff; box-shadow: inset 0 0 0 1px #D3DFEB; max-width: 260px; }
+.hs-bar > span { display: block; height: 100%; }
+.hs-stat[data-kind="pick"] .hs-bar > span { background: #16C79E; }
+.hs-stat[data-kind="win"] .hs-bar > span { background: var(--blue); }
+.hs-stat[data-kind="ban"] .hs-bar > span { background: #45607D; }
+@media (max-width: 760px) {
+  .hs-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .hs-table thead th { height: 44px; font-size: 11px; }
+  .hs-sort { min-height: 44px; padding: 0 6px; gap: 3px; }
+  .hs-table thead th:first-child { width: 36%; }
+  .hs-table thead th:first-child .hs-sort { padding-left: 10px; }
+  .hs-table tbody th, .hs-table tbody td { padding: 8px 6px; }
+  .hs-table tbody th { padding-left: 8px; }
+  .hs-hero a { gap: 7px; }
+  .hs-face { width: 32px; height: 32px; }
+  .hs-face .hero-mono { --mono-px: 32px; }
+  .hs-role { display: none; }
+  .hs-name { font-size: 12px; letter-spacing: .02em; white-space: normal; overflow-wrap: anywhere; }
+  .hs-stat__v { font-size: 12px; }
+}
+
 .tr-filters .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .tr-filters .field[hidden] { display: none; }
 .tr-quick { flex-wrap: wrap; gap: var(--s-2); align-items: center; }

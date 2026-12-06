@@ -469,23 +469,44 @@ scenario("comps: every tab opens, is selected, and is restored from the address"
 });
 
 /* ================================================================ TIERS */
-scenario("tiers: heroes are ranked S to D, tabs switch, a region changes the sample", async (t) => {
+scenario("hero: a sortable statistics table by default, the tier list and other views from the View menu, region changes the sample", async (t) => {
   await t.go("tiers.html");
-  const text = await t.page.locator("#p-heroes").innerText();
-  check(/\bS\b/.test(text) && /\bA\b/.test(text), "tier rows are drawn");
-  eq(await t.page.locator('[role="tab"][data-tab="how"]').count(), 0, "no 'How it's scored' tab (cut 2026-12-05)");
-  for (const id of ["comps", "bans", "power", "heroes"]) {
-    await t.page.click('[role="tab"][data-tab="' + id + '"]');
+  const rows = t.page.locator("#p-stats .hs-table tbody tr");
+  check(await rows.count() > 10, "the statistics table lists heroes (" + await rows.count() + ")");
+  eq(await t.page.locator("#p-stats").isVisible(), true, "statistics is the default view");
+  const names = await t.page.locator("#p-stats .hs-name").allInnerTexts();
+  eq(JSON.stringify(names), JSON.stringify(names.slice().sort((a, b) => a.localeCompare(b))), "heroes A–Z by default");
+  await t.page.click('#p-stats [data-sort="pick"]');
+  await t.page.waitForTimeout(150);
+  const picks = (await t.page.locator('#p-stats td[data-kind="pick"] .hs-stat__v').allInnerTexts()).map(parseFloat);
+  check(picks.every((v, i) => i === 0 || picks[i - 1] >= v), "a column head sorts high to low");
+  await t.page.click('#p-stats [data-sort="pick"]');
+  await t.page.waitForTimeout(150);
+  const up = (await t.page.locator('#p-stats td[data-kind="pick"] .hs-stat__v').allInnerTexts()).map(parseFloat);
+  check(up.every((v, i) => i === 0 || up[i - 1] <= v), "and again low to high");
+  await t.page.selectOption('select[data-key="role"]', "Tank");
+  await t.page.waitForTimeout(200);
+  check(await rows.count() > 2 && await rows.count() < 20, "the role menu narrows the table");
+  await t.page.selectOption('select[data-key="role"]', "");
+  for (const [view, id] of [["tiers", "heroes"], ["comps", "comps"], ["bans", "bans"]]) {
+    await t.page.selectOption('select[data-key="view"]', view);
     await t.page.waitForTimeout(200);
-    check((await t.page.locator("#p-" + id).innerText()).trim().length > 30, id + " has content");
+    check((await t.page.locator("#p-" + id).innerText()).trim().length > 30, view + " has content");
+    eq(await t.page.locator("#p-stats").isVisible(), false, view + " replaces the table");
   }
-  const allMaps = await t.page.locator('.tr-map[data-map=""]').innerText();
-  /* Regions are buttons beside the time buttons on desktop (2026-12-06). */
-  await t.page.click(".trange__regs button[data-t-reg]:nth-child(2)");
+  const tiers = await (async () => { await t.page.selectOption('select[data-key="view"]', "tiers"); await t.page.waitForTimeout(200); return t.page.locator("#p-heroes").innerText(); })();
+  check(/\bS\b/.test(tiers) && /\bA\b/.test(tiers), "tier rows are drawn");
+  await t.page.selectOption('select[data-key="view"]', "stats");
+  await t.page.waitForTimeout(200);
+  const all = await t.page.locator("#tr-range [data-tr-res]").innerText();
+  const regs = await t.page.locator('select[data-key="region"] option').evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
+  await t.page.selectOption('select[data-key="region"]', regs[0]);
   await t.page.waitForTimeout(300);
-  const regMaps = await t.page.locator('.tr-map[data-map=""]').innerText();
-  check(allMaps !== regMaps, "one region is a smaller sample than all (" + allMaps.replace(/\s+/g, " ") + " → " + regMaps.replace(/\s+/g, " ") + ")");
-  await t.shot("region");
+  const one = await t.page.locator("#tr-range [data-tr-res]").innerText();
+  check(all !== one, "one region is a smaller sample than all (" + all.replace(/\s+/g, " ") + " → " + one.replace(/\s+/g, " ") + ")");
+  await t.go("tiers.html?tab=bans");
+  check(await t.page.locator("#p-bans").isVisible(), "an old ?tab=bans link opens Bans");
+  await t.shot("hero");
 });
 
 /* ================================================================= META */
@@ -1161,9 +1182,9 @@ scenario("world finals: day tabs switch days and stay pinned while the list scro
   });
 
 /* ======================================================== DETAIL PAGES */
-scenario("hero page: opens from the tier list with the hero's name and numbers", async (t) => {
+scenario("hero page: opens from the statistics table with the hero's name and numbers", async (t) => {
   await t.go("tiers.html");
-  const link = t.page.locator('#p-heroes a[href*="hero.html?id="]').first();
+  const link = t.page.locator('#p-stats a[href*="hero.html?id="]').first();
   const href = await link.getAttribute("href");
   await t.go(href);
   check((await t.page.locator("h1").innerText()).trim().length > 1, "the hero has a heading");

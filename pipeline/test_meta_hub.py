@@ -182,7 +182,7 @@ def main() -> None:
           all(f'label: "{n}"' in shell for n in
               ["Dashboard", "Games", "Submit", "Review", "Stats"]))
     check("the public nav is meta, comps, tiers, teams and matches",
-          all(f'label: "{n}"' in shell for n in ["Meta", "Comps", "Tiers", "Teams", "Matches"]))
+          all(f'label: "{n}"' in shell for n in ["Meta", "Comps", "Hero", "Teams", "Matches"]))
     check("secondary destinations live in an overflow menu, not a second row",
           "RAIL" in shell and "more__panel" in shell and "subnav" not in shell)
     check("the overflow menu closes on Escape and on an outside click",

@@ -1,13 +1,17 @@
 /* =====================================================================
    OWCS Comp Tracker — app/page-tiers.js
-   tiers.html: S–D hero and comp tiers per map, a team power ranking, for
-   a chosen viewing date and range. All maths in app/tierstats.js; this
-   file only reads the controls and draws.
+   tiers.html, the Hero page: one sortable table of every hero's pick,
+   win and ban rate (laid out like the game's own hero statistics page),
+   and, as other views of the same filters, the S–D tier list, comp tiers
+   and bans. All maths in app/tierstats.js; this file only reads the
+   controls and draws.
 
    Data: window.OWCS_SHEET_TIERS (spreadsheet imported; dates ESTIMATED
    from the official schedule, config/external/sheet_schedule.json).
    State lives in the URL so a view can be linked:
-     ?t=1|2|3|7|14|30|60|90|custom&tf=…&tt=…&region=…&map=…&role=…&tab=…
+     ?t=1|2|3|7|14|30|60|90|custom&tf=…&tt=…&region=…&map=…&role=…
+     &view=stats|tiers|comps|bans&sort=hero|pick|win|ban&dir=asc|desc
+   (old ?tab=heroes|comps|bans links open the matching view).
    ===================================================================== */
 (function () {
   "use strict";
@@ -34,7 +38,14 @@
   const REGION_SHORT = { na: "NA", emea: "EMEA", korea: "Korea", japan: "Japan", china: "China",
     pacific: "Pacific", asia: "Asia", international: "International" };
 
-  const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", map: P.qs("map") || "", role: P.qs("role") || "" };
+  const VIEWS = [["stats", "Statistics"], ["tiers", "Tier list"], ["comps", "Comp tiers"], ["bans", "Bans"]];
+  const OLD_TAB = { heroes: "tiers", comps: "comps", bans: "bans" };
+  const SORTS = ["hero", "pick", "win", "ban"];
+  const wantView = P.qs("view") || OLD_TAB[P.qs("tab")] || "stats";
+  const state = { region: REGIONS.some((r) => r[0] === P.qs("region")) ? P.qs("region") : "", map: P.qs("map") || "", role: P.qs("role") || "",
+    view: VIEWS.some((v) => v[0] === wantView) ? wantView : "stats",
+    sort: SORTS.indexOf(P.qs("sort")) >= 0 ? P.qs("sort") : "hero", dir: P.qs("dir") === "desc" ? "desc" : P.qs("dir") === "asc" ? "asc" : "" };
+  if (!state.dir) state.dir = state.sort === "hero" ? "asc" : "desc";
   let R = null;
   let missingMap = "";
 
@@ -65,34 +76,46 @@
   const sampleClass = (n) => (n >= 20 ? "sample" : n >= 6 ? "sample sample--small" : "sample sample--tiny");
 
   /* --------------------------------------------------------- filters */
+  /* One row of labelled menus, as on the game's hero statistics page:
+     role, map, region and the view. */
   function renderFilters() {
-    const sel = (key, label, opts) => '<label class="field"><span class="mx-label">' + esc(label) +
-      '</span><select class="input" data-key="' + key + '">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' +
+    const sel = (key, label, opts) => '<label class="hs-field"><span class="hs-field__k">' + esc(label) +
+      '</span><select class="hs-select" data-key="' + key + '">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' +
         (String(state[key]) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") +
       "</select></label>";
+    const maps = (R ? R.maps : []).slice().sort((a, b) => mapName(a.map).localeCompare(mapName(b.map)));
+    const mapOpts = [["", "All maps"]].concat(maps.map((b) => [b.map, mapName(b.map)]));
+    if (state.map && !mapOpts.some((o) => o[0] === state.map)) mapOpts.push([state.map, mapName(state.map)]);
     const el = document.getElementById("filters");
-    /* Region lives in the pinned time-range bar (beside the dates, in
-       view all the way down the tier list); role stays here. */
-    el.innerHTML = '<div class="seg" role="group" aria-label="Role">' + [["", "All roles"]].concat(ROLE_ORDER.map((r) => [r, r]))
-      .map((o) => '<button type="button" data-role="' + esc(o[0]) + '" aria-pressed="' + (String(state.role || "") === o[0]) + '">' +
-        esc(o[1]) + "</button>").join("") + "</div>";
+    el.innerHTML =
+      sel("role", "Role", [["", "All roles"]].concat(ROLE_ORDER.map((r) => [r, r]))) +
+      sel("map", "Map", mapOpts) +
+      sel("region", "Region", REGIONS) +
+      sel("view", "View", VIEWS);
     if (!el.dataset.bound) {
       el.dataset.bound = "1";
-      el.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-role]");
-        if (!b) return;
-        state.role = b.dataset.role;
-        renderFilters();
-        update();
-      });
       el.addEventListener("change", (e) => {
         const k = e.target.dataset.key;
         if (!k) return;
         state[k] = e.target.value;
         if (k === "region") TR.setRegion("tr-range", state.region);
+        if (k === "view") { showView(); return; }
         update();
       });
     }
+  }
+
+  /* Which view is on screen. The statistics table lives on the blue
+     section; the tier list, comps and bans below it on navy. */
+  function showView() {
+    P.setQs({ view: state.view === "stats" ? "" : state.view, tab: "" });
+    const stats = state.view === "stats";
+    document.getElementById("p-stats").hidden = !stats;
+    document.getElementById("views").hidden = stats;
+    document.querySelector("main > .hs").classList.toggle("hs--top", !stats);
+    [["tiers", "p-heroes"], ["comps", "p-comps"], ["bans", "p-bans"]].forEach((v) => {
+      document.getElementById(v[1]).hidden = state.view !== v[0];
+    });
   }
 
   function opts() {
@@ -112,12 +135,12 @@
       P.setQs({ map: state.map });
     }
     renderSummary();
-    renderMaps();
-    /* Each tab is drawn when it is (or next becomes) visible. */
+    renderFilters();
+    /* Each view is drawn when it is (or next becomes) visible. */
+    P.whenShown("p-stats", renderStats);
     P.whenShown("p-heroes", renderHeroes);
     P.whenShown("p-comps", renderComps);
     P.whenShown("p-bans", renderBans);
-    P.whenShown("p-power", renderPower);
   }
 
   function renderProvenance() {
@@ -129,35 +152,83 @@
     const n = B ? B.maps : 0;
     /* The range bar already says how many maps; only an empty or thin
        window needs a line here. */
-    P.mount("summary", (n ? "" : '<p class="small">No maps in this time range.</p>') + (n < 20 ? TR.widenHtml() : "") +
+    P.mount("summary", (n ? "" : '<p class="small u-mt-4">No maps in this time range.</p>') + (n < 20 ? TR.widenHtml() : "") +
       (missingMap ? '<p class="small u-mt-2" role="status">' + esc(mapName(missingMap)) +
         (missingMap.indexOf(",") < 0 ? " wasn't" : " weren't") + " played in this range" +
         (state.map ? "." : ", so all maps are shown.") + "</p>" + TR.widenHtml() : ""));
     TR.note("tr-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s"));
   }
 
-  function renderMaps() {
-    const all = R.bucket("*");
-    const on = picked();
-    const btn = (id, label, n, mode) => '<button type="button" class="tr-map" data-map="' + esc(id) + '" aria-pressed="' +
-      ((id ? on.indexOf(id) >= 0 : !on.length) ? "true" : "false") + '"' + (mode ? ' title="' + esc(mode) + '"' : "") + ">" + esc(label) +
-      ' <span class="count">' + n + "</span></button>";
-    const el = P.mount("maps", btn("", "All maps", all ? all.maps : 0) +
-      R.maps.map((b) => btn(b.map, mapName(b.map), b.maps, b.mode)).join(""));
+  /* ------------------------------------------------------ statistics */
+  /* Every hero picked or banned in the filters: pick, win and ban rate,
+     each a number over a bar. Click a column head to sort by it (high to
+     low, then low to high); the default is the heroes A–Z. */
+  const COLS = [["hero", "Hero"], ["pick", "Pick rate"], ["win", "Win rate"], ["ban", "Ban rate"]];
+  function statRows() {
+    const key = state.map || "*";
+    const B = R.bucket(key);
+    if (!B) return [];
+    const rows = R.heroTiers(key).map((r) => ({ id: r.id, role: r.role, pick: r.pickShare,
+      win: r.decided > 0 ? r.adjWin : null, ban: r.banShare, tier: r.tier }));
+    const seen = new Set(rows.map((r) => r.id));
+    R.bans(key).forEach((b) => {
+      if (seen.has(b.id) || !P.hero(b.id)) return;
+      rows.push({ id: b.id, role: b.role || P.hero(b.id).role, pick: 0, win: null, ban: b.rate, tier: null });
+    });
+    return state.role ? rows.filter((r) => r.role === state.role) : rows;
+  }
+
+  function renderStats() {
+    const B = R.bucket(state.map || "*");
+    if (!B) { P.mount("p-stats", '<div class="hs-empty">' + P.empty("◇", "No maps in this range", "Widen the date range or pick another region.") + "</div>"); return; }
+    const rows = statRows();
+    const name = (r) => (P.hero(r.id) || {}).name || r.id;
+    const dir = state.dir === "asc" ? 1 : -1;
+    const val = (r) => (r[state.sort] == null ? -1 : r[state.sort]);
+    rows.sort(state.sort === "hero" ? (a, b) => dir * name(a).localeCompare(name(b))
+      : (a, b) => dir * (val(a) - val(b)) || name(a).localeCompare(name(b)));
+    const maxPick = rows.reduce((m, r) => Math.max(m, r.pick), 0) || 1;
+    const maxBan = rows.reduce((m, r) => Math.max(m, r.ban), 0) || 1;
+    const wins = rows.filter((r) => r.win != null).map((r) => r.win);
+    const lo = wins.length ? Math.min.apply(null, wins) : 0.4, hi = wins.length ? Math.max.apply(null, wins) : 0.6;
+    const w = (v, max) => Math.max(v > 0 ? 2 : 0, Math.round((v / max) * 100));
+    const cell = (kind, v, width) => '<td class="hs-stat" data-kind="' + kind + '"><span class="hs-stat__v">' +
+      (v == null ? "—" : pct(v, 1)) + '</span><span class="hs-bar" aria-hidden="true"><span style="width:' + width + '%"></span></span></td>';
+    const head = COLS.map((c) => {
+      const on = state.sort === c[0];
+      const arrow = on && c[0] !== "hero" ? '<span class="hs-sort__dir" aria-hidden="true">' + (state.dir === "asc" ? "↑" : "↓") + "</span>" : "";
+      return '<th scope="col"' + (on ? ' aria-sort="' + (state.dir === "asc" ? "ascending" : "descending") + '"' : "") +
+        (c[0] === "hero" ? ' class="hs-hero-h"' : "") + '><button type="button" class="hs-sort" data-sort="' + c[0] + '">' +
+        esc(c[1]) + arrow + "</button></th>";
+    }).join("");
+    const body = rows.map((r) => {
+      const h = P.hero(r.id) || { id: r.id, name: r.id, role: r.role };
+      return '<tr data-hero="' + esc(r.id) + '">' +
+        '<th scope="row" class="hs-hero"><a href="hero.html?id=' + encodeURIComponent(r.id) + '">' +
+          '<span class="hs-face">' + P.heroFace(h, 44) + "</span>" +
+          '<span class="hs-role" title="' + esc(h.role || "") + '">' + roleIcon(h.role, 14) + "</span>" +
+          '<span class="hs-name">' + esc(h.name) + "</span></a></th>" +
+        cell("pick", r.pick, w(r.pick, maxPick)) +
+        cell("win", r.win, r.win == null ? 0 : Math.max(2, Math.round(hi > lo ? ((r.win - lo) / (hi - lo)) * 100 : 50))) +
+        cell("ban", r.ban, w(r.ban, maxBan)) + "</tr>";
+    }).join("");
+    P.mount("p-stats", rows.length
+      ? '<div class="hs-wrap"><table class="hs-table"><caption class="visually-hidden">Hero statistics, ' + esc(mapName(state.map)) +
+        "</caption><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table></div>"
+      : '<div class="hs-empty">' + P.empty("◇", "No heroes in this range", "Widen the date range or pick another role.") + "</div>");
+    const el = document.getElementById("p-stats");
     if (el && !el.dataset.bound) {
       el.dataset.bound = "1";
       el.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-map]");
+        const b = e.target.closest("[data-sort]");
         if (!b) return;
-        /* All maps clears the pick; a map toggles in or out of it, and
-           picking any map turns All maps off. */
-        const id = b.dataset.map;
-        const set = new Set(picked());
-        if (!id) set.clear();
-        else if (set.has(id)) set.delete(id);
-        else set.add(id);
-        state.map = R.maps.map((x) => x.map).filter((m) => set.has(m)).join(",");
-        update();
+        const k = b.dataset.sort;
+        if (state.sort === k) state.dir = state.dir === "asc" ? "desc" : "asc";
+        else { state.sort = k; state.dir = k === "hero" ? "asc" : "desc"; }
+        P.setQs({ sort: state.sort === "hero" ? "" : state.sort, dir: (state.sort === "hero" ? state.dir === "asc" : state.dir === "desc") ? "" : state.dir });
+        renderStats();
+        const again = el.querySelector('[data-sort="' + k + '"]');
+        if (again) again.focus({ preventScroll: true });
       });
     }
   }
@@ -524,78 +595,10 @@
         if (!b) return;
         state.map = b.dataset.map;
         update();
-        const maps = document.getElementById("maps");
+        const maps = document.getElementById("filters");
         if (maps) maps.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
       });
     }
-  }
-
-  /* ------------------------------------------------------------ power */
-  function renderPower() {
-    let rows = R.power;
-    if (state.region && state.region !== "international" && state.region !== "asia") rows = rows.filter((r) => r.region === state.region);
-    const move = (r) => {
-      if (!r.prevRank || r.prevRank === r.rank) return '<span class="dim">–</span>';
-      const d = r.prevRank - r.rank;
-      return '<span class="tr-move" data-dir="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲" : "▼") + Math.abs(d) + "</span>";
-    };
-    P.mount("p-power",
-      '<div class="table-wrap u-mt-5"><table class="tbl tbl--compact"><thead><tr>' +
-      '<th scope="col" class="num">#</th><th scope="col">Move</th><th scope="col">Team</th><th scope="col">Region</th>' +
-      '<th scope="col" class="num">Power</th><th scope="col" class="num">Elo</th><th scope="col" class="num">Standings</th>' +
-      '<th scope="col" class="num">Maps W–L</th><th scope="col">Current stage</th><th scope="col">Last played</th></tr></thead><tbody>' +
-      rows.map((r) => "<tr>" +
-        '<td class="num">' + r.rank + "</td><td>" + move(r) + "</td>" +
-        "<td>" + P.anyTeamPlate(r.team, { size: "sm" }) + "</td>" +
-        '<td class="small">' + esc(REGION_SHORT[r.region] || "—") + "</td>" +
-        '<td class="num"><strong>' + Math.round(r.power) + "</strong></td>" +
-        '<td class="num">' + Math.round(r.elo) + "</td>" +
-        '<td class="num">' + signed(r.bonus, 0) + "</td>" +
-        '<td class="num">' + r.w + "–" + r.l + "</td>" +
-        '<td class="small">' + (r.stage ? esc((REGION_SHORT[r.stage.key.split("/")[0]] || "") + " " +
-          (STAGE_NAMES[r.stage.key.split("/")[1]] || "")) + " · " + r.stage.w + "–" + r.stage.l : "—") + "</td>" +
-        '<td class="small">' + esc(fmtDate(r.last)) + "</td></tr>").join("") +
-      "</tbody></table></div>");
-  }
-
-  /* -------------------------------------------------------------- how */
-  function renderHow() {
-    const ev = W.eventWeight || {};
-    const rt = W.regionTier || {};
-    const li = (k, v) => "<tr><th scope=\"row\">" + esc(k) + '</th><td class="num">' + esc(String(v)) + "</td></tr>";
-    P.mount("p-how",
-      '<div class="lane-grid u-mt-5">' +
-      '<section class="card"><h2>A win is not just a win</h2><p class="small">Every map result gets a <strong>value</strong>:</p>' +
-      '<p class="mono small">importance × (result − expected)</p>' +
-      '<ul class="small"><li><strong>importance</strong> = event weight × bracket weight (tables below).</li>' +
-      "<li><strong>expected</strong> = the winner's chance from both teams' power just before that map. Beating a stronger team " +
-      "earns a lot, beating a much weaker one very little, and losing to a weaker team costs a lot.</li>" +
-      "<li><strong>Adjusted win</strong> = 50% + a hero's summed value ÷ (its summed importance + " + esc(String(W.shrink)) +
-      "). The extra " + esc(String(W.shrink)) + " pulls small samples toward 50%, so a 3–0 hero can't top a 40–25 one.</li>" +
-      "<li>Each listing counts by order: a player's only hero = 1; two heroes = " + esc((W.listWeights || {})["2"].join(" / ")) +
-      "; three = " + esc((W.listWeights || {})["3"].join(" / ")) + ". The sheet lists heroes, not time played.</li></ul>" +
-      '<h3 class="u-mt-4">Tiers</h3><p class="small">Cut within each role on each map. Score = ' +
-      esc(String((W.pick || {}).weight)) + " × √(pick share ÷ most-picked in the role) + " + esc(String((W.win || {}).weight)) +
-      " × adjusted win scaled over 50% ± " + pct((W.win || {}).span) + ", out of 100. " +
-      (W.tiers || []).map((t) => "<strong>" + esc(t.id) + "</strong> ≥ " + (t.min < 0 ? "anything" : t.min)).join(" · ") +
-      ". Heroes on under " + pct(W.minPickShare) + " of team-maps (or under " + esc(String(W.minPicks)) +
-      " weighted listings) are shown as low sample.</p></section>" +
-      '<section class="card"><h2>Power ranking</h2><p class="small">Elo starts at the region tier and moves by ' +
-      esc(String((W.elo || {}).k)) + " × importance × (result − expected) after every map. International results are what " +
-      "move regions against each other. A team's record in its current regional stage adds up to ±" +
-      Math.round(((W.standings || {}).blend || 0) * ((W.standings || {}).points || 0)) + " points.</p>" +
-      '<div class="table-wrap u-mt-3"><table class="tbl tbl--compact tbl--fit"><caption>Region tier (starting rating)</caption><tbody>' +
-      Object.keys(rt).map((k) => li(k === "default" ? "Other / unknown" : (REGION_SHORT[k] || k), rt[k])).join("") + "</tbody></table></div></section>" +
-      '<section class="card"><h2>Event weight</h2><div class="table-wrap u-mt-3"><table class="tbl tbl--compact tbl--fit"><tbody>' +
-      Object.keys(ev).map((k) => li(STAGE_NAMES[k] || (k === "asia/stage-1" ? "Asia Stage 1 championship" : k), "× " + ev[k])).join("") +
-      "</tbody></table></div></section>" +
-      '<section class="card"><h2>Bracket weight</h2><div class="table-wrap u-mt-3"><table class="tbl tbl--compact tbl--fit"><tbody>' +
-      (W.bracketWeight || []).map((p) => li(p[0], "× " + p[1])).join("") + li("anything else", "× " + W.bracketDefault) +
-      li("“Group A/B …” rounds", "× " + W.groupPrefixFactor + " more") + "</tbody></table></div></section>" +
-      "</div>" +
-      '<p class="small dim u-mt-5">Every number above lives in <span class="mono">config/tier_weights.json</span>; stage dates in ' +
-      '<span class="mono">config/external/sheet_schedule.json</span>. Edit either and run ' +
-      '<span class="mono">python3 pipeline/sheet_sync.py rebuild</span>.</p>');
   }
 
   /* ------------------------------------------------------------ boot */
@@ -605,12 +608,11 @@
       return;
     }
     renderProvenance();
-    TR.mount("tr-range", { region: state.region || null, regions: REGIONS, regionButtons: true,
-      onRegion: (v) => { state.region = v; update(); } });
+    /* Region is a menu in the filter row, as on the game's page; the bar
+       follows it so its relative windows count back from that region. */
+    TR.mount("tr-range", { region: state.region || null });
     TR.onChange(update);
-    renderFilters();
-    renderHow();
+    showView();
     update();
-    P.initTabs(document, { key: "tab" });
   });
 })();

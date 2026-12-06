@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hero tiers — OWCS Comp Tracker</title>
-<meta name="description" content="OWCS hero and comp tier lists, map by map: pick share and a win rate weighted by event importance, bracket stage and the opponent's power ranking, for any viewing date and date range. Built from the community spreadsheet.">
+<title>Hero — OWCS Comp Tracker</title>
+<meta name="description" content="OWCS hero statistics: pick rate, win rate and ban rate for every hero, by role, map, region and date range, and the S–D tier list.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,35 +12,35 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/owcs.css">
 </head>
-<body>
+<body class="opens-blue">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <main id="main" class="shell shell--wide">
 
   <div class="page-head page-head--tight">
-    <h1>Hero tiers</h1>
+    <h1>Hero</h1>
   </div>
 
-  <div id="provenance" class="u-mt-4"></div>
+  <div id="provenance"></div>
 
   <!-- The site-wide time range, pinned under the header. -->
   <div id="tr-range"></div>
-  <form id="filters" class="tr-filters u-mt-4" aria-label="Choose the role" onsubmit="return false"></form>
-  <div id="summary" class="u-mt-4" aria-live="polite"></div>
 
-  <nav id="maps" class="tr-maps u-mt-5" aria-label="Choose a map"></nav>
+  <!-- Hero statistics: role, map, region and view menus over one sortable
+       table (pick, win, ban), with the tier list, comp tiers and bans as
+       other views of the same filters. -->
+  <section class="band zone zone--blue hs" aria-labelledby="hs-title">
+    <h2 class="visually-hidden" id="hs-title">Hero statistics</h2>
+    <form id="filters" class="hs-filters" aria-label="Filters" onsubmit="return false"></form>
+    <div id="summary" aria-live="polite"></div>
+    <div id="p-stats" class="hs-panel"></div>
+  </section>
 
-  <div role="tablist" aria-label="Tier views" class="u-mt-6">
-    <button role="tab" data-tab="heroes" aria-controls="p-heroes" id="t-heroes">Heroes</button>
-    <button role="tab" data-tab="comps" aria-controls="p-comps" id="t-comps">Comps</button>
-    <button role="tab" data-tab="bans" aria-controls="p-bans" id="t-bans">Bans</button>
-    <button role="tab" data-tab="power" aria-controls="p-power" id="t-power">Power ranking</button>
-  </div>
-
-  <div id="p-heroes" role="tabpanel" aria-labelledby="t-heroes" tabindex="0"></div>
-  <div id="p-comps" role="tabpanel" aria-labelledby="t-comps" tabindex="0" hidden></div>
-  <div id="p-bans" role="tabpanel" aria-labelledby="t-bans" tabindex="0" hidden></div>
-  <div id="p-power" role="tabpanel" aria-labelledby="t-power" tabindex="0" hidden></div>
+  <section class="band zone zone--navy hs-views" id="views" hidden>
+    <div id="p-heroes"></div>
+    <div id="p-comps" hidden></div>
+    <div id="p-bans" hidden></div>
+  </section>
 
 </main>
 

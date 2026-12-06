@@ -54,7 +54,7 @@
      and is never a second public navigation. */
   /* Five fan destinations, each named for the question it answers:
      what is winning (Meta, the home page), what teams run (Comps), how
-     heroes rank (Tiers), what to play (Draft — and Versus, under Teams),
+     heroes do (Hero: pick, win and ban rates, and the tier list), what to play (Draft — and Versus, under Teams),
      who is who (Teams) and what happened (Matches).
      Tiers and Matches were reachable only through links inside other
      pages; a destination nobody can find from the header is one most
@@ -66,9 +66,10 @@
       match: ["stats.html", "meta.html"] },
     { href: "series.html", label: "Matches", note: "Results, series by series",
       match: ["series.html"] },
-    { href: "tiers.html", label: "Tiers", note: "Heroes and comps ranked S to D, map by map",
+    { href: "tiers.html", label: "Hero", note: "Every hero's pick, win and ban rate, and the S–D tier list",
       match: ["tiers.html", "hero.html"] },
-    /* Order on the owner's word (2026-12-05, later): Meta, Comps, Matches, Tiers, Teams. */
+    /* Order on the owner's word (2026-12-05, later): Meta, Comps, Matches, Tiers, Teams.
+       Tiers became Hero, a hero statistics page, on 2026-12-06. */
     { href: "teams.html", label: "Teams", note: "Every team, what they run, and head-to-head",
       match: ["teams.html", "team.html", "versus.html"] },
   ];
@@ -381,7 +382,8 @@
       ["Maps", "index.html", "Every map, map by map, with both comps"],
       ["Comps", "stats.html", "Most-run comps and hero picks"],
       ["Heroes", "stats.html?tab=heroes", "Pick rates by hero"],
-      ["Hero tiers", "tiers.html", "S–D hero and comp tiers map by map, by date, with team power"],
+      ["Hero", "tiers.html", "Every hero's pick, win and ban rate by role, map and region; the S–D tier list"],
+      ["Tier list", "tiers.html?view=tiers", "S–D hero tiers map by map, by date"],
       ["Versus", "versus.html", "Any two teams head to head: odds, maps, form, meetings"],
       ["Meta explorer", "meta.html", "Filter time-weighted VOD usage and spreadsheet history"],
       ["Scout a team", "meta.html?tab=scout", "Last 5 or 10 maps: comfort, bans, heroes, comps"],
@@ -579,7 +581,7 @@
           '<li><a href="stats.html">Comps</a></li>' +
           '<li><a href="series.html">Matches</a></li>' +
           '<li><a href="stats.html?tab=heroes">Heroes</a></li>' +
-          '<li><a href="tiers.html">Hero tiers</a></li>' +
+          '<li><a href="tiers.html">Hero</a></li>' +
           '<li><a href="teams.html">Teams</a></li>' +
           '<li><a href="versus.html">Versus</a></li>' +
           '<li><a href="meta.html">Meta explorer</a></li>' +

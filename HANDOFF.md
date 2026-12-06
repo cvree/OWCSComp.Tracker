@@ -1,5 +1,25 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-06, later): Tiers becomes Hero; each role's top pick is S #1
+
+**Owner's request**: keep the tier formula, but each role's most-picked hero is the #1 S-tier hero; rebuild the
+Tiers page as a hero statistics page laid out like Overwatch's own ranked hero statistics, with the tier list as an
+option. Call it Hero.
+
+**Tier rule** (`app/tierstats.js`): `grade(rows, W, minPicks, { topPickS: true })`, which `heroTiers` passes for each
+role, puts the most-picked eligible row in S and marks it `topPick`; `byStanding` sorts `topPick` first inside a tier.
+Nothing else in the score, bands or order changed. Every page that reads hero tiers (Meta S tier, map view, hero
+dialog, compbook) follows. Tests: `TopPickIsS` in `pipeline/test_tier_stats.py` (synthetic and real data, 1/7/30 days).
+
+**Hero page** (`tiers.html`, file name kept so links still work; nav label "Hero", h1 "Hero"): range bar on the blue
+head, then a blue section with one row of menus (Role, Map, Region, View) and the statistics table: Hero (portrait,
+role icon, name), Pick rate, Win rate, Ban rate, each a number over a thin bar (pick mint, win blue, ban grey). Heroes
+A–Z by default; a column head sorts high→low, again low→high (`?sort=&dir=`). Win rate is the adjusted win the tier
+cards show; heroes only banned are listed with 0% pick. View menu: Statistics (default), Tier list, Comp tiers, Bans
+(`?view=`; old `?tab=heroes|comps|bans` links open the matching view). Other views draw on navy below the menus.
+Region moved from the range bar into the menu row on this page only. The map button strip and the Power ranking tab
+are gone (the power ranking lives on Teams). Meta's "Full tier list →" now opens `?view=tiers`.
+
 ## UPDATE (2026-12-06): less text, one range bar, readable logos
 
 **Owner's request**: cut wasted text, fix poor contrast, make the site read like the Meta page.

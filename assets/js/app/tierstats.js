@@ -379,7 +379,7 @@
       .filter((w) => (seen.has(w.mapId) ? false : (seen.add(w.mapId), true))).slice(0, limit || 10);
   }
 
-  function grade(rows, W, minPicks) {
+  function grade(rows, W, minPicks, opts) {
     const pw = (W.pick || {}).weight != null ? W.pick.weight : 0.5;
     const ww = (W.win || {}).weight != null ? W.win.weight : 0.5;
     const span = (W.win || {}).span || 0.10;
@@ -397,7 +397,17 @@
       r.score = 100 * Math.max(pw * pickPart + ww * winPart, pf * pickPart);
       r.lowSample = r.picks < minPicks;
       r.tier = r.lowSample ? null : ((bands.find((b) => r.score >= b.min) || bands[bands.length - 1] || {}).id || null);
+      r.topPick = false;
     });
+    /* The most-picked row is always S, and S's #1 (owner, 2026-12-06):
+       heroTiers grades each role on its own, so this is the most-picked
+       hero of each role. Ties go to the higher score. Every other row
+       keeps the tier its score gives it. */
+    if (opts && opts.topPickS && bands.length) {
+      const top = eligible.reduce((b, r) => (!b || r.pickShare > b.pickShare ||
+        (r.pickShare === b.pickShare && r.score > b.score) ? r : b), null);
+      if (top && top.pickShare > 0) { top.tier = bands[0].id; top.topPick = true; }
+    }
     rows.sort((a, b) => (b.lowSample ? -1 : 0) - (a.lowSample ? -1 : 0) || b.score - a.score || a.id.localeCompare(b.id));
     return rows;
   }
@@ -423,7 +433,8 @@
   function byStanding(a, b) {
     const ta = TIER_RANK[a.tier] != null ? TIER_RANK[a.tier] : 9;
     const tb = TIER_RANK[b.tier] != null ? TIER_RANK[b.tier] : 9;
-    return ta - tb || (b.order || 0) - (a.order || 0) || (b.score || 0) - (a.score || 0) || String(a.id).localeCompare(String(b.id));
+    /* Inside S, each role's most-picked hero comes first (grade()). */
+    return ta - tb || (b.topPick ? 1 : 0) - (a.topPick ? 1 : 0) || (b.order || 0) - (a.order || 0) || (b.score || 0) - (a.score || 0) || String(a.id).localeCompare(String(b.id));
   }
 
   /* Hero rows for one bucket, graded within each role. */
@@ -439,7 +450,7 @@
       byRole.get(row.role).push(row);
     });
     const out = [];
-    byRole.forEach((rows) => { grade(rows, W, Math.max(W.minPicks != null ? W.minPicks : 1.5, (W.minPickShare || 0) * B.teamMaps)).forEach((r) => out.push(r)); });
+    byRole.forEach((rows) => { grade(rows, W, Math.max(W.minPicks != null ? W.minPicks : 1.5, (W.minPickShare || 0) * B.teamMaps), { topPickS: true }).forEach((r) => out.push(r)); });
     return standing(out, W);
   }
 
