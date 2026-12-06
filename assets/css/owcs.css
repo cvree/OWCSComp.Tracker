@@ -451,10 +451,7 @@ img { height: auto; }
 @media (max-width: 880px) {
   .hdr .nav-toggle { display: inline-flex; }
   /* The header is the one row that cannot wrap, so on a phone it sheds
-     everything that is not load-bearing: the search word (the glyph is
-     the control), the shortcut hint, and the brand's strapline. */
-  #search-btn .u-nowrap, #search-btn kbd { display: none; }
-  #search-btn { width: 34px; padding: 0; }
+     everything that is not load-bearing, like the brand's strapline. */
   .hdr__in { gap: var(--s-2); }
   /* .nav leaves the flow at this width, taking its `margin-right: auto`
      with it — without this the controls would sit against the brand. */
@@ -5731,6 +5728,74 @@ button.wf-air__clock:hover, button.wf-air__clock:focus-visible { border-color: v
 @media (max-width: 640px) {
   .help__fresh-list li { grid-template-columns: minmax(0, 1fr); }
   .help__fresh-list time { text-align: left; }
+}
+
+/* Help: site visits (shell.js visitsPanel). A big number that counts up,
+   a step toward the next round number, and one ranked bar per region;
+   a bar hovered or tapped puts its region's count in the big number. */
+.visits {
+  margin: 0 0 var(--s-5); padding: var(--s-3) var(--s-4) var(--s-4);
+  background: linear-gradient(160deg, rgba(33, 143, 254, .16), rgba(33, 143, 254, .03) 60%), var(--s2);
+  border: 1px solid var(--line-2); border-radius: var(--r-3);
+}
+.visits__hd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.visits__hd .help__h { margin: 0; }
+.visits__me {
+  font-size: 12.5px; font-weight: 600; color: var(--tx-2);
+  padding: 3px 10px; border: 1px solid var(--line-2); border-radius: var(--r-pill); white-space: nowrap;
+}
+.visits__me[data-state="counted"] { color: var(--mint); border-color: rgba(46, 232, 189, .45); }
+.visits__big { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-2); }
+.visits__n {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--tx);
+  font: 700 clamp(44px, 9vw, 64px)/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  min-width: 2ch; text-align: left;
+}
+.visits.is-region .visits__n { color: var(--blue); }
+.visits.is-loading .visits__n { color: var(--tx-3); animation: visits-pulse 1s ease-in-out infinite alternate; }
+@keyframes visits-pulse { to { opacity: .45; } }
+.visits__of { color: var(--tx-2); font-size: 14px; font-weight: 600; }
+.visits__goal { margin: var(--s-2) 0 0; display: grid; gap: 6px; font-size: 13px; color: var(--tx-3); }
+.visits__goal i {
+  display: block; height: 4px; border-radius: 2px; background: var(--well); overflow: hidden; position: relative;
+}
+.visits__goal i::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%);
+  background: linear-gradient(90deg, var(--blue), var(--mint)); border-radius: inherit;
+  transition: width 900ms var(--ease);
+}
+.visits__bars { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; gap: 4px; }
+.visits__bar {
+  appearance: none; width: 100%; min-height: 34px; display: grid; align-items: center; gap: var(--s-3);
+  grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) minmax(3.5rem, auto);
+  padding: 4px var(--s-2); border: 1px solid transparent; border-radius: var(--r-2); background: none;
+  color: var(--tx-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+  transition: background var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
+}
+.visits__bar:hover, .visits__bar.is-peek { background: var(--s3); color: var(--tx); }
+.visits__bar[aria-pressed="true"] { background: var(--s3); border-color: var(--blue); color: var(--tx); }
+.visits__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.visits__you {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
+  background: var(--mint); border-radius: var(--r-pill); padding: 1px 6px; margin-left: 4px; vertical-align: 1px;
+}
+.visits__track { height: 10px; border-radius: 5px; background: var(--well); overflow: hidden; }
+.visits__fill {
+  display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--blue);
+  transform-origin: left; transform: scaleX(1);
+}
+.visits__bar[data-me="true"] .visits__fill { background: var(--mint); }
+.visits.is-in .visits__fill { animation: visits-grow 700ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes visits-grow { from { transform: scaleX(0); } }
+.visits__val { text-align: right; font-variant-numeric: tabular-nums; color: var(--tx); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .visits.is-in .visits__fill, .visits.is-loading .visits__n { animation: none; }
+  .visits__goal i::after { transition: none; }
+}
+@media (max-width: 640px) {
+  /* Name and count on one line, the bar under them, so "You" never clips. */
+  .visits__bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s-2); padding-block: 6px; }
+  .visits__track { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* ------------------------------------------------------------------ *

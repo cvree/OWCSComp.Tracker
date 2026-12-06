@@ -159,19 +159,10 @@
         '<nav class="nav" id="nav" aria-label="Primary">' + items.map(link).join("") + rail +
         "</nav>" +
         '<div class="hdr__tools">' + moreMenu +
-          /* An inline SVG, not the "⌕" character: that glyph is missing
-             from a lot of families and falls back to a smudge at 12px,
-             which is what the icon-only phone header would have shown. */
-          '<button class="btn btn--ghost btn--sm" id="search-btn" aria-haspopup="dialog" ' +
-            'aria-label="Search maps, teams and heroes" ' +
-            'title="Search maps, teams and heroes (press /)">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
-            'stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
-            '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>' +
-            '<span class="u-nowrap">Search</span>' +
-            '<kbd aria-hidden="true">/</kbd></button>' +
+          /* Search is off for now (owner, 2026-12-06): buildSearch is kept
+             for when it comes back, but no button opens it. */
           (adminPage ? "" : '<button class="btn btn--ghost btn--sm help-btn" id="help-btn" aria-haspopup="dialog" ' +
-            'aria-label="How to read this site" title="How to read this site (press ?)">' +
+            'aria-label="Help" title="Help (press ?)">' +
             '<span aria-hidden="true" class="help-btn__q">?</span><span class="u-nowrap help-btn__w">Help</span></button>') +
           '<button class="btn btn--ghost btn--sm nav-toggle" id="nav-toggle" ' +
             'aria-expanded="false" aria-controls="nav">Menu</button>' +
@@ -682,6 +673,266 @@
     });
   }
 
+  /* ---------------------------------------------------------- visits
+     A visit counter for the Help dialog. The site is static, so the
+     counts live in Abacus (abacus.jasoncameron.dev, a free key/value
+     counter with CORS). A device counts once per place every 6 hours:
+     localStorage remembers when this device last counted from each time
+     zone, so a reload or a second page within 6 hours does not count,
+     and the same device in a different place does. The place is read
+     from the browser's time zone, never an IP lookup, and is bucketed
+     into the OWCS regions so the breakdown means something here.
+     Local copies (file://, localhost) never touch the network. */
+  const VISIT_NS = "owcscomp-tracker";
+  const VISIT_API = "https://abacus.jasoncameron.dev/";
+  const VISIT_GAP = 6 * 3600000;
+  const VISIT_SEEN = "owcs.visits.v1";
+  const VISIT_CACHE = "owcs.visits.cache.v1";
+  const VISIT_REGIONS = [
+    ["na", "North America"], ["sa", "South America"], ["emea", "EMEA"],
+    ["korea", "Korea"], ["japan", "Japan"], ["china", "China"],
+    ["pacific", "Pacific"], ["asia", "Rest of Asia"], ["other", "Elsewhere"],
+  ];
+  const TZ_SA = /^(America\/(Argentina\/|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|Sao_Paulo|Santiago|Punta_Arenas|Lima|Bogota|Caracas|La_Paz|Montevideo|Asuncion|Guayaquil|Cayenne|Paramaribo|Guyana|Fortaleza|Recife|Belem|Manaus|Bahia|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Eirunepe|Araguaina|Maceio|Santarem|Noronha)|Brazil\/|Chile\/)/;
+  const TZ_ME = /^Asia\/(Dubai|Riyadh|Qatar|Tehran|Jerusalem|Tel_Aviv|Baghdad|Kuwait|Bahrain|Amman|Beirut|Damascus|Muscat|Aden|Istanbul|Tbilisi|Yerevan|Baku|Nicosia|Famagusta|Gaza|Hebron)$/;
+  const TZ_CN = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/;
+  const TZ_PAC = /^(Australia\/|Pacific\/|Antarctica\/|NZ|Asia\/(Manila|Singapore|Bangkok|Jakarta|Kuala_Lumpur|Kuching|Ho_Chi_Minh|Saigon|Taipei|Makassar|Ujung_Pandang|Jayapura|Pontianak|Phnom_Penh|Vientiane|Yangon|Rangoon|Brunei|Dili)$)/;
+  const visitRegion = (tz) => {
+    if (!tz) return "other";
+    if (tz === "Asia/Seoul" || tz === "ROK") return "korea";
+    if (tz === "Asia/Tokyo" || tz === "Japan") return "japan";
+    if (TZ_CN.test(tz)) return "china";
+    if (tz === "Pacific/Honolulu" || /^(US|Canada|Mexico)\//.test(tz)) return "na";
+    if (TZ_PAC.test(tz)) return "pacific";
+    if (TZ_SA.test(tz)) return "sa";
+    if (/^America\//.test(tz)) return "na";
+    if (TZ_ME.test(tz) || /^(Europe|Africa|Atlantic|Arctic)\//.test(tz) ||
+        /^(GB|Eire|Iceland|Turkey|Israel|Egypt|Iran|Portugal|Poland|Libya)$/.test(tz)) return "emea";
+    if (/^(Asia|Indian)\//.test(tz)) return "asia";
+    return "other";
+  };
+  P.visitRegion = visitRegion;
+  /* Whether this copy of the site may call outside services: not from a
+     local copy (file://, localhost or a LAN address), which is also how
+     the test suites serve it, so they never add to the count. */
+  const netOk = () => {
+    if (!/^https?:$/.test(location.protocol)) return false;
+    return !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|192\.168\.|10\.)/.test(location.hostname);
+  };
+  const visits = { total: null, regions: {}, mine: null, counted: false, next: null, at: 0, loading: null, pending: null };
+  const abacus = (verb, key) => fetch(VISIT_API + verb + "/" + VISIT_NS + "/" + key,
+    { cache: "no-store", keepalive: verb === "hit", credentials: "omit", referrerPolicy: "no-referrer" })
+    .then((r) => (r.status === 404 ? { value: 0 } : r.ok ? r.json() : null))
+    .then((j) => (j && typeof j.value === "number" ? j.value : null))
+    .catch(() => null);
+  const readSeen = () => {
+    try { return JSON.parse(localStorage.getItem(VISIT_SEEN) || "{}") || {}; } catch (e) { return null; }
+  };
+  function countVisit() {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* none */ }
+    visits.mine = visitRegion(tz);
+    if (P.isAdminPage() || !netOk()) return;
+    const seen = readSeen();
+    if (!seen) return;           /* no storage: it could not tell a repeat, so it does not count */
+    const now = Date.now();
+    Object.keys(seen).forEach((k) => { if (!(now - Number(seen[k]) < VISIT_GAP)) delete seen[k]; });
+    const place = tz || visits.mine;
+    if (seen[place]) {
+      visits.next = Number(seen[place]) + VISIT_GAP;
+      try { localStorage.setItem(VISIT_SEEN, JSON.stringify(seen)); } catch (e) { /* fine */ }
+      return;
+    }
+    seen[place] = now;
+    try { localStorage.setItem(VISIT_SEEN, JSON.stringify(seen)); } catch (e) { return; }
+    visits.counted = true;
+    visits.next = now + VISIT_GAP;
+    visits.pending = Promise.all([abacus("hit", "visits"), abacus("hit", "visits-" + visits.mine)])
+      .then((v) => {
+        if (v[0] != null) visits.total = v[0];
+        if (v[1] != null) visits.regions[visits.mine] = v[1];
+      });
+  }
+  /* Every region's count, once a page load (or once in 5 minutes across
+     pages, from sessionStorage), so opening Help twice costs nothing. */
+  function loadVisits() {
+    if (visits.loading) return visits.loading;
+    if (!netOk()) return (visits.loading = Promise.resolve(false));
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(VISIT_CACHE) || "null"); } catch (e) { cached = null; }
+    const merge = (total, regions) => {
+      /* A count read earlier can only be lower than the truth: keep the higher. */
+      if (total != null) visits.total = Math.max(visits.total || 0, total);
+      Object.keys(regions).forEach((k) => {
+        if (regions[k] != null) visits.regions[k] = Math.max(visits.regions[k] || 0, regions[k]);
+      });
+    };
+    if (cached && Date.now() - cached.at < 5 * 60000 && !visits.counted) {
+      merge(cached.total, cached.regions || {});
+      visits.at = cached.at;
+      return (visits.loading = Promise.resolve(true));
+    }
+    visits.loading = Promise.resolve(visits.pending)
+      .then(() => Promise.all([abacus("get", "visits")]
+        .concat(VISIT_REGIONS.map((r) => abacus("get", "visits-" + r[0])))))
+      .then((v) => {
+        if (v.every((x) => x == null)) return false;
+        const regions = {};
+        VISIT_REGIONS.forEach((r, i) => { regions[r[0]] = v[i + 1]; });
+        merge(v[0], regions);
+        visits.at = Date.now();
+        try {
+          sessionStorage.setItem(VISIT_CACHE, JSON.stringify({ at: visits.at, total: visits.total, regions: visits.regions }));
+        } catch (e) { /* fine */ }
+        return true;
+      });
+    return visits.loading;
+  }
+  const VISIT_STEPS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  const nextMilestone = (n) => VISIT_STEPS.find((m) => m > n) || Math.pow(10, Math.ceil(Math.log10(n + 1)));
+  const fmtLeft = (ms) => {
+    const m = Math.max(1, Math.ceil(ms / 60000));
+    return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + "m";
+  };
+  const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* The Help dialog's visits panel: the total counts up when it opens; a
+     region's bar, hovered or tapped, puts that region's count in the big
+     number, and tapping it again (or the number) goes back to the total. */
+  function visitsPanel(root) {
+    const numEl = root.querySelector(".visits__n");
+    const ofEl = root.querySelector(".visits__of");
+    const barsEl = root.querySelector(".visits__bars");
+    const meEl = root.querySelector(".visits__me");
+    const goalEl = root.querySelector(".visits__goal");
+    let shown = 0, raf = 0, picked = null, ticker = 0;
+    const tween = (to) => {
+      cancelAnimationFrame(raf);
+      if (to == null) { numEl.textContent = "—"; shown = 0; return; }
+      const from = shown;
+      if (reduceMotion() || from === to) { shown = to; numEl.textContent = to.toLocaleString(); return; }
+      const t0 = performance.now(), dur = Math.min(1100, 450 + Math.abs(to - from) * 2);
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        shown = Math.round(from + (to - from) * e);
+        numEl.textContent = shown.toLocaleString();
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const show = (id) => {
+      const total = visits.total;
+      barsEl.querySelectorAll(".visits__bar").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.region === picked));
+        b.classList.toggle("is-peek", b.dataset.region === id && id !== picked);
+      });
+      root.classList.toggle("is-region", !!id);
+      if (!id) {
+        ofEl.textContent = "visits, all regions";
+        tween(total);
+        if (total != null) {
+          const goal = nextMilestone(total), prev = VISIT_STEPS.filter((m) => m <= total).pop() || 0;
+          goalEl.hidden = false;
+          goalEl.querySelector("span").textContent = (goal - total).toLocaleString() + " more to reach " + goal.toLocaleString();
+          goalEl.style.setProperty("--p", Math.round(((total - prev) / Math.max(1, goal - prev)) * 100) + "%");
+        } else goalEl.hidden = true;
+        return;
+      }
+      const name = (VISIT_REGIONS.find((r) => r[0] === id) || [id, id])[1];
+      const n = visits.regions[id] || 0;
+      const sum = VISIT_REGIONS.reduce((a, r) => a + (visits.regions[r[0]] || 0), 0);
+      ofEl.textContent = name + (sum ? " · " + Math.round((n / sum) * 100) + "%" : "");
+      goalEl.hidden = true;
+      tween(n);
+    };
+    const paintMe = () => {
+      if (!netOk()) { meEl.hidden = true; return; }
+      meEl.hidden = false;
+      const left = visits.next ? visits.next - Date.now() : 0;
+      meEl.dataset.state = visits.counted ? "counted" : "wait";
+      meEl.textContent = visits.counted ? "Your visit counted" :
+        left > 0 ? "Counted · again in " + fmtLeft(left) : "Counted";
+    };
+    const paintBars = () => {
+      const rows = VISIT_REGIONS.map((r) => ({ id: r[0], name: r[1], n: visits.regions[r[0]] || 0 }))
+        .filter((r) => r.n > 0 || r.id === visits.mine)
+        .sort((a, b) => b.n - a.n || (a.id === visits.mine ? -1 : 1));
+      const max = Math.max(1, ...rows.map((r) => r.n));
+      barsEl.hidden = visits.total == null;
+      barsEl.innerHTML = rows.map((r, i) =>
+        '<li><button type="button" class="visits__bar" data-region="' + r.id + '" aria-pressed="false"' +
+          (r.id === visits.mine ? ' data-me="true"' : "") + ' style="--w:' + (r.n ? Math.max(3, (r.n / max) * 100) : 0).toFixed(1) +
+          '%;--i:' + i + '">' +
+          '<span class="visits__name">' + esc(r.name) + (r.id === visits.mine ? ' <b class="visits__you">You</b>' : "") + "</span>" +
+          '<span class="visits__track" aria-hidden="true"><span class="visits__fill"></span></span>' +
+          '<span class="visits__val">' + r.n.toLocaleString() + "</span></button></li>").join("");
+    };
+    barsEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".visits__bar");
+      if (!b) return;
+      picked = picked === b.dataset.region ? null : b.dataset.region;
+      show(picked);
+    });
+    barsEl.addEventListener("mouseover", (e) => {
+      const b = e.target.closest(".visits__bar");
+      if (b && e.pointerType !== "touch" && matchMedia("(hover: hover)").matches) show(b.dataset.region);
+    });
+    barsEl.addEventListener("mouseleave", () => show(picked));
+    barsEl.addEventListener("focusin", (e) => { const b = e.target.closest(".visits__bar"); if (b) show(b.dataset.region); });
+    barsEl.addEventListener("focusout", (e) => { if (!barsEl.contains(e.relatedTarget)) show(picked); });
+    numEl.addEventListener("click", () => { picked = null; show(null); });
+    return {
+      open() {
+        shown = 0; picked = null;
+        paintMe();
+        clearInterval(ticker);
+        ticker = setInterval(paintMe, 30000);
+        root.classList.add("is-loading");
+        numEl.textContent = netOk() ? "…" : "—";
+        ofEl.textContent = "visits, all regions";
+        goalEl.hidden = true;
+        barsEl.hidden = true;
+        loadVisits().then(() => {
+          root.classList.remove("is-loading");
+          paintBars();
+          root.classList.remove("is-in");
+          void root.offsetWidth;
+          root.classList.add("is-in");
+          show(null);
+        });
+      },
+      close() { clearInterval(ticker); cancelAnimationFrame(raf); },
+    };
+  }
+
+  /* The newest commit on the repo's main branch, for the Last updated
+     details: when the site itself last changed on GitHub. Fetched the first
+     time the details open, kept for 10 minutes across pages. */
+  const GH_REPO = "cvree/OWCSComp.Tracker";
+  const GH_CACHE = "owcs.gh.last.v1";
+  let ghLoad = null;
+  function lastCommit() {
+    if (ghLoad) return ghLoad;
+    if (!netOk()) return (ghLoad = Promise.resolve(null));
+    try {
+      const c = JSON.parse(sessionStorage.getItem(GH_CACHE) || "null");
+      if (c && Date.now() - c.fetched < 10 * 60000) return (ghLoad = Promise.resolve(c));
+    } catch (e) { /* none */ }
+    ghLoad = fetch("https://api.github.com/repos/" + GH_REPO + "/commits?sha=main&per_page=1",
+      { headers: { Accept: "application/vnd.github+json" }, credentials: "omit" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const c = j && j[0];
+        const at = c && c.commit && ((c.commit.committer && c.commit.committer.date) || (c.commit.author && c.commit.author.date));
+        if (!at) return null;
+        const out = { at: at, href: c.html_url || ("https://github.com/" + GH_REPO + "/commits/main"), sha: String(c.sha || "").slice(0, 7), fetched: Date.now() };
+        try { sessionStorage.setItem(GH_CACHE, JSON.stringify(out)); } catch (e) { /* fine */ }
+        return out;
+      })
+      .catch(() => null);
+    return ghLoad;
+  }
+
   /* ------------------------------------------------------------- help
      One place that answers "what is this page for" and "what does that
      number mean". Every stat on the site is one of a dozen ideas; they
@@ -699,7 +950,6 @@
     ["vsothers", "Vs others", "A comp's record against different comps only; mirror matches (same comp on both sides) are left out."],
     ["upset", "Upset / underdog", "A win where the model gave the winner under a 40% chance beforehand, from both teams' strength just before the map."],
     ["power", "Team power", "An Elo-style rating for every team, seeded by region and updated after every map. It is what \"expected\" and \"underdog\" are measured against."],
-    ["dates", "est. dates", "The match spreadsheet has no dates. A played match takes the day Liquipedia lists it on (same teams, same score); the rest are dated from the official schedule by their stage, week and day, and some of those are estimates."],
   ];
   P.GLOSSARY = GLOSSARY;
 
@@ -713,19 +963,27 @@
     wrap.innerHTML =
       '<div class="palette__scrim" data-close></div>' +
       '<div class="palette__box help__box" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1">' +
-        '<div class="help__hd"><h2 id="help-title">How to read this site</h2>' +
+        '<div class="help__hd"><h2 id="help-title">Help</h2>' +
           '<div class="help__acts">' +
           '<button type="button" class="btn btn--ghost btn--sm help-upd" id="help-upd" aria-expanded="false" aria-controls="help-fresh" hidden></button>' +
           '<button type="button" class="btn btn--ghost btn--sm" data-close aria-label="Close help">Close <kbd aria-hidden="true">Esc</kbd></button></div></div>' +
         '<div class="help__body">' +
           '<div class="help__fresh" id="help-fresh" hidden></div>' +
+          '<section class="visits" id="help-visits" aria-labelledby="visits-h">' +
+            '<div class="visits__hd"><h3 class="help__h" id="visits-h">Site visits</h3>' +
+              '<span class="visits__me" hidden></span></div>' +
+            '<div class="visits__big"><button type="button" class="visits__n" aria-live="polite" aria-label="Show all regions">—</button>' +
+              '<span class="visits__of">visits, all regions</span></div>' +
+            '<p class="visits__goal" hidden><span></span><i aria-hidden="true"></i></p>' +
+            '<ol class="visits__bars" hidden></ol>' +
+          "</section>" +
           '<h3 class="help__h">Where to go</h3><ul class="help__pages">' +
           NAV.map((n) => '<li><a href="' + n.href + '"><b>' + esc(n.label) + "</b><span>" + esc(n.note) + "</span></a></li>").join("") +
           "</ul>" +
           '<h3 class="help__h">What the numbers mean</h3><dl class="help__terms">' +
           GLOSSARY.map((g) => '<div id="term-' + g[0] + '"><dt>' + esc(g[1]) + "</dt><dd>" + esc(g[2]) + "</dd></div>").join("") +
           "</dl>" +
-          '<h3 class="help__h">Shortcuts</h3><p class="help__keys"><kbd>/</kbd> search heroes, teams and maps · <kbd>?</kbd> this help · ' +
+          '<h3 class="help__h">Shortcuts</h3><p class="help__keys"><kbd>?</kbd> this help · ' +
           '<kbd>Esc</kbd> close. Hover or tap any hero picture to see who it is; hover a comp for its full record.</p>' +
         "</div>" +
       "</div>";
@@ -736,6 +994,7 @@
        Drawn on each open, so "2 hours ago" is never a stale phrase. */
     const upd = wrap.querySelector("#help-upd");
     const freshEl = wrap.querySelector("#help-fresh");
+    const vp = visitsPanel(wrap.querySelector("#help-visits"));
     const when = (iso) => (new Date(iso).getTime() > Date.now() ? "just now" : (P.fmtRel(iso) || P.fmtDateTime(iso)));
     const paintFresh = () => {
       const list = (P.freshness ? P.freshness() : []).filter((x) => x.at && !isNaN(new Date(x.at).getTime()));
@@ -754,22 +1013,32 @@
           '<time datetime="' + esc(x.at) + '">' + esc(when(x.at)) + '<span class="dim"> · ' + esc(P.fmtDateTime(x.at)) + "</span></time>" +
           (x.checked && x.checked !== x.at ? '<span class="dim small">checked ' + esc(when(x.checked)) + "</span>" : "") +
           (x.stale ? '<b class="help__fresh-stale">stale: no refresh in over ' + x.staleAfterHours + "h</b>" : "") +
-          "</li>").join("") + "</ul>" +
+          "</li>").join("") + '<li class="help__fresh-gh" id="help-gh" hidden></li></ul>' +
         '<p class="help__fresh-note dim small">Times are when each source was last pulled in; the pages reflect it on the next load. ' +
         '<button type="button" class="help__reload" id="help-reload">Reload for the latest</button></p>';
     };
+    const paintGh = () => lastCommit().then((c) => {
+      const li = freshEl.querySelector("#help-gh");
+      if (!li || !c) return;
+      li.hidden = false;
+      li.innerHTML = '<span class="help__fresh-src"><a href="' + esc(c.href) + '" target="_blank" rel="noopener">Last GitHub update</a></span>' +
+        '<time datetime="' + esc(c.at) + '">' + esc(when(c.at)) + '<span class="dim"> · ' + esc(P.fmtDateTime(c.at)) + "</span></time>" +
+        (c.sha ? '<span class="dim small">commit ' + esc(c.sha) + "</span>" : "");
+    });
     upd.addEventListener("click", () => {
       const show = freshEl.hidden;
       freshEl.hidden = !show;
       upd.setAttribute("aria-expanded", String(show));
-      if (show) wrap.querySelector(".help__body").scrollTop = 0;
+      if (show) { wrap.querySelector(".help__body").scrollTop = 0; paintGh(); }
     });
     freshEl.addEventListener("click", (e) => { if (e.target.closest("#help-reload")) location.reload(); });
     let last = null;
     const open = (term) => {
       last = document.activeElement;
       paintFresh();
+      if (!freshEl.hidden) paintGh();
       wrap.hidden = false;
+      vp.open();
       document.documentElement.classList.add("palette-open");
       wrap.querySelectorAll(".is-hit").forEach((el) => el.classList.remove("is-hit"));
       const hit = term && wrap.querySelector("#term-" + term);
@@ -784,6 +1053,7 @@
     const close = () => {
       if (wrap.hidden) return;
       wrap.hidden = true;
+      vp.close();
       document.documentElement.classList.remove("palette-open");
       if (last && last.focus) last.focus();
     };
@@ -818,8 +1088,8 @@
   /* ----------------------------------------------------------- boot */
   document.addEventListener("DOMContentLoaded", () => {
     buildHeader();
-    buildSearch();
     buildFooter();
+    try { countVisit(); } catch (err) { if (window.console) console.warn("[shell] countVisit skipped:", err); }
     [buildHelp].forEach((fn) => {
       try { fn(); } catch (err) { if (window.console) console.warn("[shell] " + fn.name + " skipped:", err); }
     });

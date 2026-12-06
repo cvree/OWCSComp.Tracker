@@ -211,28 +211,25 @@ scenario("keyboard: focus is always visibly ringed on the controls people tab th
   check(seen.filter(Boolean).length >= 12, "Tab reaches controls");
 });
 
-scenario("search: / opens it, a team name finds the team, nonsense says so", async (t) => {
+scenario("search is off for now: no button, and / opens nothing", async (t) => {
   await t.go("index.html");
+  eq(await t.page.locator("#search-btn").count(), 0, "no search button in the header");
   await t.page.keyboard.press("/");
-  const input = t.page.locator("#palette-input");
-  await input.waitFor({ state: "visible", timeout: 3000 });
-  await input.fill("weibo");
-  await t.page.waitForTimeout(350);
-  const hits = await t.page.$$eval("#palette-list [role=option]", (as) => as.map((a) => a.textContent.trim() + " → " + a.dataset.href));
-  check(hits.some((h) => /weibo/i.test(h) && /team\.html/.test(h)), "Weibo Gaming's team page is a result: " + JSON.stringify(hits.slice(0, 5)));
-  check(!hits.some((h) => /whibo|who gaming/i.test(h)), "no misread duplicate of Weibo is offered");
-  await t.shot("results");
-  await t.page.keyboard.press("Enter");
-  await t.page.waitForURL(/team\.html\?id=weibo-gaming/, { timeout: 5000 }).catch(() => {});
-  check(/team\.html\?id=weibo-gaming/.test(t.page.url()), "Enter opens the first result: " + t.page.url());
   await t.page.waitForTimeout(300);
-  await t.page.keyboard.press("/");
-  await input.waitFor({ state: "visible", timeout: 3000 });
-  await input.fill("zzzqqqxxy");
-  await t.page.waitForTimeout(350);
-  const box = await t.page.locator('[role="dialog"]').first().innerText();
-  check(/no |nothing|not found/i.test(box), "an empty search says nothing matched: " + box.slice(0, 120));
-  await t.shot("no-results");
+  eq(await t.page.locator("#palette-input").count(), 0, "/ does not open a search box");
+});
+
+scenario("help: titled Help, no est. dates entry, and the visits panel draws offline", async (t) => {
+  await t.go("index.html");
+  eq(await t.page.getAttribute("#help-btn", "aria-label"), "Help", "the header button is called Help");
+  await t.page.click("#help-btn");
+  await t.page.locator("#help-title").waitFor({ state: "visible", timeout: 3000 });
+  eq((await t.page.innerText("#help-title")).trim(), "Help", "the dialog is titled Help");
+  eq(await t.page.locator("#term-dates").count(), 0, "the est. dates entry is gone");
+  /* A local copy never calls the counter, so the number is a dash. */
+  await t.page.locator("#help-visits").waitFor({ state: "visible", timeout: 3000 });
+  eq((await t.page.innerText(".visits__n")).trim(), "—", "the visits number is a dash on a local copy");
+  await t.shot("help");
 });
 
 /* ================================================================= HOME */
@@ -1271,7 +1268,7 @@ scenario("help: Last updated opens the refresh time of every data source", async
   eq(await upd.getAttribute("aria-expanded"), "false", "closed at first");
   await upd.click();
   eq(await upd.getAttribute("aria-expanded"), "true", "a click opens it");
-  const rows = await t.page.$$eval("#help-fresh li", (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
+  const rows = await t.page.$$eval("#help-fresh li:not([hidden])", (ls) => ls.map((l) => l.innerText.replace(/\s+/g, " ")));
   check(rows.length >= 2, "every source this page loaded is listed: " + JSON.stringify(rows));
   check(rows.some((r) => /spreadsheet/i.test(r)) && rows.some((r) => /Liquipedia/i.test(r)), "including the spreadsheet and Liquipedia");
   check(await t.page.locator("#help-fresh time[datetime]").count() === rows.length, "each with a machine-readable time");

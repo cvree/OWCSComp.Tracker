@@ -1,5 +1,25 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-06, latest): Help gets a visit counter; search is off; Last GitHub update
+
+**Owner's request**: a visit counter in Help that counts a device once per place every 6 hours; remove search for
+now; drop the "est. dates" entry; call the dialog "Help"; show the last GitHub update in Last updated's details.
+
+**Visits** (`app/shell.js`, `countVisit` / `loadVisits` / `visitsPanel`; CSS `.visits*` in `owcs.css`): counts live
+in Abacus (`abacus.jasoncameron.dev`, namespace `owcscomp-tracker`, keys `visits` and `visits-<region>`). On page
+load a device counts if localStorage (`owcs.visits.v1`) has no count from its time zone in the last 6 hours; the
+place is the browser time zone bucketed into NA, South America, EMEA, Korea, Japan, China, Pacific, Rest of Asia,
+Elsewhere (`P.visitRegion`), never an IP lookup. Help shows the total (counts up), a bar to the next round number,
+and ranked region bars (yours in mint, tagged You); hovering or tapping a bar puts that region's count in the big
+number. A local copy (file://, localhost, LAN) never calls the counter or GitHub, so tests and dev runs add nothing.
+Keys that have never been hit answer 404 on read; that is expected until a visitor from that region arrives.
+
+**Last GitHub update**: opening Last updated's details fetches the newest commit on `main` from the GitHub API
+(cached 10 min in sessionStorage) and lists it with its time and short SHA, linked to the commit.
+
+**Search**: the header button and the `/` shortcut are gone; `buildSearch` is kept, uncalled, for when it returns.
+Browser tests: the search scenario became "search is off for now", plus a Help scenario.
+
 ## UPDATE (2026-12-06, later): Tiers becomes Hero; each role's top pick is S #1
 
 **Owner's request**: keep the tier formula, but each role's most-picked hero is the #1 S-tier hero; rebuild the
