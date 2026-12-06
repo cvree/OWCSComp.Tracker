@@ -8891,6 +8891,120 @@
      }
     ],
     "team": "TSM"
+   },
+   {
+    "imported": false,
+    "page": "Overwatch Champions Series/2026/World Finals",
+    "people": [
+     {
+      "flag": null,
+      "former": false,
+      "handle": "Kyo",
+      "page": "Kyo (Chinese player)",
+      "played": true,
+      "role": "sup",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "Guxue",
+      "page": "Guxue",
+      "played": true,
+      "role": "tank",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": "kr",
+      "former": false,
+      "handle": "ILLUSION",
+      "page": "ILLUSION",
+      "played": true,
+      "role": "sup",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "TOPDRAGON",
+      "page": "TOPDRAGON",
+      "played": true,
+      "role": "dps",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "Sugarfree",
+      "page": "Sugarfree",
+      "played": true,
+      "role": "dps",
+      "staff": false,
+      "sub": false
+     }
+    ],
+    "team": "Downtown Detectives"
+   },
+   {
+    "imported": false,
+    "page": "Overwatch Champions Series/2026/World Finals",
+    "people": [
+     {
+      "flag": null,
+      "former": false,
+      "handle": "KroxZ",
+      "page": "KroxZ",
+      "played": true,
+      "role": "tank",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "Lethal",
+      "page": "Lethal",
+      "played": true,
+      "role": "dps",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "Rakattack",
+      "page": "Rakattack",
+      "played": true,
+      "role": "sup",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": null,
+      "former": false,
+      "handle": "alvicate",
+      "page": "alvicate",
+      "played": true,
+      "role": "dps",
+      "staff": false,
+      "sub": false
+     },
+     {
+      "flag": "cn",
+      "former": false,
+      "handle": "pite174",
+      "page": "Apexlegends:Pite",
+      "played": true,
+      "role": "sup",
+      "staff": false,
+      "sub": false
+     }
+    ],
+    "team": "Uptown Sleuths"
    }
   ],
   "japan/stage-1": [
@@ -18511,7 +18625,7 @@
    }
   ]
  },
- "fetchedAt": "2026-12-05T20:28:16+00:00",
+ "fetchedAt": "2026-12-06T12:15:02+00:00",
  "imports": {
   "Overwatch Champions Series/2026/Champions Clash": {},
   "Overwatch Champions Series/2026/EMEA/Stage 1": {},
@@ -22870,6 +22984,21 @@
    "page": "Ky0n",
    "roles": "DPS",
    "status": "Active"
+  },
+  "Kyo (Chinese player)": {
+   "country": "China",
+   "id": "Kyo",
+   "links": [
+    {
+     "kind": "huya",
+     "url": "https://www.huya.com/10372056"
+    }
+   ],
+   "local": "孔春亭",
+   "name": "Kong Chunting",
+   "page": "Kong Chunting",
+   "roles": "Support",
+   "status": "Retired"
   },
   "LBBD7": {
    "country": "Saudi Arabia",

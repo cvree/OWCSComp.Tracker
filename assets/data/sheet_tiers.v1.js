@@ -657,7 +657,7 @@ window.OWCS_SHEET_TIERS = {"counts":{"disputedWinners":0,"maps":2371,"series":65
 {"a":"weibo-gaming","b":"dallas-fuel","bo":5,"d":"2026-12-05","dc":"liquipedia","ev":"world-finals","f":"Lower Quarterfinals","id":"xm-ff555ed0cd","lbl":"Day 4 | Game 3","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d4-g3-weibo-gaming-vs-dallas-fuel","t":"2026-12-05T16:20:00+08:00"},
 {"a":"zeta","b":"team-liquid","bo":5,"d":"2026-12-05","dc":"liquipedia","ev":"world-finals","f":"Lower Quarterfinals","id":"xm-a353ca1e8e","lbl":"Day 4 | Game 4","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d4-g4-zeta-vs-team-liquid","t":"2026-12-05T18:30:00+08:00"},
 {"a":"dallas-fuel","b":"zeta","bo":5,"d":"2026-12-05","dc":"liquipedia","ev":"world-finals","f":"Lower Semifinals","id":"xm-db4ba78c52","lbl":"Day 4 | Game 5","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d4-g5-dallas-fuel-vs-zeta","t":"2026-12-05T19:40:00+08:00"},
-{"a":"t1","b":"cr","bo":5,"d":"2026-12-06","dc":"liquipedia","ev":"world-finals","f":"Upper Finals","id":"xm-80425a7fd5","lbl":"Day 5 | Game 1","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d5-g1-t1-vs-cr","t":"2026-12-06T14:00:00+08:00"},
+{"a":"t1","b":"cr","bo":5,"d":"2026-12-06","dc":"liquipedia","ev":"world-finals","f":"Upper Finals","id":"xm-80425a7fd5","lbl":"Day 5 | Game 1","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d5-g1-t1-vs-cr","t":"2026-12-06T13:30:00+08:00"},
 {"a":"cr","b":"zeta","bo":5,"d":"2026-12-06","dc":"window","ev":"world-finals","f":"Lower Finals","id":"xm-ed3e21bd23","lbl":"Day 5 | Game 2","r":"international","s":"world-finals","sl":"world-finals-guangzhou-d5-g2-cr-vs-zeta"}
 ],
 "maps":[
