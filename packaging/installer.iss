@@ -39,7 +39,7 @@
 ; caller and its exit code cannot be read, so anything that must FINISH
 ; before setup continues uses this one. See packaging/owcs.spec.
 #define AppExeCli      "OWCSCompTracker-cli.exe"
-#define AppUrl         "https://github.com/cvree/owcscomp.tracker"
+#define AppUrl         "https://github.com/cvree/StatSparrOW"
 
 [Setup]
 ; A fixed GUID: upgrades must replace the previous install rather than sit

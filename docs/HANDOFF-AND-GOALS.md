@@ -14,7 +14,7 @@ hero, every swap, per map — read from broadcast/POV video by a computer-
 vision pipeline, with a hard rule: **nothing is shown unless it traces to a
 frame.** No fabricated comps, ever.
 
-**It is already LIVE:** https://cvree.github.io/OWCSComp.Tracker/
+**It is already LIVE:** https://cvree.github.io/StatSparrOW/
 (GitHub Pages, free, auto-deploys on every push to `main`).
 
 ## 1. Architecture in one picture
@@ -27,7 +27,7 @@ frame.** No fabricated comps, ever.
                           ▼
       assets/data/public_data.v1.js  ─▶  pages.yml (GitHub Actions)
                           ▼
-        https://cvree.github.io/OWCSComp.Tracker/  (static, no backend)
+        https://cvree.github.io/StatSparrOW/  (static, no backend)
 ```
 
 Two independent halves:

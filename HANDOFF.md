@@ -1,6 +1,23 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
-## UPDATE (2026-12-06, latest): the site becomes StatSparrOW
+## UPDATE (2026-12-06, latest): repository renamed, one-word wordmark, Hero line
+
+- The owner renamed the repository to `cvree/StatSparrOW`; the site is now
+  https://cvree.github.io/StatSparrOW/. Every live reference to the old name
+  moved with it: the "Last GitHub update" link (`shell.js` GH_REPO),
+  `page-label.js`, the clone command in `page-guide.js`, the bug-report link in
+  the calibrate wizard, the desktop app's `publishRepo` default and update
+  check, the installer's AppUrl, the Discord post link, crawler user agents,
+  README and docs. Old HANDOFF entries and reports keep the old name as history.
+  A Windows app already installed keeps its saved `publishRepo`; set it to
+  `cvree/StatSparrOW` in the app's settings (GitHub redirects the old name
+  for now).
+- Wordmark: STAT SPARROW → **STATSPARROW**, no space, letter-spacing .045em →
+  .01em. STAT keeps its lighter shade. `test_brand.py` follows.
+- Hero page (`tiers.html`): one short line under the title, "Pick, win and
+  ban rates for every hero." (owner asked for it).
+
+## UPDATE (2026-12-06): the site becomes StatSparrOW
 
 **Owner's request**: rename the brand to StatSparrOW, wordmark "STAT SPARROW" in the header and footer; the owner's
 transparent sparrow artwork is the logo (mint body, two-point crown, navy beak, rising-arrow wing, electric-blue

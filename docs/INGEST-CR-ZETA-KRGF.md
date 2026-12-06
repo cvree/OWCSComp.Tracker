@@ -16,7 +16,7 @@ commands). On Windows that's "PowerShell" or "Command Prompt"; on Mac it's
 contains `pipeline/`, e.g.:
 
 ```
-cd path/to/OWCSComp.Tracker
+cd path/to/StatSparrOW
 ```
 
 ---

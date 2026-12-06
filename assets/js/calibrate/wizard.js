@@ -672,7 +672,7 @@
       '```',
     ].filter(Boolean).join('\n');
 
-    const url = 'https://github.com/cvree/owcscomp.tracker/issues/new'
+    const url = 'https://github.com/cvree/StatSparrOW/issues/new'
       + '?title=' + encodeURIComponent(`Layout: ${name}`)
       + '&body=' + encodeURIComponent(body);
 

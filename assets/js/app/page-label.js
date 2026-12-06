@@ -54,7 +54,7 @@
     const host = location.hostname || "";
     const seg = (location.pathname || "").split("/").filter(Boolean)[0];
     if (/\.github\.io$/.test(host) && seg) return host.split(".")[0] + "/" + seg;
-    return "cvree/OWCSComp.Tracker";
+    return "cvree/StatSparrOW";
   }
 
   const batches = DATA.batches || [];

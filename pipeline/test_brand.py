@@ -7,7 +7,7 @@ test_brand.py: one brand, StatSparrOW, everywhere (docs/BRAND.md).
   * the header and footer's inline copy (BRAND_MARK in app/shell.js) is the
     generator's own small drawing, so the page mark cannot drift;
   * the mark uses the site's four brand tokens and nothing else;
-  * the wordmark in the header and footer reads STAT SPARROW, and the old
+  * the wordmark in the header and footer reads STATSPARROW, one word, and the old
     name and the old five-slot mark are gone from public surfaces;
   * every page carries the StatSparrOW title, site-name metadata and the
     favicon, .ico and home-screen icon links;
@@ -160,11 +160,11 @@ class Site(unittest.TestCase):
         self.assertEqual(m.group(1), self.g.svg_inner("small", self.g.ICE))
         self.assertIn('class="brand__mark" aria-hidden="true">\' + BRAND_MARK', self.shell)
 
-    def test_the_wordmark_reads_stat_sparrow_in_header_and_footer(self):
-        lock = '<span class="brand__word"><span class="brand__org">STAT</span> SPARROW</span>'
+    def test_the_wordmark_reads_statsparrow_in_header_and_footer(self):
+        lock = '<span class="brand__word"><span class="brand__org">STAT</span>SPARROW</span>'
         self.assertEqual(self.shell.count(lock), 2, "header and footer")
         words = re.sub(r"<[^>]+>", "", lock)
-        self.assertEqual(words, "STAT SPARROW")
+        self.assertEqual(words, "STATSPARROW")
         self.assertNotIn("Comp Tracker</span>", self.shell)
 
     def test_the_old_marks_are_gone(self):

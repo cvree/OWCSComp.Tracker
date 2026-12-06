@@ -150,7 +150,7 @@
           /* The sparrow, drawn by desktop/build_icon.py, which also
              writes the favicon and the app icons. */
           '<span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
-          '<span class="brand__name"><span class="brand__word"><span class="brand__org">STAT</span> SPARROW</span>' +
+          '<span class="brand__name"><span class="brand__word"><span class="brand__org">STAT</span>SPARROW</span>' +
             (adminPage ? "<small>admin</small>" : "") + "</span>" +
         "</a>" +
         /* On a phone the overflow destinations join the same sheet;
@@ -565,7 +565,7 @@
     f.innerHTML =
       '<div class="ftr__in">' +
         '<div><h2 class="ftr__brand"><span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
-          '<span class="brand__word"><span class="brand__org">STAT</span> SPARROW</span></h2>' +
+          '<span class="brand__word"><span class="brand__org">STAT</span>SPARROW</span></h2>' +
         "</div>" +
         "<div><h2>Explore</h2><ul>" +
           '<li><a href="index.html">Meta</a></li>' +
@@ -908,7 +908,7 @@
   /* The newest commit on the repo's main branch, for the Last updated
      details: when the site itself last changed on GitHub. Fetched the first
      time the details open, kept for 10 minutes across pages. */
-  const GH_REPO = "cvree/OWCSComp.Tracker";
+  const GH_REPO = "cvree/StatSparrOW";
   const GH_CACHE = "owcs.gh.last.v1";
   let ghLoad = null;
   function lastCommit() {

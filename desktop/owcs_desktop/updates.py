@@ -35,7 +35,7 @@ from . import __version__, paths
 #: The public repository releases live in. No token, no authentication — this
 #: is an unauthenticated read of a public API.
 RELEASES_URL = (
-    "https://api.github.com/repos/cvree/owcscomp.tracker/releases")
+    "https://api.github.com/repos/cvree/StatSparrOW/releases")
 INSTALLER_PATTERN = re.compile(r"^OWCSCompTracker-.*Setup\.exe$", re.I)
 CHECKSUM_ASSET = "SHA256SUMS"
 USER_AGENT = f"OWCSCompTracker/{__version__} (+update-check)"

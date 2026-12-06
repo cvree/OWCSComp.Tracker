@@ -125,7 +125,7 @@ SCHEMA: dict[str, dict[str, Any]] = {
                 "deliberately. Needs a GitHub token on the Credentials page.",
     },
     "publishRepo": {
-        "default": "cvree/owcscomp.tracker",
+        "default": "cvree/StatSparrOW",
         "type": str,
         "label": "Website repository",
         "help": "owner/name of the repository the public site is served from. "

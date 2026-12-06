@@ -51,7 +51,7 @@ SERIES_JS = "assets/data/external_series.v1.js"
 TIERS_JS = "assets/data/sheet_tiers.v1.js"
 DATA_JS = "assets/js/data.js"
 PATCHES_JS = "assets/data/patches.v1.js"
-SITE = "https://cvree.github.io/OWCSComp.Tracker/"
+SITE = "https://cvree.github.io/StatSparrOW/"
 
 ROLES = ("Tank", "Damage", "Support")
 MAX_RESULTS = 12          # series listed in one message

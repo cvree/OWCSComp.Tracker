@@ -35,7 +35,7 @@
   "version": 1,
   "api": "https://liquipedia.net/overwatch/api.php",
   "wiki": "https://liquipedia.net/overwatch/",
-  "userAgent": "OWCSCompTracker/1.0 (https://github.com/cvree/OWCSComp.Tracker; schedule importer, a few requests per run, hourly at most)",
+  "userAgent": "OWCSCompTracker/1.0 (https://github.com/cvree/StatSparrOW; schedule importer, a few requests per run, hourly at most)",
   "minIntervalSeconds": 2.5,
   "prefixes": ["Overwatch Champions Series/2026"],
   "skip": "(?i)qualifier|open|promotion|relegation|/statistics|/results|/broadcast|/team|/player|/map",

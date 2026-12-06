@@ -1,7 +1,8 @@
 # StatSparrOW: the brand
 
-The site is **StatSparrOW**. The wordmark in the header and footer reads
-**STAT SPARROW**. OWCS is what the statistics are about and still appears in
+The site is **StatSparrOW**, served at <https://cvree.github.io/StatSparrOW/>
+from the `cvree/StatSparrOW` repository. The wordmark in the header and footer
+reads **STATSPARROW**, one word, tracked tight; STAT is a shade lighter. OWCS is what the statistics are about and still appears in
 descriptions ("StatSparrOW — OWCS meta"), never as the product's name.
 
 One mark, everywhere: the browser tab, the header, the footer, the home-screen

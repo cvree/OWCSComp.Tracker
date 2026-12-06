@@ -66,7 +66,7 @@
     [
       { title: "Get the code and install the dependencies",
         body: "From wherever you keep projects:",
-        command: 'git clone https://github.com/cvree/OWCSComp.Tracker.git; cd OWCSComp.Tracker; py -m pip install -r requirements.txt' },
+        command: 'git clone https://github.com/cvree/StatSparrOW.git; cd StatSparrOW; py -m pip install -r requirements.txt' },
       { title: "Check that ffmpeg is visible to Python, not just to you",
         body: "A PATH that works in one shell and not another is why this is a separate check. " +
               "If it prints a version, you are fine.",

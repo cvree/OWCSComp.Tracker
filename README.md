@@ -388,7 +388,7 @@ process broadcasts, there is a one-file installer instead — no Python, no
 ffmpeg, no terminal, no configuration files.
 
 1. Download `OWCSCompTracker-<version>-Setup.exe` from
-   [Releases](https://github.com/cvree/owcscomp.tracker/releases) and run it.
+   [Releases](https://github.com/cvree/StatSparrOW/releases) and run it.
    It installs per-user, so it needs no administrator rights.
 2. The graphical wizard checks the machine, sets a storage budget, takes any
    optional API keys, offers to start with Windows, and runs a **real**

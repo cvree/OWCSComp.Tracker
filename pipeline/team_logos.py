@@ -45,7 +45,7 @@ TEAMS_DIR = os.path.join(db.REPO_ROOT, "assets", "img", "teams")
 SOURCES_PATH = os.path.join(db.REPO_ROOT, "assets", "data", "team_asset_sources.json")
 SIZE = 128
 OK_STATES = {"validated", "published", None}
-UA = "Mozilla/5.0 (OWCS Comp Tracker team-logo fetch; +https://github.com/cvree/OWCSComp.Tracker)"
+UA = "Mozilla/5.0 (OWCS Comp Tracker team-logo fetch; +https://github.com/cvree/StatSparrOW)"
 
 
 def missing(con) -> list[tuple[str, str]]:

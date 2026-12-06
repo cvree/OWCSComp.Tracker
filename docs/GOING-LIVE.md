@@ -30,7 +30,7 @@ pipeline and commit the new data file*. Nothing else is required, ever.
                         pages.yml  →  GitHub Pages CDN
                                      │
                                      ▼
-        https://cvree.github.io/OWCSComp.Tracker/   (public, static, fast)
+        https://cvree.github.io/StatSparrOW/   (public, static, fast)
 ```
 
 ---
@@ -54,7 +54,7 @@ Actions.”** That's it — do **not** pick "Deploy from a branch"; the
 ### 1.3 Watch the deploy
 **Actions → pages → (latest run).** When it goes green, the site is live at:
 
-> **https://cvree.github.io/OWCSComp.Tracker/**
+> **https://cvree.github.io/StatSparrOW/**
 
 The URL is also printed on the workflow run's summary (the `github-pages`
 environment). First deploy can take 2–3 minutes to propagate on the CDN.
@@ -70,7 +70,7 @@ Open these and click around — all are static and load from the committed data:
 
 > **Why a project-site subpath is safe here:** every asset/link in the repo is
 > relative (`assets/…`, `stats.html`), so the site works unchanged under
-> `/OWCSComp.Tracker/`. Verified: zero root-absolute references.
+> `/StatSparrOW/`. Verified: zero root-absolute references.
 
 ### 1.5 (Optional) custom domain
 Settings → Pages → Custom domain → e.g. `owcstracker.gg`. Add the DNS records

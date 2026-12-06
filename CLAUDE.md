@@ -43,10 +43,13 @@ maps".
 ## Brand: StatSparrOW
 
 The site's name is StatSparrOW; the header and footer wordmark reads
-STAT SPARROW (owner, 2026-12-06). The logo is the mint sparrow redrawn
-from the owner's artwork; `desktop/build_icon.py` writes every icon and
-`pipeline/test_brand.py` guards them (docs/BRAND.md). Do not rename the
-repository, data identifiers or the Windows app's install names.
+STATSPARROW, one word with no space, tracked tight (owner, 2026-12-06).
+The logo is the mint sparrow redrawn from the owner's artwork;
+`desktop/build_icon.py` writes every icon and `pipeline/test_brand.py`
+guards them (docs/BRAND.md). The owner renamed the repository to
+`cvree/StatSparrOW` on 2026-12-06, so the site is at
+https://cvree.github.io/StatSparrOW/. Do not rename data identifiers or
+the Windows app's install names (OWCSCompTracker.exe and so on).
 
 ## Other project skills
 

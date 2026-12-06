@@ -363,10 +363,10 @@ img { height: auto; }
   min-width: 0;
 }
 .brand__word {
-  /* The wordmark, STAT SPARROW: Saira Condensed caps, tracked open a
-     touch so the condensed letters do not clot at 16px. STAT steps back a
-     shade; SPARROW carries the weight. */
-  font: 700 16px/1 var(--f-display); letter-spacing: .045em; text-transform: uppercase;
+  /* The wordmark, STATSPARROW: Saira Condensed caps set as one word and
+     tracked tight (owner, 2026-12-06). STAT steps back a shade, which is
+     all that separates the two halves; SPARROW carries the weight. */
+  font: 700 16px/1 var(--f-display); letter-spacing: .01em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 .brand__org { color: var(--tx-2); font-weight: 600; }

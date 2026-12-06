@@ -17,7 +17,7 @@ import os
 import urllib.error
 import urllib.request
 
-USER_AGENT = "OWCSCompTracker-sheet-sync/1 (+https://github.com/cvree/owcscomp.tracker)"
+USER_AGENT = "OWCSCompTracker-sheet-sync/1 (+https://github.com/cvree/StatSparrOW)"
 
 
 class FetchFailed(RuntimeError):
