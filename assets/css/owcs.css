@@ -731,7 +731,7 @@ body.opens-blue main {
   /* The navy inks as this page has them (high contrast included), kept
      so a navy surface inside an on-blue strip can take them back. */
   --nv-tx: var(--tx); --nv-tx-2: var(--tx-2); --nv-tx-3: var(--tx-3); --nv-link: var(--link);
-  --nv-link-line: var(--link-line); --nv-accent-hi: var(--accent-hi); --nv-line: var(--line);
+  --nv-link-line: var(--link-line); --nv-line: var(--line);
   --nv-line-2: var(--line-2); --nv-win: var(--win);
 }
 body.opens-blue main :is(
@@ -742,7 +742,7 @@ body.opens-blue main :is(
   .sx-month__h, .sx-pick, .bx-lane__h, .bx-col__h
 ):not(.zone *) {
   --tx: var(--on-blue); --tx-2: var(--on-blue); --tx-3: var(--on-blue); --win: var(--on-blue);
-  --link: var(--on-blue); --link-line: rgba(7, 26, 45, .45); --accent-hi: var(--on-blue);
+  --link: var(--on-blue); --link-line: rgba(7, 26, 45, .45);
   --line: var(--blue-line); --line-2: rgba(7, 26, 45, .45);
   color: var(--on-blue);
 }
@@ -750,7 +750,7 @@ body.opens-blue main :is(
    of picks) keep their light inks. */
 body.opens-blue main :is(.seg, .cb-picks, .mr-chip, .sx-rel, .chip:not(.chip--outline), .card, .table-wrap):not(.zone *) {
   --tx: var(--nv-tx); --tx-2: var(--nv-tx-2); --tx-3: var(--nv-tx-3); --link: var(--nv-link);
-  --link-line: var(--nv-link-line); --accent-hi: var(--nv-accent-hi); --line: var(--nv-line);
+  --link-line: var(--nv-link-line); --line: var(--nv-line);
   --line-2: var(--nv-line-2); --win: var(--nv-win);
   color: var(--tx);
 }

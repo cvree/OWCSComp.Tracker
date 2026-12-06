@@ -12,7 +12,8 @@
   column heads, the Comps and Meta explorer tab bars, "Show more"
   buttons), and gives navy surfaces inside those strips (`.seg`,
   `.cb-picks`, pills) their light inks back through `--nv-*` copies of the
-  page tokens. Everything is scoped `:not(.zone *)`: Meta and Hero are
+  page tokens. `--accent-hi` is left alone there: `test_site.py` counts any
+  `var(--accent-hi)` outside its allowed places as spending the accent. Everything is scoped `:not(.zone *)`: Meta and Hero are
   pixel-identical to before (full-page screenshots compared). A contrast
   sweep over every public page (text on lead blue below 4.5:1, or 3:1
   large) finds nothing, and no page has more failing text on any
