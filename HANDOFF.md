@@ -1,5 +1,40 @@
 # OWCS Comp Tracker — Handoff (control room: no-terminal workflow)
 
+## UPDATE (2026-12-06): less text, one range bar, readable logos
+
+**Owner's request**: cut wasted text, fix poor contrast, make the site read like the Meta page.
+
+**Range bar** (`app/timerange.js`): `regionButtons: true` puts the regions as buttons right of the time range
+(a select on phones); `TR.note(id, html)` carries "N maps" and, under 20 maps, compact "30 days / Patch" chips
+(`widenHtml(true)`). On any page whose bar follows a `.page-head`, `opening()` pulls the bar up onto the blue head
+(`trange--opening`, `has-bar`, `--bar-h`), so every page opens like the Meta page. Meta, Tiers and Comps use it.
+
+**Text cut**: header tagline "every map · every comp"; "S tier right now" → "S tier"; "Hero tiers, map by map" →
+"Hero tiers"; "Every number as a table" → "Comp table"; "All 33 maps, sortable by eye" → "33 maps"; tab-repeating
+section heads on Comps; "adj. win" → "win"; breadcrumbs on Matches and Teams lists; "won the series", "Movement over",
+POV lede, duplicate bans link. Section titles are bigger everywhere (`.sec-head h2` clamp 1.9–2.9rem, 800).
+Section padding is one value (`section.band` s-7, s-6 on phones).
+
+**Hover cards** (`app/hovercard.js` and CSS `.tip`): open after 750 ms, not within 400 ms of a scroll
+(`html.tips-held`).
+
+**Comps → Teams bug**: it showed broadcast-read VOD data (one July Nepal map) whatever the range. Now `drawTeams()` in
+`page-compbook.js` builds per-team W–L, maps and top comps from the comp book for the range and region. The VOD team
+and swap views (`page-stats.js` `renderTeams`, `renderSwaps`) are admin-only.
+
+**Matches theater** (`app/owcstv.js`, `matchday.js`): always theater, no toggle, no saved prefs. The countdown is
+always shown and is a button that starts the stream; chat is always beside it once the stream runs.
+
+**Hero page map log** (`page-profiles.js`): title is "504 maps · 126–204" style, then stats: mirrors, whole map,
+started swapped off, swapped in. W–L still counts swapped-in maps (as before).
+
+**Logos** (`core.js` `P.teamMark`): each logo's tone is sampled once (cached in `localStorage owcs.logoTone.v1`);
+very dark marks get a light plate, very light marks a navy plate on light surfaces. Map page team names inside the blue
+head use navy-surface inks again.
+
+**Tests**: `test_site` blue-heading check reads the base clamp; browser tiers scenario clicks a region button.
+`test_meta_hub` "no perpetual animation" still fails as before.
+
 ## UPDATE (2026-12-05, latest): the site is built around electric blue
 
 **Owner's request.** Five colours, each with one job (docs/DESIGN.md rule 0): lead blue `#218FFE` (feature

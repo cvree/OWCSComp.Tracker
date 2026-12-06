@@ -26,7 +26,12 @@
   const P = window.OWCS;
   const esc = P.esc;
 
-  const OPEN_DELAY = 260;
+  /* Long enough that scrolling or sweeping the pointer across a row of
+     faces opens nothing: the card waits for the pointer to rest on one
+     hero (owner, 2026-12-06). */
+  const OPEN_DELAY = 750;
+  const SCROLL_QUIET = 400;
+  let lastScroll = 0;
   const CLOSE_DELAY = 120;
   const GAP = 10;
 
@@ -119,8 +124,17 @@
       const el = e.target.closest && e.target.closest("[data-hero]");
       if (!el || el === anchor) return;
       clearTimeout(timer);
+      if (Date.now() - lastScroll < SCROLL_QUIET) return;
       timer = setTimeout(() => open(el), OPEN_DELAY);
     });
+    /* A pointer still moving is passing over, not reading: start again. */
+    document.addEventListener("pointermove", (e) => {
+      if (!timer || (panel && !panel.hidden) || (e.pointerType && e.pointerType !== "mouse")) return;
+      const el = e.target.closest && e.target.closest("[data-hero]");
+      if (!el) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => open(el), OPEN_DELAY);
+    }, { passive: true });
     document.addEventListener("pointerout", (e) => {
       const el = e.target.closest && e.target.closest("[data-hero]");
       if (!el) return;
@@ -130,7 +144,15 @@
     });
     /* Anything that moves the anchor invalidates the position, and a card
        stranded mid-page is worse than no card. */
-    addEventListener("scroll", close, { passive: true });
+    /* html.tips-held also holds back the CSS hover cards (.tip). */
+    let quiet = null;
+    addEventListener("scroll", () => {
+      lastScroll = Date.now();
+      close();
+      document.documentElement.classList.add("tips-held");
+      clearTimeout(quiet);
+      quiet = setTimeout(() => document.documentElement.classList.remove("tips-held"), SCROLL_QUIET);
+    }, { passive: true });
     addEventListener("resize", close);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }

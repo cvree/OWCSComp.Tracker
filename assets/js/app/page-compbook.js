@@ -26,7 +26,7 @@
   const esc = P.esc;
   const pct = U.pct;
 
-  const REGIONS = [["", "All regions"], ["na", "North America"], ["emea", "EMEA"], ["korea", "Korea"],
+  const REGIONS = [["", "All regions"], ["na", "NA"], ["emea", "EMEA"], ["korea", "Korea"],
     ["japan", "Japan"], ["china", "China"], ["pacific", "Pacific"]];
   const TR = P.timeRange;
   const SORTS = [["played", "Most played"], ["win", "Best adjusted win"], ["tier", "Tier score"], ["recent", "Most recent"]];
@@ -352,6 +352,39 @@
 
   const whenShown = (id, fn) => P.whenShown(id, fn);
 
+  /* ----------------------------------------------------------- teams */
+  /* Comps → Teams: every team that played in the time range (and region),
+     its record and what it ran most. It follows the range like every
+     other tab (owner, 2026-12-06: it showed one July map on "24 hours"). */
+  function drawTeams() {
+    const host = document.getElementById("cb-teams");
+    if (!host || !T) return;
+    const w = TR ? TR.buildOpts({ region: state.cr || null }) : {};
+    const book = CB.build(T, { minMaps: 1, sort: "played", asOf: w.asOf || null, from: w.from || null, region: state.cr || null });
+    const teams = new Map();
+    book.all.forEach((c) => c.teams.forEach((t) => {
+      let x = teams.get(t.id);
+      if (!x) { x = { id: t.id, n: 0, w: 0, l: 0, comps: [] }; teams.set(t.id, x); }
+      x.n += t.n; x.w += t.w; x.l += t.l;
+      x.comps.push({ heroes: c.heroes, n: t.n, w: t.w, l: t.l });
+    }));
+    const list = Array.from(teams.values()).sort((a, b) => b.n - a.n || (b.w - b.l) - (a.w - a.l) ||
+      U.teamName(a.id).localeCompare(U.teamName(b.id)));
+    if (!list.length) {
+      host.innerHTML = P.empty("◇", "No maps in this time range", "") + (TR ? TR.widenHtml() : "");
+      return;
+    }
+    const comp = (c) => '<span class="cb-tm__comp">' + faces(c.heroes, 34) + '<span class="cb-tm__n">×' + c.n +
+      " <b>" + wl(c.w, c.l) + "</b></span></span>";
+    host.innerHTML = '<ol class="cb-tms">' + list.map((x) => {
+      const top = x.comps.sort((a, b) => b.n - a.n || (b.w - b.l) - (a.w - a.l)).slice(0, 2);
+      return '<li class="cb-tm card">' +
+        '<div class="cb-tm__hd">' + teamLink(x.id) + '<span class="cb-tm__rec"><b>' + wl(x.w, x.l) + "</b> " +
+          x.n + " map" + (x.n === 1 ? "" : "s") + "</span></div>" +
+        '<div class="cb-tm__comps">' + top.map(comp).join("") + "</div></li>";
+    }).join("") + "</ol>";
+  }
+
   /* -------------------------------------------------------------- boot */
   function mount() {
     const host = document.getElementById("comp-book");
@@ -363,33 +396,37 @@
       openLinked();
       const heroes = document.getElementById("p-heroes");
       if (heroes && P.tierStats) {
-        heroes.insertAdjacentHTML("afterbegin", '<div class="sec-head u-mt-5"><h2>Heroes in this time range</h2>' +
-          U.sourceBadge() + '</div><div id="cb-heroes"></div>');
+        heroes.insertAdjacentHTML("afterbegin", '<div id="cb-heroes" class="u-mt-5"></div>');
         whenShown("cb-heroes", drawHeroes);
+      }
+      const teamsTab = document.getElementById("p-teams");
+      if (teamsTab && CB) {
+        teamsTab.insertAdjacentHTML("afterbegin", '<div id="cb-teams" class="u-mt-5"></div>');
+        whenShown("cb-teams", drawTeams);
       }
       if (TR) {
         /* Region sits in the bar, beside the dates, for every tab. It is
            where a TEAM is from, not where the match was played. */
-        TR.mount("cb-range", { region: state.cr || null, regions: REGIONS, onRegion: (v) => {
+        TR.mount("cb-range", { region: state.cr || null, regions: REGIONS, regionButtons: true, onRegion: (v) => {
           state.cr = v;
           P.setQs({ cr: v || null });
           shown = PAGE;
           draw();
           whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps);
+          whenShown("cb-teams", drawTeams);
         } });
-        TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps); });
+        TR.onChange(() => { shown = PAGE; draw(); whenShown("cb-bymap", drawByMap); whenShown("cb-heroes", drawHeroes); whenShown("cb-maps", drawMaps);
+          whenShown("cb-teams", drawTeams); });
       }
     }
     const mw = document.getElementById("cb-maps-wrap");
     if (mw) {
-      mw.innerHTML = '<div class="sec-head u-mt-5"><h2>Maps in this time range</h2>' + U.sourceBadge() + "</div>" +
-        '<div id="cb-maps"></div>';
+      mw.innerHTML = '<div id="cb-maps" class="u-mt-5"></div>';
       whenShown("cb-maps", drawMaps);
     }
     const bm = document.getElementById("cb-bymap-wrap");
     if (bm) {
-      bm.innerHTML = '<div class="sec-head u-mt-5"><h2>What teams run on each map</h2>' + U.sourceBadge() + "</div>" +
-        '<div id="cb-bymap" class="u-mt-4"></div>';
+      bm.innerHTML = '<div id="cb-bymap" class="u-mt-5"></div>';
       whenShown("cb-bymap", drawByMap);
     }
   }
@@ -435,7 +472,7 @@
             (x.decided ? pct(x.adjWin, 1) : "—") + '</td><td class="num">' + pct(x.banShare) + '</td><td class="num">' + arrow(x) + "</td></tr>";
         }).join("") + "</tbody></table></section>";
     };
-    host.innerHTML = (B.maps < 20 ? '<p class="dim small">Only ' + B.maps + " maps." + TR.widenHtml() + "</p>" : "") +
+    host.innerHTML = (B.maps < 20 ? '<p class="dim small">' + B.maps + " maps " + TR.widenHtml() + "</p>" : "") +
       '<div class="cb-grid cb-grid--heroes u-mt-4">' + ["Tank", "Damage", "Support"].map(table).join("") + "</div>";
   }
 
@@ -534,7 +571,7 @@
         '<span class="mp-mode__hd">' + (P.modeIcon ? P.modeIcon(m.mode, 22) : "") + "<span>" + esc(m.mode) + "</span></span>" +
         '<span class="mp-mode__n">' + n(m.n) + "</span>" +
         '<span class="mp-mode__bar"><span style="width:' + (m.n / topMode * 100).toFixed(1) + '%"></span></span>' +
-        '<span class="mp-mode__note">' + pct(cur.total ? m.n / cur.total : 0) + " of maps · " + m.used + "/" + m.pool + " played</span></button>").join("") +
+        '<span class="mp-mode__note">' + pct(cur.total ? m.n / cur.total : 0) + " · " + m.used + "/" + m.pool + " maps</span></button>").join("") +
       "</div>";
     const top = rows[0] ? rows[0].n : 1;
     const trend = (x) => {
@@ -590,22 +627,22 @@
         "</a>" +
         '<div class="mp-card__count">' +
           '<span class="mp-card__n"><b>' + n(x.n) + "</b> played</span>" +
-          '<span class="mp-card__share">' + pct(x.share) + " of maps " + trend(x) + "</span>" +
+          '<span class="mp-card__share">' + pct(x.share) + " " + trend(x) + "</span>" +
           '<span class="mp-card__bar"><span style="width:' + (x.n / top * 100).toFixed(1) + '%"></span></span>' +
         "</div>" +
         '<div class="mp-card__facts">' +
           '<div class="mp-fact mp-fact--comp"><span class="mp-fact__k">Most-run comp</span>' +
             (x.comp ? '<a class="mp-comp" href="' + esc(compsHref(x.id)) + '" title="Every comp on ' + esc(x.name) + '">' +
               facesPlain(x.comp.heroes, big ? 50 : 42) + '<span class="mp-comp__n">×' + x.comp.n + "</span></a>"
-              : '<span class="dim small">No full line-up recorded</span>') + "</div>" +
+              : '<span class="dim small">—</span>') + "</div>" +
           '<div class="mp-fact mp-fact--bans"><span class="mp-fact__k">Top bans</span>' +
             (x.bans.length ? '<ol class="mp-bans" aria-label="Most banned first">' + x.bans.map((b) =>
               '<li class="mp-ban">' + face(b[0], 40) + "<b>" + pct(b[1] / x.n) + "</b></li>").join("") + "</ol>"
-              : '<span class="dim small">No bans recorded</span>') + "</div>" +
+              : '<span class="dim small">—</span>') + "</div>" +
           '<div class="mp-fact"><span class="mp-fact__k">Best record</span>' +
-            (x.best ? '<span class="mp-best">' + teamLink(x.best.id) + "<b>" + wl(x.best.w, x.best.l) + "</b></span>" : '<span class="dim small">Nobody 3+ maps</span>') + "</div>" +
+            (x.best ? '<span class="mp-best">' + teamLink(x.best.id) + "<b>" + wl(x.best.w, x.best.l) + "</b></span>" : '<span class="dim small">—</span>') + "</div>" +
         "</div>" +
-        '<footer class="mp-card__foot"><span class="dim small">Last played ' +
+        '<footer class="mp-card__foot"><span class="dim small">' +
           (x.last ? (x.lastId ? '<a href="map.html?ext=' + encodeURIComponent(x.lastId) + '">' + esc(dateLabel(x.last)) + "</a>" : esc(dateLabel(x.last))) : "—") +
           '</span><a class="mp-card__go" href="' + esc(compsHref(x.id)) + '">All comps →</a></footer></article>';
     };
@@ -617,14 +654,14 @@
     host.innerHTML = modeTiles + strip + bar +
       (list.length ? '<div class="mp-grid">' + list.map(card).join("") + "</div>"
         : P.empty("◇", "No " + esc(mapView.mode) + " map was played in this range", "Pick another mode or widen the range.")) +
-      (idle.length ? '<div class="mp-idle"><span class="mp-idle__k">Not played in this range</span>' + idle.map((x) => {
+      (idle.length ? '<div class="mp-idle"><span class="mp-idle__k">Not played</span>' + idle.map((x) => {
         const art = P.mapArt ? P.mapArt(x.id) : null;
         return '<a class="mp-idle__map" href="tiers.html?map=' + encodeURIComponent(x.id) + '"' +
           (art ? " style=\"background-image:url('" + esc(art) + "')\"" : "") + "><span>" + esc(x.name) + "</span>" +
           (x.delta != null && x.delta < -0.005 ? trend(x) : "") + "</a>";
       }).join("") + "</div>" : "") +
-      '<details class="about-data card u-mt-6"><summary><span class="about-data__title">Every number as a table</span>' +
-        '<span class="dim small">all ' + rows.length + " maps, sortable by eye</span></summary><div class=\"about-data__body\">" +
+      '<details class="about-data card u-mt-6"><summary><span class="about-data__title">Comp table</span>' +
+        '<span class="dim small">' + rows.length + " maps</span></summary><div class=\"about-data__body\">" +
       '<div class="table-wrap u-mt-4"><table class="tbl tbl--compact cb-tbl cb-maptbl" id="cb-maps-table"><thead><tr>' +
       '<th>Map</th><th>Mode</th><th class="num">Played</th><th>Share</th><th class="num" aria-label="Change in share">±</th>' +
       "<th>Most-run comp</th><th>Top bans</th><th>Best record</th><th>Last played</th></tr></thead><tbody>" +

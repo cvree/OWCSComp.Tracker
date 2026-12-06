@@ -480,7 +480,8 @@ scenario("tiers: heroes are ranked S to D, tabs switch, a region changes the sam
     check((await t.page.locator("#p-" + id).innerText()).trim().length > 30, id + " has content");
   }
   const allMaps = await t.page.locator('.tr-map[data-map=""]').innerText();
-  await t.page.selectOption("select[data-t-region]", { index: 1 });
+  /* Regions are buttons beside the time buttons on desktop (2026-12-06). */
+  await t.page.click(".trange__regs button[data-t-reg]:nth-child(2)");
   await t.page.waitForTimeout(300);
   const regMaps = await t.page.locator('.tr-map[data-map=""]').innerText();
   check(allMaps !== regMaps, "one region is a smaller sample than all (" + allMaps.replace(/\s+/g, " ") + " → " + regMaps.replace(/\s+/g, " ") + ")");

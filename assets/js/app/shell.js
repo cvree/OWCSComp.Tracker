@@ -150,7 +150,7 @@
              and the app icons; test_brand.py holds this copy to it. */
           '<span class="brand__mark" aria-hidden="true">' + BRAND_MARK + "</span>" +
           '<span class="brand__name"><span class="brand__word"><span class="brand__org">OWCS</span> Comp Tracker</span>' +
-            "<small>" + (adminPage ? "admin" : "every map · every comp") + "</small></span>" +
+            (adminPage ? "<small>admin</small>" : "") + "</span>" +
         "</a>" +
         /* On a phone the overflow destinations join the same sheet;
            at desktop widths CSS hides them and the <details> menu in

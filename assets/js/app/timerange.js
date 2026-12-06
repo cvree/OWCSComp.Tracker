@@ -253,11 +253,18 @@
     /* The region menu, when the page asked for one (opt.regions). */
     const regs = host && host._regions;
     const cur = (host && host.dataset.region) || "";
-    const region = regs && regs.length ? '<label class="trange__region"><span class="visually-hidden">Region</span>' +
+    const region = regs && regs.length ? '<label class="trange__region' + (host._regionButtons ? " trange__region--phone" : "") +
+      '"><span class="visually-hidden">Region</span>' +
       '<select class="input" data-t-region aria-label="Region">' + regs.map((x) => '<option value="' + esc(x[0]) + '"' +
         (String(x[0]) === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>").join("") + "</select></label>" : "";
+    /* opt.regionButtons: the regions as a row of buttons right of the
+       time buttons (a menu on a phone). */
+    const regSeg = regs && regs.length && host._regionButtons ? '<div class="seg trange__regs" role="group" aria-label="Region">' +
+      regs.map((x) => '<button type="button" data-t-reg="' + esc(x[0]) + '" aria-pressed="' + (String(x[0]) === cur) + '">' +
+        esc(x[1]) + "</button>").join("") + "</div>" : "";
     return '<div class="trange__in">' +
-      '<span class="trange__k" aria-hidden="true">◷</span>' + region + '<span class="trange__q">' + quick + menu + "</span>" + all + custom +
+      '<span class="trange__k" aria-hidden="true">◷</span>' + (host._regionButtons ? "" : region) +
+      '<span class="trange__q">' + quick + menu + "</span>" + all + (host._regionButtons ? region + regSeg : "") + custom +
       '<span class="trange__res" data-tr-res aria-live="polite"></span></div>';
   }
 
@@ -297,11 +304,21 @@
     if (opt.sticky !== false) el.classList.add("trange--sticky");
     if (opt.region) el.dataset.region = opt.region;
     if (opt.regions) el._regions = opt.regions;
+    if (opt.regionButtons) el._regionButtons = true;
     if (opt.onRegion) el._onRegion = opt.onRegion;
     paint(el);
+    opening(el);
     if (!el._wired) {
       el._wired = true;
       el.addEventListener("click", (e) => {
+        const rg = e.target.closest && e.target.closest("[data-t-reg]");
+        if (rg) {
+          setRegion(el, rg.dataset.tReg);
+          if (el._onRegion) el._onRegion(rg.dataset.tReg);
+          const again = el.querySelector('[data-t-reg="' + rg.dataset.tReg + '"]');
+          if (again) again.focus({ preventScroll: true });
+          return;
+        }
         const m = e.target.closest && e.target.closest("[data-t-more]");
         if (m) { toggleMenu(el, !el._open); return; }
         const b = e.target.closest && e.target.closest("[data-t]");
@@ -347,6 +364,21 @@
     return el;
   }
 
+  /* A bar right under the page's blue head sits on that blue, as on the
+     Meta page (owner, 2026-12-06: colour every page like Meta). The head's
+     blue reaches down behind the bar by the bar's own height. */
+  function opening(el) {
+    let prev = el.previousElementSibling;
+    while (prev && !prev.children.length && !prev.textContent.trim()) prev = prev.previousElementSibling;
+    const head = prev && (prev.classList.contains("page-head") ? prev : prev.querySelector(":scope > .page-head"));
+    if (!head) return;
+    el.classList.add("trange--opening");
+    head.classList.add("has-bar");
+    const fit = () => { const h = el.offsetHeight + "px"; head.style.setProperty("--bar-h", h); el.style.setProperty("--bar-h", h); };
+    fit();
+    if (window.ResizeObserver && !el._fit) { el._fit = new ResizeObserver(fit); el._fit.observe(el); }
+  }
+
   /* Custom's menu: open under the button, closed by a choice, Escape or
      a click anywhere else. */
   function toggleMenu(el, open) {
@@ -381,9 +413,13 @@
   }
 
   /* For an empty or thin result: one tap to a wider window. */
-  function widenHtml() {
+  function widenHtml(inBar) {
     const next = (["30", "60", "90"].indexOf(state.t) >= 0 ? (state.t === "90" ? [] : ["90"]) : ["30"]).concat(latestPatch() && state.t !== PATCH ? [PATCH] : []);
     if (!next.length) return "";
+    if (inBar) {
+      return '<span class="trange__widen trange__widen--bar">' + next.map((t) => '<button type="button" class="trange__wbtn" data-t-widen="' +
+        t + '">' + esc(shortLabel(t)) + "</button>").join("") + "</span>";
+    }
     return '<span class="row trange__widen">' + next.map((t) => '<button type="button" class="btn btn--sm btn--ghost" data-t-widen="' +
       t + '">' + esc(longLabel(t)) + "</button>").join("") + "</span>";
   }

@@ -354,6 +354,9 @@
 
   /* ------------------------------------------------------------ teams */
   function renderTeams() {
+    /* The public tab is app/page-compbook.js's drawTeams, which follows the
+       time range; this broadcast-read record (a few old maps) is for admins. */
+    if (!VOD) return;
     const pools = (D && D.teamHeroPools) || [];
     const records = {};
     ((D && D.teamMapRecords) || []).forEach((r) => { records[r.teamId] = r; });
@@ -364,7 +367,7 @@
       return;
     }
     host.innerHTML =
-      '<p class="small u-mt-5"><a class="sec-link" href="teams.html">All teams →</a></p>' +
+      '<p class="small u-mt-6">' + P.srcBadge("vod") + " Read off the broadcast</p>" +
       '<div class="stack u-mt-4">' + pools.map((p) => {
         const rec = records[p.teamId];
         return '<div class="card rv"><div class="u-flex u-between u-center u-gap-4 u-wrap">' +
@@ -382,6 +385,12 @@
 
   /* ------------------------------------------------------------ swaps */
   function renderSwaps() {
+    /* Broadcast-read swaps: a handful of maps, whatever the time range, so
+       admins only (owner, 2026-12-05). */
+    if (!VOD) {
+      ["t-swaps", "p-swaps"].forEach((id) => { const el = document.getElementById(id); if (el) el.remove(); });
+      return;
+    }
     const confirmed = ((D && D.heroSwaps) || []).filter((s) => s.status === "confirmed");
     const rejected = P.isAdmin() ? (D && D.rejectedSwaps) || [] : [];
     const host = document.getElementById("p-swaps");

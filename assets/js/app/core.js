@@ -425,11 +425,57 @@
     if (sheetLogo) t = Object.assign({}, t, { logoUrl: sheetLogo });
     if (t && t.logoUrl) {
       const size = px ? ' width="' + px + '" height="' + px + '"' : "";
-      return '<img src="' + esc(t.logoUrl) + '" alt=""' + size + ' loading="lazy" decoding="async"' +
-        ' data-fallback="' + esc(t.code || "?") + '">';
+      const tone = LOGO_TONE[t.logoUrl];
+      return '<img class="tmark' + (tone ? " is-" + tone + "mark" : "") + '" src="' + esc(t.logoUrl) + '" alt=""' + size +
+        ' loading="lazy" decoding="async" data-fallback="' + esc(t.code || "?") + '">';
     }
     return P.teamCrest(t);
   };
+
+  /* Logo tone (owner, 2026-12-06: every logo must read). A team mark that
+     is nearly all black (T1, ZETA) vanishes on navy, and a nearly white
+     one vanishes on ice. Each logo is sampled once, the first time it
+     loads; the answer is kept per browser, so a redraw or the next page
+     plates it at once. CSS (.tmark.is-darkmark / .is-lightmark) gives it
+     a plate that contrasts. */
+  const TONE_KEY = "owcs.logoTone.v1";
+  const LOGO_TONE = (() => { try { return JSON.parse(localStorage.getItem(TONE_KEY) || "{}") || {}; } catch (e) { return {}; } })();
+  function sampleTone(img) {
+    const url = img.getAttribute("src");
+    if (!url || Object.prototype.hasOwnProperty.call(LOGO_TONE, url)) {
+      if (url && LOGO_TONE[url]) img.classList.add("is-" + LOGO_TONE[url] + "mark");
+      return;
+    }
+    let tone = "";
+    try {
+      const n = 32, c = document.createElement("canvas");
+      c.width = c.height = n;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(img, 0, 0, n, n);
+      const d = g.getImageData(0, 0, n, n).data;
+      let opaque = 0, lum = 0, edge = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 160) continue;
+        opaque += 1;
+        lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      }
+      /* A square tile (an app icon) brings its own background. */
+      const at = (x, y) => d[(y * n + x) * 4 + 3];
+      const m = n >> 1;
+      edge = [at(m, 0), at(m, n - 1), at(0, m), at(n - 1, m)].filter((a) => a > 240).length;
+      if (opaque > 20 && edge < 4) {
+        const avg = lum / opaque;
+        tone = avg < 70 ? "dark" : avg > 215 ? "light" : "";
+      }
+    } catch (e) { return; /* a cross-origin logo: leave it as it is */ }
+    LOGO_TONE[url] = tone;
+    try { localStorage.setItem(TONE_KEY, JSON.stringify(LOGO_TONE)); } catch (e) { /* private window */ }
+    if (tone) document.querySelectorAll('img.tmark[src="' + url.replace(/"/g, '\\"') + '"]').forEach((x) => x.classList.add("is-" + tone + "mark"));
+  }
+  document.addEventListener("load", (e) => {
+    const img = e.target;
+    if (img && img.tagName === "IMG" && img.classList.contains("tmark")) sampleTone(img);
+  }, true);
 
   /* ------------------------------------------------------------ audience
      Two audiences, one site. Fans read maps and comps; a handful of

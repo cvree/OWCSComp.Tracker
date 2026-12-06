@@ -43,7 +43,7 @@
      still open Results, filtered, as they always did. */
   const BASE_VIEWS = [["upcoming", "Upcoming"], ["schedule", "Schedule"], ["brackets", "Brackets"], ["results", "Results"]];
   function renderList() {
-    set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Matches" }]));
+    /* A top-level page: no breadcrumbs (owner, 2026-12-06). */
     set("head", '<div class="page-head page-head--tight"><h1>Matches</h1></div>');
     const legacy = ["stage", "event", "source", "team", "q"].some((k) => P.qs(k));
     /* The World Finals match centre (app/matchday.js) gets its own tab

@@ -89,7 +89,6 @@
           : [entry.event, entry.stage, entry.date ? P.fmtDate(entry.date) : null]).filter(Boolean).join(" · ")) + "</p>" +
         "<h1>" + esc(title()) + (order ? ' <span class="dim">· map ' + esc(order) + "</span>" : "") + "</h1>" +
         '<p class="row">' + (entry.mode || info.mode ? '<span class="chip chip--outline">' + esc(entry.mode || info.mode) + "</span>" : "") +
-          (entry.region ? '<span class="chip chip--outline">' + esc(P.regionName(entry.region)) + "</span>" : "") +
           (entry.patch ? '<span class="chip chip--outline">Patch ' + esc(entry.patch) + "</span>" : "") +
           badges + "</p>" +
         '<div class="map-hd__teams">' + side(entry.teamA, entry.winner && entry.winner === entry.teamA) +
@@ -117,7 +116,7 @@
     if (!P.mapReel || !entry.map) return "";
     const name = title();
     return '<section class="band mr-onmap" id="on-this-map" aria-labelledby="h-on-map"><div class="sec-head">' +
-      '<h2 id="h-on-map">Every recent game on ' + esc(name) + "</h2>" + P.srcBadge("sheet") +
+      '<h2 id="h-on-map">Recent games on ' + esc(name) + "</h2>" + P.srcBadge("sheet") +
       '<a class="sec-link" href="teams.html#latest-maps">Every map →</a></div>' +
       P.mapReel.html() + "</section>";
   }
@@ -134,18 +133,16 @@
     const m = log.match || {};
     const s = entry.sheet || {};
     const winner = L.winner(log);
-    const seriesWinner = sc[0] > sc[1] ? log.teamA : sc[1] > sc[0] ? log.teamB : null;
     const row = (k, v) => "<div><dt>" + esc(k) + "</dt><dd>" + v + "</dd></div>";
     return '<section class="band" aria-labelledby="h-match"><div class="sec-head"><h2 id="h-match">The match</h2>' +
       '<a class="sec-link" href="' + esc(L.seriesHref(log)) + '">Whole series →</a></div>' +
       '<dl class="mp-match card">' +
         row("When", esc(w.date) + (w.time ? ' <span class="mono small">' + esc(w.time) + "</span>" : "")) +
-        row("Event", esc(L.eventLabel(log)) + (m.lbl ? '<div class="dim small">' + esc(m.lbl) + "</div>" : "")) +
-        row("Series", esc(L.teamName(log.teamA)) + ' <b class="mono">' + sc[0] + "–" + sc[1] + "</b> " + esc(L.teamName(log.teamB)) +
-          (seriesWinner ? '<div class="dim small">' + esc(L.teamName(seriesWinner)) + " won the series</div>" : "")) +
-        row("This map", "Map " + esc(log.n || "?") + " of " + all.length + " · " + esc(L.mapName(log)) +
-          (log.mode ? " (" + esc(log.mode) + ")" : "") + (s.scoreRaw ? '<div class="dim small">' + esc(s.scoreRaw) + "</div>" : "")) +
-        (winner ? row("Map winner", esc(L.teamName(winner))) : "") +
+        row("Event", esc(L.eventLabel(log)) + (m.lbl && P.isAdmin() ? '<div class="dim small">' + esc(m.lbl) + "</div>" : "")) +
+        row("Series", esc(L.teamName(log.teamA)) + ' <b class="mono">' + sc[0] + "–" + sc[1] + "</b> " + esc(L.teamName(log.teamB))) +
+        row("Map", esc(log.n || "?") + " of " + all.length +
+          (s.scoreRaw ? '<div class="dim small">' + esc(String(s.scoreRaw).replace(/^\s*map:\s*/i, "").replace("-", "–")) + "</div>" : "")) +
+        (winner ? row("Won by", esc(L.teamName(winner))) : "") +
         (s.pickedBy ? row("Map pick", esc(L.teamName(s.pickedBy))) : "") +
       "</dl></section>";
   }

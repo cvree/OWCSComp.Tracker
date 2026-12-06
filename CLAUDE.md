@@ -66,11 +66,18 @@ page) and `docs/screenshots/meta-page-approved-phone.jpg`.
 
 From top to bottom it is: the pinned time range (24 hours, 7 days,
 30 days, Custom; Custom opens suggestions: this patch, last patch, 48 h,
-72 h, 14/60/90 days, then dates) and the region buttons, nothing above them; S
-tier right now (big hero art cards by
+72 h, 14/60/90 days, then dates) with the region buttons and the map
+count on the same bar, nothing above them; S tier (big hero art cards by
 role, "Also strong" lists); Most banned; Best comp per
 map (two map cards a row, with map search and mode filter); Upsets and
 big wins; Player POVs.
+
+On 2026-12-06 the owner asked for: regions, "N maps" and the "30 days /
+Patch" widen chips moved into the range bar right of the time buttons
+(`regionButtons` in `timerange.js`; a select on phones); "S tier right
+now" → "S tier"; bigger section titles site-wide; hover cards wait
+~0.75 s and never open while scrolling; the duplicate "Bans for every
+map →" link and the POV lede cut. The approved screenshots predate this.
 
 A hero clicked on it opens in a dialog on the same page
 (`assets/js/app/heroview.js`), never a new screen (owner, 2026-12-05).

@@ -21,12 +21,10 @@
   <!-- The time range sits directly in <main> so it can stay pinned under
        the header for the whole page (sticky only works within its parent). -->
   <div id="hm-range"></div>
-  <div id="hm-controls" class="hm-controls u-mt-3"></div>
-  <p id="hm-window" class="hm-window small u-mt-3" aria-live="polite"></p>
 
   <section class="band zone zone--blue" aria-labelledby="h-stier">
     <div class="sec-head">
-      <h2 id="h-stier">S tier right now</h2>
+      <h2 id="h-stier">S tier</h2>
       <a class="sec-link" href="tiers.html">Full tier list →</a>
     </div>
     <div id="hm-stier"></div>
@@ -60,14 +58,13 @@
       <h2 id="h-maps">Player POVs</h2>
       <span id="pov-channel"></span>
     </div>
-    <p class="dim small" id="pov-lede">From ObsSojourn.</p>
-    <div id="pov" class="u-mt-4"></div>
+    <div id="pov"></div>
 
     <!-- The tracker's own map-by-map broadcast index, folded away: it is
          drawn the first time it is opened (or straight away when the URL
          carries one of its filters). -->
     <details class="about-data card u-mt-6" id="bvods">
-      <summary><span class="about-data__title">Official broadcast VODs, map by map</span>
+      <summary><span class="about-data__title">Broadcast VODs</span>
         <span class="dim small" id="feed-count"></span></summary>
       <div class="about-data__body">
         <div class="mf-filters" id="filters" role="group" aria-label="Filter maps"></div>

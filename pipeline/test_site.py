@@ -521,8 +521,10 @@ def test_design_rules() -> None:
     c = _contrast(tok["ice"], tok["blue"])
     check(f"white on lead blue clears the 3:1 large-text floor ({c:.2f})", c >= 3)
     blue_zone = re.search(r"\.zone--blue > \.sec-head h2 \{(.*?)\}", css, re.S)
+    base = re.search(r"\n\.sec-head h2 \{(.*?)\}", css, re.S)
+    floor = re.search(r"clamp\((\d+(?:\.\d+)?)rem", base.group(1)) if base else None
     check("white on blue is reserved for large headings (section titles 1.6rem and up)",
-          bool(blue_zone) and "clamp(1.6rem" in blue_zone.group(1))
+          bool(blue_zone) and bool(floor) and float(floor.group(1)) >= 1.6)
     ice = re.search(r"\.zone--ice \{(.*?)\n\}", css, re.S)
     itok = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})\b", ice.group(1))) if ice else {}
     if itok:

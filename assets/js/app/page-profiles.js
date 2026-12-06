@@ -33,11 +33,11 @@
   /* -------------------------------------------------------- directory */
   function renderDirectory() {
     document.title = "Teams — OWCS Comp Tracker";
-    set("crumbs", P.breadcrumbs([{ label: "Home", href: "index.html" }, { label: "Teams" }]));
+    /* A top-level page: no breadcrumbs (owner, 2026-12-06). */
     set("head",
       '<div class="page-head page-head--tight">' +
       "<h1>Teams</h1>" +
-      (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps, map by map</a></p>' : "") +
+      (P.mapReel ? '<p class="u-mt-4"><a class="btn btn--sm" href="#latest-maps">▶ Latest maps</a></p>' : "") +
       "</div>");
 
     const teams = P.teams().slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -386,8 +386,8 @@
     const bookLede = (b) => {
       const when = P.timeRange ? P.timeRange.phrase() : "this season";
       return b && b.coveredMaps
-        ? b.coveredMaps.toLocaleString("en-US") + " line-ups · " +
-          pct(b.coveredMaps / Math.max(1, b.teamMaps)) + " of all · " + b.distinct + " comps"
+        ? pct(b.coveredMaps / Math.max(1, b.teamMaps)) + " pick · " + b.coveredMaps.toLocaleString("en-US") + " line-ups · " +
+          b.distinct + " comps"
         : "Not played in " + esc(when) + ".";
     };
     const book = bookIn();
@@ -517,6 +517,8 @@
       const items = get();
       const sum = document.getElementById(id + "-sum");
       if (sum) sum.innerHTML = o.summary(items);
+      const ttl = document.getElementById(id + "-title");
+      if (ttl && typeof o.title === "function") ttl.textContent = o.title(items);
       const host = document.getElementById(id + "-host");
       if (host) host.innerHTML = items.length ? L.listHtml(id, items, { size: 25, hero: o.hero })
         : '<p class="dim">' + esc(o.empty) + "</p>";
@@ -524,7 +526,8 @@
     };
     const first = o.items({});
     if (!first.length) return "";
-    return '<section class="band" id="maps"><div class="sec-head"><h2>' + esc(o.title) + "</h2>" +
+    return '<section class="band" id="maps"><div class="sec-head"><h2 id="' + id + '-title">' +
+      esc(typeof o.title === "function" ? o.title(first) : o.title) + "</h2>" +
       '<div class="seg" role="group" aria-label="Which maps">' +
       '<button type="button" data-ml-scope="all" aria-pressed="true">Every map</button>' +
       '<button type="button" data-ml-scope="range" aria-pressed="false">In the time range</button></div></div>' +
@@ -546,20 +549,21 @@
     return w + "–" + l;
   };
 
+  const mapsTitle = (items, won) => items.length.toLocaleString("en-US") + " map" + (items.length === 1 ? "" : "s") +
+    " · " + wl(items, won);
+
   function teamMapsSection(id) {
     const L = P.mapLog;
     if (!L) return "";
-    const name = P.anyTeamName(id);
     return mapLogSection({
-      title: "Every map " + name + " played",
+      /* "54 maps · 22–32" (owner, 2026-12-06): the count and record are the title. */
+      title: (items) => mapsTitle(items, (it) => L.side(it.e, it.side).won),
       sub: "",
       empty: "No maps in this time range.",
       items: (opt) => L.forTeam(id, opt),
       summary: (items) => {
         const last = items[0];
-        return "<span><b>" + items.length.toLocaleString("en-US") + "</b> map" + (items.length === 1 ? "" : "s") + "</span>" +
-          '<span title="Map wins and losses">' + wl(items, (it) => L.side(it.e, it.side).won) + " W–L</span>" +
-          (last ? '<span class="dim small">last played ' + esc(L.when(last.e).date) + "</span>" : "");
+        return last ? '<span class="dim small">Last played ' + esc(L.when(last.e).date) + "</span>" : "";
       },
     });
   }
@@ -568,7 +572,10 @@
     const L = P.mapLog;
     if (!L) return "";
     return mapLogSection({
-      title: "Every map " + h.name + " was played on",
+      /* "221 maps · 120–90", then the interesting split underneath:
+         mirrors, whole map, started and swapped off, swapped in (owner,
+         2026-12-06). W–L leaves mirrors out (both teams had the hero). */
+      title: (items) => mapsTitle(items, (it) => (it.both ? null : L.side(it.e, it.side).won)),
       sub: "",
       hero: h.id,
       empty: "Not played on any map in this time range.",
@@ -577,13 +584,9 @@
         const c = { whole: 0, started: 0, swapped: 0 };
         let mirrors = 0;
         items.forEach((it) => { it.hows.forEach((x) => { c[x]++; }); if (it.both) mirrors++; });
-        const last = items[0];
-        return "<span><b>" + items.length.toLocaleString("en-US") + "</b> map" + (items.length === 1 ? "" : "s") + "</span>" +
-          '<span title="Map wins and losses for ' + esc(h.name) + '’s team, mirrors (both teams on it) left out">' +
-            wl(items, (it) => (it.both ? null : L.side(it.e, it.side).won)) + " W–L</span>" +
-          '<span class="dim small">' + mirrors + " mirror" + (mirrors === 1 ? "" : "s") + " · " + c.whole + " whole map · " +
-            c.started + " started, swapped off · " + c.swapped + " swapped in</span>" +
-          (last ? '<span class="dim small">last played ' + esc(L.when(last.e).date) + "</span>" : "");
+        const st = (n, k) => '<span class="ml-stat"><b>' + n.toLocaleString("en-US") + "</b>" + esc(k) + "</span>";
+        return st(mirrors, mirrors === 1 ? "mirror" : "mirrors") + st(c.whole, "whole map") +
+          st(c.started, "started, swapped off") + st(c.swapped, "swapped in");
       },
     });
   }

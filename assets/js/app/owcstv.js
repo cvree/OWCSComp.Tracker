@@ -16,21 +16,18 @@
    player in every state but online. Twitch's own embed script reports
    ONLINE and OFFLINE, so the page needs no API key.
 
-   The player tunes in by itself only on an https page, the way GitHub
-   Pages serves the site (Twitch requires it); anywhere else, and on a
-   page with no host name, a button tunes in or it links out. The
-   viewer's choices (TV off, chat, theatre) are kept in localStorage.
+   The off-air screen with the next series' timer is the default; the
+   timer (or anywhere on the screen) tunes in (owner, 2026-12-06). Twitch
+   needs a host name, so a page without one links out instead. The set is
+   always the wide theatre layout, and the chat always sits beside it on
+   https (no toggles).
    ===================================================================== */
 (function () {
   "use strict";
   const P = window.OWCS;
   if (!P) return;
   const esc = P.esc;
-  const PREF = "owcs.tv";
   const SCRIPT = "https://player.twitch.tv/js/embed/v1.js";
-  const load = () => { try { return JSON.parse(localStorage.getItem(PREF) || "null") || {}; } catch (e) { return {}; } };
-  const pref = Object.assign({ on: true, chat: false, theater: false }, load());
-  const save = () => { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch (e) { /* private window */ } };
 
   let el = null, opts = null, player = null, state = "idle", channel = "ow_esports", guard = null, scriptP = null, wasLive = false;
   const embeddable = () => !!location.hostname && /^https?:$/.test(location.protocol);
@@ -88,16 +85,11 @@
     }
   }
 
-  function stop() {
-    clearTimeout(guard);
-    player = null;
-    const box = el && el.querySelector(".wf-tv__player");
-    if (box) box.innerHTML = "";
-  }
-
   function chat() {
     const box = el.querySelector(".wf-tv__chat");
-    const want = pref.chat && pref.on && embeddable() && state !== "failed" && state !== "idle";
+    /* Always on https; elsewhere (the test server) once tuned in, so a
+       page nobody tuned never calls Twitch. */
+    const want = embeddable() && state !== "failed" && (auto() || state !== "idle");
     box.hidden = !want;
     el.classList.toggle("has-chat", want);
     if (want && !box.firstChild) {
@@ -106,39 +98,34 @@
     } else if (!want) box.innerHTML = "";
   }
 
-  const STATUS = { online: "Live", offline: "Off air", loading: "Tuning in", failed: "Off air", idle: "Off air", off: "TV off" };
+  const STATUS = { online: "Live", offline: "Off air", loading: "Tuning in", failed: "Off air", idle: "Off air" };
   function paint() {
     if (!el) return;
     el.dataset.state = state;
     const stage = el.closest(".wf-stage");
-    if (stage) stage.classList.toggle("is-theater", !!pref.theater);
+    if (stage) stage.classList.add("is-theater");
     const off = el.querySelector(".wf-tv__off");
     off.hidden = state === "online";
     if (state !== "online") off.innerHTML = opts.offAir(state);
     const tw = "https://www.twitch.tv/" + encodeURIComponent(channel);
-    const tog = (k, label, on) => '<button type="button" class="wf-tv__tog" data-tv="' + k + '" aria-pressed="' + !!on + '">' + label + "</button>";
     el.querySelector(".wf-tv__bar").innerHTML =
       '<span class="wf-tv__status' + (state === "online" ? " is-live" : "") + '"><i aria-hidden="true"></i>' + STATUS[state] + "</span>" +
       '<a class="wf-tv__ch" href="' + tw + '" rel="noopener" target="_blank">twitch.tv/<b>' + esc(channel) + "</b></a>" +
       '<span class="wf-grow"></span>' +
-      (pref.on && embeddable() ? tog("chat", "Chat", pref.chat) : "") +
-      tog("theater", "Theatre", pref.theater) +
-      tog("power", "TV", pref.on);
+      '<span class="wf-tv__clock" data-tv-clock>' + esc((opts.clock && opts.clock()) || "") + "</span>";
     chat();
   }
 
   function onClick(e) {
     const b = e.target.closest("[data-tv]");
-    if (!b || !el.contains(b)) return;
-    const k = b.dataset.tv;
-    if (k === "start") { pref.on = true; save(); start(); }
-    else if (k === "power") {
-      pref.on = !pref.on; save();
-      if (pref.on) start(); else { stop(); setState("off"); }
-    } else if (k === "chat") { pref.chat = !pref.chat; save(); paint(); }
-    else if (k === "theater") { pref.theater = !pref.theater; save(); paint(); }
-    const again = el.querySelector('[data-tv="' + k + '"]');
-    if (again) again.focus({ preventScroll: true });
+    /* The timer, or anywhere else on the off-air screen, plays the game. */
+    const screen = !b && e.target.closest(".wf-tv__off") && !e.target.closest("a,button");
+    if ((!b || !el.contains(b)) && !screen) return;
+    if ((screen || b.dataset.tv === "start") && (state === "idle" || state === "failed")) {
+      if (!embeddable()) { window.open("https://www.twitch.tv/" + encodeURIComponent(channel), "_blank", "noopener"); return; }
+      player = null;
+      start();
+    }
   }
 
   function mount(node, o) {
@@ -150,9 +137,8 @@
       '<div class="wf-tv__flash" aria-hidden="true"><b>Live</b></div></div>' +
       '<div class="wf-tv__chat" hidden></div></div><div class="wf-tv__bar"></div>';
     el.addEventListener("click", onClick);
-    state = pref.on ? "idle" : "off";
+    state = "idle";
     paint();
-    if (pref.on && auto()) start();
   }
 
   P.owcsTV = {

@@ -806,20 +806,29 @@
     const tw = "https://www.twitch.tv/" + encodeURIComponent(ch);
     const live = nx && isLive(nx, now);
     const [a, b] = nx ? sides(nx) : [null, null];
-    const k = st === "loading" ? "Tuning in" : st === "off" ? "TV off" : live ? "On now" : "Off air";
-    const acts = (st === "idle" ? '<button type="button" class="btn btn--primary" data-tv="start">Tune in</button>'
-      : st === "off" ? '<button type="button" class="btn btn--primary" data-tv="power">Turn TV on</button>'
-      : st === "failed" || live ? '<a class="btn btn--primary" href="' + tw + '" rel="noopener" target="_blank">Watch on Twitch</a>' : "") +
-      (nx && !live && startOf(nx) != null ? '<button type="button" class="btn btn--ghost" data-ics="' + esc(nx.id) + '">Add to calendar</button>' : "");
+    const k = st === "loading" ? "Tuning in" : live ? "On now" : "Off air";
+    const acts = nx && !live && startOf(nx) != null ? '<button type="button" class="btn btn--ghost" data-ics="' + esc(nx.id) + '">Add to calendar</button>' : "";
+    /* The timer is always there, and it is the play button (owner, 2026-12-06). */
+    const play = '<svg class="wf-air__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+    const clock = (txt) => (st === "loading" ? '<p class="wf-air__clock" id="wf-tvclock">' + esc(txt) + "</p>"
+      : '<button type="button" class="wf-air__clock" id="wf-tvclock-btn" data-tv="start" aria-label="Play the stream">' + play +
+        '<span id="wf-tvclock">' + esc(txt) + "</span></button>");
     const style = [colorOf(a) ? "--ca:" + colorOf(a) : "", colorOf(b) ? "--cb:" + colorOf(b) : ""].filter(Boolean).join(";");
     return '<div class="wf-air"' + (style ? ' style="' + style + '"' : "") + '><div class="wf-air__scan" aria-hidden="true"></div>' +
       '<p class="wf-air__k"><span class="wf-air__dot' + (st === "loading" ? " is-tuning" : "") + '" aria-hidden="true"></span>' + k + "</p>" +
       (nx ? '<div class="wf-air__m">' + badge(a, "lg") + '<span class="wf-air__vs">VS</span>' + badge(b, "lg") + "</div>" +
         '<p class="wf-air__t">' + esc([a ? a.name : "TBD", b ? b.name : "TBD"].join(" vs ")) + "</p>" +
         '<p class="wf-air__r">' + esc(["World Finals", roundOf(nx)].filter(Boolean).join(" · ")) + "</p>" +
-        (live ? "" : '<p class="wf-air__clock" id="wf-tvclock">' + esc(countdown(nx, now)) + "</p>")
-        : '<p class="wf-air__t">That\u2019s a wrap</p>') +
+        clock(clockText(nx, now))
+        : '<p class="wf-air__t">That\u2019s a wrap</p>' + clock("twitch.tv/" + ch)) +
       (acts ? '<div class="wf-air__acts">' + acts + "</div>" : "") + "</div>";
+  }
+  const clockText = (m, now) => (isLive(m, now) ? "On now" : countdown(m, now));
+  /* The timer on the TV's bar, under the player too. */
+  function barClock() {
+    const now = Date.now();
+    const nx = nextMatch(matchesOf(event()), now);
+    return nx ? clockText(nx, now) : "";
   }
   function countdown(m, now) {
     const t = startOf(m);
@@ -858,7 +867,7 @@
     const st = stageParts(nx, now, list);
     const hero = host.querySelector(".wf-hero");
     hero.dataset.heroMatch = st.id;
-    hero.className = "wf-hero wf-stage" + (st.cls ? " " + st.cls : "") + (hero.classList.contains("is-theater") ? " is-theater" : "") + (st.id ? "" : " is-none");
+    hero.className = "wf-hero wf-stage is-theater" + (st.cls ? " " + st.cls : "") + (st.id ? "" : " is-none");
     hero.setAttribute("style", st.style);
     if (st.logoA) hero.dataset.logoA = st.logoA; else delete hero.dataset.logoA;
     if (st.logoB) hero.dataset.logoB = st.logoB; else delete hero.dataset.logoB;
@@ -915,7 +924,9 @@
     const shownHero = host.querySelector(".wf-hero");
     if (shownHero && (shownHero.dataset.heroMatch || "") !== (nx ? nx.id : "")) { draw(); return; }
     const tvc = host.querySelector("#wf-tvclock");
-    if (tvc && nx) tvc.textContent = countdown(nx, now);
+    if (tvc && nx) tvc.textContent = clockText(nx, now);
+    const bc = host.querySelector("[data-tv-clock]");
+    if (bc) bc.textContent = nx ? clockText(nx, now) : "";
     if (!nx || startOf(nx) == null) return;
     const s = Math.max(0, Math.floor((startOf(nx) - now) / 1000));
     if (shownHero) shownHero.classList.toggle("is-soon", s > 0 && s < 15 * 60);
@@ -1073,6 +1084,7 @@
       P.owcsTV.mount(host.querySelector(".wf-tv"), {
         channel: channelOf,
         offAir: offAir,
+        clock: barClock,
         onLive: () => {
           const tv = host.querySelector(".wf-tv");
           const r = tv && tv.getBoundingClientRect();

@@ -625,8 +625,11 @@ main { display: block; padding-bottom: var(--s-8); }
 .small { font-size: 13px; }
 .mono { font-family: var(--f-mono); }
 
-section.band { padding: var(--s-6) 0; }
+/* One vertical rhythm on every page: 48px between sections, the same as
+   the Meta page's zones (owner, 2026-12-06: consistent padding). */
+section.band { padding: var(--s-7) 0; }
 section.band + section.band { padding-top: 0; }
+@media (max-width: 640px) { section.band { padding: var(--s-6) 0; } }
 
 /* ------------------------------------------------------------------ *
    Zones: the colour rhythm of a page. Blue opening, ice statistics,
@@ -650,9 +653,7 @@ section.band.zone, section.band.zone + section.band.zone { padding: var(--s-7) 0
 .zone--blue > .sec-head, .page-head.zone--blue {
   border-image: none; border-bottom-color: var(--blue-line);
 }
-.zone--blue > .sec-head h2 {
-  color: var(--ice); font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 800;
-}
+.zone--blue > .sec-head h2 { color: var(--ice); }
 .zone--blue > .sec-head h2::before { background: var(--navy); }
 .zone--blue > .sec-head .sec-link { color: var(--on-blue); font-weight: 700; }
 .zone--blue > .sec-head .sec-link:hover { color: var(--on-blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -728,8 +729,10 @@ main > #crumbs:has(+ #head .page-head) .breadcrumbs { margin-bottom: 0; }
   border-image: linear-gradient(90deg, var(--accent) 0 72px, var(--line) 72px) 1;
 }
 .sec-head h2 {
-  font-size: clamp(1.25rem, 2vw, 1.65rem); margin: 0;
-  font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+  /* One big, confident size for every section title on every zone
+     (owner, 2026-12-06: big text should read big). */
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1; margin: 0;
+  font-weight: 800; letter-spacing: .005em; text-transform: uppercase;
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .sec-head h2::before {
@@ -2716,6 +2719,15 @@ html.is-admin .admin-only { display: block; }
 .map-hd__team { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4);
   border: var(--bd); border-radius: var(--r-3); background: var(--s1); }
 .map-hd__team.is-win { border-color: var(--win); }
+/* A navy card set on the blue page head keeps the navy-surface inks
+   (the head turns them navy for text straight on the blue). */
+.page-head :is(.map-hd__team, .card, .well, .chip--solid) {
+  --tx: #F5F9FC; --tx-2: #B9CBDD; --tx-3: #93ABC4; --link: #F5F9FC; --link-line: rgba(245, 249, 252, .3);
+  --accent-hi: #70B9FF; --line: #1D3A5C; --line-2: #284B72; color: var(--tx);
+}
+.page-head .map-hd__team { border-color: rgba(7, 26, 45, .6); box-shadow: 0 10px 28px -14px rgba(3, 12, 22, .7); }
+.page-head .map-hd__team.is-win { border-color: var(--ice); }
+.page-head .map-hd__vs { color: var(--on-blue); }
 .map-hd__vs { font: 700 14px/1 var(--f-display); color: var(--tx-3); letter-spacing: .08em; }
 .fact { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; padding: 2px 0; }
 .tbl--facts th[scope="row"] { width: 9.5rem; color: var(--tx-2); font-weight: 600; }
@@ -2961,9 +2973,19 @@ table.tbl.tbl--fit { min-width: 0; }
 }
 /* display:none while closed: a hidden-but-laid-out card near the right
    edge would still widen the page and scroll it sideways. */
-.tip:hover .tip__card, .tip:focus-within .tip__card { display: grid; animation: tip-in var(--t-1) var(--ease); }
+/* A pointer only opens the card after resting on it (owner, 2026-12-06:
+   cards that pop up while scrolling past are disorienting). Until then
+   the card is invisible and lets clicks through. The keyboard opens it
+   at once. */
+.tip:hover .tip__card { display: grid; animation: tip-wait .7s steps(1, end) both, tip-in var(--t-1) var(--ease) .7s both; }
+.tip:focus-within .tip__card { display: grid; animation: tip-in var(--t-1) var(--ease); }
+@keyframes tip-wait { from { visibility: hidden; pointer-events: none; } to { visibility: visible; pointer-events: auto; } }
 @keyframes tip-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tip:hover .tip__card, .tip:focus-within .tip__card { animation: none; } }
+html.tips-held .tip:hover .tip__card { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tip:hover .tip__card { animation: tip-wait .7s steps(1, end) both; }
+  .tip:focus-within .tip__card { animation: none; }
+}
 .tip:focus-visible { outline: 2px solid var(--outline); outline-offset: 3px; border-radius: var(--r-1); }
 .tip__title { color: var(--tx); font-size: 13px; }
 .tip__line { display: block; }
@@ -3006,7 +3028,7 @@ table.tbl.tbl--fit { min-width: 0; }
 .hm-role__hd > span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-1);
   background: hsl(var(--role-h, 220) 70% 50% / .18); color: hsl(var(--role-h, 220) 80% 72%); font-size: 13px; }
 .hm-role__s { display: grid; gap: var(--s-3); }
-.hm-role__k { font: 600 11px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx-3);
+.hm-role__k { font: 800 14px/1.2 var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-3);
   margin: var(--s-4) 0 var(--s-2); }
 .hm-role__a { display: grid; gap: 4px; }
 
@@ -3181,7 +3203,7 @@ button.hm-map__banner:focus-visible { outline: 2px solid var(--bone); outline-of
 .hm-play__who { margin: 0; font-size: 15px; color: var(--tx-2); }
 .hm-play__who b { color: var(--tx); }
 .hm-play__comps { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
-.hm-play__k { font: 600 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--tx-3); }
+.hm-play__k { font: 700 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--tx-3); }
 .hm-play__v { margin: 0; font-size: 12px; color: var(--tx-3); }
 .hm-play__v b { font-family: var(--f-mono); color: var(--tx); }
 /* The whole card opens its series (app/seriesview.js). A stretched
@@ -3542,8 +3564,8 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .cb-tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cb-team { display: inline-flex; align-items: center; gap: 6px; color: var(--tx); text-decoration: none; }
 .cb-team:hover span:last-child { text-decoration: underline; }
-.cb-team__mark { display: inline-grid; width: 18px; height: 18px; }
-.cb-team__mark img, .cb-team__mark svg { width: 18px; height: 18px; object-fit: contain; }
+.cb-team__mark { display: inline-grid; width: 22px; height: 22px; }
+.cb-team__mark img, .cb-team__mark svg { width: 22px; height: 22px; object-fit: contain; }
 .cb-vs, .cb-hcounts, .cb-games, .cb-mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cb-vs li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-3); }
 .cb-vs__n { color: var(--tx-3); font-size: 12px; }
@@ -3679,10 +3701,20 @@ table.tbl.cb-tbl { width: 100%; min-width: 0; font-size: 13px; }
 .trange__note b { color: var(--tx); font-variant-numeric: tabular-nums; }
 .trange__widen { gap: var(--s-2); margin-top: var(--s-3); }
 .trange__all { display: none; }
+/* Regions as buttons right of the time buttons (the Meta page). */
+.trange__regs { padding: 2px; }
+.trange__regs button { padding: 5px var(--s-3); }
+.trange__region--phone { display: none; }
+/* A thin window's one-tap wider windows, at the end of the bar. */
+.trange__widen--bar { display: inline-flex; gap: 6px; margin: 0 0 0 var(--s-2); vertical-align: middle; }
+.trange__wbtn { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--tx);
+  font: 600 12px/1.3 var(--f-body); cursor: pointer; }
+.trange__wbtn:hover { background: var(--s3); border-color: var(--tx-3); }
 /* Phone: one row — a single menu with every option, and the dates. */
 @media (max-width: 640px) {
   .trange__in { padding: 6px var(--s-2); gap: var(--s-2); flex-wrap: wrap; }
-  .trange__k, .trange__seg, .trange__more { display: none; }
+  .trange__k, .trange__seg, .trange__more, .trange__regs { display: none; }
+  .trange__region--phone { display: block; }
   .trange__all { display: block; flex: 0 1 11.5rem; }
   .trange__all .input { width: 100%; padding-block: 8px; font-size: 14px; }
   .trange__region { flex: 1 1 0; min-width: 0; }
@@ -5060,10 +5092,6 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-hero__row .wf-side__meta, .wf-hero__row .wf-side--b .wf-side__meta { justify-content: center; }
 .wf-hero__row .wf-side__nm { font-size: clamp(1.35rem, 2.3vw, 2.3rem); }
 .wf-hero.is-theater .wf-hero__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tv tv" "a b"; }
-.wf-hero:not(.is-theater) .wf-tv.has-chat .wf-tv__body { grid-template-columns: minmax(0, 1fr); }
-.wf-hero:not(.is-theater) .wf-tv.has-chat .wf-tv__chat { height: 360px; border-left: 0; border-top: 1px solid var(--line); }
-/* Both teams already flank the screen: the off-air card skips their logos. */
-@media (min-width: 981px) { .wf-hero:not(.is-theater):not(.is-none) .wf-air__m { display: none; } }
 .wf-hero.is-none .wf-hero__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv"; }
 .wf-hero.is-none .wf-hero__a, .wf-hero.is-none .wf-hero__b { display: none; }
 
@@ -5103,10 +5131,6 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-tv__ch { font: 500 13px/1 var(--f-mono); color: var(--tx-2); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .wf-tv__ch b { color: var(--tx); font-weight: 600; }
 .wf-tv__ch:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.wf-tv__tog { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: transparent; color: var(--tx-2);
-  font: 600 12.5px/1 var(--f-body); cursor: pointer; transition: background var(--t-1) var(--ease), color var(--t-1) var(--ease); }
-.wf-tv__tog:hover { background: var(--s2); color: var(--tx); }
-.wf-tv__tog[aria-pressed="true"] { border-color: var(--sel); background: var(--wash-sel); color: var(--tx); }
 /* "Live" sweeps across the screen the moment the channel goes on air */
 .wf-tv__flash { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; opacity: 0; }
 .wf-tv__flash b { padding: 6px 22px; border-radius: var(--r-3); background: var(--red); color: #fff; font: 800 clamp(2rem, 6vw, 4rem)/1 var(--f-display);
@@ -5139,7 +5163,15 @@ html.motion-on .mr-card.mr-in { transition: opacity var(--t-3) var(--ease), tran
 .wf-air__t { font: 800 clamp(1.3rem, 3.2vw, 2.4rem)/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; }
 .wf-air__r { font-size: 13px; color: var(--tx-2); }
 .wf-air__clock { font: 800 clamp(2rem, 6vw, 4.2rem)/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .02em;
-  text-shadow: 0 0 30px rgba(255, 255, 255, .12); }
+  text-shadow: 0 0 30px rgba(255, 255, 255, .12); color: var(--ice); }
+/* The timer is the play button. */
+button.wf-air__clock { display: inline-flex; align-items: center; gap: .3em; padding: .12em .45em .12em .3em; border: 2px solid rgba(245, 249, 252, .28);
+  border-radius: var(--r-3); background: rgba(0, 0, 0, .35); cursor: pointer;
+  transition: border-color var(--t-1) var(--ease), background var(--t-1) var(--ease), transform var(--t-1) var(--ease); }
+button.wf-air__clock:hover, button.wf-air__clock:focus-visible { border-color: var(--blue); background: rgba(33, 143, 254, .22); transform: translateY(-1px); }
+.wf-air__play { width: .62em; height: .62em; flex: none; color: var(--blue); }
+.wf-tv__off { cursor: pointer; }
+.wf-tv__clock { font: 800 16px/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--tx); }
 .wf-air__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin-top: var(--s-2) !important; }
 .wf-air__acts .btn { min-height: 44px; }
 
@@ -6070,3 +6102,48 @@ a.rv-p__h:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { .rv[open] .rv-p { animation: none; } }
 .rv__admin { margin: 0; padding: 0 var(--s-5) var(--s-3); }
+
+/* Comps → Teams (app/page-compbook.js drawTeams): each team in the time
+   range, its record and its two most-run comps. */
+.cb-tms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.cb-tm { display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.cb-tm__hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.cb-tm__hd .cb-team { font: 700 17px/1.2 var(--f-body); }
+.cb-tm__hd .cb-team__mark, .cb-tm__hd .cb-team__mark img, .cb-tm__hd .cb-team__mark svg { width: 30px; height: 30px; }
+.cb-tm__hd .cb-team { gap: 10px; }
+.cb-tm__rec { font-size: 13px; color: var(--tx-2); white-space: nowrap; }
+.cb-tm__rec b { font: 800 18px/1 var(--f-display); color: var(--tx); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.cb-tm__comps { display: grid; gap: var(--s-2); }
+.cb-tm__comp { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.cb-tm__n { font-size: 13px; color: var(--tx-2); font-variant-numeric: tabular-nums; }
+.cb-tm__n b { color: var(--tx); }
+
+/* Team marks that would vanish on their background get a plate
+   (app/core.js samples each logo once). A black mark sits on ice on the
+   navy pages; a white mark sits on navy on the ice zone. */
+img.tmark { object-fit: contain; }
+img.tmark.is-darkmark { box-sizing: border-box; padding: 12%; border-radius: 22%; background: #F5F9FC;
+  box-shadow: 0 0 0 1px rgba(7, 26, 45, .18); }
+.zone--ice img.tmark.is-lightmark, .page-head img.tmark.is-lightmark { box-sizing: border-box; padding: 12%; border-radius: 22%;
+  background: #071A2D; }
+.map-hd h1 + .row { margin-top: var(--s-3); }
+/* Hero page: the split under "221 maps · 120–90". */
+.ml-stat { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--tx-2); }
+.ml-stat b { font: 800 22px/1 var(--f-display); color: var(--tx); font-variant-numeric: tabular-nums; }
+.pr-title .pr-live { font: 700 12px/1 var(--f-mono); vertical-align: middle; margin-left: 10px; text-transform: uppercase; }
+/* The podium's logos at full size (.pr-mark, later in the file, shrank
+   them to 28px). */
+.pr-pod__mark { width: 84px; height: 84px; }
+.pr-pod__mark .pr-mark { width: 84px; height: 84px; }
+.pr-pod__mark .pr-mark img, .pr-pod__mark .pr-mark svg { width: 76px; height: 76px; }
+@media (max-width: 640px) {
+  .pr-pod__mark, .pr-pod__mark .pr-mark { width: 48px; height: 48px; }
+  .pr-pod__mark .pr-mark img, .pr-pod__mark .pr-mark svg { width: 44px; height: 44px; }
+}
+
+/* The time range on the blue opening (app/timerange.js opening()): the
+   page head's blue runs on behind the bar, so every page opens like Meta. */
+.page-head.has-bar { padding-bottom: calc(var(--s-6) + var(--bar-h, 58px) + var(--s-6)); }
+.trange.trange--opening { margin-top: calc(-1 * (var(--bar-h, 58px) + var(--s-6))); margin-bottom: calc(var(--s-6) + var(--s-5)); }
+.trange--opening:not(.is-stuck) .trange__in { border-color: rgba(7, 26, 45, .6); box-shadow: 0 14px 34px -18px rgba(3, 12, 22, .8); }
+#provenance:empty { display: none; }

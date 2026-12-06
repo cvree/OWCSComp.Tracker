@@ -65,23 +65,11 @@
 
   const tiersHref = (extra) => "tiers.html?" + link + (extra ? "&" + extra : "");
 
-  /* -------------------------------------------------------- controls */
-  function renderControls() {
-    const seg = (key, opts) => '<div class="seg" role="group" aria-label="Region">' +
-      opts.map((o) => '<button type="button" data-' + key + '="' + esc(o[0]) + '" aria-pressed="' +
-        (state[key] === o[0] ? "true" : "false") + '">' + esc(o[1]) + "</button>").join("") + "</div>";
-    P.mount("hm-controls", seg("region", REGIONS));
-  }
-
   function renderWindowLine() {
     const B = cur.bucket("*");
     const n = B ? B.maps : 0;
-    TR.note("hm-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s") +
-      (state.region ? " · " + esc((REGIONS.find((r) => r[0] === state.region) || [])[1]) : ""));
-    /* A short window in a quiet region can be thin; say so, and offer
-       the wider window in one tap rather than leaving a sparse page. */
-    P.mount("hm-window", !n ? "No maps in this window." + TR.widenHtml()
-      : (n < 20 ? '<span class="dim">Only ' + n + " maps.</span>" + TR.widenHtml() : ""));
+    /* A thin window offers the wider one in one tap, in the bar. */
+    TR.note("hm-range", "<b>" + n + "</b> map" + (n === 1 ? "" : "s") + (n < 20 ? TR.widenHtml(true) : ""));
   }
 
   /* ---------------------------------------------------------- S tier */
@@ -212,7 +200,6 @@
       '<div class="hm-banroles">' + U.ROLE_ORDER.map(roleCard).join("") + "</div>" +
       (bp.pairs.length ? '<p class="hm-role__k u-mt-4">Banned together</p><div class="hm-pairs">' +
         bp.pairs.slice(0, 4).map((p) => '<span class="hm-pair">' + U.faces(U.byRole(p.heroes), 26) + "<b>" + p.n + "×</b></span>").join("") + "</div>" : "") +
-      '<p class="u-mt-4"><a class="sec-link" href="' + esc(tiersHref("tab=bans")) + '">Bans for every map →</a></p>' +
       "</div></div>");
   }
 
@@ -332,7 +319,6 @@
     P.setQs({ region: state.region });
     TR.setRegion("hm-range", state.region);
     run();
-    renderControls();
     renderWindowLine();
     renderSTier();
     renderBans();
@@ -343,7 +329,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!T || !T.maps || !T.maps.length) { P.mount("hm-stier", P.empty("◇", "No data yet", "")); return; }
-    TR.mount("hm-range", { region: state.region || null });
+    TR.mount("hm-range", { region: state.region || null, regions: REGIONS, regionButtons: true,
+      onRegion: (v) => { state.region = v; update(); } });
     TR.onChange(update);
     update();
     bindTilt(document.getElementById("hm-stier"));
@@ -386,12 +373,6 @@
       state.allMaps = !state.allMaps;
       renderMaps();
       if (!state.allMaps) document.getElementById("h-every").scrollIntoView({ block: "start" });
-    });
-    document.getElementById("hm-controls").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-region]");
-      if (!b) return;
-      state.region = b.dataset.region;
-      update();
     });
   });
 })();

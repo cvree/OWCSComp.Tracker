@@ -100,12 +100,12 @@
 
   function head(m) {
     const live = m && m.wf && m.wf.live;
-    return '<div class="sec-head pr-head"><div><p class="eyebrow">' +
-      (live ? '<span class="pr-live"><span class="pr-live__dot"></span>Live</span> ' : "") +
-      "Season 2026" + "</p>" +
-      '<h2 id="pr-h" class="pr-title">Power rankings</h2></div>' +
-      (m ? '<p class="dim small pr-asof">Ratings through <b>' + esc(fmtDate(m.asOf)) + "</b>" +
-        (m.wf ? " · " + esc(m.wf.name) + " " + esc(m.wf.when) : "") + "</p>" : "") + "</div>";
+    /* Just the title, a Live dot while an event is on, and the date (owner,
+       2026-12-06: no eyebrow, no "Ratings through"). */
+    return '<div class="sec-head pr-head"><div>' +
+      '<h2 id="pr-h" class="pr-title">Power rankings' +
+        (live ? ' <span class="pr-live"><span class="pr-live__dot"></span>Live</span>' : "") + "</h2></div>" +
+      (m ? '<p class="dim small pr-asof"><b>' + esc(fmtDate(m.asOf)) + "</b></p>" : "") + "</div>";
   }
 
   /* ------------------------------------------------------------ model */
@@ -298,7 +298,6 @@
     return '<div class="pr-controls">' +
       seg("region", regionItems, state.region, "Region") +
       '<div class="pr-controls__right">' +
-      '<span class="pr-ctl-label" id="pr-win-l">Movement over</span>' +
       seg("win", WINDOWS, state.win, "Movement over") +
       (M.wf ? '<button type="button" class="pr-toggle" data-pr="wf" aria-pressed="' + state.wf + '">' +
         '<span class="pr-toggle__box" aria-hidden="true"></span>' + esc(M.wf.name) + " only</button>" : "") +
