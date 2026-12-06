@@ -7,8 +7,14 @@ window.OWCS_POV_VODS = {
   "name": "ObsSojourn",
   "url": "https://www.youtube.com/@obssojourn/videos"
  },
- "updated": "2026-12-04T21:11:59Z",
+ "updated": "2026-12-06T02:26:13Z",
  "videos": [
+  {
+   "id": "KvXs-9XDwbE",
+   "title": "[Co-Stream] OWCS World Finals Day 5 | Rare Stream! | Giveaways | Who Will Win It All?",
+   "published": "2026-12-06T00:04:08Z",
+   "duration": null
+  },
   {
    "id": "LD-puijFz-A",
    "title": "[ Wed ] Speed Ring Sprint | Fisher College vs Briar Cliff | Collegiate Grand Finals Fall 2026",
